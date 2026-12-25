@@ -1,0 +1,6 @@
+{
+ "lb.page.hot": ["Đang đua hôm nay", "Racing today", "今日激战中", "En carrera hoy", "आज की दौड़", "سباق اليوم", "En course aujourd'hui", "Na disputa hoje", "Сегодня в борьбе", "今日のランキング争い", "오늘의 경쟁", "In gara oggi"],
+ "lb.page.open": ["Chưa ai ghi điểm hôm nay: bạn giành hạng 1?", "No scores yet today: take first place?", "今天还没人得分：来拿第一名？", "Nadie ha puntuado hoy: ¿te llevas el primer puesto?", "आज अभी तक किसी ने स्कोर नहीं किया: पहला स्थान आपका?", "لم يسجل أحد نقاطًا اليوم: هل تأخذ المركز الأول؟", "Personne n'a encore marqué aujourd'hui : prends la première place ?", "Ninguém pontuou hoje: fica com o 1º lugar?", "Сегодня ещё никто не набрал очков: займёте первое место?", "今日はまだ誰も記録なし：1位を取ろう", "오늘은 아직 점수가 없어요: 1등 해 볼래요?", "Nessuno ha ancora segnato oggi: ti prendi il primo posto?"],
+ "lb.page.free": ["Hạng 1 còn trống", "1st place is open", "第一名空缺", "1.er puesto libre", "पहला स्थान खाली", "المركز الأول شاغر", "1re place libre", "1º lugar livre", "1-е место свободно", "1位あいてます", "1등 자리 비어 있음", "1° posto libero"],
+ "lb.page.leader": ["Dẫn đầu", "Leading", "领先", "En cabeza", "आगे", "في الصدارة", "En tête", "Na frente", "Лидер", "トップ", "선두", "In testa"]
+}

@@ -1,0 +1,97 @@
+import type { ExoSkyCopy } from '../copy';
+
+// Machine translated with care from the English; to be read by a native speaker.
+const ko: ExoSkyCopy = {
+    "title": "먼 행성의 하늘",
+    "lead": "태양계 밖에서 확인된 모든 행성을 발견된 해 순서로. 빛나는 점 하나하나가 진짜 행성이에요.",
+    "back": "여정",
+    "system": "태양계",
+    "chip": "연도 막대를 끌면 행성이 하나씩 나타나요. 빛나는 점을 누르면 자료를 볼 수 있어요.",
+    "chipName": "Chip",
+    "yearLabel": "발견 연도",
+    "known": "개의 알려진 행성",
+    "foundIn": "{year}년에 {n}개 발견",
+    "noneIn": "{year}년에는 발견된 행성이 없어요",
+    "play": "재생",
+    "pause": "일시정지",
+    "all": "오늘까지",
+    "timeline": "타임라인: 발견 연도",
+    "timelineNote": "막대 하나는 한 해에 발견된 행성 수예요.",
+    "view3d": "3D로 보기",
+    "view2d": "2D로 보기",
+    "loading": "하늘을 여는 중…",
+    "loadError": "행성 자료를 불러오지 못했어요.",
+    "retry": "다시 시도",
+    "hint3d": "끌어서 돌리고, 두 손가락이나 스크롤로 확대해요. 태양이 가운데에 있고, 멀수록 바깥에 있어요.",
+    "hint2d": "온 하늘 지도: 점마다 그 별이 하늘에 있는 자리에 놓여 있어요.",
+    "map2d": "하늘 지도: 점 하나가 행성 하나, 하늘의 실제 위치에 있어요",
+    "scene3d": "3D 하늘: 점 하나가 행성 하나, 태양은 가운데",
+    "sun": "태양",
+    "ring": "{n}광년",
+    "card": {
+        "empty": "빛나는 점을 누르거나 마우스를 올리면 그 행성을 볼 수 있어요.",
+        "host": "주성",
+        "year": "발견 연도",
+        "method": "발견 방법",
+        "distance": "거리",
+        "radius": "반지름",
+        "mass": "질량",
+        "temp": "평형 온도",
+        "system": "계의 행성 수",
+        "unknown": "아직 측정되지 않음",
+        "ly": "{n}광년",
+        "earth": "지구의 {n}배",
+        "kelvin": "{k} K ({c} °C)",
+        "close": "카드 닫기",
+        "hidden": "이 행성은 보고 있는 연도 이후에 발견되었어요."
+    },
+    "kinds": {
+        "title": "행성 종류 (측정값으로 추정)",
+        "filter": "종류를 누르면 그 행성들이 돋보여요.",
+        "giant": "거대 가스 행성",
+        "ice": "해왕성 크기",
+        "hot": "아주 뜨거움",
+        "rocky": "암석, 지구 크기",
+        "temperate": "온화함",
+        "unknown": "크기 모름",
+        "note": {
+            "giant": "지구의 6배 이상, 목성처럼.",
+            "ice": "지구의 1.75~6배, 해왕성처럼.",
+            "hot": "1000 K 이상.",
+            "rocky": "지구의 1.75배보다 작음.",
+            "temperate": "작고, 물이 액체로 있을 수 있는 온도.",
+            "unknown": "반지름도 질량도 아직 측정되지 않음."
+        }
+    },
+    "methods": {
+        "Astrometry": "위치 천문학 (별 위치의 흔들림)",
+        "Disk Kinematics": "원반 운동학",
+        "Eclipse Timing Variations": "식 시간 변화",
+        "Imaging": "직접 촬영",
+        "Microlensing": "중력 미세렌즈",
+        "Orbital Brightness Modulation": "궤도 밝기 변화",
+        "Pulsar Timing": "펄서 타이밍",
+        "Pulsation Timing Variations": "맥동 시간 변화",
+        "Radial Velocity": "시선 속도 (별의 흔들림)",
+        "Transit": "통과 (별 앞을 지나감)",
+        "Transit Timing Variations": "통과 시간 변화"
+    },
+    "challenges": {
+        "title": "작은 도전",
+        "count": "{n}/{total}",
+        "saved": "내 여정에 기록했어요.",
+        "done": "완료",
+        "first": "목록의 첫 해({year})에 발견된 행성 찾기",
+        "temperate3": "온화한 행성 3개의 카드 열기 ({n}/3)",
+        "busiest": "가장 많은 행성이 발견된 해 찾기",
+        "birthYear": "내가 태어난 해에 발견된 행성 찾기",
+        "pick": "태어난 해 (또는 좋아하는 해)",
+        "pickNone": "연도 고르기",
+        "pickNote": "이 연도는 내 기기에만 저장돼요.",
+        "toast": "도전 완료: {name}"
+    },
+    "credit": "자료: NASA Exoplanet Archive (pscomppars 표), {date}에 읽음, 행성 {n}개. 색과 줄무늬는 측정값으로 추정한 종류에 따라 그린 것이며 사진이 아니에요.",
+    "ack": "This research has made use of the NASA Exoplanet Archive, which is operated by the California Institute of Technology, under contract with the National Aeronautics and Space Administration under the Exoplanet Exploration Program."
+};
+
+export default ko;

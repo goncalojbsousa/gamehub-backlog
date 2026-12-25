@@ -1,12 +1,16 @@
 'use client'
 
 import { useState, useEffect, useRef } from 'react';
+import { useLanguage } from '@/src/context/languageContext';
 import { getUserReviews, UserReview } from '@/src/lib/getUserReviews';
+import { fetchArcadeGames } from '@/src/lib/arcadeClient';
+import { cardImageUrl } from '@/src/data/playcombo';
 import { LoadingIcon } from '@/src/components/svg/loading';
 import { RatingStars } from '@/src/components/rating-stars';
-import { getCoverImageUrl } from '@/src/utils/utils';
 import Image from 'next/image';
-import Link from 'next/link';
+import Link from '@/src/components/locale-link';
+import { FiAlertTriangle, FiFileText } from 'react-icons/fi';
+import { playPath } from '@/src/data/play-path';
 
 // Simple in-memory cache to persist user reviews state across unmounts (e.g., tab switches)
 const userReviewsCache: Record<string, {
@@ -16,17 +20,17 @@ const userReviewsCache: Record<string, {
     totalReviews: number;
     sortBy: string;
     sortOrder: 'asc' | 'desc';
-    gameDetails: Record<number, GameDetails>;
+    gameDetails: Record<string, GameDetails>;
 }> = {};
 
 interface GameDetails {
-    id: number;
     name: string;
-    cover?: {
-        url: string;
-    };
-    slug?: string;
+    image: string;
 }
+
+/** The catalogue slugs among `reviews` that have no details yet. */
+const missingSlugs = (reviews: UserReview[], known: Record<string, GameDetails>) =>
+    reviews.map((r) => r.playComboId).filter((slug): slug is string => !!slug && !known[slug]);
 
 interface UserReviewsProps {
     userId: string;
@@ -39,7 +43,6 @@ interface UserReviewsProps {
         hasNextPage: boolean;
         hasPreviousPage: boolean;
     };
-    initialGameDetailsById?: Record<number, GameDetails>;
     initialPage?: number;
     initialSortBy?: string;
     initialSortOrder?: 'asc' | 'desc';
@@ -50,13 +53,13 @@ export const UserReviews: React.FC<UserReviewsProps> = ({
     username,
     initialReviews,
     initialPagination,
-    initialGameDetailsById,
     initialPage = 1,
     initialSortBy = 'createdAt',
     initialSortOrder = 'desc',
 }) => {
+    const { t, locale } = useLanguage();
     const [reviews, setReviews] = useState<UserReview[]>(initialReviews || []);
-    const [gameDetails, setGameDetails] = useState<Record<number, GameDetails>>(initialGameDetailsById || {});
+    const [gameDetails, setGameDetails] = useState<Record<string, GameDetails>>({});
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
     const [currentPage, setCurrentPage] = useState(initialPagination?.currentPage || initialPage);
@@ -67,31 +70,13 @@ export const UserReviews: React.FC<UserReviewsProps> = ({
     const didUseInitial = useRef<boolean>(!!initialReviews);
     const lastFetchedRef = useRef<{ page: number; sortBy: string; sortOrder: 'asc' | 'desc' } | null>(null);
 
-    const fetchGameDetails = async (gameIds: number[]) => {
-        try {
-            const response = await fetch('/api/game/getGameByIds', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({ gameIds }),
-            });
-
-            if (!response.ok) {
-                throw new Error('Failed to fetch game details');
-            }
-
-            const games: GameDetails[] = await response.json();
-            const gameDetailsMap: Record<number, GameDetails> = {};
-            
-            games.forEach(game => {
-                gameDetailsMap[game.id] = game;
-            });
-
-            setGameDetails(prev => ({ ...prev, ...gameDetailsMap }));
-        } catch (error) {
-            console.error('Error fetching game details:', error);
+    /** Names the game behind each review, in one `/api/arcade?ids=` call (the catalogue never ships with the bundle). */
+    const fetchGameDetails = async (slugs: string[]) => {
+        const map: Record<string, GameDetails> = {};
+        for (const [slug, game] of await fetchArcadeGames(slugs)) {
+            map[slug] = { name: game.title, image: cardImageUrl(game.image, 300) };
         }
+        setGameDetails(prev => ({ ...prev, ...map }));
     };
 
     const fetchReviews = async () => {
@@ -105,15 +90,12 @@ export const UserReviews: React.FC<UserReviewsProps> = ({
             lastFetchedRef.current = { page: currentPage, sortBy, sortOrder };
 
             // Fetch game details for new reviews
-            const newGameIds = data.reviews
-                .map(review => review.gameId)
-                .filter(gameId => !gameDetails[gameId]);
-            
+            const newGameIds = missingSlugs(data.reviews, gameDetails);
             if (newGameIds.length > 0) {
                 fetchGameDetails(newGameIds);
             }
         } catch (err) {
-            setError('Failed to load reviews');
+            setError(t('err.reviewsLoadFailed'));
             console.error('Error fetching reviews:', err);
         } finally {
             setLoading(false);
@@ -125,10 +107,8 @@ export const UserReviews: React.FC<UserReviewsProps> = ({
         if (didUseInitial.current) {
             didUseInitial.current = false;
             setLoading(false);
-            // Ensure we have game details for any IDs missing in the initial map
-            const missingIds = reviews
-                .map(r => r.gameId)
-                .filter(id => !gameDetails[id]);
+            // The prefetched reviews come without their games' names
+            const missingIds = missingSlugs(reviews, gameDetails);
             if (missingIds.length > 0) {
                 fetchGameDetails(missingIds);
             }
@@ -206,7 +186,7 @@ export const UserReviews: React.FC<UserReviewsProps> = ({
 
     const formatDate = (dateString: string) => {
         const date = new Date(dateString);
-        return date.toLocaleDateString('en-US', {
+        return date.toLocaleDateString(locale, {
             year: 'numeric',
             month: 'short',
             day: 'numeric'
@@ -223,8 +203,8 @@ export const UserReviews: React.FC<UserReviewsProps> = ({
                             <div className="absolute inset-0 bg-gradient-to-r from-transparent via-color_reverse_sec to-transparent opacity-20 animate-pulse"></div>
                         </div>
                         <div className="text-center">
-                            <h3 className="text-xl font-bold text-color_text mb-2">Loading Reviews</h3>
-                            <p className="text-color_text_sec">Fetching the latest reviews...</p>
+                            <h3 className="text-xl font-bold text-color_text mb-2">{t('reviews.loadingTitle')}</h3>
+                            <p className="text-color_text_sec">{t('reviews.loadingText')}</p>
                         </div>
                     </div>
                 </div>
@@ -236,14 +216,14 @@ export const UserReviews: React.FC<UserReviewsProps> = ({
         return (
             <div className="bg-color_sec rounded-xl p-8 shadow-lg border border-border_detail">
                 <div className="text-center">
-                    <div className="text-8xl mb-6">⚠️</div>
-                    <h3 className="text-2xl font-bold text-color_text mb-3">Error Loading Reviews</h3>
+                    <div className="mb-6 text-color_error"><FiAlertTriangle className="w-24 h-24" /></div>
+                    <h3 className="text-2xl font-bold text-color_text mb-3">{t('reviews.errorTitle')}</h3>
                     <p className="text-color_text_sec text-lg mb-6">{error}</p>
                     <button
                         onClick={fetchReviews}
-                        className="px-8 py-3 bg-color_reverse_sec text-color_main rounded-lg hover:bg-color_reverse transition-all duration-200 font-medium shadow-lg hover:shadow-xl focus:outline-none"
+                        className="px-8 py-3 bg-color_reverse_sec text-color_main rounded-lg hover:bg-color_reverse transition duration-200 font-medium shadow-lg hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent"
                     >
-                        Try Again
+                        {t('reviews.tryAgain')}
                     </button>
                 </div>
             </div>
@@ -254,10 +234,10 @@ export const UserReviews: React.FC<UserReviewsProps> = ({
         return (
             <div className="bg-color_sec rounded-xl p-8 shadow-lg border border-border_detail">
                 <div className="text-center">
-                    <div className="text-8xl mb-6">📝</div>
-                    <h3 className="text-2xl font-bold text-color_text mb-3">No Reviews Yet</h3>
+                    <div className="mb-6 text-color_icons"><FiFileText className="w-24 h-24" /></div>
+                    <h3 className="text-2xl font-bold text-color_text mb-3">{t('reviews.noneTitle')}</h3>
                     <p className="text-color_text_sec text-lg">
-                        {username} hasn&apos;t written any reviews yet.
+                        {t('reviews.noneText', { username })}
                     </p>
                 </div>
             </div>
@@ -269,15 +249,15 @@ export const UserReviews: React.FC<UserReviewsProps> = ({
             {/* Header */}
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
                 <div>
-                    <h2 className="text-3xl font-bold text-color_text mb-2">Reviews</h2>
+                    <h2 className="text-3xl font-bold text-color_text mb-2">{t('reviews.title')}</h2>
                     <div className="flex items-center gap-3">
                         <p className="text-color_text_sec text-lg">
-                            {totalReviews} review{totalReviews !== 1 ? 's' : ''} • Page {currentPage} of {totalPages}
+                            {t('reviews.count', { count: totalReviews })} • {t('reviews.pageOf', { page: currentPage, total: totalPages })}
                         </p>
                         {loading && reviews.length > 0 && (
                             <div className="flex items-center gap-2 text-color_accent">
                                 <LoadingIcon className="fill-color_accent w-4 h-4 animate-spin" />
-                                <span className="text-sm font-medium">Updating...</span>
+                                <span className="text-sm font-medium">{t('reviews.updating')}</span>
                             </div>
                         )}
                     </div>
@@ -287,14 +267,14 @@ export const UserReviews: React.FC<UserReviewsProps> = ({
                 <div className="flex gap-3">
                     <button
                         onClick={() => handleSortChange('createdAt')}
-                        className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors duration-200 focus:outline-none ${
+                        className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent ${
                             sortBy === 'createdAt'
                                 ? 'bg-color_reverse_sec text-color_main'
                                 : 'bg-color_main text-color_text hover:bg-color_hover'
                         }`}
                     >
                         <span className="flex items-center gap-2">
-                            Date
+                            {t('reviews.sortDate')}
                             {sortBy === 'createdAt' && (
                                 <span className="text-lg">
                                     {sortOrder === 'asc' ? '↑' : '↓'}
@@ -304,14 +284,14 @@ export const UserReviews: React.FC<UserReviewsProps> = ({
                     </button>
                     <button
                         onClick={() => handleSortChange('rating')}
-                        className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors duration-200 focus:outline-none ${
+                        className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent ${
                             sortBy === 'rating'
                                 ? 'bg-color_reverse_sec text-color_main'
                                 : 'bg-color_main text-color_text hover:bg-color_hover'
                         }`}
                     >
                         <span className="flex items-center gap-2">
-                            Rating
+                            {t('reviews.sortRating')}
                             {sortBy === 'rating' && (
                                 <span className="text-lg">
                                     {sortOrder === 'asc' ? '↑' : '↓'}
@@ -362,34 +342,32 @@ export const UserReviews: React.FC<UserReviewsProps> = ({
                     ))
                 )}
                 
-                {reviews.map((review) => (
-                    <div key={review.id} className="bg-gradient-to-br from-color_main to-color_sec rounded-xl p-6 border border-border_detail hover:shadow-lg transition-all duration-200 hover:border-color_reverse_sec group relative overflow-hidden">
+                {reviews.map((review) => {
+                    // One lookup per review, reused for the cover, the link and the title.
+                    if (!review.playComboId) return null;
+                    const details = gameDetails[review.playComboId];
+                    const gameHref = playPath(review.playComboId);
+                    const gameName = details?.name || review.playComboId;
+                    return (
+                    <div key={review.id} className="bg-gradient-to-br from-color_main to-color_sec rounded-xl p-6 border border-border_detail hover:shadow-lg transition duration-200 hover:border-color_reverse_sec group relative overflow-hidden">
                         <div className="relative z-10">
                         <div className="flex flex-col lg:flex-row gap-6">
                             <div className="flex-shrink-0">
-                                <Link href={`/game/${gameDetails[review.gameId]?.slug || review.gameId}`}>
-                                    <div className="relative w-24 h-32 rounded-xl overflow-hidden bg-color_hover shadow-lg group-hover:shadow-xl transition-all duration-200 group-hover:scale-105">
-                                        {(() => {
-                                            const details = gameDetails[review.gameId];
-                                            const coverPath = details?.cover?.url;
-                                            const computedSrc = coverPath ? getCoverImageUrl(`https://${coverPath}`) : '/url-image.webp';
-                                            const altText = details?.name || `Game ${review.gameId}`;
-                                            return (
-                                                <Image
-                                                    src={computedSrc}
-                                                    alt={altText}
-                                                    fill
-                                                    className="object-cover transition-opacity duration-300"
-                                                    onError={(e) => {
-                                                        e.currentTarget.src = '/url-image.webp';
-                                                    }}
-                                                    onLoad={(e) => {
-                                                        e.currentTarget.style.opacity = '1';
-                                                    }}
-                                                    style={{ opacity: 0 }}
-                                                />
-                                            );
-                                        })()}
+                                <Link href={gameHref}>
+                                    <div className="relative w-24 h-32 rounded-xl overflow-hidden bg-color_hover shadow-lg group-hover:shadow-xl transition duration-200 group-hover:scale-105">
+                                        <Image
+                                            src={details?.image ?? '/url-image.webp'}
+                                            alt={gameName}
+                                            fill
+                                            className="object-cover transition-opacity duration-300"
+                                            onError={(e) => {
+                                                e.currentTarget.src = '/url-image.webp';
+                                            }}
+                                            onLoad={(e) => {
+                                                e.currentTarget.style.opacity = '1';
+                                            }}
+                                            style={{ opacity: 0 }}
+                                        />
                                     </div>
                                 </Link>
                             </div>
@@ -397,10 +375,10 @@ export const UserReviews: React.FC<UserReviewsProps> = ({
                                 <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-4">
                                     <div className="flex-1">
                                         <Link 
-                                            href={`/game/${gameDetails[review.gameId]?.slug || review.gameId}`}
+                                            href={gameHref}
                                             className="text-xl font-bold text-color_text hover:text-color_reverse_sec transition-colors duration-200"
                                         >
-                                            {gameDetails[review.gameId]?.name || `Game ${review.gameId}`}
+                                            {gameName}
                                         </Link>
                                         
                                         <div className="flex items-center gap-4 mt-3">
@@ -420,7 +398,7 @@ export const UserReviews: React.FC<UserReviewsProps> = ({
                                                 <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
                                                     <path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z" />
                                                 </svg>
-                                                <span>Edited</span>
+                                                <span>{t('reviews.edited')}</span>
                                             </div>
                                         )}
                                     </div>
@@ -437,7 +415,7 @@ export const UserReviews: React.FC<UserReviewsProps> = ({
                                 {!review.content && (
                                     <div className="bg-color_sec rounded-lg p-4 border border-border_detail">
                                         <p className="text-color_text_sec italic text-center">
-                                            No review text provided
+                                            {t('reviews.noText')}
                                         </p>
                                     </div>
                                 )}
@@ -445,7 +423,8 @@ export const UserReviews: React.FC<UserReviewsProps> = ({
                         </div>
                         </div>
                     </div>
-                ))}
+                    );
+                })}
             </div>
 
             {/* Pagination */}
@@ -456,23 +435,23 @@ export const UserReviews: React.FC<UserReviewsProps> = ({
                             <button
                                 onClick={() => handlePageChange(currentPage - 1)}
                                 disabled={currentPage === 1}
-                                className="px-6 py-3 bg-color_sec text-color_text rounded-lg hover:bg-color_hover transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed font-medium focus:outline-none"
+                                className="px-6 py-3 bg-color_sec text-color_text rounded-lg hover:bg-color_hover transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent"
                             >
-                                ← Previous
+                                ← {t('reviews.previous')}
                             </button>
                             <div className="flex items-center gap-2">
-                                <span className="text-color_text font-medium">Page</span>
+                                <span className="text-color_text font-medium">{t('reviews.pageLabel')}</span>
                                 <span className="bg-color_reverse_sec text-color_main px-4 py-2 rounded-lg font-bold">
                                     {currentPage}
                                 </span>
-                                <span className="text-color_text font-medium">of {totalPages}</span>
+                                <span className="text-color_text font-medium">{t('reviews.pageOfTail', { total: totalPages })}</span>
                             </div>
                             <button
                                 onClick={() => handlePageChange(currentPage + 1)}
                                 disabled={currentPage === totalPages}
-                                className="px-6 py-3 bg-color_sec text-color_text rounded-lg hover:bg-color_hover transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed font-medium focus:outline-none"
+                                className="px-6 py-3 bg-color_sec text-color_text rounded-lg hover:bg-color_hover transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent"
                             >
-                                Next →
+                                {t('reviews.next')} →
                             </button>
                         </div>
                     </div>

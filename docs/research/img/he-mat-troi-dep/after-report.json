@@ -1,0 +1,107 @@
+[
+ {
+  "name": "journey",
+  "size": "phone",
+  "imagesKB": 48,
+  "errors": 0
+ },
+ {
+  "name": "journey",
+  "size": "desktop",
+  "imagesKB": 48,
+  "errors": 0
+ },
+ {
+  "name": "passport",
+  "size": "phone",
+  "imagesKB": 48,
+  "errors": 0
+ },
+ {
+  "name": "passport",
+  "size": "desktop",
+  "imagesKB": 34,
+  "errors": 0
+ },
+ {
+  "name": "system",
+  "size": "phone",
+  "imagesKB": 25,
+  "errors": 0
+ },
+ {
+  "name": "system",
+  "size": "desktop",
+  "imagesKB": 11,
+  "errors": 0
+ },
+ {
+  "name": "lab",
+  "size": "phone",
+  "imagesKB": 34,
+  "errors": 0
+ },
+ {
+  "name": "lab",
+  "size": "desktop",
+  "imagesKB": 48,
+  "errors": 0
+ },
+ {
+  "name": "earth",
+  "size": "phone",
+  "imagesKB": 67,
+  "errors": 0
+ },
+ {
+  "name": "earth",
+  "size": "desktop",
+  "imagesKB": 53,
+  "errors": 0
+ },
+ {
+  "fps": "system",
+  "size": "phone",
+  "value": 60
+ },
+ {
+  "fps": "system",
+  "size": "tablet",
+  "value": 34
+ },
+ {
+  "fps": "system",
+  "size": "desktop",
+  "value": 40
+ },
+ {
+  "fps": "lab",
+  "size": "phone",
+  "value": 60
+ },
+ {
+  "fps": "lab",
+  "size": "tablet",
+  "value": 44
+ },
+ {
+  "fps": "lab",
+  "size": "desktop",
+  "value": 60
+ },
+ {
+  "fps": "earth",
+  "size": "phone",
+  "value": 60
+ },
+ {
+  "fps": "earth",
+  "size": "tablet",
+  "value": 23
+ },
+ {
+  "fps": "earth",
+  "size": "desktop",
+  "value": 27
+ }
+]

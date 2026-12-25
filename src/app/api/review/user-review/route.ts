@@ -1,0 +1,52 @@
+'use server';
+
+import { NextResponse } from 'next/server';
+import { prisma } from '@/src/lib/prisma';
+import { z } from 'zod';
+import { getUserId } from '@/src/lib/auth/getUserIdServerAction';
+import { targetFromSearchParams, targetWhere } from '@/src/lib/gameTarget';
+import { isPlayComboId } from '@/src/lib/gameTargetServer';
+
+
+export async function GET(request: Request) {
+  try {
+    // Get user ID from session
+    const userId = await getUserId();
+    if (!userId) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+
+    // Extract the target (catalogue slug) from the URL
+    const url = new URL(request.url);
+    const target = targetFromSearchParams(url.searchParams);
+    if (target && !(await isPlayComboId(target.playComboId))) {
+      return NextResponse.json({ error: 'Unknown game' }, { status: 404 });
+    }
+    if (!target) {
+      return NextResponse.json({ error: 'playComboId parameter is missing or invalid' }, { status: 400 });
+    }
+
+    // Fetch user's review for the game
+    const review = await prisma.review.findFirst({
+      where: {
+        userId: userId,
+        ...targetWhere(target),
+      },
+      include: {
+        user: {
+          select: {
+            id: true,
+            name: true,
+            username: true,
+            image: true
+          }
+        }
+      }
+    });
+
+    return NextResponse.json(review || null, { status: 200 });
+  } catch (error) {
+    console.error('Error fetching user review:', error);
+    return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
+  }
+} 

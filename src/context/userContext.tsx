@@ -1,6 +1,7 @@
 'use client'
 
 import React, { createContext, ReactNode, useContext, useState, useEffect } from 'react';
+import { useSession } from 'next-auth/react';
 
 /**
  * Interface defining the shape of user context data and methods
@@ -12,6 +13,8 @@ interface UserContextProps {
   userImage: string;          // User's profile image URL
   userRole?: string;          // User's role (USER/ADMIN)
   isAuthenticated: boolean;   // Authentication status flag
+  /** The session request has not answered yet: show neither the account nor a sign-in prompt. */
+  isLoading: boolean;
   setUsername: (username: string) => void;
   setUserImage: (userImage: string) => void;
   setUsernameSlug: (usernameSlug: string) => void;
@@ -30,6 +33,7 @@ const UserContext = createContext<UserContextProps>({
   userImage: '',
   userRole: '',
   isAuthenticated: false,
+  isLoading: false,
   setUsername: () => {},
   setUserImage: () => {},
   setUsernameSlug: () => {},
@@ -39,51 +43,35 @@ const UserContext = createContext<UserContextProps>({
 });
 
 /**
- * Props interface for the UserProvider component
- * Defines the required props for initializing user context
+ * Global user state, filled from the session once the page is on screen.
+ *
+ * Pages are the same for everybody and come from the cache, so the server does
+ * not know who is looking. `SessionProvider` asks for the session in parallel
+ * with everything else; until it answers `isLoading` is true.
  */
-interface UserProviderProps {
-  children: ReactNode;        // Child components to be wrapped
-  initialData: {              // Initial user data from server
-    isAuthenticated: boolean;
-    username: string;
-    usernameSlug: string;
-    userImage: string;
-    userRole?: string;
-  };
-}
+export const UserProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
+  const { data: session, status } = useSession();
+  const [username, setUsername] = useState('');
+  const [usernameSlug, setUsernameSlug] = useState('');
+  const [userImage, setUserImage] = useState('');
+  const [userRole, setUserRole] = useState('');
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
 
-/**
- * UserProvider component - Manages global user state
- * Provides user authentication and profile data to the entire application
- * Handles state synchronization and validation
- * 
- * @param children - React components to be wrapped with user context
- * @param initialData - Initial user data from server-side authentication
- * @returns Context provider with user state management
- */
-export const UserProvider: React.FC<UserProviderProps> = ({ children, initialData }) => {
-  // Initialize state with server-provided data
-  const [username, setUsername] = useState(initialData.username);
-  const [usernameSlug, setUsernameSlug] = useState(initialData.usernameSlug);
-  
-  const [userImage, setUserImage] = useState(initialData.userImage || '');
-  const [userRole, setUserRole] = useState(initialData.userRole || '');
-  const [isAuthenticated, setIsAuthenticated] = useState(initialData.isAuthenticated);
-
-  /**
-   * Additional validation: if marked as authenticated but no valid data exists,
-   * clear the authentication state to prevent inconsistencies
-   */
   useEffect(() => {
-    if (isAuthenticated && (!username || !usernameSlug)) {
-      console.log('User marked as authenticated but without valid data, clearing state');
-      setIsAuthenticated(false);
-      setUsername('');
-      setUsernameSlug('');
-      setUserImage('');
-    }
-  }, [isAuthenticated, username, usernameSlug]);
+    if (status === 'loading') return;
+    const user = session?.user;
+    // A session without a profile address is an incomplete account: treat it as
+    // signed out. A missing name (a Zalo account that shares none) falls back to
+    // the profile address, so a real sign-in never looks signed out.
+    const valid = Boolean(user?.username);
+    setUsername(valid ? (user?.name || user?.username || '') : '');
+    setUsernameSlug(valid ? (user?.username ?? '') : '');
+    setUserImage(valid ? (user?.image ?? '') : '');
+    setUserRole(valid ? (user?.role ?? '') : '');
+    setIsAuthenticated(valid);
+    setIsLoading(false);
+  }, [session, status]);
 
   /**
    * Updates multiple user data fields at once
@@ -112,7 +100,7 @@ export const UserProvider: React.FC<UserProviderProps> = ({ children, initialDat
   };
 
   return (
-    <UserContext.Provider value={{ username, usernameSlug, userImage, userRole, isAuthenticated, setUsernameSlug, setUsername, setUserImage, setUserRole, updateUserData, logout }}>
+    <UserContext.Provider value={{ username, usernameSlug, userImage, userRole, isAuthenticated, isLoading, setUsernameSlug, setUsername, setUserImage, setUserRole, updateUserData, logout }}>
       {children}
     </UserContext.Provider>
   );

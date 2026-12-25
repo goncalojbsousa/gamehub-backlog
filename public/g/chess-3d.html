@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Cờ vua 3D</title>
+<link rel="stylesheet" href="shell.css">
+<style>
+body { background: radial-gradient(130% 90% at 50% 8%, #2a2f6b 0%, #191c46 45%, #0d0f29 100%); }
+/* Trời sao vẽ bằng CSS: không tải ảnh. */
+body::before { content: ''; position: fixed; inset: 0; pointer-events: none; opacity: .7;
+  background-image: radial-gradient(1.5px 1.5px at 12% 18%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 28% 72%, #dbeafe 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 46% 12%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 63% 38%, #fde68a 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 81% 22%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 90% 66%, #c7d2fe 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 7% 58%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 37% 44%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 72% 84%, #fff 50%, transparent 51%), radial-gradient(1.3px 1.3px at 54% 90%, #e0e7ff 50%, transparent 51%); }
+.hud div { background: linear-gradient(180deg, rgba(61, 56, 160, .85), rgba(44, 40, 120, .85)); border: 1px solid rgba(255, 255, 255, .08); border-radius: 14px; box-shadow: 0 4px 12px rgba(0, 0, 0, .25); transition: box-shadow .2s; }
+.hud div.on { box-shadow: 0 0 0 2px var(--accent), 0 0 18px rgba(251, 191, 36, .45); }
+.hud small { font-size: 13px; }
+.hud b { font-weight: 800; font-size: 20px; }
+.stage { padding: 0 8px 4px; gap: 0; }
+.view { position: relative; flex: 1; align-self: stretch; min-width: 0; }
+.view { touch-action: none; cursor: pointer; outline: none; }
+.view canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.view:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; border-radius: 12px; }
+.flat .view { cursor: default; }
+.caps { position: absolute; left: 6px; right: 6px; top: 4px; display: flex; justify-content: space-between; gap: 8px; pointer-events: none; font-size: 20px; line-height: 1; z-index: 2; }
+.caps span { background: rgba(13, 15, 41, .55); border-radius: 999px; padding: 4px 10px; min-height: 28px; display: inline-flex; align-items: center; gap: 4px; }
+.caps span:empty { visibility: hidden; }
+.caps small { font-size: 13px; font-weight: 700; color: var(--soft); margin-right: 2px; }
+.caps .far { order: 1; }
+body.duo-face .caps { bottom: 4px; }
+body.duo-face .caps span { position: absolute; left: 0; bottom: 0; }
+body.duo-face .caps .far { left: auto; bottom: auto; right: 0; top: 0; transform: rotate(180deg); }
+.caps em { font-style: normal; font-size: 14px; font-weight: 800; color: var(--accent); margin-left: 4px; }
+.caps .w { color: #f8f1e3; } .caps .b { color: #a8b0c8; }
+.promo { position: absolute; inset: 0; z-index: 4; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; background: rgba(13, 15, 41, .72); }
+.promo[hidden] { display: none; }
+.promo.turned { transform: rotate(180deg); }
+.promo p { margin: 0; font-weight: 700; color: var(--soft); }
+.promo div { display: flex; gap: 10px; }
+.promo button { width: 64px; height: 64px; border-radius: 16px; font-size: 40px; line-height: 1; background: linear-gradient(180deg, #f8f1e3, #d9ccb2); color: #2b2440; box-shadow: 0 6px 16px rgba(0, 0, 0, .4); }
+.cover { background: rgba(13, 15, 41, .8); }
+.levels { display: flex; gap: 8px; }
+.levels button { background: rgba(255, 255, 255, .08); padding: 10px 18px; border-radius: 999px; font-weight: 700; min-height: 44px; border: 2px solid rgba(255, 255, 255, .12); }
+.levels button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); background: rgba(251, 191, 36, .12); }
+.demo { font-size: 44px; letter-spacing: 6px; color: #f8f1e3; text-shadow: 0 4px 12px rgba(0, 0, 0, .5); }
+.foot { display: flex; justify-content: center; align-items: center; gap: 10px; padding: 0 8px max(4px, env(safe-area-inset-bottom)); color: #fde68a; font-size: 15px; font-weight: 600; min-height: 48px; }
+.foot .link { min-height: 44px; white-space: nowrap; }
+.foot .fx-sound { position: static; }
+.side { display: none; }
+.card { background: linear-gradient(180deg, rgba(61, 56, 160, .85), rgba(44, 40, 120, .85)); border: 1px solid rgba(255, 255, 255, .08); border-radius: 16px; box-shadow: 0 6px 18px rgba(0, 0, 0, .3); padding: 14px 16px; }
+.card small { display: block; color: var(--soft); font-size: 14px; margin-bottom: 6px; }
+#tally div { display: flex; justify-content: space-between; font-size: 16px; padding: 3px 0; font-variant-numeric: tabular-nums; }
+#tally div.cur { color: var(--accent); font-weight: 800; }
+#log { margin: 0; padding: 0; list-style: none; font-size: 16px; font-variant-numeric: tabular-nums; max-height: 260px; overflow-y: auto; }
+#log li { display: grid; grid-template-columns: 2.2em 1fr 1fr; gap: 6px; padding: 2px 0; }
+#log li i { font-style: normal; color: var(--soft); }
+@media (min-width: 900px) and (min-height: 520px) { .side { display: flex; flex-direction: column; gap: 14px; width: 270px; margin-left: 16px; align-self: center; } }
+.foot .link { padding: 8px 6px; }
+@media (max-height: 460px) { .hud { padding: 4px 12px; } .hud b { font-size: 17px; } .hud small { font-size: 12px; } .cover { gap: 6px; } .cover h1 { font-size: 20px; } .demo { display: none; } }
+</style>
+</head>
+<body>
+<div class="hud"><div><small id="l1"></small><b id="lvl">-</b></div><div><small id="l2"></small><b id="moves">0</b></div><div id="hT"><small id="l3"></small><b id="turn">-</b></div></div>
+<div class="stage" id="stage">
+  <div class="view" id="view" tabindex="0" role="application"><div class="caps" aria-hidden="true"><span class="b" id="capMe"></span><span class="w" id="capCpu"></span></div><div class="promo" id="promo" hidden><p id="promoText"></p><div id="promoBtns"></div></div></div>
+  <aside class="side" id="side"><div class="card"><small id="sb1"></small><div id="tally"></div></div><div class="card"><small id="sb2"></small><ol id="log"></ol></div></aside>
+</div>
+<div class="foot" id="foot"><span id="msg" role="status"></span><button class="link" id="mode" hidden></button><button class="link" id="spin" hidden></button><button class="link" id="stop"></button></div>
+<script src="g9k.js"></script>
+<script src="shell.js"></script>
+<script src="fx.js"></script>
+<script src="two-players.js"></script>
+<script src="chess-core.js"></script>
+<script src="chess-board-2d.js"></script>
+<script src="chess-3d-scene.js"></script>
+<script src="chess-3d.js"></script>
+</body>
+</html>

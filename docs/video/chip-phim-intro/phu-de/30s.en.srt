@@ -1,0 +1,40 @@
+1
+00:00:00,300 --> 00:00:02,850
+Hi! I'm Chip.
+
+2
+00:00:03,150 --> 00:00:05,900
+Every little game you play…
+
+3
+00:00:06,100 --> 00:00:08,900
+…adds a piece to build the 9KShip.
+
+4
+00:00:09,150 --> 00:00:11,900
+Tap me to invite your family!
+
+5
+00:00:12,150 --> 00:00:14,900
+Friends join the same ship.
+
+6
+00:00:15,400 --> 00:00:17,900
+Done! The 9KShip is ready.
+
+7
+00:00:18,050 --> 00:00:20,900
+Three, two, one… lift off!
+
+8
+00:00:21,100 --> 00:00:23,900
+To the Moon: about 384,000 km.
+
+9
+00:00:24,200 --> 00:00:26,950
+Play to understand the world,
+live to love one another.
+
+10
+00:00:27,300 --> 00:00:29,950
+One tap to play. game9k.com/chip

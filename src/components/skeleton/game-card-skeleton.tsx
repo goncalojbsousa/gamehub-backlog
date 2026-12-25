@@ -1,3 +1,6 @@
+'use client'
+
+// Client component: imported by client trees (game grid, streamed shelves).
 import React from 'react';
 
 export const GameCardSkeleton: React.FC = () => {

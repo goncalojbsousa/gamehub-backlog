@@ -8,71 +8,177 @@ datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
 }
+
 // User authentication roles
 // Defines the permission levels for users in the system
 enum AuthRole {
-  USER  // Standard user with basic permissions
+  USER // Standard user with basic permissions
   ADMIN // Administrator with full system access
 }
+
+// Which catalogue a status/review row belongs to.
+// IGDB rows keep the numeric gameId; PlayCombo rows carry the arcade slug in
+// playComboId. Both live in the same tables on purpose: moderation, reports,
+// statistics and the profile all read one place, so an instant-play game is
+// tracked and reviewed exactly like a backlog game.
+enum GameSource {
+  IGDB
+  PLAYCOMBO
+}
+
 // Report status for content reporting workflow
 enum ReportStatus {
-  PENDING   // Newly created report, awaiting review
-  RESOLVED  // Addressed by a moderator/admin
+  PENDING // Newly created report, awaiting review
+  RESOLVED // Addressed by a moderator/admin
   DISMISSED // Considered invalid or not actionable
 }
+
 // User model - Core user entity for authentication and profile management
 // Stores user account information, authentication details, and profile settings
 model User {
-  id            String           @id @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
-  name          String?          @db.VarChar(255) // Display name for the user
-  email         String?          @unique @db.VarChar(255) // Unique email address for authentication
-  emailVerified DateTime?        @db.Timestamptz // Timestamp when email was verified
-  image         String?          // Profile image URL
-  role          AuthRole         @default(USER) // User's permission level
-  isBanned      Boolean          @default(false) // Flag to indicate if user is banned
-  createdAt     DateTime         @default(now()) // Account creation timestamp
-  username      String?          @unique @db.VarChar(255) // Unique username for profile URLs
-  bio           String?          @db.Text // User's biography/description
-  isProfilePublic Boolean        @default(true) // Controls profile visibility
-  steamId       String?          @unique @db.VarChar(32) // Linked Steam 64 ID for account linking
-  
+  id                   String    @id @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
+  name                 String?   @db.VarChar(255) // Display name for the user
+  email                String?   @unique @db.VarChar(255) // Unique email address for authentication
+  emailVerified        DateTime? @db.Timestamptz // Timestamp when email was verified
+  image                String? // Profile image URL
+  role                 AuthRole  @default(USER) // User's permission level
+  isBanned             Boolean   @default(false) // Flag to indicate if user is banned
+  createdAt            DateTime  @default(now()) // Account creation timestamp
+  username             String?   @unique @db.VarChar(255) // Unique username for profile URLs
+  bio                  String?   @db.Text // User's biography/description
+  isProfilePublic      Boolean   @default(false) // Controls profile visibility (D4: private until the player turns it on)
+  areReviewsPublic     Boolean   @default(true) // Controls whether the user's reviews are public, independent of profile visibility
+  steamId              String?   @unique @db.VarChar(32) // Linked Steam 64 ID for account linking
+  birthYear            Int?      @db.SmallInt // D3: asked once after the first sign-in (Nghị định 147)
+  birthYearSetAt       DateTime? @db.Timestamptz
+  birthYearRequested   Int?      @db.SmallInt // D3: minor → adult change waiting for an admin
+  birthYearRequestedAt DateTime? @db.Timestamptz
+  leaderboardName      Boolean   @default(true) // "Hiện tên tôi trên bảng" (only counts when adult, public profile, no family group)
+
   // Relationships
-  accounts         Account[]        // OAuth account connections
-  gameStatus       UserGameStatus[] // User's game status tracking
-  reviews          Review[]         // User's game reviews
-  reportsReported  Report[]         @relation("ReportReporter") // Reports this user submitted
-  reportsModerated Report[]         @relation("ReportModerator") // Reports this user moderated
-  reportsAgainst   Report[]         @relation("ReportTargetUser") // Reports where this user is the reported target
-  userLogs         UserLog[]        // User's action logs for audit trail
+  accounts                Account[] // OAuth account connections
+  passkeys                Passkey[] // Passkeys an adult added after signing in (doc 116)
+  gameStatus              UserGameStatus[] // User's game status tracking
+  reviews                 Review[] // User's game reviews
+  reportsReported         Report[]                @relation("ReportReporter") // Reports this user submitted
+  reportsModerated        Report[]                @relation("ReportModerator") // Reports this user moderated
+  reportsAgainst          Report[]                @relation("ReportTargetUser") // Reports where this user is the reported target
+  userLogs                UserLog[] // User's action logs for audit trail
+  gamification            GamificationProfile? // XP/HP state (one row per user)
+  xpLedger                XpLedgerEntry[] // Append-only XP ledger
+  familyProfile           FamilyProfile? // Family opt-in state
+  players                 Player[] // Phase 1: the account's primary player + guests merged into it
+  curatedGames            GameCuration[]          @relation("GameCurationEditor")
+  dailyChallenges         DailyChallenge[]        @relation("DailyChallengeAuthor")
+  studioMembers           StudioMember[] // E1: studios this adult belongs to (max 3)
+  studioInvites           StudioInvite[]          @relation("StudioInviteCreator")
+  studioMemberInvitesMade StudioMemberInvite[]    @relation("StudioMemberInviteCreator")
+  studioMemberInvitesUsed StudioMemberInvite[]    @relation("StudioMemberInviteUser")
+  submissions             GameSubmission[]        @relation("GameSubmissionSubmitter")
+  reviewedSubmissions     GameSubmission[]        @relation("GameSubmissionReviewer")
+  submittedBuilds         GameBuild[]             @relation("GameBuildSubmitter")
+  reviewedBuilds          GameBuild[]             @relation("GameBuildReviewer")
+  declarations            SubmissionDeclaration[]
+  counteredClaims         CopyrightClaim[]        @relation("ClaimCounter")
+  handledClaims           CopyrightClaim[]        @relation("ClaimHandler")
+  versionRounds           VersionRound[]          @relation("VersionRoundCreator")
+  reviewedRounds          VersionRound[]          @relation("VersionRoundReviewer")
+  roundSupports           RoundSupport[]
+  feedbacks               Feedback[] // Góp ý this account sent (set to NULL when the account goes)
+  siteUpdates             SiteUpdate[]            @relation("SiteUpdate_author")
+  gameIdeaVotes           GameIdeaVote[] // "+1 Mình cũng muốn" on the ideas of a game (deleted with the account)
+  newsComments            NewsComment[]           @relation("NewsComment_author") // Góp ý dưới bài của Chip (deleted with the account)
+  newsCommentsReviewed    NewsComment[]           @relation("NewsComment_reviewer")
+  newsCommentReports      NewsCommentReport[]
+  sponsorsApproved        EventSponsor[]          @relation("EventSponsorApprover") // Nhà tài trợ sự kiện admin này đã duyệt
+  momentReportsResolved   GroupMomentReport[] // Khoảnh khắc bị báo cáo admin này đã xử lý
+
+  // Quan hệ ngược của khoá ngoại có trong migration (DB-4).
+  expertsAsInvitedBy                Expert[]                   @relation("Expert_invitedBy")
+  expertsAsRevokedBy                Expert[]                   @relation("Expert_revokedBy")
+  expertProfile                     Expert?                    @relation("Expert_user")
+  expertBriefs                      ExpertBrief[]              @relation("ExpertBrief_author")
+  expertChangeRequestsAsDecidedBy   ExpertChangeRequest[]      @relation("ExpertChangeRequest_decidedBy")
+  expertChangeRequestsAsRequestedBy ExpertChangeRequest[]      @relation("ExpertChangeRequest_requestedBy")
+  expertGatesAsAdminBy              ExpertGate[]               @relation("ExpertGate_adminBy")
+  expertGatesAsExpertBy             ExpertGate[]               @relation("ExpertGate_expertBy")
+  expertGateEvidences               ExpertGateEvidence[]       @relation("ExpertGateEvidence_addedBy")
+  expertLaunchDefaults              ExpertLaunchDefaults[]     @relation("ExpertLaunchDefaults_updatedBy")
+  expertSignCodes                   ExpertSignCode[]           @relation("ExpertSignCode_user")
+  expertSignatures                  ExpertSignature[]          @relation("ExpertSignature_expert")
+  expertSoftLaunchDecisions         ExpertSoftLaunchDecision[] @relation("ExpertSoftLaunchDecision_decidedBy")
+  expertVerifications               ExpertVerification[]       @relation("ExpertVerification_createdBy")
+  knowledgeChecksCreated            ExpertKnowledgeCheck[]     @relation("ExpertKnowledgeCheck_createdBy")
+  knowledgeChecksSigned             ExpertKnowledgeCheck[]     @relation("ExpertKnowledgeCheck_signedBy")
+  studioNotifyConsents              StudioNotifySetting[]      @relation("StudioNotifySetting_consentBy")
+  devlogsWritten                    GameDevlog[]               @relation("GameDevlog_author")
+  devlogsReviewed                   GameDevlog[]               @relation("GameDevlog_reviewer")
+  gameLinkHealths                   GameLinkHealth[]           @relation("GameLinkHealth_restoredBy")
+  submissionMessages                SubmissionMessage[]        @relation("SubmissionMessage_author")
+  gameJamsScored                    GameJam[]                  @relation("GameJam_scoredBy")
+  gameJamsPublished                 GameJam[]                  @relation("GameJam_publishedBy")
+  jamEntriesReviewed                JamEntry[]                 @relation("JamEntry_reviewedBy")
+  jamEntriesFactChecked             JamEntry[]                 @relation("JamEntry_factCheckedBy")
+  jamPairs                          JamPair[]                  @relation("JamPair_judge")
+  gameJamsJudgingSet                GameJam[]                  @relation("GameJam_judgingSetBy")
+  jamJudges                         JamJudge[]                 @relation("JamJudge_user")
+  jamJudgesAdded                    JamJudge[]                 @relation("JamJudge_addedBy")
+  jamScores                         JamScore[]                 @relation("JamScore_judge")
+  jamRecusals                       JamRecusal[]               @relation("JamRecusal_judge")
+  jamEntriesComputed                JamEntry[]                 @relation("JamEntry_computedBy")
+  jamVotes                          JamVote[]                  @relation("JamVote_voter")
+  jamVotesVoided                    JamVote[]                  @relation("JamVote_voidedBy")
 }
+
 // Account model - OAuth provider connections
 // Links user accounts to external authentication providers (Google, etc.)
 model Account {
   id                String  @id @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
   userId            String  @db.Uuid // Reference to the user
-  type              String  // OAuth account type
-  provider          String  // OAuth provider name (e.g., "google")
-  providerAccountId String  // Unique ID from the OAuth provider
+  type              String // OAuth account type
+  provider          String // OAuth provider name (e.g., "google")
+  providerAccountId String // Unique ID from the OAuth provider
   refresh_token     String? @db.Text // OAuth refresh token
   access_token      String? @db.Text // OAuth access token
-  expires_at        Int?    // Token expiration timestamp
+  expires_at        Int? // Token expiration timestamp
   token_type        String? // Type of OAuth token
   scope             String? // OAuth scope permissions
   id_token          String? @db.Text // OAuth ID token
   session_state     String? // OAuth session state
-  
+
   // Relationship to user
-  user              User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   // Ensure unique provider-account combinations
   @@unique([provider, providerAccountId])
+  @@index([userId], name: "idx_account_user")
+}
+
+// Passkey an adult added to an existing account (docs/nghiep-vu/116-dang-nhap-passkey.md).
+// Public key only: the private key and any fingerprint or face stay on the person's device.
+model Passkey {
+  id              String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId          String    @db.Uuid
+  credentialId    String    @unique // base64url
+  publicKey       Bytes // COSE
+  counter         BigInt    @default(0) // always 0 for synced passkeys
+  transports      String[]  @default([])
+  device          String    @db.VarChar(10) // iphone | ipad | android | mac | windows | other
+  synced          Boolean   @default(false)
+  createdAt       DateTime  @default(now()) @db.Timestamptz
+  lastUsedAt      DateTime? @db.Timestamptz
+  lastChallengeAt DateTime? @db.Timestamptz // issue time of the last accepted sign-in challenge: older or equal ones are refused
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId], map: "idx_passkey_user")
 }
 
 // Verification token model - Email verification tokens
 // Temporary tokens used for email verification during registration
 model VerificationToken {
-  identifier String   // Email or identifier being verified
-  token      String   // Verification token
+  identifier String // Email or identifier being verified
+  token      String // Verification token
   expires    DateTime @db.Timestamptz // Token expiration time
 
   @@id([identifier, token]) // Composite primary key
@@ -93,7 +199,7 @@ model RateLimitRequest {
 // Tracks repeated violations by IP address for progressive rate limiting
 model RateLimitViolation {
   ip         String @id @db.VarChar(45) // Client IP address
-  violations Int    // Number of violations committed
+  violations Int // Number of violations committed
 }
 
 // Rate limiting block list
@@ -106,62 +212,69 @@ model RateLimitBlock {
 // User game status tracking
 // Records user's status for individual games
 model UserGameStatus {
-  id        Int      @id @default(autoincrement())
-  userId    String   @db.Uuid // Reference to the user
-  gameId    Int      // IGDB game identifier
-  status    String   @db.VarChar(20) // Game status (playing, completed, etc.)
-  createdAt DateTime @default(now()) @db.Timestamptz // Status creation time
-  updatedAt DateTime @default(now()) @db.Timestamptz // Last update time
-  
+  id          Int        @id @default(autoincrement())
+  userId      String     @db.Uuid // Reference to the user
+  gameId      Int? // IGDB game identifier (null for arcade rows)
+  playComboId String?    @db.VarChar(64) // PlayCombo arcade slug (null on IGDB rows)
+  source      GameSource @default(IGDB) // Which catalogue the row belongs to
+  status      String     @db.VarChar(20) // Game status (playing, completed, etc.)
+  createdAt   DateTime   @default(now()) @db.Timestamptz // Status creation time
+  updatedAt   DateTime   @default(now()) @db.Timestamptz // Last update time
+
   // Relationship to user
-  user      User     @relation(fields: [userId], references: [id])
+  user User @relation(fields: [userId], references: [id])
+  // Arcade rows: one status per user per arcade game. Enforced by a partial
+  // unique index created in SQL (see the migration) because Postgres treats
+  // NULLs as distinct, so @@unique cannot cover the nullable slug column.
+  // Index for efficient queries
 
   // Ensure one status per user per game
   @@unique([userId, gameId])
-  // Index for efficient queries
-  @@index([userId, gameId], name: "idx_user_game_status")
 }
 
 // Game review model
 // Stores user reviews and ratings for games
 model Review {
-  id          Int      @id @default(autoincrement())
-  userId      String   @db.Uuid // Reference to the user
-  gameId      Int      // IGDB game identifier
-  rating      Int      @db.SmallInt // Rating from 1-5
-  content     String?  @db.Text // Review text content
-  isEdited    Boolean  @default(false) // Flag indicating if review was edited
-  createdAt   DateTime @default(now()) @db.Timestamptz // Review creation time
-  updatedAt   DateTime @updatedAt @db.Timestamptz // Last edit time
-  
+  id          Int        @id @default(autoincrement())
+  userId      String     @db.Uuid // Reference to the user
+  gameId      Int? // IGDB game identifier (null for arcade rows)
+  playComboId String?    @db.VarChar(64) // PlayCombo arcade slug (null on IGDB rows)
+  source      GameSource @default(IGDB) // Which catalogue the review belongs to
+  rating      Int        @db.SmallInt // Rating from 1-5
+  content     String?    @db.Text // Review text content
+  isEdited    Boolean    @default(false) // Flag indicating if review was edited
+  createdAt   DateTime   @default(now()) @db.Timestamptz // Review creation time
+  updatedAt   DateTime   @updatedAt @db.Timestamptz // Last edit time
+
   // Relationship to user
-  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  // Arcade reviews: one per user per arcade game, enforced by the same kind of
+  // partial unique index in SQL, for the same NULL-distinct reason.
 
   // Ensure one review per user per game
   @@unique([userId, gameId])
   // Indexes for efficient queries
-  @@index([userId, gameId], name: "idx_user_game_review")
   @@index([gameId], name: "idx_game_reviews")
 }
 
 // User action logging
 // Audit trail for user actions performed in the system
 model UserLog {
-  id          String   @id @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
-  action      String   @db.VarChar(100) // Type of user action performed
-  userId      String   @db.Uuid // ID of the user who performed the action
-  userEmail   String?  @db.VarChar(255) // Email of the user for audit purposes
-  targetId    String?  @db.Uuid // ID of the target entity (user, review, etc.)
-  targetType  String?  @db.VarChar(50) // Type of target entity
-  details     String?  @db.Text // Additional details about the action
-  oldValue    String?  @db.Text // Previous value (for updates)
-  newValue    String?  @db.Text // New value (for updates)
-  ipAddress   String?  @db.VarChar(45) // IP address of the user
-  userAgent   String?  @db.Text // User agent string for security tracking
-  timestamp   DateTime @default(now()) @db.Timestamptz // Action timestamp
+  id         String   @id @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
+  action     String   @db.VarChar(100) // Type of user action performed
+  userId     String   @db.Uuid // ID of the user who performed the action
+  userEmail  String?  @db.VarChar(255) // Email of the user for audit purposes
+  targetId   String?  @db.Uuid // ID of the target entity (user, review, etc.)
+  targetType String?  @db.VarChar(50) // Type of target entity
+  details    String?  @db.Text // Additional details about the action
+  oldValue   String?  @db.Text // Previous value (for updates)
+  newValue   String?  @db.Text // New value (for updates)
+  ipAddress  String?  @db.VarChar(45) // IP address of the user
+  userAgent  String?  @db.Text // User agent string for security tracking
+  timestamp  DateTime @default(now()) @db.Timestamptz // Action timestamp
 
   // Relationship to user
-  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   // Indexes for efficient audit queries
   @@index([userId], name: "idx_user_log_user_id")
@@ -173,16 +286,16 @@ model UserLog {
 // Admin action logging
 // Audit trail for administrative actions performed in the system
 model AdminLog {
-  id          String   @id @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
-  action      String   @db.VarChar(100) // Type of admin action performed
-  adminId     String   @db.Uuid // ID of the admin who performed the action
-  adminEmail  String   @db.VarChar(255) // Email of the admin for audit purposes
-  targetId    String?  @db.Uuid // ID of the target entity (user, review, etc.)
-  targetType  String?  @db.VarChar(50) // Type of target entity
-  details     String?  @db.Text // Additional details about the action
-  ipAddress   String?  @db.VarChar(45) // IP address of the admin
-  userAgent   String?  @db.Text // User agent string for security tracking
-  timestamp   DateTime @default(now()) @db.Timestamptz // Action timestamp
+  id         String   @id @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
+  action     String   @db.VarChar(100) // Type of admin action performed
+  adminId    String   @db.Uuid // ID of the admin who performed the action
+  adminEmail String   @db.VarChar(255) // Email of the admin for audit purposes
+  targetId   String?  @db.Uuid // ID of the target entity (user, review, etc.)
+  targetType String?  @db.VarChar(50) // Type of target entity
+  details    String?  @db.Text // Additional details about the action
+  ipAddress  String?  @db.VarChar(45) // IP address of the admin
+  userAgent  String?  @db.Text // User agent string for security tracking
+  timestamp  DateTime @default(now()) @db.Timestamptz // Action timestamp
 
   // Indexes for efficient audit queries
   @@index([adminId], name: "idx_admin_log_admin_id")
@@ -206,26 +319,26 @@ model ApiToken {
 // Content Report model
 // Stores user reports against inappropriate or abusive content
 model Report {
-  id             Int           @id @default(autoincrement())
-  reporterId     String        @db.Uuid // User who reported
-  targetType     String        @db.VarChar(50) // e.g., 'REVIEW' (extensible)
-  targetId       Int                       // ID of the reported content (e.g., Review.id)
+  id              Int          @id @default(autoincrement())
+  reporterId      String       @db.Uuid // User who reported
+  targetType      String       @db.VarChar(50) // e.g., 'REVIEW' (extensible)
+  targetId        Int // ID of the reported content (e.g., Review.id)
   // Snapshot fields to preserve original content context
-  targetContent  String?      @db.Text     // Snapshot of content at report time
-  targetUrl      String?      @db.VarChar(255) // Optional URL to navigate to the content
-  reason         String        @db.VarChar(500) // Reason provided by reporter
-  status         ReportStatus  @default(PENDING)
-  createdAt      DateTime      @default(now()) @db.Timestamptz
-  resolvedAt     DateTime?     @db.Timestamptz
-  moderatorId    String?       @db.Uuid // Admin/moderator who handled
+  targetContent   String?      @db.Text // Snapshot of content at report time
+  targetUrl       String?      @db.VarChar(255) // Optional URL to navigate to the content
+  reason          String       @db.VarChar(500) // Reason provided by reporter
+  status          ReportStatus @default(PENDING)
+  createdAt       DateTime     @default(now()) @db.Timestamptz
+  resolvedAt      DateTime?    @db.Timestamptz
+  moderatorId     String?      @db.Uuid // Admin/moderator who handled
   resolutionNotes String?      @db.Text
   // The user who authored/owns the reported content (if applicable)
-  reportedUserId String?       @db.Uuid
+  reportedUserId  String?      @db.Uuid
 
   // Relationships
-  reporter       User          @relation("ReportReporter", fields: [reporterId], references: [id])
-  moderator      User?         @relation("ReportModerator", fields: [moderatorId], references: [id])
-  reportedUser   User?         @relation("ReportTargetUser", fields: [reportedUserId], references: [id])
+  reporter     User  @relation("ReportReporter", fields: [reporterId], references: [id])
+  moderator    User? @relation("ReportModerator", fields: [moderatorId], references: [id])
+  reportedUser User? @relation("ReportTargetUser", fields: [reportedUserId], references: [id])
 
   // Prevent duplicate reports by the same user on the same content
   @@unique([reporterId, targetType, targetId])
@@ -233,4 +346,2435 @@ model Report {
   @@index([status, createdAt], name: "idx_report_status_created")
   @@index([targetType, targetId], name: "idx_report_target")
   @@index([reportedUserId], name: "idx_report_reported_user")
+  @@index([moderatorId], name: "idx_report_moderator")
+}
+
+// ============================================================================
+// Gamification: XP, HP, streaks and the family (parent) view
+// ============================================================================
+//
+// Design notes (see docs/gamification-xp-hp.md):
+//  - XP is awarded from *events*, never from the client's say-so: the event is
+//    validated against a row we already store (a status, a review, a catalogue
+//    slug) and written with an idempotency key, so a retry or a replay can
+//    never pay twice.
+//  - `XpLedgerEntry` is append-only: `GamificationProfile.totalXp` is a cache
+//    that can be rebuilt by summing the ledger.
+//  - HP is a soft budget. It regenerates on its own, it never locks anyone out
+//    of their own library, and it floors at 0.
+
+// Per-user XP/HP/streak snapshot. Rebuilt from the ledger when in doubt.
+model GamificationProfile {
+  userId        String    @id @db.Uuid
+  totalXp       Int       @default(0)
+  hp            Int       @default(5)
+  hpUpdatedAt   DateTime  @default(now()) @db.Timestamptz // When hp was last materialised
+  lastActiveDay DateTime? @db.Date // UTC day of the last XP event
+  currentStreak Int       @default(0)
+  longestStreak Int       @default(0)
+  createdAt     DateTime  @default(now()) @db.Timestamptz
+  updatedAt     DateTime  @default(now()) @db.Timestamptz
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+// Append-only XP ledger. One row per *awarded* event; the unique key is what
+// makes a retry (or a double click) a no-op.
+model XpLedgerEntry {
+  id             Int         @id @default(autoincrement())
+  userId         String?     @db.Uuid // Pre-Phase-1 rows and linked players; null for guests
+  playerId       String?     @db.Uuid // Phase 1 owner (see Player)
+  eventType      String      @db.VarChar(40) // GAME_STARTED / GAME_COMPLETED / REVIEW_CREATED / THINKING_GAME_PLAYED
+  xp             Int
+  source         GameSource? // Catalogue of the game the event is about, if any
+  gameId         Int?
+  playComboId    String?     @db.VarChar(64)
+  utcDay         DateTime    @db.Date // UTC day the event was awarded on (daily caps key on this)
+  idempotencyKey String      @unique @db.VarChar(200)
+  createdAt      DateTime    @default(now()) @db.Timestamptz
+
+  user   User?   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  player Player? @relation(fields: [playerId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt], name: "idx_xp_ledger_user_created")
+  @@index([playerId, createdAt], name: "idx_xp_ledger_player_created")
+  @@index([playerId, eventType, utcDay], name: "idx_xp_ledger_player_event_day")
+  @@index([userId, utcDay], name: "idx_xp_ledger_user_day")
+  @@index([userId, eventType, utcDay], name: "idx_xp_ledger_user_event_day")
+}
+
+// Family (parent view) opt-in. A row exists only while the player has opted in;
+// opting out deletes it along with every family link, invite, suggestion and
+// participation row (the sibling repo's prototype decision, carried over).
+model FamilyProfile {
+  userId    String   @id @db.Uuid
+  epoch     Int      @default(1) // Bumped on every opt-in; stale requests cannot write across epochs
+  optedInAt DateTime @default(now()) @db.Timestamptz
+  consent   String   @default("v1") @db.VarChar(20) // Consent text version the player agreed to
+  updatedAt DateTime @default(now()) @db.Timestamptz
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+// One player <-> one parent link. Created only by accepting an invite code, and
+// only when the *player* side has a FamilyProfile (active opt-in).
+model FamilyLink {
+  id             String   @id @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
+  playerId       String   @db.Uuid
+  parentId       String   @db.Uuid
+  playerNickname String   @db.VarChar(40) // Self-chosen, not verified identity
+  parentNickname String   @db.VarChar(40)
+  sharePaused    Boolean  @default(false) // Player can pause activity sharing per link
+  createdAt      DateTime @default(now()) @db.Timestamptz
+
+  suggestions FamilySuggestion[]
+
+  @@unique([playerId, parentId])
+  @@index([parentId], name: "idx_family_link_parent")
+  @@index([playerId], name: "idx_family_link_player")
+}
+
+// A one-use bearer code, valid for 24 hours. Only the SHA-256 hash is stored,
+// so the raw code never sits in the database, logs or analytics.
+model FamilyInvite {
+  id             String    @id @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
+  codeHash       String    @unique @db.VarChar(64)
+  // Raw code, kept only while the invite is live (unused, unexpired) so the
+  // issuer can re-open the SAME code + QR for the full 24 h instead of being
+  // forced to mint a new one on every visit. Cleared implicitly by expiry /
+  // usage checks; never logged or placed in URLs.
+  code           String?   @db.VarChar(8)
+  issuedById     String    @db.Uuid
+  issuerRole     String    @db.VarChar(10) // PLAYER | PARENT - the role the issuer will take in the link
+  issuerNickname String    @db.VarChar(40)
+  expiresAt      DateTime  @db.Timestamptz
+  usedAt         DateTime? @db.Timestamptz
+  usedById       String?   @db.Uuid
+  createdAt      DateTime  @default(now()) @db.Timestamptz
+
+  @@index([issuedById], name: "idx_family_invite_issuer")
+}
+
+// Participation points: one per game per UTC day, max 10 per day. Deliberately
+// separate from XP and from "completion" - opening an arcade game is a start,
+// not a win.
+model FamilyParticipation {
+  id          Int      @id @default(autoincrement())
+  userId      String   @db.Uuid
+  playComboId String   @db.VarChar(64)
+  utcDay      DateTime @db.Date
+  points      Int      @default(1)
+  createdAt   DateTime @default(now()) @db.Timestamptz
+
+  @@unique([userId, playComboId, utcDay])
+  @@index([userId, utcDay], name: "idx_family_participation_user_day")
+}
+
+// A parent's game suggestion to a linked player. The player can ignore or
+// dismiss it; a dismissal suppresses that exact game across all of the
+// player's family links until the player restores it. Parents never see the
+// suppression list itself - only that a suggestion is no longer pending.
+model FamilySuggestion {
+  id          String     @id @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
+  linkId      String     @db.Uuid
+  parentId    String     @db.Uuid
+  playerId    String     @db.Uuid
+  source      GameSource @default(PLAYCOMBO)
+  gameId      Int?
+  playComboId String?    @db.VarChar(64)
+  tone        String     @default("gentle") @db.VarChar(10) // gentle | direct
+  state       String     @default("PENDING") @db.VarChar(10) // PENDING | DISMISSED
+  createdAt   DateTime   @default(now()) @db.Timestamptz
+
+  link FamilyLink @relation(fields: [linkId], references: [id], onDelete: Cascade)
+
+  @@index([playerId, state], name: "idx_family_suggestion_player_state")
+  @@index([linkId], name: "idx_family_suggestion_link")
+}
+
+// The player's suppression list: a dismissed game stays dismissed across every
+// family link the player has (so relinking cannot re-deliver it) and is only
+// cleared when the player disables the family feature entirely.
+model FamilyDismissal {
+  id          Int        @id @default(autoincrement())
+  playerId    String     @db.Uuid
+  source      GameSource @default(PLAYCOMBO)
+  gameId      Int?
+  playComboId String?    @db.VarChar(64)
+  createdAt   DateTime   @default(now()) @db.Timestamptz
+
+  // DB-5: DB có hai chỉ mục UNIQUE một phần (Prisma 6 không biểu diễn được, nên không khai ở đây):
+  //   "FamilyDismissal_playerId_gameId_key" (playerId, gameId) WHERE gameId IS NOT NULL
+  //   "uq_family_dismissal_playcombo"       (playerId, playComboId) WHERE playComboId IS NOT NULL
+  // Không dùng upsert theo khoá này; dùng raw SQL ON CONFLICT ... WHERE.
+  @@index([playerId, playComboId], name: "idx_family_dismissal_player_playcombo")
+}
+
+// ============================================================================
+// Phase 1: anonymous-first player identity and progress
+// ============================================================================
+//
+// Spec: docs/nghiep-vu/01-kien-truc-du-lieu.md. Migration:
+// prisma/migrations/20261215120000_phase1_player_progress (check constraints,
+// partial unique indexes, RLS and the app_private.link_player / merge_player
+// functions live only in SQL, like the partial indexes above).
+//
+// Every row of progress belongs to a Player whose id the DEVICE generated on the
+// first visit (IndexedDB). Signing in links that player to the account, or
+// merges it into the account's primary player.
+
+// GUEST (no user, secretHash set) | LINKED (primary player of a user) |
+// MERGED (guest folded into mergedIntoId). One LINKED row per user.
+model Player {
+  id                  String    @id @db.Uuid
+  status              String    @default("GUEST") @db.VarChar(10)
+  userId              String?   @db.Uuid
+  mergedIntoId        String?   @db.Uuid
+  secretHash          String?   @db.Char(64) // sha256(device secret) hex; guests only
+  createdAt           DateTime  @default(now()) @db.Timestamptz
+  lastSeenAt          DateTime  @default(now()) @db.Timestamptz
+  linkedAt            DateTime? @db.Timestamptz
+  mergedAt            DateTime? @db.Timestamptz
+  momentsBlockedUntil DateTime? @db.Timestamptz // Khoảnh khắc (doc 48): admin or 3 reports block sending until then
+
+  user       User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  mergedInto Player?  @relation("PlayerMerge", fields: [mergedIntoId], references: [id], onDelete: Cascade)
+  mergedFrom Player[] @relation("PlayerMerge")
+
+  playEvents        PlayEvent[]
+  trackEvents       TrackEvent[]
+  gameStats         PlayerGameStat[]
+  gameDays          PlayerGameDay[]
+  days              PlayerDay[]
+  progress          PlayerProgress?
+  skillSnapshots    PlayerSkillSnapshot[]
+  xpLedger          XpLedgerEntry[]
+  journeyStages     JourneyStage[]
+  astroPresences    AstroPresence[]
+  astroGuesses      AstroGuess[]
+  orbitLabRuns      OrbitLabRun[]
+  orbitLabSteps     OrbitLabStep[]
+  shareLinks        ShareLink[]
+  referral          Referral?
+  challengeAttempts ChallengeAttempt[]
+  ownedGroups       FriendGroup[]
+  groupMemberships  FriendGroupMember[]
+  groupInvites      FriendGroupInvite[]
+  pushSubscriptions PushSubscription[]
+  chipChoices       ChipChoice[]
+  gameNotes         GameNote[]
+  gameSaves         PlayerGameSave[]
+  connectorCodes    ConnectorCode[]
+  connectorGrants   ConnectorGrant[]
+  connectorReadDays ConnectorReadDay[]
+  momentViews       GroupMomentView[]
+  momentReportsMade GroupMomentReport[]   @relation("MomentReporter")
+  momentReportsGot  GroupMomentReport[]   @relation("MomentReported")
+
+  // Quan hệ ngược của khoá ngoại có trong migration (DB-4).
+  groupPlanetLogs    GroupPlanetLog[]    @relation("GroupPlanetLog_player")
+  groupPlanetWorlds  GroupPlanetWorld[]  @relation("GroupPlanetWorld_updatedByPlayer")
+  journeyMomentSeens JourneyMomentSeen[] @relation("JourneyMomentSeen_player")
+  loveSeasonAnswers  LoveSeasonAnswer[]  @relation("LoveSeasonAnswer_player")
+  loveSeasonChapters LoveSeasonChapter[] @relation("LoveSeasonChapter_player")
+  planetHearts       PlanetHeart[]       @relation("PlanetHeart_player")
+  planetReports      PlanetReport[]      @relation("PlanetReport_player")
+  storyBadges        StoryBadge[]        @relation("StoryBadge_player")
+
+  @@index([userId], name: "idx_player_user")
+  @@index([mergedIntoId], name: "idx_player_merged_into")
+}
+
+// Curation data per arcade game (A2, A5, B2, E3). gameSlug = playcombo-games.json id.
+model GameCuration {
+  gameSlug          String    @id @db.VarChar(64)
+  shelf             String    @default("TRIAL") @db.VarChar(10) // FEATURED | SHELF | TRIAL | REMOVED | HIDDEN
+  ageRating         String    @default("ALL") @db.VarChar(4) // ALL | 12+ | 16+ | 18+
+  primarySkill      String?   @db.VarChar(10) // MEMORY | LOGIC | REFLEX | LANGUAGE | MATH | CREATIVITY
+  secondarySkill    String?   @db.VarChar(10)
+  scoreOrder        String    @default("DESC") @db.VarChar(4) // DESC higher is better · ASC lower is better
+  hasResultSdk      Boolean   @default(false)
+  panelScore        Int?      @db.SmallInt
+  hiddenReason      String?   @db.VarChar(200)
+  madeBy            Json? // doc 115: {art|audio|text|voice|code: HUMAN|ASSISTED|AI|NONE} of the running build; parts may be missing (check "GameCuration_madeBy_check")
+  madeByConfirmedAt DateTime? @db.Timestamptz // doc 115: an admin confirmed it; null = levels not shown yet
+  updatedAt         DateTime  @default(now()) @db.Timestamptz
+  updatedById       String?   @db.Uuid
+
+  updatedBy User? @relation("GameCurationEditor", fields: [updatedById], references: [id], onDelete: SetNull)
+
+  @@index([updatedById], name: "idx_game_curation_updated_by")
+}
+
+// Nightly Q score (E3): Q = 0.35E + 0.15D + 0.15S + 0.15T + 0.10P + 0.10M.
+model GameQualitySnapshot {
+  gameSlug       String   @db.VarChar(64)
+  computedOn     DateTime @db.Date
+  q              Int      @db.SmallInt
+  e              Int      @db.SmallInt
+  d              Int      @db.SmallInt
+  s              Int      @db.SmallInt
+  t              Int      @db.SmallInt
+  p              Int      @db.SmallInt
+  m              Int      @db.SmallInt
+  sampleSessions Int
+  createdAt      DateTime @default(now()) @db.Timestamptz
+
+  @@id([gameSlug, computedOn])
+}
+
+// Nightly, per game: twice the 99.9th percentile (ASC: half the 0.1th). A score past it gets PlayEvent.flags & 2 (docs/nghiep-vu/115).
+model GameScoreLimit {
+  gameSlug   String   @id @db.VarChar(64)
+  scoreOrder String   @db.VarChar(4) // ASC | DESC
+  limitScore BigInt
+  samples    Int
+  computedOn DateTime @db.Date
+}
+
+// Nightly ceiling of points per second per game (docs/nghiep-vu/115): faster, and past minScore, gets flags & 16.
+model GamePaceLimit {
+  gameSlug     String   @id @db.VarChar(64)
+  maxPerSecond Float
+  minScore     BigInt
+  samples      Int
+  computedOn   DateTime @db.Date
+}
+
+// Append-only play events from the device outbox. clientEventId is the idempotency key.
+model PlayEvent {
+  id             BigInt   @id @default(autoincrement())
+  clientEventId  String   @unique @db.Uuid
+  playerId       String   @db.Uuid
+  originPlayerId String   @db.Uuid
+  type           String   @db.VarChar(12) // GAME_LOAD | ROUND_START | ROUND_END | PLAY_TIME
+  gameSlug       String   @db.VarChar(64)
+  score          BigInt?
+  durationMs     Int?
+  roundMs        Int? // ROUND_END: ROUND_START to ROUND_END, computed by the server (docs/nghiep-vu/115)
+  day            DateTime @db.Date // Vietnam calendar day
+  occurredAt     DateTime @db.Timestamptz
+  receivedAt     DateTime @default(now()) @db.Timestamptz
+  // 1 clock corrected · 2 off every public board · 4 over 24 hours a day; why 2: 8 no start · 16 too fast · 32 too many
+  flags          Int      @default(0) @db.SmallInt
+
+  player Player @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  // Chỉ mục một phần "idx_play_event_load_day" (day) WHERE type = 'GAME_LOAD': Prisma 6 không biểu diễn được,
+  // chỉ có trong migration 20270119090000_db_hardening.
+
+  @@index([playerId, occurredAt(sort: Desc)], name: "idx_play_event_player_time")
+  @@index([gameSlug, day], name: "idx_play_event_game_day")
+}
+
+// First-party product analytics (share funnel, prompts, K factor).
+model TrackEvent {
+  id            BigInt   @id @default(autoincrement())
+  clientEventId String   @unique @db.Uuid
+  playerId      String   @db.Uuid
+  name          String   @db.VarChar(40)
+  props         Json     @default("{}")
+  day           DateTime @db.Date
+  occurredAt    DateTime @db.Timestamptz
+  receivedAt    DateTime @default(now()) @db.Timestamptz
+
+  player Player @relation(fields: [playerId], references: [id], onDelete: Cascade)
+
+  @@index([name, day], name: "idx_track_event_name_day")
+  @@index([playerId, occurredAt(sort: Desc)], name: "idx_track_event_player_time")
+}
+
+/// Bản lưu toàn cục của từng game (docs/nghiep-vu/100): khối dữ liệu kín, chỉ trả lại cho đúng game đó. Không dùng để tính hạng.
+/// Ghi qua app_private.save_player_game.
+model PlayerGameSave {
+  playerId     String    @db.Uuid
+  gameSlug     String    @db.VarChar(64)
+  rev          String    @db.Uuid
+  state        String // JSON của game, tối đa 32 KB
+  progress     Int?
+  savedAt      DateTime  @db.Timestamptz
+  prevRev      String?   @db.Uuid
+  prevState    String?
+  prevProgress Int?
+  prevSavedAt  DateTime? @db.Timestamptz
+  updatedAt    DateTime  @default(now()) @db.Timestamptz
+
+  player Player @relation(fields: [playerId], references: [id], onDelete: Cascade)
+
+  @@id([playerId, gameSlug])
+}
+
+model PlayerGameStat {
+  playerId      String    @db.Uuid
+  gameSlug      String    @db.VarChar(64)
+  rounds        Int       @default(0)
+  playMs        BigInt    @default(0)
+  bestScore     BigInt?
+  bestScoreAt   DateTime? @db.Timestamptz
+  firstPlayedAt DateTime  @db.Timestamptz
+  lastPlayedAt  DateTime  @db.Timestamptz
+  favorite      Boolean   @default(false)
+  pinned        Boolean   @default(false)
+  updatedAt     DateTime  @default(now()) @db.Timestamptz
+
+  player Player @relation(fields: [playerId], references: [id], onDelete: Cascade)
+
+  @@id([playerId, gameSlug])
+  @@index([gameSlug, bestScore], name: "idx_player_game_stat_game_best") // bảng xếp hạng "Mọi lúc"
+}
+
+model PlayerGameDay {
+  playerId  String   @db.Uuid
+  gameSlug  String   @db.VarChar(64)
+  day       DateTime @db.Date
+  rounds    Int      @default(0)
+  playMs    BigInt   @default(0)
+  bestScore BigInt?
+
+  player Player @relation(fields: [playerId], references: [id], onDelete: Cascade)
+
+  @@id([playerId, day, gameSlug])
+  @@index([gameSlug, day], name: "idx_player_game_day_game_day") // S12 · top X% hôm nay
+}
+
+model PlayerDay {
+  playerId        String    @db.Uuid
+  day             DateTime  @db.Date
+  rounds          Int       @default(0)
+  playMs          BigInt    @default(0)
+  challengeDoneAt DateTime? @db.Timestamptz
+
+  player Player @relation(fields: [playerId], references: [id], onDelete: Cascade)
+
+  @@id([playerId, day])
+  @@index([day], map: "idx_player_day_day")
+}
+
+// Replaces GamificationProfile (HP dropped). Rebuilt by app_private.recompute_progress.
+model PlayerProgress {
+  playerId       String    @id @db.Uuid
+  totalXp        Int       @default(0)
+  currentStreak  Int       @default(0)
+  longestStreak  Int       @default(0)
+  lastActiveDay  DateTime? @db.Date
+  streakStartDay DateTime? @db.Date
+  updatedAt      DateTime  @default(now()) @db.Timestamptz
+
+  player Player @relation(fields: [playerId], references: [id], onDelete: Cascade)
+}
+
+model PlayerSkillSnapshot {
+  playerId  String   @db.Uuid
+  skill     String   @db.VarChar(10)
+  weekStart DateTime @db.Date
+  score     Int      @db.SmallInt
+  samples   Int
+
+  player Player @relation(fields: [playerId], references: [id], onDelete: Cascade)
+
+  @@id([playerId, skill, weekStart])
+}
+
+model DailyChallenge {
+  day         DateTime @id @db.Date
+  gameSlug    String   @db.VarChar(64)
+  goal        String   @db.VarChar(12) // SCORE | ROUNDS | PLAY_MINUTES
+  target      BigInt
+  skill       String?  @db.VarChar(10)
+  createdById String?  @db.Uuid
+  createdAt   DateTime @default(now()) @db.Timestamptz
+
+  createdBy User? @relation("DailyChallengeAuthor", fields: [createdById], references: [id], onDelete: SetNull)
+
+  @@index([createdById], name: "idx_daily_challenge_created_by")
+}
+
+model ShareLink {
+  code            String    @id @db.VarChar(12)
+  kind            String    @db.VarChar(10) // GAME | RESULT | CHALLENGE | RECAP | PLAN | JOURNEY | ASTRO | ORBIT | SEASON | IDEA | PASSPORT
+  creatorPlayerId String    @db.Uuid
+  channel         String    @db.VarChar(10) // zalo | messenger | facebook | tiktok | copy | native | qr
+  gameSlug        String?   @db.VarChar(64)
+  score           BigInt?
+  openCount       Int       @default(0)
+  createdAt       DateTime  @default(now()) @db.Timestamptz
+  expiresAt       DateTime? @db.Timestamptz
+
+  creator   Player             @relation(fields: [creatorPlayerId], references: [id], onDelete: Cascade)
+  referrals Referral[]
+  attempts  ChallengeAttempt[]
+  moments   GroupMoment[]
+
+  @@index([creatorPlayerId, createdAt(sort: Desc)], name: "idx_share_link_creator")
+}
+
+model Referral {
+  id              BigInt    @id @default(autoincrement())
+  shareCode       String    @db.VarChar(12)
+  inviteePlayerId String    @unique @db.Uuid
+  status          String    @default("VISITED") @db.VarChar(20)
+  visitedAt       DateTime  @default(now()) @db.Timestamptz
+  firstPlayAt     DateTime? @db.Timestamptz
+  qualifiedAt     DateTime? @db.Timestamptz
+  rewardGrantedAt DateTime? @db.Timestamptz
+
+  shareLink ShareLink @relation(fields: [shareCode], references: [code], onDelete: Cascade)
+  invitee   Player    @relation(fields: [inviteePlayerId], references: [id], onDelete: Cascade)
+
+  @@index([shareCode], name: "idx_referral_share_code")
+  @@index([status, visitedAt], name: "idx_referral_status_visited")
+}
+
+model ChallengeAttempt {
+  shareCode String   @db.VarChar(12)
+  playerId  String   @db.Uuid
+  bestScore BigInt?
+  rounds    Int      @default(0)
+  firstAt   DateTime @default(now()) @db.Timestamptz
+  lastAt    DateTime @default(now()) @db.Timestamptz
+
+  shareLink ShareLink @relation(fields: [shareCode], references: [code], onDelete: Cascade)
+  player    Player    @relation(fields: [playerId], references: [id], onDelete: Cascade)
+
+  @@id([shareCode, playerId])
+  @@index([playerId], name: "idx_challenge_attempt_player")
+}
+
+model FriendGroup {
+  id             String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name           String    @db.VarChar(40)
+  kind           String    @default("FRIENDS") @db.VarChar(7) // FRIENDS | FAMILY
+  ownerPlayerId  String    @db.Uuid
+  createdAt      DateTime  @default(now()) @db.Timestamptz
+  // Planet (design v5): NULL theme = picked from the id (src/lib/planet/themes.ts).
+  planetTheme    String?   @db.VarChar(16)
+  planetLevel    Int       @default(1) @db.SmallInt
+  planetXp       Int       @default(0)
+  // posX/Y/Z, posChangedAt: old random coordinates, no longer read or written (A1, 20270106090000).
+  // A group is where the body of its current stage is: src/lib/journey/ship-position.ts.
+  posX           Int?      @db.SmallInt
+  posY           Int?      @db.SmallInt
+  posZ           Int?      @db.SmallInt
+  posChangedAt   DateTime? @db.Timestamptz
+  onMap          Boolean   @default(false) // friend groups only
+  planetGreeting String?   @db.VarChar(120) // S1 · N11: the line visitors read
+
+  owner          Player               @relation(fields: [ownerPlayerId], references: [id], onDelete: Cascade)
+  members        FriendGroupMember[]
+  invites        FriendGroupInvite[]
+  momentReports  GroupMomentReport[]
+  planetWeeks    GroupPlanetWeek[]
+  planetLevelUps GroupPlanetLevelUp[]
+  planetLog      GroupPlanetLog[]
+  journeyStages  JourneyStage[]
+  astroPresences AstroPresence[]
+  astroGuesses   AstroGuess[]
+  astroBoosts    GroupAstroBoost[]
+
+  // Quan hệ ngược của khoá ngoại có trong migration (DB-4).
+  groupPlanetWorld     GroupPlanetWorld?     @relation("GroupPlanetWorld_group")
+  groupSpacePlanets    GroupSpacePlanet[]    @relation("GroupSpacePlanet_group")
+  loveSeasonChapters   LoveSeasonChapter[]   @relation("LoveSeasonChapter_group")
+  planetHearts         PlanetHeart[]         @relation("PlanetHeart_group")
+  planetOfWeeks        PlanetOfWeek[]        @relation("PlanetOfWeek_group")
+  planetReports        PlanetReport[]        @relation("PlanetReport_group")
+  storyBadges          StoryBadge[]          @relation("StoryBadge_group")
+  storyFestivalDays    StoryFestivalDay[]    @relation("StoryFestivalDay_group")
+  storyFestivalRewards StoryFestivalReward[] @relation("StoryFestivalReward_group")
+
+  @@index([ownerPlayerId], name: "idx_friend_group_owner")
+}
+
+model FriendGroupMember {
+  groupId     String   @db.Uuid
+  playerId    String   @db.Uuid
+  role        String   @default("MEMBER") @db.VarChar(6) // OWNER | DEPUTY (S1, at most 2) | MEMBER
+  nickname    String   @db.VarChar(24)
+  sharePaused Boolean  @default(false)
+  joinedAt    DateTime @default(now()) @db.Timestamptz
+
+  guardian     Boolean @default(false) // FAMILY: an adult the owner named as a parent
+  guided       Boolean @default(false) // FAMILY: this under-18 member lets guardians see play time and set dailyMinutes
+  dailyMinutes Int?    @db.SmallInt // 30 | 60 | 90 | 120 | 180, counts only while guided
+  momentsOff   Boolean @default(false) // Khoảnh khắc (doc 48): "receive moments in this group" turned off
+
+  group         FriendGroup       @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  player        Player            @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  giftsSent     FamilyGameGift[]  @relation("GiftFrom")
+  giftsReceived FamilyGameGift[]  @relation("GiftTo")
+  momentsSent   GroupMoment[]
+  momentMutes   GroupMomentMute[] @relation("MomentMuter")
+  momentMutedBy GroupMomentMute[] @relation("MomentMuted")
+  passports     GroupPassport[]
+
+  // Quan hệ ngược của khoá ngoại có trong migration (DB-4).
+  storyChapterReads StoryChapterRead[] @relation("StoryChapterRead_member")
+
+  @@id([groupId, playerId])
+  @@index([playerId], name: "idx_friend_group_member_player")
+}
+
+// A game one family member sends to another; "note" is a ready-made line, never free text.
+// SQL only: one open gift per group, receiver and game (partial unique index).
+model FamilyGameGift {
+  id           String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  groupId      String    @db.Uuid
+  fromPlayerId String    @db.Uuid
+  toPlayerId   String    @db.Uuid
+  gameSlug     String    @db.VarChar(64)
+  note         String    @default("TRY") @db.VarChar(8) // TRY | TOGETHER | BEAT | RELAX
+  createdAt    DateTime  @default(now()) @db.Timestamptz
+  closedAt     DateTime? @db.Timestamptz
+
+  from FriendGroupMember @relation("GiftFrom", fields: [groupId, fromPlayerId], references: [groupId, playerId], onDelete: Cascade, map: "FamilyGameGift_from_fkey")
+  to   FriendGroupMember @relation("GiftTo", fields: [groupId, toPlayerId], references: [groupId, playerId], onDelete: Cascade, map: "FamilyGameGift_to_fkey")
+
+  @@index([toPlayerId, createdAt(sort: Desc)], name: "idx_family_gift_to")
+  @@index([groupId, fromPlayerId, createdAt(sort: Desc)], name: "idx_family_gift_from")
+}
+
+model FriendGroupInvite {
+  id               String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  groupId          String    @db.Uuid
+  codeHash         String    @unique @db.Char(64)
+  issuedByPlayerId String    @db.Uuid
+  maxUses          Int       @default(49) @db.SmallInt
+  uses             Int       @default(0) @db.SmallInt
+  expiresAt        DateTime  @db.Timestamptz
+  revokedAt        DateTime? @db.Timestamptz
+  createdAt        DateTime  @default(now()) @db.Timestamptz
+
+  group    FriendGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  issuedBy Player      @relation(fields: [issuedByPlayerId], references: [id], onDelete: Cascade)
+
+  @@index([groupId], name: "idx_friend_group_invite_group")
+  @@index([issuedByPlayerId], name: "idx_friend_group_invite_issuer")
+}
+
+// ─── Phase 2 · E1 studio portal (spec 04) ────────────────────────────────────
+
+model Studio {
+  id              String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name            String    @db.VarChar(60)
+  contactEmail    String    @db.VarChar(255)
+  status          String    @default("ACTIVE") @db.VarChar(10) // ACTIVE | SUSPENDED
+  // G6: NO_OWNER (set by the database when the last owner is gone) | ADMIN; null while ACTIVE.
+  suspendedReason String?   @db.VarChar(10)
+  suspendedAt     DateTime? @db.Timestamptz
+  createdAt       DateTime  @default(now()) @db.Timestamptz
+
+  members       StudioMember[]
+  notifySetting StudioNotifySetting?
+  devlogs       GameDevlog[]
+  invites       StudioInvite[]
+  memberInvites StudioMemberInvite[]
+  submissions   GameSubmission[]
+  games         CatalogGame[]
+  declarations  SubmissionDeclaration[]
+  rounds        VersionRound[]
+  viaCode       StudioViaCode?
+  gameNotes     GameStudioNote[]
+  viaDays       StudioViaDay[]
+
+  // Quan hệ ngược của khoá ngoại có trong migration (DB-4).
+  expertBriefs ExpertBrief[] @relation("ExpertBrief_studio")
+  jamEntries   JamEntry[]    @relation("JamEntry_studio")
+}
+
+// G5 · Mã link riêng của studio: /play/<game>?via=<code>. Không gắn với người chơi nào.
+model StudioViaCode {
+  studioId  String   @id @db.Uuid
+  code      String   @unique @db.VarChar(12)
+  createdAt DateTime @default(now()) @db.Timestamptz
+
+  studio Studio @relation(fields: [studioId], references: [id], onDelete: Cascade)
+}
+
+// G5 · Bộ đếm gộp theo ngày (Việt Nam) cho người chơi tới từ link riêng. Không có cột người chơi.
+model StudioViaDay {
+  studioId String   @db.Uuid
+  gameSlug String   @db.VarChar(64)
+  day      DateTime @db.Date
+  opens    Int      @default(0)
+  sessions Int      @default(0)
+  playMs   BigInt   @default(0)
+
+  studio Studio      @relation(fields: [studioId], references: [id], onDelete: Cascade)
+  game   CatalogGame @relation(fields: [gameSlug], references: [slug], onDelete: Cascade)
+
+  @@id([studioId, gameSlug, day])
+  @@index([gameSlug, day], name: "idx_studio_via_day_game")
+}
+
+model StudioMember {
+  studioId String   @db.Uuid
+  userId   String   @db.Uuid
+  role     String   @default("MEMBER") @db.VarChar(6) // OWNER | MEMBER
+  joinedAt DateTime @default(now()) @db.Timestamptz
+
+  studio  Studio         @relation(fields: [studioId], references: [id], onDelete: Cascade)
+  user    User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  notices StudioNotice[]
+
+  @@id([studioId, userId])
+  @@index([userId], name: "idx_studio_member_user")
+}
+
+// Admin-made, single use, 30 days. Only the SHA-256 of the code is kept.
+model StudioInvite {
+  id          String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  codeHash    String    @unique @db.Char(64)
+  note        String    @default("") @db.VarChar(80)
+  createdById String?   @db.Uuid
+  expiresAt   DateTime  @db.Timestamptz
+  usedAt      DateTime? @db.Timestamptz
+  studioId    String?   @db.Uuid
+  createdAt   DateTime  @default(now()) @db.Timestamptz
+
+  createdBy User?   @relation("StudioInviteCreator", fields: [createdById], references: [id], onDelete: SetNull)
+  studio    Studio? @relation(fields: [studioId], references: [id], onDelete: SetNull)
+
+  @@index([createdById], name: "idx_studio_invite_creator")
+  @@index([studioId], name: "idx_studio_invite_studio")
+}
+
+// Owner-made code to join a studio as MEMBER. Single use, at most 30 days; only the SHA-256 is kept.
+model StudioMemberInvite {
+  id          String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  studioId    String    @db.Uuid
+  codeHash    String    @unique @db.Char(64)
+  createdById String?   @db.Uuid
+  expiresAt   DateTime  @db.Timestamptz
+  usedAt      DateTime? @db.Timestamptz
+  usedById    String?   @db.Uuid
+  revokedAt   DateTime? @db.Timestamptz
+  createdAt   DateTime  @default(now()) @db.Timestamptz
+
+  studio    Studio @relation(fields: [studioId], references: [id], onDelete: Cascade)
+  createdBy User?  @relation("StudioMemberInviteCreator", fields: [createdById], references: [id], onDelete: SetNull)
+  usedBy    User?  @relation("StudioMemberInviteUser", fields: [usedById], references: [id], onDelete: SetNull)
+
+  @@index([studioId], name: "idx_studio_member_invite_studio")
+  @@index([createdById], name: "idx_studio_member_invite_creator")
+  @@index([usedById], name: "idx_studio_member_invite_used_by")
+}
+
+model GameSubmission {
+  id            String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  studioId      String    @db.Uuid
+  submittedById String?   @db.Uuid
+  title         String    @db.VarChar(80)
+  playUrl       String    @db.VarChar(500)
+  category      String    @db.VarChar(20)
+  description   String    @db.VarChar(500)
+  ageRating     String    @default("ALL") @db.VarChar(4)
+  primarySkill  String?   @db.VarChar(12)
+  orientation   String    @default("BOTH") @db.VarChar(10) // PORTRAIT | LANDSCAPE | BOTH
+  stage         String?   @db.VarChar(10) // PROTOTYPE | TESTING | FUNDING | RELEASED; null before 21/12/2026 (check "GameSubmission_stage_check")
+  usesSdk       Boolean   @default(false)
+  madeBy        Json? // doc 115: what the studio declared, all five parts; null on older rows
+  gates         Json      @default("{}")
+  status        String    @default("SUBMITTED") @db.VarChar(10) // SUBMITTED | IN_QA | APPROVED | CHANGES | REJECTED | WITHDRAWN
+  reviewerNote  String?   @db.VarChar(1000)
+  reviewedById  String?   @db.Uuid
+  resubmitCount Int       @default(0) @db.SmallInt
+  rejectedCount Int       @default(0) @db.SmallInt
+  imageUrl      String?   @db.VarChar(500) // E2: cover shown on cards
+  gameSlug      String?   @unique @db.VarChar(64) // E2: set when approved (CatalogGame.slug)
+  qaGates       Json      @default("{}") // E3: {legal|safety|fair|tech: pass|fail}; APPROVED needs all four pass
+  ruleCodes     String[]  @default([]) @db.VarChar(8) // P0: G9K-n rules the last CHANGES / REJECTED cited (required there)
+  submittedAt   DateTime  @default(now()) @db.Timestamptz
+  reviewedAt    DateTime? @db.Timestamptz
+  updatedAt     DateTime  @default(now()) @db.Timestamptz
+
+  studio       Studio                  @relation(fields: [studioId], references: [id], onDelete: Cascade)
+  submittedBy  User?                   @relation("GameSubmissionSubmitter", fields: [submittedById], references: [id], onDelete: SetNull)
+  reviewedBy   User?                   @relation("GameSubmissionReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+  catalogGame  CatalogGame?
+  declarations SubmissionDeclaration[]
+  notices      StudioNotice[]
+  messages     SubmissionMessage[]
+  builds       GameBuild[]
+  jamEntry     JamEntry?               @relation("JamEntry_submission")
+
+  @@index([studioId, submittedAt(sort: Desc)], name: "idx_game_submission_studio")
+  @@index([status, submittedAt], name: "idx_game_submission_queue")
+  @@index([submittedById], name: "idx_game_submission_submitter")
+  @@index([reviewedById], name: "idx_game_submission_reviewer")
+}
+
+// G1 (docs/nghiep-vu/54): one immutable build of an approved studio game.
+// SUBMITTED → IN_QA → TESTING → LIVE → RETIRED | ROLLED_BACK; CHANGES | REJECTED | CANCELLED end it.
+// At most one LIVE and one open (SUBMITTED, IN_QA, TESTING) per game: partial unique
+// indexes "GameBuild_one_live" / "GameBuild_one_open" in the migration. Triggers keep the
+// sent fields unchanged and the status moves on the chart.
+model GameBuild {
+  id            String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  submissionId  String    @db.Uuid
+  number        Int       @db.SmallInt
+  version       String    @db.VarChar(20)
+  changeNote    String    @db.VarChar(2000)
+  playUrl       String    @db.VarChar(500)
+  imageUrl      String?   @db.VarChar(500)
+  orientation   String    @default("BOTH") @db.VarChar(10)
+  usesSdk       Boolean   @default(false)
+  madeBy        Json? // doc 115: what the studio declared, all five parts; null on older rows
+  status        String    @default("SUBMITTED") @db.VarChar(12)
+  qaGates       Json      @default("{}")
+  ruleCodes     String[]  @default([]) @db.VarChar(8)
+  reviewerNote  String?   @db.VarChar(1000)
+  submittedById String?   @db.Uuid
+  reviewedById  String?   @db.Uuid
+  studioOkAt    DateTime? @db.Timestamptz
+  createdAt     DateTime  @default(now()) @db.Timestamptz
+  reviewedAt    DateTime? @db.Timestamptz
+  liveAt        DateTime? @db.Timestamptz
+  endedAt       DateTime? @db.Timestamptz
+  updatedAt     DateTime  @default(now()) @db.Timestamptz
+
+  submission  GameSubmission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+  submittedBy User?          @relation("GameBuildSubmitter", fields: [submittedById], references: [id], onDelete: SetNull)
+  reviewedBy  User?          @relation("GameBuildReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+
+  @@unique([submissionId, number], map: "GameBuild_number_key")
+  @@index([status, createdAt], name: "idx_game_build_queue")
+  @@index([submittedById], name: "idx_game_build_submitter")
+  @@index([reviewedById], name: "idx_game_build_reviewer")
+}
+
+// E2: a studio game in the arcade. Built-in games stay in playcombo-games.json;
+// these use slugs "st-xxxxxxxx" and get a GameCuration row (TRIAL) on approval.
+model CatalogGame {
+  slug           String   @id @db.VarChar(64)
+  submissionId   String?  @unique @db.Uuid
+  studioId       String?  @db.Uuid
+  title          String   @db.VarChar(80)
+  url            String   @db.VarChar(500)
+  image          String   @default("") @db.VarChar(500)
+  description    String   @db.VarChar(500)
+  category       String   @db.VarChar(20)
+  orientation    String   @default("BOTH") @db.VarChar(10)
+  active         Boolean  @default(true)
+  trialStartedAt DateTime @default(now()) @db.Timestamptz
+  trialEndsAt    DateTime @db.Timestamptz
+  licence        String?  @db.VarChar(40) // open-source games: shown with the source link
+  sourceUrl      String?  @db.VarChar(500)
+  createdAt      DateTime @default(now()) @db.Timestamptz
+  updatedAt      DateTime @default(now()) @db.Timestamptz
+
+  submission GameSubmission? @relation(fields: [submissionId], references: [id], onDelete: SetNull)
+  studio     Studio?         @relation(fields: [studioId], references: [id], onDelete: SetNull)
+  rounds     VersionRound[]
+  viaDays    StudioViaDay[]
+  devlogs    GameDevlog[]
+
+  @@index([studioId], name: "idx_catalog_game_studio")
+}
+
+// G2 (doc 55): hộp tin của một thành viên studio. Chỉ loại tin, trạng thái mới và chỗ cần mở; không
+// có nội dung. Trigger trong migration 20270120110000 tạo dòng; tin nhắn chưa đọc của một bài gộp làm một.
+model StudioNotice {
+  id           String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  studioId     String    @db.Uuid
+  userId       String    @db.Uuid
+  kind         String    @db.VarChar(10) // SUBMISSION | MESSAGE | EXPERT | DEVLOG
+  status       String?   @db.VarChar(10)
+  submissionId String?   @db.Uuid
+  gameSlug     String?   @db.VarChar(64)
+  createdAt    DateTime  @default(now()) @db.Timestamptz
+  readAt       DateTime? @db.Timestamptz
+  sentAt       DateTime? @db.Timestamptz // push/email đã xử lý
+
+  member     StudioMember    @relation(fields: [studioId, userId], references: [studioId, userId], onDelete: Cascade, map: "StudioNotice_member_fkey")
+  submission GameSubmission? @relation(fields: [submissionId], references: [id], onDelete: Cascade, map: "StudioNotice_submission_fkey")
+
+  @@index([userId, createdAt(sort: Desc)], map: "idx_studio_notice_user")
+  @@index([studioId, userId, createdAt], map: "idx_studio_notice_member")
+}
+
+// G2: email "có cập nhật" tới email liên hệ của studio. Tắt cho tới khi chủ studio đồng ý.
+model StudioNotifySetting {
+  studioId       String    @id @db.Uuid
+  emailOn        Boolean   @default(false)
+  consentAt      DateTime? @db.Timestamptz
+  consentById    String?   @db.Uuid
+  consentVersion Int?      @db.SmallInt
+  locale         String    @default("vi") @db.VarChar(5)
+  lastMailedAt   DateTime? @db.Timestamptz
+  updatedAt      DateTime  @default(now()) @db.Timestamptz
+
+  studio    Studio @relation(fields: [studioId], references: [id], onDelete: Cascade, map: "StudioNotifySetting_studio_fkey")
+  consentBy User?  @relation("StudioNotifySetting_consentBy", fields: [consentById], references: [id], onDelete: SetNull, map: "StudioNotifySetting_consentBy_fkey")
+}
+
+// G7: ghi chú ngắn của studio cho người chơi (văn bản thuần, không link). Hiện sau khi Game9K duyệt.
+model GameDevlog {
+  id           String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  gameSlug     String    @db.VarChar(64)
+  studioId     String    @db.Uuid
+  authorId     String?   @db.Uuid
+  body         String    @db.VarChar(500)
+  status       String    @default("PENDING") @db.VarChar(9) // PENDING | PUBLISHED | REJECTED | HIDDEN
+  reviewNote   String?   @db.VarChar(300)
+  reviewedById String?   @db.Uuid
+  reviewedAt   DateTime? @db.Timestamptz
+  publishedAt  DateTime? @db.Timestamptz
+  createdAt    DateTime  @default(now()) @db.Timestamptz
+
+  game       CatalogGame @relation(fields: [gameSlug], references: [slug], onDelete: Cascade, map: "GameDevlog_game_fkey")
+  studio     Studio      @relation(fields: [studioId], references: [id], onDelete: Cascade, map: "GameDevlog_studio_fkey")
+  author     User?       @relation("GameDevlog_author", fields: [authorId], references: [id], onDelete: SetNull, map: "GameDevlog_author_fkey")
+  reviewedBy User?       @relation("GameDevlog_reviewer", fields: [reviewedById], references: [id], onDelete: SetNull, map: "GameDevlog_reviewer_fkey")
+
+  @@index([gameSlug, createdAt(sort: Desc)], map: "idx_game_devlog_game")
+  @@index([studioId], map: "idx_game_devlog_studio")
+}
+
+// One row per signature, never updated: what a studio declared about its rights, under which terms.
+model SubmissionDeclaration {
+  id           String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  submissionId String?  @db.Uuid
+  studioId     String?  @db.Uuid
+  userId       String?  @db.Uuid
+  gameTitle    String   @db.VarChar(80)
+  playUrl      String   @db.VarChar(500)
+  termsVersion String   @db.VarChar(10)
+  signerName   String   @db.VarChar(120)
+  declaration  Json
+  createdAt    DateTime @default(now()) @db.Timestamptz
+
+  submission GameSubmission? @relation(fields: [submissionId], references: [id], onDelete: SetNull)
+  studio     Studio?         @relation(fields: [studioId], references: [id], onDelete: SetNull)
+  user       User?           @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([submissionId, createdAt(sort: Desc)], name: "idx_declaration_submission")
+  @@index([studioId, createdAt(sort: Desc)], name: "idx_declaration_studio")
+  @@index([userId], name: "idx_declaration_user")
+}
+
+// P0: the "Phản hồi" thread of a submission between QA (TEAM) and the studio.
+// VERDICT = QA sent the game back (cites G9K-n rules); RESUBMIT = the studio sent a
+// new version. The author FK to User exists in SQL only (ON DELETE SET NULL).
+model SubmissionMessage {
+  id           String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  submissionId String   @db.Uuid
+  authorId     String?  @db.Uuid
+  side         String   @db.VarChar(6) // STUDIO | TEAM
+  kind         String   @default("NOTE") @db.VarChar(8) // NOTE | VERDICT | RESUBMIT
+  body         String   @db.VarChar(2000)
+  ruleCodes    String[] @default([]) @db.VarChar(8)
+  createdAt    DateTime @default(now()) @db.Timestamptz
+
+  submission GameSubmission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+
+  // Khoá ngoại có trong migration (DB-4).
+  author User? @relation("SubmissionMessage_author", fields: [authorId], references: [id], onDelete: SetNull, map: "SubmissionMessage_authorId_fkey")
+
+  @@index([submissionId, createdAt], name: "idx_submission_message_thread")
+  @@index([authorId], name: "idx_submission_message_author")
+}
+
+// A rights holder's claim on any game (Decree 17/2023, Art. 111 and 114).
+model CopyrightClaim {
+  id            String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  gameSlug      String    @db.VarChar(64)
+  gameTitle     String    @db.VarChar(200)
+  claimantKind  String    @db.VarChar(10) // INDIVIDUAL | COMPANY
+  claimantName  String    @db.VarChar(120)
+  claimantId    String?   @db.VarChar(40) // ID, passport or business number; admins only
+  address       String    @db.VarChar(200)
+  email         String    @db.VarChar(255)
+  phone         String    @db.VarChar(30)
+  work          String    @db.VarChar(500)
+  ownership     String    @db.VarChar(1000)
+  infringement  String    @db.VarChar(2000)
+  evidenceUrl   String?   @db.VarChar(500)
+  signerName    String    @db.VarChar(120)
+  status        String    @default("RECEIVED") @db.VarChar(10) // RECEIVED | HIDDEN | RESTORED | REMOVED | REJECTED
+  receivedAt    DateTime  @default(now()) @db.Timestamptz
+  hiddenAt      DateTime? @db.Timestamptz
+  previousShelf String?   @db.VarChar(10) // GameCuration.shelf to go back to
+  counterText   String?   @db.VarChar(2000)
+  counterUrl    String?   @db.VarChar(500)
+  counterSigner String?   @db.VarChar(120)
+  counterById   String?   @db.Uuid
+  counterAt     DateTime? @db.Timestamptz
+  resolvedAt    DateTime? @db.Timestamptz
+  note          String?   @db.VarChar(1000)
+  handledById   String?   @db.Uuid
+  updatedAt     DateTime  @default(now()) @db.Timestamptz
+
+  counterBy User? @relation("ClaimCounter", fields: [counterById], references: [id], onDelete: SetNull)
+  handledBy User? @relation("ClaimHandler", fields: [handledById], references: [id], onDelete: SetNull)
+
+  @@index([status, receivedAt], name: "idx_claim_queue")
+  @@index([gameSlug], name: "idx_claim_game")
+  @@index([email, receivedAt], name: "idx_claim_email")
+  @@index([counterById], name: "idx_claim_counter_by")
+  @@index([handledById], name: "idx_claim_handled_by")
+}
+
+// Opt-in daily-challenge reminders (spec 04 "Thông báo đẩy"). Web Push keys only, no other data.
+model PushSubscription {
+  id         String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  playerId   String    @db.Uuid
+  endpoint   String    @unique @db.VarChar(1000)
+  p256dh     String    @db.VarChar(200)
+  auth       String    @db.VarChar(100)
+  locale     String    @default("vi") @db.VarChar(5)
+  lastSentOn DateTime? @db.Date
+  failures   Int       @default(0) @db.SmallInt
+  createdAt  DateTime  @default(now()) @db.Timestamptz
+  daily      Boolean   @default(true) // nhắc thử thách hằng ngày (doc 55: một thiết bị có thể nhận một hoặc cả hai)
+  studio     Boolean   @default(false) // G2: "có cập nhật" cho studio của người này
+
+  player Player @relation(fields: [playerId], references: [id], onDelete: Cascade)
+
+  @@index([playerId], name: "idx_push_subscription_player")
+}
+
+// Launchpad: the plan for one version of a studio game. At most one active per game
+// (partial unique index in the migration). No payment is stored here.
+model VersionRound {
+  id           String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  studioId     String    @db.Uuid
+  gameSlug     String    @db.VarChar(64)
+  createdById  String?   @db.Uuid
+  version      String    @db.VarChar(20)
+  title        String    @db.VarChar(80)
+  goals        String    @db.VarChar(1500)
+  budgetVnd    BigInt
+  budgetUse    String    @db.VarChar(1000)
+  risks        String    @db.VarChar(1000)
+  status       String    @default("REVIEW") @db.VarChar(10) // REVIEW | CHANGES | OPEN | BUILDING | DELIVERED | CANCELLED | REJECTED
+  funding      String?   @db.VarChar(8) // SELF | GAME9K | SPONSOR, set when work starts
+  reviewNote   String?   @db.VarChar(1000)
+  closingNote  String?   @db.VarChar(1000)
+  reviewedById String?   @db.Uuid
+  submittedAt  DateTime  @default(now()) @db.Timestamptz
+  openedAt     DateTime? @db.Timestamptz
+  closedAt     DateTime? @db.Timestamptz
+  updatedAt    DateTime  @default(now()) @db.Timestamptz
+
+  studio     Studio           @relation(fields: [studioId], references: [id], onDelete: Cascade)
+  game       CatalogGame      @relation(fields: [gameSlug], references: [slug], onDelete: Cascade)
+  createdBy  User?            @relation("VersionRoundCreator", fields: [createdById], references: [id], onDelete: SetNull)
+  reviewedBy User?            @relation("VersionRoundReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+  milestones RoundMilestone[]
+  supports   RoundSupport[]
+
+  @@index([gameSlug, submittedAt(sort: Desc)], name: "idx_version_round_game")
+  @@index([studioId, submittedAt(sort: Desc)], name: "idx_version_round_studio")
+  @@index([status, submittedAt], name: "idx_version_round_queue")
+  @@index([createdById], name: "idx_version_round_creator")
+  @@index([reviewedById], name: "idx_version_round_reviewer")
+}
+
+model RoundMilestone {
+  id          String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  roundId     String    @db.Uuid
+  position    Int       @db.SmallInt // 1–5, done in order
+  deliverable String    @db.VarChar(300)
+  percent     Int       @db.SmallInt // share of the budget paid once accepted; a round adds up to 100
+  dueOn       DateTime  @db.Date
+  status      String    @default("PLANNED") @db.VarChar(9) // PLANNED | SUBMITTED | CHANGES | ACCEPTED
+  evidenceUrl String?   @db.VarChar(500)
+  report      String?   @db.VarChar(1000)
+  reviewNote  String?   @db.VarChar(1000)
+  submittedAt DateTime? @db.Timestamptz
+  acceptedAt  DateTime? @db.Timestamptz
+
+  round VersionRound @relation(fields: [roundId], references: [id], onDelete: Cascade)
+
+  @@unique([roundId, position], map: "RoundMilestone_position_key")
+}
+
+// A player following a round; "amountVnd" is an intention, never a payment. Under 18: always 0 and no testing.
+model RoundSupport {
+  roundId   String   @db.Uuid
+  userId    String   @db.Uuid
+  amountVnd Int      @default(0)
+  wantsTest Boolean  @default(false)
+  createdAt DateTime @default(now()) @db.Timestamptz
+
+  round VersionRound @relation(fields: [roundId], references: [id], onDelete: Cascade)
+  user  User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([roundId, userId])
+  @@index([userId], name: "idx_round_support_user")
+}
+
+// ── S1 Hành tinh nhóm: thêm model của S1 ngay dưới dòng này ──
+
+// One row per group and week (Monday, Vietnam time): goal fixed at the start, XP given (60/day/member cap).
+model GroupPlanetWeek {
+  groupId       String    @db.Uuid
+  weekStart     DateTime  @db.Date
+  goal          Int
+  activePlayers Int       @default(0) @db.SmallInt
+  xp            Int       @default(0)
+  reachedAt     DateTime? @db.Timestamptz
+  updatedAt     DateTime  @default(now()) @db.Timestamptz
+
+  group FriendGroup @relation(fields: [groupId], references: [id], onDelete: Cascade, map: "GroupPlanetWeek_group_fkey")
+
+  @@id([groupId, weekStart])
+}
+
+// The credit line of each level a planet reached (one per week).
+model GroupPlanetLevelUp {
+  groupId      String   @db.Uuid
+  level        Int      @db.SmallInt
+  weekStart    DateTime @db.Date
+  xp           Int
+  contributors Int      @db.SmallInt
+  days         Int      @db.SmallInt
+  reachedAt    DateTime @default(now()) @db.Timestamptz
+
+  group FriendGroup @relation(fields: [groupId], references: [id], onDelete: Cascade, map: "GroupPlanetLevelUp_group_fkey")
+
+  @@id([groupId, level])
+  @@unique([groupId, weekStart], map: "GroupPlanetLevelUp_week_key")
+}
+
+// Who changed what on the planet; the whole group reads it. Nickname at the time, never a real name.
+model GroupPlanetLog {
+  id        BigInt   @id @default(autoincrement())
+  groupId   String   @db.Uuid
+  playerId  String?  @db.Uuid
+  nickname  String   @default("") @db.VarChar(24)
+  action    String   @db.VarChar(16)
+  detail    String   @default("") @db.VarChar(160)
+  createdAt DateTime @default(now()) @db.Timestamptz
+
+  group FriendGroup @relation(fields: [groupId], references: [id], onDelete: Cascade, map: "GroupPlanetLog_group_fkey")
+
+  // Khoá ngoại có trong migration (DB-4).
+  player Player? @relation("GroupPlanetLog_player", fields: [playerId], references: [id], onDelete: SetNull, map: "GroupPlanetLog_player_fkey")
+  // Chỉ mục một phần "idx_group_planet_log_player" (playerId) WHERE playerId IS NOT NULL: Prisma 6 không biểu diễn được,
+  // chỉ có trong migration 20270119090000_db_hardening.
+
+  @@index([groupId, createdAt(sort: Desc)], map: "idx_group_planet_log_group")
+}
+
+// ── S2 Vũ trụ 9K: thêm model của S2 ngay dưới dòng này ──
+
+// A heart for a planet on the 9K map (N10). "weekStart" = Monday, Vietnam time.
+// SQL only (trigger app_private.planet_heart_guard): 3 per player per week, never to a
+// group the player is in, only to planets on the map. FKs to Player/FriendGroup exist in
+// SQL only, so the shared models stay untouched.
+model PlanetHeart {
+  playerId  String   @db.Uuid
+  weekStart DateTime @db.Date
+  groupId   String   @db.Uuid
+  createdAt DateTime @default(now()) @db.Timestamptz
+
+  // Khoá ngoại có trong migration (DB-4).
+  group  FriendGroup @relation("PlanetHeart_group", fields: [groupId], references: [id], onDelete: Cascade, map: "PlanetHeart_groupId_fkey")
+  player Player      @relation("PlanetHeart_player", fields: [playerId], references: [id], onDelete: Cascade, map: "PlanetHeart_playerId_fkey")
+
+  @@id([playerId, weekStart, groupId])
+  @@index([weekStart, groupId], name: "idx_planet_heart_week_group")
+  @@index([groupId], name: "idx_planet_heart_group")
+}
+
+// Hành tinh tuần: top 3 by hearts of the week before "weekStart", picked by
+// app_private.pick_planets_of_week. SQL only: once per planet per calendar quarter.
+model PlanetOfWeek {
+  weekStart DateTime @db.Date
+  rank      Int      @db.SmallInt
+  groupId   String   @db.Uuid
+  hearts    Int
+  createdAt DateTime @default(now()) @db.Timestamptz
+
+  // Khoá ngoại có trong migration (DB-4).
+  group FriendGroup @relation("PlanetOfWeek_group", fields: [groupId], references: [id], onDelete: Cascade, map: "PlanetOfWeek_groupId_fkey")
+
+  @@id([weekStart, rank])
+  @@unique([weekStart, groupId], map: "PlanetOfWeek_week_group_key")
+}
+
+// A visitor's report about a planet; one per player and planet, no free text.
+model PlanetReport {
+  groupId   String   @db.Uuid
+  playerId  String   @db.Uuid
+  reason    String   @db.VarChar(5) // NAME | SCAM | ADULT | OTHER
+  createdAt DateTime @default(now()) @db.Timestamptz
+
+  // Khoá ngoại có trong migration (DB-4).
+  group  FriendGroup @relation("PlanetReport_group", fields: [groupId], references: [id], onDelete: Cascade, map: "PlanetReport_groupId_fkey")
+  player Player      @relation("PlanetReport_player", fields: [playerId], references: [id], onDelete: Cascade, map: "PlanetReport_playerId_fkey")
+
+  @@id([groupId, playerId])
+  @@index([playerId], name: "idx_planet_report_player")
+  @@index([createdAt(sort: Desc)], name: "idx_planet_report_time")
+}
+
+// ── S3 Mạch truyện: thêm model của S3 ngay dưới dòng này ──
+// Storyline (docs/nghiep-vu/16-mach-truyen.md). Foreign keys live in the migration
+// (20261222090000_story); no back-relations, so the shared models stay untouched.
+// A member read a chapter of the group's story.
+model StoryChapterRead {
+  playerId String   @db.Uuid
+  groupId  String   @db.Uuid
+  chapter  Int      @db.SmallInt
+  readAt   DateTime @default(now()) @db.Timestamptz
+
+  // Khoá ngoại có trong migration (DB-4).
+  member FriendGroupMember @relation("StoryChapterRead_member", fields: [groupId, playerId], references: [groupId, playerId], onDelete: Cascade, map: "StoryChapterRead_member_fkey")
+
+  @@id([playerId, groupId, chapter])
+  @@index([groupId], map: "idx_story_read_group")
+}
+
+// One day of a group festival goal (Tết 2027); a met day stays met (trigger).
+model StoryFestivalDay {
+  groupId   String   @db.Uuid
+  festival  String   @db.VarChar(40)
+  day       DateTime @db.Date
+  players   Int      @default(0) @db.SmallInt
+  members   Int      @default(0) @db.SmallInt
+  met       Boolean  @default(false)
+  updatedAt DateTime @default(now()) @db.Timestamptz
+
+  // Khoá ngoại có trong migration (DB-4).
+  group FriendGroup @relation("StoryFestivalDay_group", fields: [groupId], references: [id], onDelete: Cascade, map: "StoryFestivalDay_group_fkey")
+
+  @@id([groupId, festival, day])
+}
+
+// The group reached a festival goal: lanterns on its planet until lanternUntil.
+model StoryFestivalReward {
+  groupId      String   @db.Uuid
+  festival     String   @db.VarChar(40)
+  metDays      Int      @db.SmallInt
+  earnedAt     DateTime @default(now()) @db.Timestamptz
+  lanternUntil DateTime @db.Date
+
+  // Khoá ngoại có trong migration (DB-4).
+  group FriendGroup @relation("StoryFestivalReward_group", fields: [groupId], references: [id], onDelete: Cascade, map: "StoryFestivalReward_group_fkey")
+
+  @@id([groupId, festival])
+}
+
+// A badge earned with a group; kept after leaving (groupId set to NULL if the group goes).
+model StoryBadge {
+  playerId String   @db.Uuid
+  badge    String   @db.VarChar(32)
+  groupId  String?  @db.Uuid
+  earnedAt DateTime @default(now()) @db.Timestamptz
+
+  // Khoá ngoại có trong migration (DB-4).
+  group  FriendGroup? @relation("StoryBadge_group", fields: [groupId], references: [id], onDelete: SetNull, map: "StoryBadge_group_fkey")
+  player Player       @relation("StoryBadge_player", fields: [playerId], references: [id], onDelete: Cascade, map: "StoryBadge_player_fkey")
+  // Chỉ mục một phần "idx_story_badge_group" (groupId) WHERE groupId IS NOT NULL: Prisma 6 không biểu diễn được,
+  // chỉ có trong migration 20270119090000_db_hardening.
+
+  @@id([playerId, badge])
+}
+
+// ── S4 Tiến sĩ xác nhận game: thêm model của S4 ngay dưới dòng này ──
+
+// S4 · docs/nghiep-vu/17-tien-si-xac-nhan-game.md. User ids are plain columns
+// here (the foreign keys live in SQL) so no existing model is touched.
+model Expert {
+  userId      String    @id @db.Uuid
+  field       String    @db.VarChar(60)
+  tier        String    @default("F1") @db.VarChar(2) // F1 | F2
+  invitedById String?   @db.Uuid
+  invitedAt   DateTime  @default(now()) @db.Timestamptz
+  revokedAt   DateTime? @db.Timestamptz
+  revokedById String?   @db.Uuid
+
+  // Khoá ngoại có trong migration (DB-4).
+  invitedBy User? @relation("Expert_invitedBy", fields: [invitedById], references: [id], onDelete: SetNull, map: "Expert_invitedById_fkey")
+  revokedBy User? @relation("Expert_revokedBy", fields: [revokedById], references: [id], onDelete: SetNull, map: "Expert_revokedById_fkey")
+  user      User  @relation("Expert_user", fields: [userId], references: [id], onDelete: Cascade, map: "Expert_userId_fkey")
+
+  @@index([invitedById], name: "idx_expert_invited_by")
+  @@index([revokedById], name: "idx_expert_revoked_by")
+}
+
+model ExpertBrief {
+  id          String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  code        String    @unique @db.VarChar(16) // G9-DB-YYYY-NNN
+  title       String    @db.VarChar(80)
+  major       Int       @default(0) @db.SmallInt
+  minor       Int       @default(1) @db.SmallInt
+  status      String    @default("DRAFT") @db.VarChar(9) // DRAFT | LOCKED | CANCELLED
+  audience    String    @default("") @db.VarChar(120)
+  minDevice   String    @default("") @db.VarChar(120)
+  verbs       String[]  @default([])
+  loopSeconds Int       @default(75) @db.SmallInt
+  loopText    String    @default("") @db.VarChar(500)
+  extraKills  String[]  @default([])
+  d1Pct       Int       @default(30) @db.SmallInt
+  d7Pct       Int       @default(12) @db.SmallInt
+  studioId    String?   @db.Uuid
+  gameSlug    String?   @db.VarChar(64)
+  authorId    String?   @db.Uuid
+  createdAt   DateTime  @default(now()) @db.Timestamptz
+  updatedAt   DateTime  @default(now()) @db.Timestamptz
+  lockedAt    DateTime? @db.Timestamptz
+
+  requirements  ExpertRequirement[]
+  changes       ExpertChangeRequest[]
+  gates         ExpertGate[]
+  verifications ExpertVerification[]
+  decisions     ExpertSoftLaunchDecision[]
+
+  // Khoá ngoại có trong migration (DB-4).
+  author User?   @relation("ExpertBrief_author", fields: [authorId], references: [id], onDelete: SetNull, map: "ExpertBrief_authorId_fkey")
+  studio Studio? @relation("ExpertBrief_studio", fields: [studioId], references: [id], onDelete: SetNull, map: "ExpertBrief_studioId_fkey")
+
+  @@index([studioId], name: "idx_expert_brief_studio")
+  @@index([authorId], name: "idx_expert_brief_author")
+  @@index([gameSlug], name: "idx_expert_brief_game")
+}
+
+model ExpertRequirement {
+  id         String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  briefId    String    @db.Uuid
+  code       String    @db.VarChar(12) // G9-GAME-001 | G9-SAFE-001 | G9-TECH-001
+  text       String    @db.VarChar(300)
+  owner      String    @default("") @db.VarChar(40)
+  sinceMinor Int       @default(0) @db.SmallInt
+  retiredAt  DateTime? @db.Timestamptz
+  createdAt  DateTime  @default(now()) @db.Timestamptz
+
+  brief ExpertBrief @relation(fields: [briefId], references: [id], onDelete: Cascade)
+
+  @@unique([briefId, code], map: "ExpertRequirement_code_key")
+}
+
+model ExpertChangeRequest {
+  id            String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  briefId       String    @db.Uuid
+  reason        String    @db.VarChar(500)
+  patch         Json      @default("{}")
+  status        String    @default("PENDING") @db.VarChar(8) // PENDING | APPROVED | REJECTED
+  requestedById String?   @db.Uuid
+  decidedById   String?   @db.Uuid
+  decidedAt     DateTime? @db.Timestamptz
+  toMinor       Int?      @db.SmallInt
+  appliedAt     DateTime? @db.Timestamptz
+  createdAt     DateTime  @default(now()) @db.Timestamptz
+
+  brief ExpertBrief @relation(fields: [briefId], references: [id], onDelete: Cascade)
+
+  // Khoá ngoại có trong migration (DB-4).
+  decidedBy   User? @relation("ExpertChangeRequest_decidedBy", fields: [decidedById], references: [id], onDelete: SetNull, map: "ExpertChangeRequest_decidedById_fkey")
+  requestedBy User? @relation("ExpertChangeRequest_requestedBy", fields: [requestedById], references: [id], onDelete: SetNull, map: "ExpertChangeRequest_requestedById_fkey")
+
+  @@index([briefId, createdAt], name: "idx_expert_change_brief")
+  @@index([requestedById], name: "idx_expert_change_requested_by")
+  @@index([decidedById], name: "idx_expert_change_decided_by")
+}
+
+model ExpertGate {
+  id         String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  briefId    String?   @db.Uuid
+  gameSlug   String?   @db.VarChar(64) // a self-sent studio game: G3 and G4 only
+  gate       String    @db.VarChar(2) // G0..G4
+  status     String    @default("PENDING") @db.VarChar(7) // PENDING | PASSED | CHANGES
+  stopAction String?   @db.VarChar(13) // REDESIGN | SWITCH_STUDIO (failed G1)
+  note       String?   @db.VarChar(500)
+  expertById String?   @db.Uuid
+  adminById  String?   @db.Uuid
+  passedAt   DateTime? @db.Timestamptz
+  payoutPct  Int       @default(0) @db.SmallInt
+  paidAt     DateTime? @db.Timestamptz
+  createdAt  DateTime  @default(now()) @db.Timestamptz
+  updatedAt  DateTime  @default(now()) @db.Timestamptz
+
+  brief    ExpertBrief?         @relation(fields: [briefId], references: [id], onDelete: Cascade)
+  evidence ExpertGateEvidence[]
+
+  // Khoá ngoại có trong migration (DB-4).
+  adminBy  User? @relation("ExpertGate_adminBy", fields: [adminById], references: [id], onDelete: SetNull, map: "ExpertGate_adminById_fkey")
+  expertBy User? @relation("ExpertGate_expertBy", fields: [expertById], references: [id], onDelete: SetNull, map: "ExpertGate_expertById_fkey")
+
+  @@index([expertById], name: "idx_expert_gate_expert")
+  @@index([adminById], name: "idx_expert_gate_admin")
+}
+
+model ExpertGateEvidence {
+  id        String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  gateId    String   @db.Uuid
+  kind      String   @db.VarChar(8) // BUILD | DEVICE | METRIC | PLAYTEST | DOC | VIDEO | SLIDE
+  title     String   @db.VarChar(120)
+  detail    String   @default("") @db.VarChar(300)
+  url       String?  @db.VarChar(500)
+  device    String?  @db.VarChar(60)
+  status    String   @default("PENDING") @db.VarChar(7) // PENDING | OK | REVIEW
+  addedById String?  @db.Uuid
+  createdAt DateTime @default(now()) @db.Timestamptz
+
+  gate ExpertGate @relation(fields: [gateId], references: [id], onDelete: Cascade)
+
+  // Khoá ngoại có trong migration (DB-4).
+  addedBy User? @relation("ExpertGateEvidence_addedBy", fields: [addedById], references: [id], onDelete: SetNull, map: "ExpertGateEvidence_addedById_fkey")
+
+  @@index([gateId, createdAt], name: "idx_expert_gate_evidence_gate")
+  @@index([addedById], name: "idx_expert_gate_evidence_by")
+}
+
+model ExpertVerification {
+  id           String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  gameSlug     String    @db.VarChar(64)
+  briefId      String?   @db.Uuid
+  buildVersion String    @db.VarChar(20)
+  buildHash    String    @db.VarChar(64)
+  devices      String    @default("") @db.VarChar(200)
+  riskHigh     Boolean   @default(false)
+  playtesters  Int       @default(0) @db.SmallInt
+  commitments  Json      @default("{}") // {legal|safety|fair|tech: pass|fail}
+  killHits     String[]  @default([])
+  scores       Json      @default("{}") // 8 items, 1–5
+  note         String?   @db.VarChar(1000)
+  status       String    @default("DRAFT") @db.VarChar(10) // DRAFT | CHANGES | VERIFIED | SUPERSEDED
+  createdById  String?   @db.Uuid
+  createdAt    DateTime  @default(now()) @db.Timestamptz
+  updatedAt    DateTime  @default(now()) @db.Timestamptz
+  verifiedAt   DateTime? @db.Timestamptz
+  supersededAt DateTime? @db.Timestamptz
+
+  brief      ExpertBrief?      @relation(fields: [briefId], references: [id], onDelete: SetNull)
+  codes      ExpertSignCode[]
+  signatures ExpertSignature[]
+
+  // Khoá ngoại có trong migration (DB-4).
+  createdBy User? @relation("ExpertVerification_createdBy", fields: [createdById], references: [id], onDelete: SetNull, map: "ExpertVerification_createdById_fkey")
+
+  @@index([gameSlug, createdAt(sort: Desc)], name: "idx_expert_verification_game")
+  @@index([briefId], name: "idx_expert_verification_brief")
+  @@index([createdById], name: "idx_expert_verification_creator")
+}
+
+model ExpertSignCode {
+  id               String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  // Đúng một trong hai: phiếu xác nhận hoặc phiếu kiểm chứng kiến thức (ExpertSignCode_target_check).
+  verificationId   String?   @db.Uuid
+  knowledgeCheckId String?   @db.Uuid
+  userId           String    @db.Uuid
+  codeHash         String    @unique @db.Char(64) // SHA-256 of the six digits, never the code
+  expiresAt        DateTime  @db.Timestamptz
+  attempts         Int       @default(0) @db.SmallInt
+  usedAt           DateTime? @db.Timestamptz
+  createdAt        DateTime  @default(now()) @db.Timestamptz
+
+  verification   ExpertVerification?   @relation(fields: [verificationId], references: [id], onDelete: Cascade)
+  knowledgeCheck ExpertKnowledgeCheck? @relation("ExpertSignCode_knowledgeCheck", fields: [knowledgeCheckId], references: [id], onDelete: Cascade)
+  signature      ExpertSignature?
+  signedCheck    ExpertKnowledgeCheck? @relation("ExpertKnowledgeCheck_signCode")
+
+  // Khoá ngoại có trong migration (DB-4).
+  user User @relation("ExpertSignCode_user", fields: [userId], references: [id], onDelete: Cascade, map: "ExpertSignCode_userId_fkey")
+
+  @@index([verificationId, userId, createdAt(sort: Desc)], name: "idx_expert_sign_code_target")
+  @@index([userId, createdAt(sort: Desc)], name: "idx_expert_sign_code_user")
+  @@index([knowledgeCheckId, userId, createdAt(sort: Desc)], name: "idx_expert_sign_code_knowledge")
+}
+
+model ExpertSignature {
+  verificationId String   @db.Uuid
+  expertId       String   @db.Uuid
+  codeId         String   @unique @db.Uuid
+  signedAt       DateTime @default(now()) @db.Timestamptz
+
+  verification ExpertVerification @relation(fields: [verificationId], references: [id], onDelete: Cascade)
+  code         ExpertSignCode     @relation(fields: [codeId], references: [id], onDelete: Restrict)
+
+  // Khoá ngoại có trong migration (DB-4).
+  expert User @relation("ExpertSignature_expert", fields: [expertId], references: [id], onDelete: Restrict, map: "ExpertSignature_expertId_fkey")
+
+  @@id([verificationId, expertId])
+  @@index([expertId], name: "idx_expert_signature_expert")
+}
+
+// Phiếu kiểm chứng kiến thức của một bản build (docs/nghiep-vu/76-nhan-kiem-chung-kien-thuc.md).
+// SQL giữ: chỉ tiến sĩ còn hiệu lực ký bằng mã của mình; PASS không còn câu Sai; phiếu đã ký không sửa.
+model ExpertKnowledgeCheck {
+  id             String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  gameSlug       String    @db.VarChar(64)
+  buildVersion   String    @db.VarChar(20)
+  buildHash      String    @db.VarChar(64)
+  correctCount   Int       @default(0) @db.SmallInt
+  clarifyCount   Int       @default(0) @db.SmallInt
+  wrongCount     Int       @default(0) @db.SmallInt
+  unsourcedCount Int       @default(0) @db.SmallInt
+  sources        Json      @default("[]") // [{name, url}], tối đa 60, link https
+  note           String    @default("") @db.VarChar(1000)
+  verdict        String    @default("PENDING") @db.VarChar(10) // PENDING | PASS | FAIL | NOT_NEEDED
+  status         String    @default("DRAFT") @db.VarChar(10) // DRAFT | SIGNED | SUPERSEDED
+  createdById    String?   @db.Uuid
+  signedById     String?   @db.Uuid
+  signCodeId     String?   @unique @db.Uuid
+  signedAt       DateTime? @db.Timestamptz
+  supersededAt   DateTime? @db.Timestamptz
+  createdAt      DateTime  @default(now()) @db.Timestamptz
+  updatedAt      DateTime  @default(now()) @db.Timestamptz
+
+  createdBy User?            @relation("ExpertKnowledgeCheck_createdBy", fields: [createdById], references: [id], onDelete: SetNull)
+  signedBy  User?            @relation("ExpertKnowledgeCheck_signedBy", fields: [signedById], references: [id], onDelete: Restrict)
+  signCode  ExpertSignCode?  @relation("ExpertKnowledgeCheck_signCode", fields: [signCodeId], references: [id], onDelete: Restrict)
+  codes     ExpertSignCode[] @relation("ExpertSignCode_knowledgeCheck")
+
+  @@index([gameSlug, createdAt(sort: Desc)], name: "idx_expert_knowledge_game")
+  @@index([createdById], name: "idx_expert_knowledge_creator")
+  @@index([signedById], name: "idx_expert_knowledge_signer")
+}
+
+model ExpertSoftLaunchDecision {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  gameSlug    String   @db.VarChar(64)
+  briefId     String?  @db.Uuid
+  decision    String   @db.VarChar(9) // EXPAND | FIX_RETRY | STOP
+  reason      String   @db.VarChar(500)
+  metrics     Json
+  thresholds  Json
+  players     Int      @default(0)
+  plays       Int      @default(0) // P0: EXPAND needs ≥ 300 (SQL check)
+  fromDay     DateTime @db.Date
+  toDay       DateTime @db.Date
+  decidedById String?  @db.Uuid
+  decidedAt   DateTime @default(now()) @db.Timestamptz
+
+  brief ExpertBrief? @relation(fields: [briefId], references: [id], onDelete: SetNull)
+
+  // Khoá ngoại có trong migration (DB-4).
+  decidedBy User? @relation("ExpertSoftLaunchDecision_decidedBy", fields: [decidedById], references: [id], onDelete: SetNull, map: "ExpertSoftLaunchDecision_decidedById_fkey")
+
+  @@index([gameSlug, decidedAt(sort: Desc)], name: "idx_expert_decision_game")
+  @@index([briefId], name: "idx_expert_decision_brief")
+  @@index([decidedById], name: "idx_expert_decision_by")
+}
+
+model ExpertLaunchDefaults {
+  id          Int      @id @default(1) @db.SmallInt
+  d1Pct       Int      @default(12) @db.SmallInt
+  d7Pct       Int      @default(4) @db.SmallInt
+  updatedById String?  @db.Uuid
+  updatedAt   DateTime @default(now()) @db.Timestamptz
+
+  // Khoá ngoại có trong migration (DB-4).
+  updatedBy User? @relation("ExpertLaunchDefaults_updatedBy", fields: [updatedById], references: [id], onDelete: SetNull, map: "ExpertLaunchDefaults_updatedById_fkey")
+}
+
+// ── S5 Trang chủ: thêm model của S5 ngay dưới dòng này ──
+
+// ── S6 Game Xe ủi tuyết: thêm model của S6 ngay dưới dòng này ──
+
+// ── S9 Xưởng hành tinh (docs/nghiep-vu/22-xuong-hanh-tinh.md) ──
+// FKs to FriendGroup/Player exist in SQL only, so the shared models stay untouched.
+
+// The saved terrarium of a group: name, theme, time of day and the tool taps replayed on
+// load (src/lib/planet/workshop.ts). SQL: a JSON object of at most 64 KiB. "rev" goes up on
+// every save (optimistic lock).
+model GroupPlanetWorld {
+  groupId   String   @id @db.Uuid
+  world     Json
+  rev       Int      @default(1)
+  updatedBy String?  @db.Uuid
+  updatedAt DateTime @default(now()) @db.Timestamptz
+
+  // Khoá ngoại có trong migration (DB-4).
+  group           FriendGroup @relation("GroupPlanetWorld_group", fields: [groupId], references: [id], onDelete: Cascade, map: "GroupPlanetWorld_group_fkey")
+  updatedByPlayer Player?     @relation("GroupPlanetWorld_updatedByPlayer", fields: [updatedBy], references: [id], onDelete: SetNull, map: "GroupPlanetWorld_player_fkey")
+  // Chỉ mục một phần "idx_group_planet_world_updated_by" (updatedBy) WHERE updatedBy IS NOT NULL: Prisma 6 không biểu diễn được,
+  // chỉ có trong migration 20270119090000_db_hardening.
+}
+
+// A planet a group placed in the X·Y·Z space around its own: one per slot, slots 1..6,
+// each opened by group XP (src/lib/planet/unlocks.ts).
+model GroupSpacePlanet {
+  groupId   String   @db.Uuid
+  slot      Int      @db.SmallInt
+  name      String   @default("") @db.VarChar(24)
+  x         Decimal  @db.Decimal(4, 2)
+  y         Decimal  @db.Decimal(4, 2)
+  z         Decimal  @db.Decimal(4, 2)
+  radius    Decimal  @db.Decimal(3, 2)
+  themeId   String   @db.VarChar(16)
+  ring      String   @default("auto") @db.VarChar(6)
+  seed      Int      @default(1) @db.SmallInt
+  spin      Decimal  @default(0.35) @db.Decimal(3, 2)
+  orbit     Boolean  @default(false)
+  createdAt DateTime @default(now()) @db.Timestamptz
+
+  // Khoá ngoại có trong migration (DB-4).
+  group FriendGroup @relation("GroupSpacePlanet_group", fields: [groupId], references: [id], onDelete: Cascade, map: "GroupSpacePlanet_group_fkey")
+
+  @@id([groupId, slot])
+}
+
+// H1 · Hành trình Hệ Mặt Trời (docs/nghiep-vu/23-hanh-trinh-he-mat-troi.md): one row per ship and
+// stage; a ship is a group or a player alone, never both. SQL only (migration 20261227090000_journey):
+// one row per ship and stage (partial unique indexes), stage n opens only after n − 1 completes,
+// and a completed row never changes or goes away on its own (triggers).
+model JourneyStage {
+  id          BigInt    @id @default(autoincrement())
+  groupId     String?   @db.Uuid
+  playerId    String?   @db.Uuid
+  stage       Int       @db.SmallInt
+  xpAtStart   Int       @default(0)
+  startedAt   DateTime  @default(now()) @db.Timestamptz
+  completedAt DateTime? @db.Timestamptz
+  target      Int?
+  memberCount Int?      @db.SmallInt
+
+  group  FriendGroup? @relation(fields: [groupId], references: [id], onDelete: Cascade, map: "JourneyStage_group_fkey")
+  player Player?      @relation(fields: [playerId], references: [id], onDelete: Cascade, map: "JourneyStage_player_fkey")
+
+  // Quan hệ ngược của khoá ngoại có trong migration (DB-4).
+  journeyMomentSeens JourneyMomentSeen[] @relation("JourneyMomentSeen_stage")
+}
+
+// Khoảnh khắc H3 ("Đã thu nạp Mặt Trăng!") mà người chơi đã xem (hoặc bỏ qua) cho một chặng đã xong.
+// Migration 20261230090000_journey_hub. Chỉ máy chủ đọc ghi (raw SQL). Trigger
+// "journey_moment_seen_guard" chỉ cho ghi khi chặng đã hoàn thành.
+model JourneyMomentSeen {
+  stageId  BigInt
+  playerId String   @db.Uuid
+  seenAt   DateTime @default(now()) @db.Timestamptz
+
+  // Khoá ngoại có trong migration (DB-4).
+  player Player       @relation("JourneyMomentSeen_player", fields: [playerId], references: [id], onDelete: Cascade, map: "JourneyMomentSeen_player_fkey")
+  stage  JourneyStage @relation("JourneyMomentSeen_stage", fields: [stageId], references: [id], onDelete: Cascade, map: "JourneyMomentSeen_stage_fkey")
+
+  @@id([stageId, playerId])
+  @@index([playerId], map: "idx_journey_moment_seen_player")
+}
+
+// A1–A5 · Hẹn giờ thiên văn (docs/nghiep-vu/23-hanh-trinh-he-mat-troi.md, mục 18;
+// prisma/migrations/20270106090000_astro_appointments). Server only.
+model AstroEvent {
+  id        String   @id @db.VarChar(48)
+  kind      String   @db.VarChar(32)
+  at        DateTime @db.Timestamptz
+  bodies    String[]
+  big       Boolean  @default(false)
+  createdAt DateTime @default(now()) @db.Timestamptz
+
+  presences AstroPresence[]
+  challenge AstroChallenge?
+  boosts    GroupAstroBoost[]
+
+  @@index([at], name: "idx_astro_event_at")
+}
+
+model AstroPresence {
+  id       BigInt   @unique @default(autoincrement())
+  eventId  String   @db.VarChar(48)
+  playerId String   @db.Uuid
+  groupId  String?  @db.Uuid
+  seenAt   DateTime @default(now()) @db.Timestamptz
+
+  event  AstroEvent   @relation(fields: [eventId], references: [id], onDelete: Cascade, map: "AstroPresence_event_fkey")
+  player Player       @relation(fields: [playerId], references: [id], onDelete: Cascade, map: "AstroPresence_player_fkey")
+  group  FriendGroup? @relation(fields: [groupId], references: [id], onDelete: SetNull, map: "AstroPresence_group_fkey")
+
+  @@id([eventId, playerId])
+  @@index([playerId], name: "idx_astro_presence_player")
+}
+
+model AstroChallenge {
+  eventId    String   @id @db.VarChar(48)
+  planets    String[]
+  opensAt    DateTime @db.Timestamptz
+  deadline   DateTime @db.Timestamptz
+  answerAt   DateTime @db.Timestamptz
+  toleranceS Int      @default(86400)
+
+  event   AstroEvent   @relation(fields: [eventId], references: [id], onDelete: Cascade, map: "AstroChallenge_event_fkey")
+  guesses AstroGuess[]
+}
+
+model AstroGuess {
+  eventId   String   @db.VarChar(48)
+  groupId   String   @db.Uuid
+  playerId  String?  @db.Uuid
+  guessAt   DateTime @db.Timestamptz
+  createdAt DateTime @default(now()) @db.Timestamptz
+  updatedAt DateTime @default(now()) @db.Timestamptz
+
+  challenge AstroChallenge @relation(fields: [eventId], references: [eventId], onDelete: Cascade, map: "AstroGuess_challenge_fkey")
+  group     FriendGroup    @relation(fields: [groupId], references: [id], onDelete: Cascade, map: "AstroGuess_group_fkey")
+  player    Player?        @relation(fields: [playerId], references: [id], onDelete: SetNull, map: "AstroGuess_player_fkey")
+  // Chỉ mục một phần "idx_astro_guess_player" (playerId) WHERE playerId IS NOT NULL: Prisma 6 không biểu diễn được,
+  // chỉ có trong migration 20270119090000_db_hardening.
+
+  @@id([eventId, groupId])
+  @@index([groupId], name: "idx_astro_guess_group")
+}
+
+model GroupAstroBoost {
+  groupId   String   @db.Uuid
+  day       DateTime @db.Date
+  eventId   String   @db.VarChar(48)
+  stage     Int      @db.SmallInt
+  factor    Int      @default(2) @db.SmallInt
+  createdAt DateTime @default(now()) @db.Timestamptz
+
+  group FriendGroup @relation(fields: [groupId], references: [id], onDelete: Cascade, map: "GroupAstroBoost_group_fkey")
+  event AstroEvent  @relation(fields: [eventId], references: [id], onDelete: Cascade, map: "GroupAstroBoost_event_fkey")
+
+  @@id([groupId, day])
+  @@index([eventId], map: "idx_group_astro_boost_event")
+}
+
+// Sự kiện "Mùa Giáng Sinh" (docs/nghiep-vu/28-mua-giang-sinh.md;
+// prisma/migrations/20270107090000_mua_giang_sinh). Server only; time rules use the database clock.
+// A chapter belongs to a group or to a player alone, never both (partial unique indexes in SQL).
+// FKs to Player/FriendGroup exist in SQL only, so the shared models stay untouched.
+model LoveSeasonChapter {
+  id       BigInt   @id @default(autoincrement())
+  groupId  String?  @db.Uuid
+  playerId String?  @db.Uuid
+  chapter  Int      @db.SmallInt
+  doneAt   DateTime @default(now()) @db.Timestamptz
+
+  // Khoá ngoại có trong migration (DB-4).
+  group  FriendGroup? @relation("LoveSeasonChapter_group", fields: [groupId], references: [id], onDelete: Cascade, map: "LoveSeasonChapter_group_fkey")
+  player Player?      @relation("LoveSeasonChapter_player", fields: [playerId], references: [id], onDelete: Cascade, map: "LoveSeasonChapter_player_fkey")
+}
+
+// Chapter 3 "Theo ngôi sao": which statement of the day's set the player thinks is wrong.
+model LoveSeasonAnswer {
+  playerId   String   @db.Uuid
+  day        DateTime @db.Date
+  setNo      Int      @db.SmallInt
+  pick       Int      @db.SmallInt
+  answeredAt DateTime @default(now()) @db.Timestamptz
+
+  // Khoá ngoại có trong migration (DB-4).
+  player Player @relation("LoveSeasonAnswer_player", fields: [playerId], references: [id], onDelete: Cascade, map: "LoveSeasonAnswer_player_fkey")
+
+  @@id([playerId, day])
+  @@index([day], name: "idx_love_season_answer_day")
+}
+
+// Phòng thí nghiệm quỹ đạo (docs/nghiep-vu/27-phong-thi-nghiem-quy-dao.md), migration 20270107100000_orbit_lab.
+
+model OrbitLabRun {
+  id        BigInt   @id @default(autoincrement())
+  playerId  String   @db.Uuid
+  preset    String   @db.VarChar(16) // sun-earth-moon | alpha-centauri | figure-eight
+  bodies    Json // [{ m, p: {x,y,z}, v: {x,y,z} } × 3], the starting bodies
+  outcome   String   @db.VarChar(10) // stable | escape | collision | stopped (worked out by the server)
+  simTime   Float
+  createdAt DateTime @default(now()) @db.Timestamptz
+
+  player Player @relation(fields: [playerId], references: [id], onDelete: Cascade, map: "OrbitLabRun_player_fkey")
+
+  @@index([playerId, createdAt(sort: Desc)], name: "idx_orbit_lab_run_player")
+}
+
+model OrbitLabStep {
+  playerId String   @db.Uuid
+  step     String   @db.VarChar(6) // LAB | LIGHT
+  doneAt   DateTime @default(now()) @db.Timestamptz
+
+  player Player @relation(fields: [playerId], references: [id], onDelete: Cascade, map: "OrbitLabStep_player_fkey")
+
+  @@id([playerId, step])
+}
+
+/// Góp ý: one-way feedback to the Game9K team from /feedback (migration 20270110090000_feedback).
+/// Created by the server only; the trigger sets createdAt and status and caps 5 per hour per senderKey.
+model Feedback {
+  id        BigInt    @id @default(autoincrement())
+  kind      String    @db.VarChar(16) // LIKE | PROBLEM | IDEA
+  message   String
+  page      String?   @db.VarChar(200)
+  lang      String?   @db.VarChar(5)
+  device    String?   @db.VarChar(8) // phone | tablet | desktop
+  userId    String?   @db.Uuid
+  senderKey String    @db.Char(64) // daily SHA-256 of IP + secret, never the IP
+  status    String    @default("NEW") @db.VarChar(8) // NEW | READ | PLANNED | DONE
+  createdAt DateTime  @default(now()) @db.Timestamptz
+  // 20270121130000_feedback_replies: one reply from the Game9K team, stamped by the database.
+  reply     String?
+  repliedAt DateTime? @db.Timestamptz
+  updateId  BigInt?
+  changedAt DateTime? @db.Timestamptz // last thing the sender should hear about
+  seenAt    DateTime? @db.Timestamptz // last time the sender opened "Góp ý của tôi"
+
+  user   User?       @relation(fields: [userId], references: [id], onDelete: SetNull, map: "Feedback_user_fkey")
+  update SiteUpdate? @relation(fields: [updateId], references: [id], onDelete: SetNull, map: "Feedback_update_fkey")
+  // Chỉ mục một phần "idx_feedback_user" (userId) WHERE userId IS NOT NULL: Prisma 6 không biểu diễn được,
+  // chỉ có trong migration 20270119090000_db_hardening. Tương tự "idx_feedback_update" (updateId)
+  // WHERE updateId IS NOT NULL, migration 20270121130000_feedback_replies.
+
+  @@index([createdAt(sort: Desc)], name: "idx_feedback_created")
+  @@index([senderKey, createdAt], name: "idx_feedback_sender")
+}
+
+/// Bảng tin thay đổi (/feedback/updates): what Game9K fixed or improved (migration 20270121130000_feedback_replies).
+model SiteUpdate {
+  id        BigInt   @id @default(autoincrement())
+  kind      String   @db.VarChar(8) // FIX | NEW | BETTER
+  title     String   @db.VarChar(120)
+  body      String
+  authorId  String?  @db.Uuid // never shown on the page
+  createdAt DateTime @default(now()) @db.Timestamptz
+
+  author    User?      @relation("SiteUpdate_author", fields: [authorId], references: [id], onDelete: SetNull, map: "SiteUpdate_author_fkey")
+  feedbacks Feedback[]
+  ideas     GameIdea[]
+  // Chỉ mục một phần "idx_site_update_author" (authorId) WHERE authorId IS NOT NULL: chỉ có trong migration.
+
+  @@index([createdAt(sort: Desc)], name: "idx_site_update_created")
+}
+
+/// Góp ý theo từng game (doc 95, migration 20270124090000_game_feedback_ideas): a tag a player can tap.
+/// gameSlug NULL = common tag, worded in 12 languages by `code` (src/lib/game-voice/tags.ts); else one game's own.
+model GameFeedbackTag {
+  id        BigInt   @id @default(autoincrement())
+  gameSlug  String?  @db.VarChar(64)
+  code      String?  @unique(map: "GameFeedbackTag_code_key") @db.VarChar(24)
+  kind      String   @db.VarChar(8) // LIKE | PROBLEM | IDEA
+  label     String   @db.VarChar(40)
+  labelEn   String?  @db.VarChar(40)
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now()) @db.Timestamptz
+
+  taps GameFeedbackTap[]
+
+  @@unique([gameSlug, kind, label], map: "GameFeedbackTag_game_label_key")
+}
+
+/// One tap on a tag: no account, no IP, only the daily senderKey (as in Feedback).
+model GameFeedbackTap {
+  id        BigInt   @id @default(autoincrement())
+  tagId     BigInt
+  gameSlug  String   @db.VarChar(64)
+  senderKey String   @db.Char(64)
+  createdAt DateTime @default(now()) @db.Timestamptz
+
+  tag GameFeedbackTag @relation(fields: [tagId], references: [id], onDelete: Cascade, map: "GameFeedbackTap_tag_fkey")
+
+  @@unique([gameSlug, tagId, senderKey], map: "GameFeedbackTap_once_key")
+  @@index([tagId], name: "idx_game_feedback_tap_tag")
+  @@index([senderKey, createdAt], name: "idx_game_feedback_tap_sender")
+}
+
+/// An idea for one game, always in the Game9K team's words. DECLINED needs a reason; a linked SiteUpdate means DONE.
+model GameIdea {
+  id        BigInt    @id @default(autoincrement())
+  gameSlug  String    @db.VarChar(64)
+  title     String    @db.VarChar(80)
+  titleEn   String?   @db.VarChar(80)
+  status    String    @default("REVIEW") @db.VarChar(8) // REVIEW | PLANNED | DONE | DECLINED
+  reason    String?   @db.VarChar(300)
+  reasonEn  String?   @db.VarChar(300)
+  updateId  BigInt?
+  changedAt DateTime? @db.Timestamptz // stamped by the database: news for the players who tapped +1
+  createdAt DateTime  @default(now()) @db.Timestamptz
+
+  update SiteUpdate?    @relation(fields: [updateId], references: [id], onDelete: SetNull, map: "GameIdea_update_fkey")
+  votes  GameIdeaVote[]
+  notes  GameNote[]
+  // Chỉ mục một phần "idx_game_idea_update" (updateId) WHERE updateId IS NOT NULL: chỉ có trong migration.
+
+  @@index([gameSlug, createdAt(sort: Desc)], name: "idx_game_idea_game")
+}
+
+/// Private words about one game, from anyone (doc 95 §3.2). Personal details are masked before the row is written.
+/// Read by admins only, never on a public page; deleted after 180 days. A studio gets copies (GameStudioNote).
+model GameNote {
+  id          BigInt    @id @default(autoincrement())
+  gameSlug    String    @db.VarChar(64)
+  kind        String    @db.VarChar(8) // LIKE | PROBLEM | IDEA
+  body        String    @db.VarChar(500)
+  masked      Boolean   @default(false)
+  lang        String?   @db.VarChar(5)
+  buildNumber Int?      @db.SmallInt // the build played when it was sent (studio games)
+  version     String?   @db.VarChar(20)
+  playerId    String?   @db.Uuid // the anonymous player; NULL when the device keeps no identity
+  senderKey   String    @db.Char(64)
+  sentAt      DateTime? @db.Timestamptz // when an admin passed it on to the studio (once)
+  ideaId      BigInt?
+  changedAt   DateTime? @db.Timestamptz
+  seenAt      DateTime  @default(now()) @db.Timestamptz
+  createdAt   DateTime  @default(now()) @db.Timestamptz
+
+  player Player?   @relation(fields: [playerId], references: [id], onDelete: Cascade, map: "GameNote_player_fkey")
+  idea   GameIdea? @relation(fields: [ideaId], references: [id], onDelete: SetNull, map: "GameNote_idea_fkey")
+  // Chỉ mục một phần "idx_game_note_player" (playerId), "idx_game_note_idea" (ideaId) WHERE … IS NOT NULL: chỉ có trong migration.
+
+  @@index([gameSlug, createdAt(sort: Desc)], name: "idx_game_note_game")
+  @@index([createdAt(sort: Desc)], name: "idx_game_note_created")
+  @@index([senderKey, createdAt], name: "idx_game_note_sender")
+}
+
+/// A copy an admin passed on to the studio of the game, as "Admin Game9K". Nothing in it leads back to the
+/// player or to the GameNote it came from.
+model GameStudioNote {
+  id          BigInt   @id @default(autoincrement())
+  studioId    String   @db.Uuid
+  gameSlug    String   @db.VarChar(64)
+  kind        String   @db.VarChar(8) // LIKE | PROBLEM | IDEA
+  body        String   @db.VarChar(500)
+  adminNote   String?  @db.VarChar(300)
+  lang        String?  @db.VarChar(5)
+  buildNumber Int?     @db.SmallInt
+  version     String?  @db.VarChar(20)
+  createdAt   DateTime @default(now()) @db.Timestamptz
+
+  studio Studio @relation(fields: [studioId], references: [id], onDelete: Cascade, map: "GameStudioNote_studio_fkey")
+
+  @@index([studioId, gameSlug, createdAt(sort: Desc)], name: "idx_game_studio_note_studio")
+}
+
+/// "+1 Mình cũng muốn": once per account, or once per senderKey for a guest.
+model GameIdeaVote {
+  id        BigInt   @id @default(autoincrement())
+  ideaId    BigInt
+  userId    String?  @db.Uuid
+  senderKey String   @db.Char(64)
+  createdAt DateTime @default(now()) @db.Timestamptz
+  seenAt    DateTime @default(now()) @db.Timestamptz
+
+  idea GameIdea @relation(fields: [ideaId], references: [id], onDelete: Cascade, map: "GameIdeaVote_idea_fkey")
+  user User?    @relation(fields: [userId], references: [id], onDelete: Cascade, map: "GameIdeaVote_user_fkey")
+  // Hai chỉ mục duy nhất một phần "uq_game_idea_vote_user", "uq_game_idea_vote_guest": chỉ có trong migration.
+
+  @@index([ideaId], name: "idx_game_idea_vote_idea")
+  @@index([senderKey, createdAt], name: "idx_game_idea_vote_sender")
+}
+
+/// Điện thoại của Chip: one answer per player per day (a or b), final. Only for "x% chose like you".
+model ChipChoice {
+  playerId  String   @db.Uuid
+  day       Int      @db.SmallInt
+  choice    String   @db.Char(1) // a | b
+  createdAt DateTime @default(now()) @db.Timestamptz
+
+  player Player @relation(fields: [playerId], references: [id], onDelete: Cascade, map: "ChipChoice_player_fkey")
+
+  @@id([playerId, day])
+  @@index([day, choice], name: "idx_chip_choice_day")
+}
+
+/// Nhà tài trợ đứng tên một sự kiện theo mùa (docs/nghiep-vu/36-nha-tai-tro-su-kien.md). Chỉ đứng tên:
+/// không giải thưởng, không dữ liệu người chơi. Ngành loại trừ không lưu được (CHECK). Ghi chỉ qua máy chủ.
+model EventSponsor {
+  id                String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  eventSlug         String    @db.VarChar(60)
+  name              String    @db.VarChar(60)
+  thanks            String    @default("") @db.VarChar(120)
+  url               String?   @db.VarChar(300)
+  industry          String    @db.VarChar(20)
+  logoPath          String?   @db.VarChar(120)
+  logoData          Bytes?
+  logoType          String?   @db.VarChar(12)
+  status            String    @default("PENDING") @db.VarChar(10) // PENDING | APPROVED | REJECTED | HIDDEN
+  checkedExclusions Boolean   @default(false)
+  reviewNote        String?   @db.VarChar(300)
+  sortOrder         Int       @default(0) @db.SmallInt
+  approvedAt        DateTime? @db.Timestamptz
+  approvedBy        String?   @db.Uuid
+  createdAt         DateTime  @default(now()) @db.Timestamptz
+  updatedAt         DateTime  @default(now()) @db.Timestamptz
+
+  approver User? @relation("EventSponsorApprover", fields: [approvedBy], references: [id], onDelete: SetNull)
+
+  @@index([eventSlug, status, sortOrder], name: "idx_event_sponsor_event")
+}
+
+/// Kiểm link game hằng đêm (docs/nghiep-vu/33-kiem-link-game.md). One row per checked game; written only by
+/// app_private.game_link_record() / game_link_restore(). demotedAt set = off every shelf (like HIDDEN), never deleted.
+/// restoredById → User (SET NULL) lives in SQL so the User model is not touched.
+model GameLinkHealth {
+  gameSlug            String    @id @db.VarChar(64)
+  url                 String    @db.VarChar(500)
+  lastCheckedAt       DateTime? @db.Timestamptz
+  lastResult          String    @default("NEW") @db.VarChar(8) // NEW | OK | UNCLEAR | DEAD
+  lastStatus          Int?      @db.SmallInt
+  lastError           String?   @db.VarChar(40)
+  lastMs              Int?
+  lastOkAt            DateTime? @db.Timestamptz
+  consecutiveFailures Int       @default(0) @db.SmallInt
+  checks              Int       @default(0)
+  demotedAt           DateTime? @db.Timestamptz
+  demotedReason       String?   @db.VarChar(200)
+  restoredAt          DateTime? @db.Timestamptz
+  restoredById        String?   @db.Uuid
+  updatedAt           DateTime  @default(now()) @db.Timestamptz
+
+  // Khoá ngoại có trong migration (DB-4).
+  restoredBy User? @relation("GameLinkHealth_restoredBy", fields: [restoredById], references: [id], onDelete: SetNull, map: "GameLinkHealth_restoredBy_fkey")
+
+  // "idx_game_link_health_demoted" (demotedAt) WHERE demotedAt IS NOT NULL: chỉ mục một phần,
+  // Prisma 6 không biểu diễn được nên chỉ có trong migration 20270115090000_game_link_health.
+  @@index([restoredById], name: "idx_game_link_health_restored_by")
+}
+
+/// One row per nightly link check: note over_cap = more than 2% would have gone, nothing was demoted.
+model GameLinkCheckRun {
+  id        BigInt   @id @default(autoincrement())
+  ranAt     DateTime @default(now()) @db.Timestamptz
+  catalogue Int
+  checked   Int
+  ok        Int
+  unclear   Int
+  dead      Int
+  demoted   Int
+  restored  Int
+  held      Int      @default(0)
+  note      String?  @db.VarChar(40)
+
+  @@index([ranAt(sort: Desc)], name: "idx_game_link_check_run_ran")
+}
+
+// ─── Khoảnh khắc Game9K (docs/nghiep-vu/48-khoanh-khac-nhom.md, 20270118090000_group_moments) ──
+// A moment sent into one group: seen once by each member, gone 24 hours later. No picture is
+// stored: the card is drawn again from these fields. "note" is one of five ready-made lines.
+// SQL only: the insert/update guard trigger (times set by the database, 10 a day, 3 live per group,
+// content frozen), app_private.open_moment (once per viewer), app_private.purge_moments (hourly).
+model GroupMoment {
+  id             String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  groupId        String    @db.Uuid
+  senderPlayerId String    @db.Uuid
+  kind           String    @db.VarChar(6) // SCORE | CHEER | SCENE
+  gameSlug       String    @db.VarChar(64)
+  score          BigInt?
+  isRecord       Boolean   @default(false)
+  chipPose       String?   @db.VarChar(6) // cheer | wave | point | think
+  scene          Json?
+  note           String    @db.VarChar(8) // BEAT | TOGETHER | FUN | PROUD | RELAX
+  challengeCode  String?   @db.VarChar(12)
+  createdAt      DateTime  @default(now()) @db.Timestamptz
+  expiresAt      DateTime  @default(dbgenerated("(now() + '24:00:00'::interval)")) @db.Timestamptz
+  withdrawnAt    DateTime? @db.Timestamptz
+
+  sender    FriendGroupMember   @relation(fields: [groupId, senderPlayerId], references: [groupId, playerId], onDelete: Cascade, map: "GroupMoment_sender_fkey")
+  challenge ShareLink?          @relation(fields: [challengeCode], references: [code], onDelete: SetNull, map: "GroupMoment_challenge_fkey")
+  views     GroupMomentView[]
+  reports   GroupMomentReport[]
+
+  @@index([groupId, expiresAt(sort: Desc)], name: "idx_group_moment_group_live")
+  @@index([senderPlayerId, createdAt(sort: Desc)], name: "idx_group_moment_sender")
+  @@index([expiresAt], name: "idx_group_moment_expires")
+}
+
+// Hộ chiếu Game9K (docs/nghiep-vu/136-ho-chieu-game9k.md, migration 20270215090000_player_passport): a member
+// posted the passport of a year into a group. Who, where and which year only: the numbers are worked
+// out again on every read, and the row goes when the member leaves.
+model GroupPassport {
+  id        String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  groupId   String   @db.Uuid
+  playerId  String   @db.Uuid
+  year      Int      @db.SmallInt
+  createdAt DateTime @default(now()) @db.Timestamptz
+
+  member FriendGroupMember @relation(fields: [groupId, playerId], references: [groupId, playerId], onDelete: Cascade, map: "GroupPassport_member_fkey")
+
+  @@unique([groupId, playerId, year])
+}
+
+model GroupMomentView {
+  momentId       String    @db.Uuid
+  viewerPlayerId String    @db.Uuid
+  viewedAt       DateTime  @default(now()) @db.Timestamptz
+  challengedAt   DateTime? @db.Timestamptz
+
+  moment GroupMoment @relation(fields: [momentId], references: [id], onDelete: Cascade, map: "GroupMomentView_moment_fkey")
+  viewer Player      @relation(fields: [viewerPlayerId], references: [id], onDelete: Cascade, map: "GroupMomentView_viewer_fkey")
+
+  @@id([momentId, viewerPlayerId])
+  @@index([viewerPlayerId], name: "idx_group_moment_view_viewer")
+}
+
+model GroupMomentMute {
+  groupId       String   @db.Uuid
+  playerId      String   @db.Uuid
+  mutedPlayerId String   @db.Uuid
+  createdAt     DateTime @default(now()) @db.Timestamptz
+
+  member FriendGroupMember @relation("MomentMuter", fields: [groupId, playerId], references: [groupId, playerId], onDelete: Cascade, map: "GroupMomentMute_member_fkey")
+  muted  FriendGroupMember @relation("MomentMuted", fields: [groupId, mutedPlayerId], references: [groupId, playerId], onDelete: Cascade, map: "GroupMomentMute_muted_fkey")
+
+  @@id([groupId, playerId, mutedPlayerId])
+  @@index([groupId, mutedPlayerId], name: "idx_group_moment_mute_muted")
+}
+
+// A report keeps a copy of the moment's data (no picture: there is none), up to 90 days after it
+// is handled, 180 if never handled. SQL only: one report per reporter and moment (partial unique
+// index); three reporters in 24 hours block the sender for 24 hours.
+model GroupMomentReport {
+  id               String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  momentId         String?   @db.Uuid
+  groupId          String    @db.Uuid
+  reporterPlayerId String    @db.Uuid
+  reportedPlayerId String    @db.Uuid
+  reason           String    @db.VarChar(8) // SPAM | MEAN | NOT_ME | OTHER
+  snapshot         Json
+  status           String    @default("PENDING") @db.VarChar(10) // PENDING | RESOLVED | DISMISSED
+  createdAt        DateTime  @default(now()) @db.Timestamptz
+  resolvedAt       DateTime? @db.Timestamptz
+  resolvedByUserId String?   @db.Uuid
+
+  moment     GroupMoment? @relation(fields: [momentId], references: [id], onDelete: SetNull, map: "GroupMomentReport_moment_fkey")
+  group      FriendGroup  @relation(fields: [groupId], references: [id], onDelete: Cascade, map: "GroupMomentReport_group_fkey")
+  reporter   Player       @relation("MomentReporter", fields: [reporterPlayerId], references: [id], onDelete: Cascade, map: "GroupMomentReport_reporter_fkey")
+  reported   Player       @relation("MomentReported", fields: [reportedPlayerId], references: [id], onDelete: Cascade, map: "GroupMomentReport_reported_fkey")
+  resolvedBy User?        @relation(fields: [resolvedByUserId], references: [id], onDelete: SetNull, map: "GroupMomentReport_resolver_fkey")
+
+  @@index([status, createdAt], name: "idx_group_moment_report_status")
+  @@index([reportedPlayerId, createdAt(sort: Desc)], name: "idx_group_moment_report_reported")
+  @@index([reporterPlayerId], name: "idx_group_moment_report_reporter")
+  @@index([groupId], name: "idx_group_moment_report_group")
+}
+
+// Daily totals with no person and no group in them, added just before moments are deleted.
+model GroupMomentDay {
+  day        DateTime @db.Date
+  kind       String   @db.VarChar(6)
+  sent       Int      @default(0)
+  opens      Int      @default(0)
+  challenges Int      @default(0)
+  withdrawn  Int      @default(0)
+
+  @@id([day, kind])
+}
+
+// Hội làm game cho studio (docs/nghiep-vu/70-game-jam-tet-2027.md, 73-hoi-lam-game-giang-sinh-2026.md, migration 20261222120000_game_jam).
+// Một kỳ jam: mốc giờ Việt Nam, tối đa bao nhiêu bài, ngưỡng người chơi. Tính điểm và công bố chỉ
+// qua app_private.jam_compute / jam_publish (chỉ admin); trigger "game_jam_guard" giữ luật.
+model GameJam {
+  id             String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  slug           String    @unique @db.VarChar(60)
+  title          String    @db.VarChar(80)
+  theme          String    @db.VarChar(80)
+  opensAt        DateTime  @db.Timestamptz
+  closesAt       DateTime  @db.Timestamptz // hạn chót gửi bài
+  fixDeadline    DateTime  @db.Timestamptz // bài bị trả về sửa tới đây
+  playStartsOn   DateTime  @db.Date
+  playEndsOn     DateTime  @db.Date
+  d7LastFirstDay DateTime  @db.Date // D7 chỉ người chơi lần đầu tới hết ngày này
+  resultsOn      DateTime  @db.Date
+  maxEntries     Int       @default(40) @db.SmallInt
+  minPlayers     Int       @default(100)
+  playCapMinutes Int       @default(60) @db.SmallInt
+  scoredAt       DateTime? @db.Timestamptz
+  scoredById     String?   @db.Uuid
+  publishedAt    DateTime? @db.Timestamptz
+  publishedById  String?   @db.Uuid
+  createdAt      DateTime  @default(now()) @db.Timestamptz
+  judgingMode    String    @default("SINGLE") @db.VarChar(6) // SINGLE | PAIRS | BOTH (tài liệu 79)
+  pairRounds     Int       @default(3) @db.SmallInt // mỗi giám khảo so mỗi bài bấy nhiêu lần
+  judgingSetById String?   @db.Uuid
+  judgingSetAt   DateTime? @db.Timestamptz // do trigger đặt
+
+  judgingSetBy User?        @relation("GameJam_judgingSetBy", fields: [judgingSetById], references: [id], onDelete: SetNull)
+  scoredBy     User?        @relation("GameJam_scoredBy", fields: [scoredById], references: [id], onDelete: SetNull)
+  publishedBy  User?        @relation("GameJam_publishedBy", fields: [publishedById], references: [id], onDelete: SetNull)
+  entries      JamEntry[]
+  votes        JamVote[]
+  judges       JamJudge[]
+  recusals     JamRecusal[]
+  pairs        JamPair[]
+
+  @@index([judgingSetById], name: "idx_game_jam_judging_set_by")
+  @@index([scoredById], name: "idx_game_jam_scored_by")
+  @@index([publishedById], name: "idx_game_jam_published_by")
+}
+
+// Một bài dự: mỗi kỳ một bài một studio, một bài gửi chỉ dự một kỳ. NEW | UPDATE (bản mới của game đã lên kệ).
+// ENTERED → ACCEPTED | RETURNED | WITHDRAWN; ACCEPTED → RETURNED | WITHDRAWN. Trigger "jam_entry_guard":
+// khung nhận bài, tối đa bài, chỉ admin duyệt, chấm, ghi điểm; công bố rồi thì điểm khoá.
+model JamEntry {
+  id              String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  jamId           String    @db.Uuid
+  submissionId    String    @unique(map: "JamEntry_submission_key") @db.Uuid
+  studioId        String    @db.Uuid
+  kind            String    @default("NEW") @db.VarChar(6)
+  note            String    @default("") @db.VarChar(300)
+  status          String    @default("ENTERED") @db.VarChar(9)
+  reviewedById    String?   @db.Uuid
+  reviewedAt      DateTime? @db.Timestamptz
+  factCheck       String    @default("PENDING") @db.VarChar(10) // PENDING | PASS | FAIL | NOT_NEEDED; FAIL: không lên kệ
+  factCheckNote   String    @default("") @db.VarChar(500)
+  factCheckedById String?   @db.Uuid
+  factCheckedAt   DateTime? @db.Timestamptz
+  players         Int?
+  avgPlayMs       Int?
+  d1              Decimal?  @db.Decimal(5, 4)
+  d7              Decimal?  @db.Decimal(5, 4)
+  playRate        Decimal?  @db.Decimal(5, 4)
+  ranked          Boolean   @default(false)
+  metricsScore    Decimal?  @db.Decimal(5, 2)
+  judgeScore      Decimal?  @db.Decimal(5, 2) // trung bình "JamScore", ghi bởi jam_compute
+  themeScore      Decimal?  @db.Decimal(5, 2)
+  judgeCount      Int       @default(0) @db.SmallInt
+  finalScore      Decimal?  @db.Decimal(5, 2)
+  computedById    String?   @db.Uuid
+  computedAt      DateTime? @db.Timestamptz
+  createdAt       DateTime  @default(now()) @db.Timestamptz
+  updatedAt       DateTime  @default(now()) @db.Timestamptz
+
+  jam           GameJam        @relation(fields: [jamId], references: [id], onDelete: Cascade)
+  submission    GameSubmission @relation("JamEntry_submission", fields: [submissionId], references: [id], onDelete: Cascade)
+  studio        Studio         @relation("JamEntry_studio", fields: [studioId], references: [id], onDelete: Cascade)
+  reviewedBy    User?          @relation("JamEntry_reviewedBy", fields: [reviewedById], references: [id], onDelete: SetNull)
+  factCheckedBy User?          @relation("JamEntry_factCheckedBy", fields: [factCheckedById], references: [id], onDelete: SetNull)
+  computedBy    User?          @relation("JamEntry_computedBy", fields: [computedById], references: [id], onDelete: SetNull)
+  votes         JamVote[]
+  scores        JamScore[]
+  recusals      JamRecusal[]
+  pairs1        JamPair[]      @relation("JamPair_entry1")
+  pairs2        JamPair[]      @relation("JamPair_entry2")
+
+  @@unique([jamId, studioId], map: "JamEntry_studio_key")
+  @@index([jamId, status], name: "idx_jam_entry_jam_status")
+  @@index([studioId], name: "idx_jam_entry_studio")
+  @@index([reviewedById], name: "idx_jam_entry_reviewed_by")
+  @@index([factCheckedById], name: "idx_jam_entry_fact_checked_by")
+  @@index([computedById], name: "idx_jam_entry_computed_by")
+}
+
+// Phiếu "Người chơi chọn" (tài liệu 70 §6a): mỗi tài khoản một phiếu mỗi ngày Việt Nam cho cả kỳ.
+// Trigger "jam_vote_guard": khung chơi, tài khoản từ 7 ngày, đã chơi hết một lượt, không phải bài của
+// studio mình; chỉ admin loại phiếu. Không hiện số phiếu công khai trước ngày công bố.
+model JamVote {
+  id         String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  jamId      String    @db.Uuid
+  entryId    String    @db.Uuid
+  voterId    String    @db.Uuid
+  day        DateTime  @db.Date // do trigger đặt
+  createdAt  DateTime  @default(now()) @db.Timestamptz
+  voidedAt   DateTime? @db.Timestamptz
+  voidedById String?   @db.Uuid
+
+  jam      GameJam  @relation(fields: [jamId], references: [id], onDelete: Cascade)
+  entry    JamEntry @relation(fields: [entryId], references: [id], onDelete: Cascade)
+  voter    User     @relation("JamVote_voter", fields: [voterId], references: [id], onDelete: Cascade)
+  voidedBy User?    @relation("JamVote_voidedBy", fields: [voidedById], references: [id], onDelete: SetNull)
+
+  @@unique([jamId, voterId, day], map: "JamVote_day_key")
+  @@index([entryId], name: "idx_jam_vote_entry")
+  @@index([voterId], name: "idx_jam_vote_voter")
+  @@index([voidedById], name: "idx_jam_vote_voided_by")
+}
+
+// Ban giám khảo của một kỳ (tài liệu 70 §7a). Giám khảo mời không phải admin: chỉ chấm và kiểm chứng
+// bài của kỳ mình. role: SCORE | FACT_CHECK | BOTH. Chỉ admin thêm (trigger "jam_judge_guard").
+model JamJudge {
+  jamId     String   @db.Uuid
+  userId    String   @db.Uuid
+  role      String   @default("SCORE") @db.VarChar(10)
+  bio       String   @default("") @db.VarChar(300)
+  addedById String?  @db.Uuid
+  createdAt DateTime @default(now()) @db.Timestamptz
+
+  jam     GameJam @relation(fields: [jamId], references: [id], onDelete: Cascade)
+  user    User    @relation("JamJudge_user", fields: [userId], references: [id], onDelete: Cascade)
+  addedBy User?   @relation("JamJudge_addedBy", fields: [addedById], references: [id], onDelete: SetNull)
+
+  @@id([jamId, userId])
+  @@index([userId], name: "idx_jam_judge_user")
+  @@index([addedById], name: "idx_jam_judge_added_by")
+}
+
+// Điểm của một giám khảo cho một bài, 0–100. Trigger "jam_score_guard": admin hoặc giám khảo của kỳ,
+// không phải bài đã khai tránh hay bài của studio mình, chưa công bố.
+model JamScore {
+  entryId    String   @db.Uuid
+  judgeId    String   @db.Uuid
+  judgeScore Int      @db.SmallInt
+  themeScore Int      @db.SmallInt
+  createdAt  DateTime @default(now()) @db.Timestamptz
+  updatedAt  DateTime @default(now()) @db.Timestamptz
+
+  entry JamEntry @relation(fields: [entryId], references: [id], onDelete: Cascade)
+  judge User     @relation("JamScore_judge", fields: [judgeId], references: [id], onDelete: Cascade)
+
+  @@id([entryId, judgeId])
+  @@index([judgeId], name: "idx_jam_score_judge")
+}
+
+// Giám khảo khai tránh một bài vì quan hệ với studio (tài liệu 70 §7a).
+model JamRecusal {
+  jamId     String   @db.Uuid
+  entryId   String   @db.Uuid
+  judgeId   String   @db.Uuid
+  reason    String   @default("") @db.VarChar(300)
+  createdAt DateTime @default(now()) @db.Timestamptz
+
+  jam   GameJam  @relation(fields: [jamId], references: [id], onDelete: Cascade)
+  entry JamEntry @relation(fields: [entryId], references: [id], onDelete: Cascade)
+  judge User     @relation("JamRecusal_judge", fields: [judgeId], references: [id], onDelete: Cascade)
+
+  @@id([entryId, judgeId])
+  @@index([jamId], name: "idx_jam_recusal_jam")
+  @@index([judgeId], name: "idx_jam_recusal_judge")
+}
+
+/// Tài liệu 79: một cặp "Bài A / Bài B" giao cho một giám khảo. Chọn cặp: app_private.jam_next_pair;
+/// luật ở trigger jam_pair_guard (trả lời rồi thì khoá, không bao giờ là bài của studio mình).
+model JamPair {
+  id         String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  jamId      String    @db.Uuid
+  judgeId    String    @db.Uuid
+  entry1Id   String    @db.Uuid // entry1Id < entry2Id
+  entry2Id   String    @db.Uuid
+  flipped    Boolean   @default(false) // true: Bài A là entry2
+  judgePick  Int?      @db.SmallInt // 1 | 2 | 0 ngang nhau
+  themePick  Int?      @db.SmallInt
+  createdAt  DateTime  @default(now()) @db.Timestamptz
+  answeredAt DateTime? @db.Timestamptz
+  skippedAt  DateTime? @db.Timestamptz
+
+  jam    GameJam  @relation(fields: [jamId], references: [id], onDelete: Cascade)
+  judge  User     @relation("JamPair_judge", fields: [judgeId], references: [id], onDelete: Cascade)
+  entry1 JamEntry @relation("JamPair_entry1", fields: [entry1Id], references: [id], onDelete: Cascade)
+  entry2 JamEntry @relation("JamPair_entry2", fields: [entry2Id], references: [id], onDelete: Cascade)
+
+  @@unique([judgeId, entry1Id, entry2Id], map: "JamPair_once_key")
+  @@index([jamId, judgeId], name: "idx_jam_pair_jam_judge")
+  @@index([entry1Id, entry2Id], name: "idx_jam_pair_entry1")
+  @@index([entry2Id], name: "idx_jam_pair_entry2")
+}
+
+/// Tài liệu 96: số liệu Google Search Console của từng bài /news/* theo ngày, ghi bởi /api/cron/nightly.
+/// query = '' là dòng tổng của địa chỉ trong ngày; đừng cộng nó với các dòng từ khoá.
+model SearchConsoleDay {
+  day         DateTime @db.Date // ngày theo giờ Thái Bình Dương (Google)
+  url         String   @db.VarChar(200)
+  query       String   @default("") @db.VarChar(200)
+  slug        String   @db.VarChar(120)
+  lang        String   @db.VarChar(5)
+  impressions Int
+  clicks      Int
+  ctr         Float
+  position    Float
+  fetchedAt   DateTime @default(now()) @db.Timestamptz
+
+  @@id([day, url, query])
+  @@index([slug, day], name: "idx_search_console_day_slug")
+}
+
+/// Tài liệu 140: góp ý dưới một bài /news/*. Câu có sẵn hoặc chữ tự do (chỉ từ 18 tuổi, database kiểm lại);
+/// chỉ APPROVED mới hiện công khai.
+model NewsComment {
+  id           BigInt    @id @default(autoincrement())
+  newsSlug     String    @db.VarChar(80)
+  userId       String    @db.Uuid
+  preset       String?   @db.VarChar(8) // EASY | LEARNED | TRIED | UNCLEAR | MORE
+  topic        String?   @db.VarChar(16) // only with MORE
+  body         String?   @db.VarChar(500)
+  lang         String?   @db.VarChar(5)
+  status       String    @default("PENDING") @db.VarChar(9) // PENDING | APPROVED | REJECTED | WITHDRAWN
+  nickname     String?   @db.VarChar(255) // the nickname an admin approved to show; NULL: "Một bạn chơi"
+  reply        String?   @db.VarChar(1000) // public, signed "Đội Game9K"
+  repliedAt    DateTime? @db.Timestamptz
+  reviewedAt   DateTime? @db.Timestamptz
+  reviewedById String?   @db.Uuid
+  createdAt    DateTime  @default(now()) @db.Timestamptz
+
+  user     User                @relation("NewsComment_author", fields: [userId], references: [id], onDelete: Cascade, map: "NewsComment_user_fkey")
+  reviewer User?               @relation("NewsComment_reviewer", fields: [reviewedById], references: [id], onDelete: SetNull, map: "NewsComment_reviewer_fkey")
+  reports  NewsCommentReport[]
+
+  @@index([newsSlug, status, createdAt(sort: Desc)], name: "idx_news_comment_article")
+  @@index([status, createdAt], name: "idx_news_comment_queue")
+  @@index([userId, createdAt], name: "idx_news_comment_user")
+  @@index([reviewedById], name: "idx_news_comment_reviewer")
+}
+
+/// Báo cáo một góp ý; 3 báo cáo chưa xử lý thì góp ý quay lại hàng chờ.
+model NewsCommentReport {
+  id         BigInt    @id @default(autoincrement())
+  commentId  BigInt
+  reporterId String    @db.Uuid
+  reason     String    @db.VarChar(8) // SPAM | MEAN | PRIVATE | OTHER
+  handledAt  DateTime? @db.Timestamptz
+  createdAt  DateTime  @default(now()) @db.Timestamptz
+
+  comment  NewsComment @relation(fields: [commentId], references: [id], onDelete: Cascade, map: "NewsCommentReport_comment_fkey")
+  reporter User        @relation(fields: [reporterId], references: [id], onDelete: Cascade, map: "NewsCommentReport_reporter_fkey")
+
+  @@unique([commentId, reporterId], map: "NewsCommentReport_once_key")
+  @@index([reporterId, createdAt], name: "idx_news_comment_report_reporter")
+}
+
+// Connector MCP chỉ đọc cho Claude (docs/nghiep-vu/138). Đọc, đổi token và ngắt đi qua các hàm app_private.*connector*.
+// Chỉ có một dòng, "claude". active = false là tạm dừng; audience = ADMIN là chưa mở cho người chơi khác.
+model ConnectorClient {
+  id        String   @id @db.VarChar(20)
+  active    Boolean  @default(false)
+  audience  String   @default("ADMIN") @db.VarChar(5) // ADMIN | ALL
+  updatedAt DateTime @default(now()) @db.Timestamptz
+
+  codes  ConnectorCode[]
+  grants ConnectorGrant[]
+}
+
+// Mã OAuth sống 60 giây, dùng một lần. Chỉ giữ SHA-256.
+model ConnectorCode {
+  codeHash       String   @id @db.Char(64)
+  clientId       String   @db.VarChar(20)
+  playerId       String   @db.Uuid
+  redirectUri    String   @db.VarChar(300)
+  codeChallenge  String   @db.Char(43)
+  scopes         String[]
+  consentVersion String   @db.VarChar(20)
+  createdAt      DateTime @default(now()) @db.Timestamptz
+  expiresAt      DateTime @db.Timestamptz
+
+  client ConnectorClient @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  player Player          @relation(fields: [playerId], references: [id], onDelete: Cascade)
+
+  @@index([clientId], map: "idx_connector_code_client")
+  @@index([playerId], map: "idx_connector_code_player")
+}
+
+// Một kết nối, đồng thời là nhật ký đồng ý (giữ 24 tháng sau khi ngắt).
+model ConnectorGrant {
+  id             String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  clientId       String    @db.VarChar(20)
+  playerId       String    @db.Uuid
+  scopes         String[] // xp:read | chip:read
+  consentVersion String    @db.VarChar(20)
+  consentedAt    DateTime  @db.Timestamptz
+  renewedAt      DateTime? @db.Timestamptz
+  expiresAt      DateTime  @db.Timestamptz
+  lastReadAt     DateTime? @db.Timestamptz
+  revokedAt      DateTime? @db.Timestamptz
+  revokedBy      String?   @db.VarChar(8) // PLAYER | CLIENT | ADMIN | LIMIT | REUSE | EXPIRED
+
+  client ConnectorClient  @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  player Player           @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  tokens ConnectorToken[]
+
+  @@index([clientId], map: "idx_connector_grant_client")
+  @@index([playerId, consentedAt(sort: Desc)], map: "idx_connector_grant_player")
+}
+
+model ConnectorToken {
+  tokenHash String    @id @db.Char(64)
+  grantId   String    @db.Uuid
+  kind      String    @db.VarChar(7) // ACCESS | REFRESH
+  expiresAt DateTime  @db.Timestamptz
+  rotatedAt DateTime? @db.Timestamptz
+
+  grant ConnectorGrant @relation(fields: [grantId], references: [id], onDelete: Cascade)
+
+  @@index([grantId], map: "idx_connector_token_grant")
+  @@index([expiresAt], map: "idx_connector_token_expires")
+}
+
+// Số lần đọc mỗi ngày (giờ Việt Nam), kiêm bộ đếm giới hạn. Giữ 90 ngày.
+model ConnectorReadDay {
+  playerId    String   @db.Uuid
+  day         DateTime @db.Date
+  reads       Int      @default(1)
+  minuteStart DateTime @db.Timestamptz
+  minuteReads Int      @default(1) @db.SmallInt
+
+  player Player @relation(fields: [playerId], references: [id], onDelete: Cascade)
+
+  @@id([playerId, day])
+  @@index([day], map: "idx_connector_read_day")
 }

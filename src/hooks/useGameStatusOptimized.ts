@@ -1,10 +1,12 @@
-import { useEffect } from 'react';
+import { useEffect, useMemo } from 'react';
 import { useGameStatusContext } from '@/src/context/gameStatusContext';
+import { targetKey, type GameTarget } from '@/src/lib/gameTarget';
 
 interface UseGameStatusReturn {
-  gameStatuses: { [gameId: number]: string };
-  updateGameStatus: (gameId: number, status: string) => Promise<void>;
-  removeGameStatus: (gameId: number) => Promise<void>;
+  /** Keyed by target: "play:epicduck". */
+  gameStatuses: { [targetKey: string]: string };
+  updateGameStatus: (target: GameTarget, status: string) => Promise<void>;
+  removeGameStatus: (target: GameTarget) => Promise<void>;
   isLoading: boolean;
   isUpdating: boolean;
 }
@@ -12,27 +14,30 @@ interface UseGameStatusReturn {
 /**
  * Optimized hook for managing game statuses
  * Uses global context to avoid duplicate API calls
- * 
- * @param gameIds - Array of game IDs to track
+ *
+ * @param playComboIds - catalogue slugs to track
  * @returns Object with game statuses and update methods
  */
-export const useGameStatusOptimized = (gameIds: number[]): UseGameStatusReturn => {
+export const useGameStatusOptimized = (playComboIds: string[]): UseGameStatusReturn => {
   const { gameStatuses, updateGameStatus, removeGameStatus, isLoading, isUpdating, fetchGameStatuses } = useGameStatusContext();
 
-  // Fetch statuses for the requested game IDs
-  useEffect(() => {
-    if (gameIds.length > 0) {
-      fetchGameStatuses(gameIds);
-    }
-  }, [gameIds, fetchGameStatuses]);
+  // Stable dependency key: the caller usually builds its id list inline, so
+  // depending on the array itself would refetch on every render.
+  const playComboIdsKey = playComboIds.join(',');
 
-  // Return only the statuses for the requested game IDs
-  const filteredStatuses = gameIds.reduce((acc, gameId) => {
-    if (gameStatuses[gameId]) {
-      acc[gameId] = gameStatuses[gameId];
+  useEffect(() => {
+    if (playComboIdsKey) fetchGameStatuses(playComboIdsKey.split(','));
+  }, [playComboIdsKey, fetchGameStatuses]);
+
+  // Return only the statuses for the requested targets
+  const filteredStatuses = useMemo(() => {
+    const acc: { [targetKey: string]: string } = {};
+    for (const playComboId of playComboIds) {
+      const key = targetKey({ source: 'PLAYCOMBO', playComboId });
+      if (gameStatuses[key]) acc[key] = gameStatuses[key];
     }
     return acc;
-  }, {} as { [gameId: number]: string });
+  }, [gameStatuses, playComboIdsKey]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return {
     gameStatuses: filteredStatuses,

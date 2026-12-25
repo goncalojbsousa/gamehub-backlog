@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Chip Tô Màu Giữ Bóng</title>
+<!-- Chip Tô Màu Giữ Bóng · trial of one picture, Game9K's own code and drawings. docs/nghiep-vu/137-g-chip-to-mau-giu-bong.md
+     Fonts Baloo 2 and Plus Jakarta Sans: SIL Open Font License 1.1, see ../chip-courier/licenses.txt -->
+<link rel="stylesheet" href="../shell.css">
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<main class="game idle" id="game">
+    <div class="scene">
+        <canvas id="view" tabindex="-1"></canvas>
+        <header class="top"><button class="round" id="bHome" type="button" hidden></button><span class="gap"></span><span id="soundSlot"></span></header>
+        <div class="say" id="say" role="status" hidden><p id="sayText"></p></div>
+        <div class="say chip" id="chipSlot"></div>
+    </div>
+    <div class="dock" id="dock">
+        <div class="hues" id="hues" role="group"></div>
+        <div><div class="tones" id="tones" role="group"></div></div>
+        <div class="ends"><span id="endDark"></span><span id="endBright"></span></div>
+        <div class="row"><button class="round" id="bUndo" type="button"></button><button class="round" id="bSway" type="button"></button><button class="cta" id="bSun" type="button"></button></div>
+    </div>
+    <section class="home" id="home"></section>
+    <section class="result" id="result" hidden></section>
+</main>
+<script src="../g9k.js"></script>
+<script src="../shell.js"></script>
+<script src="../fx.js"></script>
+<script src="../chip-coach.js"></script>
+<script src="core.js"></script>
+<script src="view.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

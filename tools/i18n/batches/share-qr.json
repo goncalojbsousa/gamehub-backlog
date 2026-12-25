@@ -1,0 +1,6 @@
+{
+  "share.qrTitle": ["Quét mã để chơi", "Scan to play", "扫码即玩", "Escanea para jugar", "खेलने के लिए स्कैन करें", "امسح للعب", "Scannez pour jouer", "Escaneie para jogar", "Сканируйте, чтобы играть", "スキャンして遊ぶ", "스캔해서 플레이", "Scansiona per giocare"],
+  "share.qrHint": ["Đưa màn hình cho người bên cạnh quét bằng camera điện thoại.", "Let someone nearby scan this with their phone camera.", "让身边的人用手机相机扫一扫。", "Que alguien cerca lo escanee con la cámara del móvil.", "पास वाले व्यक्ति को फ़ोन कैमरे से स्कैन करने दें।", "دع من بجانبك يمسحه بكاميرا هاتفه.", "Faites-le scanner avec l’appareil photo d’un téléphone.", "Peça para alguém perto escanear com a câmera do celular.", "Пусть кто-то рядом отсканирует камерой телефона.", "近くの人にスマホのカメラで読み取ってもらいましょう。", "옆 사람이 휴대폰 카메라로 스캔하면 돼요.", "Fallo scansionare con la fotocamera del telefono."],
+  "share.qrLabel": ["Mã QR mở link chia sẻ", "QR code for the share link", "分享链接二维码", "Código QR del enlace", "शेयर लिंक का QR कोड", "رمز QR لرابط المشاركة", "Code QR du lien de partage", "Código QR do link", "QR-код ссылки", "共有リンクのQRコード", "공유 링크 QR 코드", "Codice QR del link"],
+  "share.qrMaking": ["Đang tạo mã…", "Making the code…", "正在生成…", "Creando el código…", "कोड बन रहा है…", "جارٍ إنشاء الرمز…", "Création du code…", "Criando o código…", "Создаём код…", "コードを作成中…", "코드 만드는 중…", "Creo il codice…"]
+}

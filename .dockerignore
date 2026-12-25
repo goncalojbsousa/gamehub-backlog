@@ -1,0 +1,11 @@
+.git
+.next
+node_modules
+.env
+.env*.local
+tools/film/out
+docs/screens
+coverage
+playwright-report
+test-results
+*.log

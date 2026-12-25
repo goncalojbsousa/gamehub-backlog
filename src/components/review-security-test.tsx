@@ -110,7 +110,7 @@ export const ReviewSecurityTest: React.FC = () => {
                     <div className="text-sm">
                       <div className="mb-2">
                         <span className="font-medium">Valid: </span>
-                        <span className={validationResult.isValid ? 'text-green-600' : 'text-red-600'}>
+                        <span className={validationResult.isValid ? 'text-color_success' : 'text-color_error'}>
                           {validationResult.isValid ? 'Yes' : 'No'}
                         </span>
                       </div>

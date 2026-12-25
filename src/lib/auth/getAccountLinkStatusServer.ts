@@ -1,9 +1,8 @@
 'use server'
 
 import { auth } from "@/src/lib/auth/authConfig";
-import { PrismaClient } from '@prisma/client'
+import { prisma } from '@/src/lib/prisma';
 
-const prisma = new PrismaClient()
 
 export const getAccountLinkStatus = async () => {
     const session = await auth();
@@ -32,7 +31,5 @@ export const getAccountLinkStatus = async () => {
     } catch (error) {
         console.error("Failed to check if user has google account linked", error)
         return false;
-    } finally {
-        await prisma.$disconnect()
     }
 }

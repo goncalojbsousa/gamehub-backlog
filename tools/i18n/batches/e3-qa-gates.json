@@ -1,0 +1,72 @@
+{
+  "stq.gatesTitle": [
+    "Kiểm 4 cam kết",
+    "Check the 4 commitments",
+    "核查 4 项承诺",
+    "Comprobar los 4 compromisos",
+    "4 प्रतिबद्धताएँ जाँचें",
+    "تحقق من الالتزامات الأربعة",
+    "Vérifier les 4 engagements",
+    "Verificar os 4 compromissos",
+    "Проверить 4 обязательства",
+    "4 つの約束を確認",
+    "4가지 약속 확인",
+    "Verifica i 4 impegni"
+  ],
+  "stq.verdict.pass": [
+    "Đạt",
+    "Pass",
+    "通过",
+    "Cumple",
+    "पास",
+    "مستوفى",
+    "Conforme",
+    "Atende",
+    "Пройдено",
+    "合格",
+    "통과",
+    "Conforme"
+  ],
+  "stq.verdict.fail": [
+    "Trượt",
+    "Fail",
+    "未通过",
+    "No cumple",
+    "फ़ेल",
+    "غير مستوفى",
+    "Non conforme",
+    "Não atende",
+    "Не пройдено",
+    "不合格",
+    "미통과",
+    "Non conforme"
+  ],
+  "stq.gatesRequired": [
+    "Chỉ duyệt được khi cả 4 cam kết được đánh dấu Đạt.",
+    "Approve only once all 4 commitments are marked Pass.",
+    "只有 4 项承诺全部标记为“通过”才能批准。",
+    "Solo se puede aprobar cuando los 4 compromisos están marcados como Cumple.",
+    "चारों प्रतिबद्धताएँ पास होने पर ही स्वीकृति दें।",
+    "لا يمكن الموافقة إلا بعد تحديد الالتزامات الأربعة كمستوفاة.",
+    "Approbation possible seulement si les 4 engagements sont conformes.",
+    "Só é possível aprovar quando os 4 compromissos estão marcados como Atende.",
+    "Одобрить можно, только когда все 4 обязательства отмечены как пройденные.",
+    "4 つの約束がすべて合格のときだけ承認できます。",
+    "4가지 약속이 모두 통과로 표시되어야 승인할 수 있습니다.",
+    "Si può approvare solo quando tutti e 4 gli impegni sono conformi."
+  ],
+  "studio.failedGates": [
+    "Cam kết chưa đạt",
+    "Commitments not met",
+    "未达标的承诺",
+    "Compromisos no cumplidos",
+    "पूरी न हुई प्रतिबद्धताएँ",
+    "التزامات غير مستوفاة",
+    "Engagements non respectés",
+    "Compromissos não atendidos",
+    "Невыполненные обязательства",
+    "満たしていない約束",
+    "충족하지 못한 약속",
+    "Impegni non rispettati"
+  ]
+}

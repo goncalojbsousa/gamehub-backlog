@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Nối số 1→25</title>
+<link rel="stylesheet" href="shell.css">
+<style>
+body { background: radial-gradient(120% 60% at 15% 0%, #3d3196 0, rgba(61, 49, 150, 0) 60%), radial-gradient(90% 50% at 100% 100%, #33207a 0, rgba(51, 32, 122, 0) 60%), var(--bg); }
+.hud div { background: linear-gradient(180deg, #3c3796, #2c2878); box-shadow: 0 6px 16px rgba(10, 8, 40, .35), inset 0 1px 0 rgba(255, 255, 255, .1); border-radius: 14px; }
+.play { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; width: 100%; height: 100%; }
+.next { display: flex; flex-direction: column; align-items: center; gap: 8px; width: var(--gw); }
+.next small { font-size: 14px; font-weight: 700; color: var(--soft); text-transform: uppercase; letter-spacing: .08em; }
+.next b { display: grid; place-items: center; min-width: 84px; height: 64px; padding: 0 14px; border-radius: 18px; font-size: 44px; font-weight: 900; color: #1e1b4b; background: linear-gradient(180deg, #fde68a, #f59e0b); box-shadow: 0 5px 0 #b45309, 0 10px 22px rgba(245, 158, 11, .35); font-variant-numeric: tabular-nums; }
+.bar { width: 100%; height: 12px; border-radius: 99px; background: rgba(10, 8, 40, .55); box-shadow: inset 0 1px 3px rgba(0, 0, 0, .5); overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg, #34d399, #a3e635); box-shadow: 0 0 10px rgba(52, 211, 153, .7); transition: width .2s ease-out; }
+.grid { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: calc(var(--gw) / 50); width: var(--gw); height: var(--gw); padding: calc(var(--gw) / 50); border-radius: 22px; background: linear-gradient(180deg, #2a2675, #221e60); box-shadow: 0 20px 44px rgba(8, 6, 32, .55), 0 0 0 1px rgba(255, 255, 255, .1), inset 0 1px 0 rgba(255, 255, 255, .14); touch-action: manipulation; flex: none; }
+.grid button { border-radius: calc(var(--gw) / 26); font-size: calc(var(--gw) / 11); font-weight: 900; padding: 0; min-width: 0; min-height: 0; font-variant-numeric: tabular-nums; color: #fff; background: linear-gradient(180deg, #7a71e6, #5149c0); box-shadow: inset 0 -5px 0 rgba(22, 17, 80, .45), inset 0 2px 0 rgba(255, 255, 255, .3); text-shadow: 0 2px 0 rgba(22, 17, 80, .4); transition: transform .08s, filter .08s; }
+.grid button:hover { filter: brightness(1.1); }
+.grid button:active { transform: scale(.92); }
+.grid button.done { background: linear-gradient(180deg, #1d4a49, #183b3f); color: rgba(167, 243, 208, .45); text-shadow: none; box-shadow: inset 0 2px 5px rgba(0, 0, 0, .4); }
+.grid button.miss { background: linear-gradient(180deg, #fb7185, #e11d48); }
+.grid.veil button { color: transparent; text-shadow: none; }
+.count { position: absolute; inset: 0; display: grid; place-items: center; font-size: calc(var(--gw) / 3); font-weight: 900; color: #fde68a; text-shadow: 0 6px 0 #b45309, 0 0 40px rgba(251, 191, 36, .6); pointer-events: none; }
+.count[hidden] { display: none; }
+.count span { animation: count .7s ease-out both; }
+@keyframes count { from { transform: scale(2.2); opacity: 0; } 25% { transform: scale(1); opacity: 1; } 75% { transform: scale(.95); opacity: 1; } to { transform: scale(.7); opacity: 0; } }
+.grid.veil::after { content: ''; position: absolute; inset: 0; border-radius: 22px; background: rgba(20, 16, 60, .55); }
+.count { z-index: 2; }
+.foot { text-align: center; padding: 0 60px 6px; min-height: 52px; display: flex; align-items: center; justify-content: center; }
+@media (min-aspect-ratio: 5/4) { .play { flex-direction: row; gap: 32px; } .next { width: 190px; gap: 12px; } .next b { min-width: 130px; height: 100px; font-size: 68px; border-radius: 24px; } .next small { font-size: 15px; } }
+@media (min-aspect-ratio: 5/4) and (max-height: 500px) { .next { width: 150px; } .next b { min-width: 90px; height: 64px; font-size: 42px; } }
+</style>
+</head>
+<body>
+<div class="hud"><div><small id="l1"></small><b id="time">0:00</b></div><div><small id="l3"></small><b id="miss">0</b></div></div>
+<div class="stage" id="stage"><div class="play" id="play">
+<div class="next"><small id="l2"></small><b id="next">1</b><div class="bar" id="bar" role="progressbar" aria-valuemin="0" aria-valuemax="25" aria-valuenow="0"><i id="fill"></i></div></div>
+<div class="grid" id="grid"></div>
+</div></div>
+<div class="foot"><button class="link" id="stop" hidden></button></div>
+<script src="g9k.js"></script>
+<script src="shell.js"></script>
+<script src="fx.js"></script>
+<script src="number-order.js"></script>
+</body>
+</html>

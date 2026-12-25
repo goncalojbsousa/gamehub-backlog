@@ -1,0 +1,26 @@
+{
+  "nav.events": ["Sự kiện", "Events", "活动", "Eventos", "इवेंट", "الفعاليات", "Événements", "Eventos", "События", "イベント", "이벤트", "Eventi"],
+  "events.title": ["Sự kiện", "Events", "活动", "Eventos", "इवेंट", "الفعاليات", "Événements", "Eventos", "События", "イベント", "이벤트", "Eventi"],
+  "events.subtitle": [
+    "Mỗi dịp lễ một mùa thử thách: 14 ngày, mỗi ngày một game tuyển chọn, chơi cùng nhóm bạn. Không giải thưởng, không phí, không cá cược.",
+    "A season of challenges for every holiday: 14 days, one hand-picked game a day, played with your friend group. No prizes, no fees, no betting.",
+    "每个节日一季挑战：14 天，每天一款精选游戏，和好友群组一起玩。无奖品、无费用、无赌博。",
+    "Una temporada de retos en cada fiesta: 14 días, un juego seleccionado al día, con tu grupo de amigos. Sin premios, sin pagos, sin apuestas.",
+    "हर त्योहार पर चुनौतियों का एक मौसम: 14 दिन, हर दिन एक चुना हुआ गेम, दोस्तों के समूह के साथ। कोई इनाम नहीं, कोई शुल्क नहीं, कोई दांव नहीं।",
+    "موسم تحديات لكل مناسبة: 14 يومًا، لعبة مختارة كل يوم، مع مجموعة أصدقائك. بلا جوائز ولا رسوم ولا رهانات.",
+    "Une saison de défis à chaque fête : 14 jours, un jeu sélectionné par jour, avec ton groupe d'amis. Ni prix, ni frais, ni paris.",
+    "Uma temporada de desafios a cada data festiva: 14 dias, um jogo selecionado por dia, com seu grupo de amigos. Sem prêmios, sem taxas, sem apostas.",
+    "Сезон испытаний к каждому празднику: 14 дней, каждый день отобранная игра, вместе с группой друзей. Без призов, без оплаты, без ставок.",
+    "祝日ごとのチャレンジシーズン：14日間、毎日ひとつの厳選ゲームをフレンドグループと。賞品なし、料金なし、賭けなし。",
+    "명절마다 챌린지 시즌: 14일 동안 매일 엄선한 게임 하나를 친구 그룹과 함께. 상품 없음, 요금 없음, 베팅 없음.",
+    "Una stagione di sfide per ogni festa: 14 giorni, un gioco selezionato al giorno, con il tuo gruppo di amici. Niente premi, niente costi, niente scommesse."
+  ],
+  "events.all": ["Tất cả sự kiện", "All events", "全部活动", "Todos los eventos", "सभी इवेंट", "كل الفعاليات", "Tous les événements", "Todos os eventos", "Все события", "すべてのイベント", "모든 이벤트", "Tutti gli eventi"],
+  "events.dayOf": ["Ngày {day}/{total}", "Day {day} of {total}", "第 {day}/{total} 天", "Día {day} de {total}", "दिन {day}/{total}", "اليوم {day} من {total}", "Jour {day} sur {total}", "Dia {day} de {total}", "День {day} из {total}", "{total}日中 {day}日目", "{total}일 중 {day}일째", "Giorno {day} di {total}"],
+  "events.open": ["Xem sự kiện", "Open event", "查看活动", "Ver evento", "इवेंट देखें", "افتح الفعالية", "Voir l'événement", "Ver evento", "Открыть", "イベントを見る", "이벤트 보기", "Apri evento"],
+  "events.featured": ["Tâm điểm", "In the spotlight", "焦点", "Destacado", "सुर्ख़ियों में", "في الواجهة", "À l'affiche", "Em destaque", "В центре внимания", "注目", "주목", "In primo piano"],
+  "events.none": ["Chưa có sự kiện nào sắp diễn ra.", "No events coming up yet.", "暂无即将举行的活动。", "Aún no hay eventos próximos.", "अभी कोई आगामी इवेंट नहीं है।", "لا فعاليات قادمة بعد.", "Aucun événement à venir pour l'instant.", "Ainda não há eventos próximos.", "Пока нет предстоящих событий.", "予定されたイベントはまだありません。", "예정된 이벤트가 아직 없어요.", "Ancora nessun evento in arrivo."],
+  "home.featured": ["Nổi bật hôm nay", "Today's highlights", "今日精选", "Lo destacado de hoy", "आज की ख़ास पसंद", "أبرز ألعاب اليوم", "À la une aujourd'hui", "Destaques de hoje", "Лучшее сегодня", "今日の注目", "오늘의 추천", "In evidenza oggi"],
+  "home.new": ["Mới", "New", "新", "Nuevo", "नया", "جديد", "Nouveau", "Novo", "Новое", "新作", "신규", "Nuovo"],
+  "home.categoryNav": ["Thể loại game", "Game categories", "游戏分类", "Categorías de juegos", "गेम श्रेणियाँ", "فئات الألعاب", "Catégories de jeux", "Categorias de jogos", "Категории игр", "ゲームのカテゴリー", "게임 카테고리", "Categorie di giochi"]
+}

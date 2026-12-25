@@ -1,7 +1,8 @@
 export interface UserReview {
     id: number;
     userId: string;
-    gameId: number;
+    /** Catalogue slug of the reviewed game. */
+    playComboId: string | null;
     rating: number;
     content: string | null;
     isEdited: boolean;
@@ -42,7 +43,7 @@ export async function getUserReviews(
             sortOrder
         });
 
-        const response = await fetch(`/api/review/getUserReviews?${params}`, {
+        const response = await fetch(`/api/review/user-reviews?${params}`, {
             method: 'GET',
             headers: {
                 'Content-Type': 'application/json',

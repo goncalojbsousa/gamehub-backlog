@@ -1,0 +1,97 @@
+import type { ExoSkyCopy } from '../copy';
+
+// Machine translated with care from the English; to be read by a native speaker.
+const ar: ExoSkyCopy = {
+    "title": "سماء الكواكب البعيدة",
+    "lead": "كل الكواكب المؤكدة خارج النظام الشمسي، حسب سنة اكتشافها. كل نقطة مضيئة كوكب حقيقي.",
+    "back": "الرحلة",
+    "system": "النظام الشمسي",
+    "chip": "اسحب شريط السنوات لترى الكواكب تظهر. المس نقطة مضيئة لتقرأ أرقامها.",
+    "chipName": "Chip",
+    "yearLabel": "سنة الاكتشاف",
+    "known": "كوكبًا معروفًا",
+    "foundIn": "{n} اكتُشفت في {year}",
+    "noneIn": "لم يُكتشف أي كوكب في {year}",
+    "play": "تشغيل",
+    "pause": "إيقاف مؤقت",
+    "all": "حتى اليوم",
+    "timeline": "الخط الزمني: سنة الاكتشاف",
+    "timelineNote": "كل عمود هو عدد الكواكب التي اكتُشفت في سنة واحدة.",
+    "view3d": "عرض ثلاثي الأبعاد",
+    "view2d": "عرض ثنائي الأبعاد",
+    "loading": "جارٍ فتح السماء…",
+    "loadError": "لم يتم تحميل بيانات الكواكب.",
+    "retry": "أعد المحاولة",
+    "hint3d": "اسحب للتدوير، وقرّب بإصبعين أو بالتمرير. الشمس في الوسط؛ كلما بعد الكوكب كان أبعد نحو الخارج.",
+    "hint2d": "خريطة للسماء كلها: كل نقطة في مكان نجمها في السماء.",
+    "map2d": "خريطة السماء: كل نقطة كوكب في موضعه الحقيقي في السماء",
+    "scene3d": "سماء ثلاثية الأبعاد: كل نقطة كوكب، والشمس في الوسط",
+    "sun": "الشمس",
+    "ring": "{n} سنة ضوئية",
+    "card": {
+        "empty": "المس نقطة مضيئة أو مرّر المؤشر فوقها لترى ذلك الكوكب.",
+        "host": "النجم المضيف",
+        "year": "سنة الاكتشاف",
+        "method": "طريقة الاكتشاف",
+        "distance": "المسافة",
+        "radius": "نصف القطر",
+        "mass": "الكتلة",
+        "temp": "درجة حرارة التوازن",
+        "system": "عدد الكواكب في النظام",
+        "unknown": "لم يُقس بعد",
+        "ly": "{n} سنة ضوئية",
+        "earth": "{n} × الأرض",
+        "kelvin": "{k} K ({c} °C)",
+        "close": "إغلاق البطاقة",
+        "hidden": "اكتُشف هذا الكوكب بعد السنة المعروضة."
+    },
+    "kinds": {
+        "title": "نوع الكوكب (من القياسات)",
+        "filter": "المس نوعًا لإبراز كواكبه.",
+        "giant": "عملاق غازي",
+        "ice": "بحجم نبتون",
+        "hot": "شديد الحرارة",
+        "rocky": "صخري بحجم الأرض",
+        "temperate": "معتدل",
+        "unknown": "الحجم غير معروف",
+        "note": {
+            "giant": "6 أضعاف الأرض أو أكبر، مثل المشتري.",
+            "ice": "من 1.75 إلى 6 أضعاف الأرض، مثل نبتون.",
+            "hot": "1000 كلفن أو أكثر.",
+            "rocky": "أصغر من 1.75 ضعف الأرض.",
+            "temperate": "صغير، بدرجة حرارة قد يبقى فيها الماء سائلًا.",
+            "unknown": "لم يُقس نصف القطر ولا الكتلة بعد."
+        }
+    },
+    "methods": {
+        "Astrometry": "القياس الفلكي (تذبذب موضع النجم)",
+        "Disk Kinematics": "حركيات القرص",
+        "Eclipse Timing Variations": "تغيّرات توقيت الكسوف",
+        "Imaging": "التصوير المباشر",
+        "Microlensing": "العدسة الثقالية الدقيقة",
+        "Orbital Brightness Modulation": "تغيّر السطوع مع المدار",
+        "Pulsar Timing": "توقيت النجم النابض",
+        "Pulsation Timing Variations": "تغيّرات توقيت النبض",
+        "Radial Velocity": "السرعة الشعاعية (تذبذب النجم)",
+        "Transit": "العبور (المرور أمام النجم)",
+        "Transit Timing Variations": "تغيّرات توقيت العبور"
+    },
+    "challenges": {
+        "title": "تحديات صغيرة",
+        "count": "{n}/{total}",
+        "saved": "حُفظ في رحلتك.",
+        "done": "تم",
+        "first": "اعثر على كوكب من السنة الأولى في القائمة ({year})",
+        "temperate3": "افتح بطاقات 3 كواكب معتدلة ({n}/3)",
+        "busiest": "اعثر على السنة التي اكتُشف فيها أكبر عدد من الكواكب",
+        "birthYear": "اعثر على كوكب اكتُشف في سنة ميلادك",
+        "pick": "سنة ميلادك (أو سنة تحبها)",
+        "pickNone": "اختر سنة",
+        "pickNote": "تبقى هذه السنة على جهازك فقط.",
+        "toast": "أُنجز التحدي: {name}"
+    },
+    "credit": "البيانات: NASA Exoplanet Archive (جدول pscomppars)، قُرئت في {date}، {n} كوكبًا. الألوان والأشرطة مرسومة حسب النوع المستنتج من القياسات، وليست صورًا فوتوغرافية.",
+    "ack": "This research has made use of the NASA Exoplanet Archive, which is operated by the California Institute of Technology, under contract with the National Aeronautics and Space Administration under the Exoplanet Exploration Program."
+};
+
+export default ar;

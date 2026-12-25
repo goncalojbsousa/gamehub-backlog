@@ -1,0 +1,97 @@
+import type { ExoSkyCopy } from '../copy';
+
+// Machine translated with care from the English; to be read by a native speaker.
+const zh: ExoSkyCopy = {
+    "title": "遥远行星的天空",
+    "lead": "太阳系外所有已确认的行星，按人类发现的年份排列。每个光点都是一颗真实的行星。",
+    "back": "旅程",
+    "system": "太阳系",
+    "chip": "拖动年份条，看行星一颗颗出现。点一下光点，读一读它的数据。",
+    "chipName": "Chip",
+    "yearLabel": "发现年份",
+    "known": "颗已知行星",
+    "foundIn": "{year} 年发现 {n} 颗",
+    "noneIn": "{year} 年没有发现行星",
+    "play": "播放",
+    "pause": "暂停",
+    "all": "到今天",
+    "timeline": "时间轴：发现年份",
+    "timelineNote": "每根柱子是一年里发现的行星数量。",
+    "view3d": "看 3D",
+    "view2d": "看 2D",
+    "loading": "正在打开天空…",
+    "loadError": "行星数据没有加载成功。",
+    "retry": "重试",
+    "hint3d": "拖动旋转，双指捏合或滚动缩放。太阳在中间；越远越靠外。",
+    "hint2d": "整个天空的地图：每个点都在它的恒星在天空中的位置。",
+    "map2d": "天空地图：每个点是一颗行星，位于它在天空中的真实位置",
+    "scene3d": "3D 天空：每个点是一颗行星，太阳在中间",
+    "sun": "太阳",
+    "ring": "{n} 光年",
+    "card": {
+        "empty": "点一下或把鼠标移到光点上，查看那颗行星。",
+        "host": "主恒星",
+        "year": "发现年份",
+        "method": "发现方法",
+        "distance": "距离",
+        "radius": "半径",
+        "mass": "质量",
+        "temp": "平衡温度",
+        "system": "系统中的行星数",
+        "unknown": "尚未测得",
+        "ly": "{n} 光年",
+        "earth": "地球的 {n} 倍",
+        "kelvin": "{k} K（{c} °C）",
+        "close": "关闭卡片",
+        "hidden": "这颗行星是在所显示年份之后发现的。"
+    },
+    "kinds": {
+        "title": "行星类型（根据测量推断）",
+        "filter": "点一个类型，突出显示这类行星。",
+        "giant": "气态巨行星",
+        "ice": "海王星大小",
+        "hot": "非常炽热",
+        "rocky": "岩石行星，地球大小",
+        "temperate": "温和",
+        "unknown": "大小未知",
+        "note": {
+            "giant": "地球的 6 倍或更大，像木星。",
+            "ice": "地球的 1.75 到 6 倍，像海王星。",
+            "hot": "1000 K 或更热。",
+            "rocky": "小于地球的 1.75 倍。",
+            "temperate": "较小，温度可能让水保持液态。",
+            "unknown": "半径和质量都尚未测得。"
+        }
+    },
+    "methods": {
+        "Astrometry": "天体测量（恒星位置的摆动）",
+        "Disk Kinematics": "盘运动学",
+        "Eclipse Timing Variations": "食变时间变化",
+        "Imaging": "直接成像",
+        "Microlensing": "引力微透镜",
+        "Orbital Brightness Modulation": "轨道亮度调制",
+        "Pulsar Timing": "脉冲星计时",
+        "Pulsation Timing Variations": "脉动计时变化",
+        "Radial Velocity": "径向速度（恒星的摆动）",
+        "Transit": "凌星（从恒星前方经过）",
+        "Transit Timing Variations": "凌星时间变化"
+    },
+    "challenges": {
+        "title": "小挑战",
+        "count": "{n}/{total}",
+        "saved": "已记入你的旅程。",
+        "done": "完成",
+        "first": "找到列表第一年（{year}）的一颗行星",
+        "temperate3": "打开 3 颗温和行星的卡片（{n}/3）",
+        "busiest": "找到人类发现行星最多的那一年",
+        "birthYear": "找到一颗在你出生那年发现的行星",
+        "pick": "你的出生年份（或你喜欢的年份）",
+        "pickNone": "选择年份",
+        "pickNote": "这个年份只保存在你的设备上。",
+        "toast": "完成挑战：{name}"
+    },
+    "credit": "数据：NASA Exoplanet Archive（pscomppars 表），读取于 {date}，共 {n} 颗行星。颜色和条纹按照测量推断出的类型绘制，并非照片。",
+    "ack": "This research has made use of the NASA Exoplanet Archive, which is operated by the California Institute of Technology, under contract with the National Aeronautics and Space Administration under the Exoplanet Exploration Program."
+};
+
+export default zh;

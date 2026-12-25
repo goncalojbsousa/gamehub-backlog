@@ -1,0 +1,140 @@
+<!doctype html>
+<!-- Game9K Starter Kit · Copyright (c) 2026 Game9K · MIT License (see LICENSE) -->
+<!--
+    Game9K giả lập: mở game trong khung như trên Game9K và hiện mọi sự kiện SDK game gửi ra.
+    A pretend Game9K: opens the game in a frame as Game9K does and lists every SDK event it sends.
+    Mở bằng một máy chủ tĩnh (npx serve .) rồi vào /host.html. / Serve the folder (npx serve .) and open /host.html.
+-->
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Game9K host · Starter Kit</title>
+    <style>
+        :root { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif; color: #0f172a; }
+        * { box-sizing: border-box; }
+        body { margin: 0; min-height: 100vh; background: #0f172a; display: grid; gap: 12px; padding: 12px; grid-template-columns: 1fr; }
+        @media (min-width: 760px) { body { grid-template-columns: minmax(0, 1fr) 320px; height: 100vh; } }
+        .stage { min-height: 0; display: grid; place-items: center; }
+        iframe { width: 100%; height: 100%; min-height: 520px; max-width: 420px; border: 0; border-radius: 20px; background: #fff; box-shadow: 0 12px 40px rgba(0,0,0,.4); }
+        @media (min-width: 760px) { iframe { min-height: 0; max-height: 844px; } }
+        aside { min-height: 0; display: flex; flex-direction: column; gap: 10px; background: #f8fafc; border-radius: 16px; padding: 14px; }
+        h1 { margin: 0; font-size: 17px; }
+        .checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+        .checks li { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+        .dot { width: 12px; height: 12px; border-radius: 99px; background: #cbd5e1; flex: none; }
+        .ok .dot { background: #16a34a; }
+        .bad .dot { background: #dc2626; }
+        .log { flex: 1; min-height: 120px; overflow: auto; margin: 0; padding: 8px; border-radius: 10px; background: #0f172a; color: #e2e8f0; font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; list-style: none; }
+        @media (max-width: 759px) { .log { flex: none; height: 160px; } }
+        .log li { white-space: pre-wrap; word-break: break-word; }
+        .log .err { color: #fca5a5; }
+        button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 12px; background: #f97316; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+        button:focus-visible { outline: 3px solid #0f172a; outline-offset: 2px; }
+        .hint { margin: 0; font-size: 13px; color: #475569; line-height: 1.45; }
+    </style>
+</head>
+<body>
+    <div class="stage">
+        <iframe id="game" title="Game" allow="autoplay"></iframe>
+    </div>
+    <aside aria-labelledby="h">
+        <h1 id="h">Sự kiện SDK · SDK events</h1>
+        <ul class="checks" id="checks">
+            <li data-check="ready"><span class="dot"></span>ready</li>
+            <li data-check="start"><span class="dot"></span>round_start</li>
+            <li data-check="end"><span class="dot"></span>round_end + score</li>
+            <li data-check="order"><span class="dot"></span>start → end → start…</li>
+            <li data-check="errors"><span class="dot"></span>không lỗi · no errors</li>
+        </ul>
+        <ol class="log" id="log" aria-live="polite"></ol>
+        <button id="reload" type="button">Tải lại game · Reload</button>
+        <p class="hint">Chơi hết một lượt để thấy round_end. Play one full round to see round_end.</p>
+    </aside>
+    <script>
+        (function () {
+            'use strict';
+            var frame = document.getElementById('game');
+            var log = document.getElementById('log');
+            var seen, playing, orderOk, saved = null, before = null;
+            function mark(name, ok) {
+                var li = document.querySelector('[data-check="' + name + '"]');
+                li.classList.toggle('ok', ok === true);
+                li.classList.toggle('bad', ok === false);
+            }
+            function reset() {
+                seen = { ready: false, start: false, end: false, errors: 0 };
+                playing = false;
+                orderOk = true;
+                log.textContent = '';
+                ['ready', 'start', 'end', 'order'].forEach(function (c) { mark(c, null); });
+                mark('errors', true);
+            }
+            function write(text, bad) {
+                var li = document.createElement('li');
+                var t = new Date();
+                li.textContent = String(t.getMinutes()).padStart(2, '0') + ':' + String(t.getSeconds()).padStart(2, '0') + '  ' + text;
+                if (bad) li.className = 'err';
+                log.appendChild(li);
+                log.scrollTop = log.scrollHeight;
+            }
+            window.addEventListener('message', function (e) {
+                // Chỉ nhận tin từ khung game / Only messages from the game frame.
+                if (e.source !== frame.contentWindow) return;
+                var m = e.data;
+                if (!m || typeof m.type !== 'string' || m.type.indexOf('g9k:') !== 0) return;
+                var type = m.type.slice(4);
+                if (type === 'loading') return write('loading ' + m.pct + '%');
+                if (type === 'ready') { seen.ready = true; mark('ready', true); return write('ready'); }
+                if (type === 'round_start') {
+                    if (playing) { orderOk = false; mark('order', false); }
+                    playing = true;
+                    seen.start = true;
+                    mark('start', true);
+                    return write('round_start');
+                }
+                if (type === 'round_end') {
+                    if (!playing) { orderOk = false; mark('order', false); }
+                    playing = false;
+                    var numeric = typeof m.score === 'number' && Math.round(m.score) === m.score;
+                    seen.end = true;
+                    mark('end', numeric);
+                    if (orderOk) mark('order', true);
+                    return write('round_end  score=' + (m.score === undefined ? '—' : m.score), !numeric);
+                }
+                if (type === 'error') { seen.errors++; mark('errors', false); return write('error  ' + m.kind, true); }
+                if (type === 'learn') return write('learn  ' + m.id);
+                // Bản lưu: giữ trong trang này tới khi đóng, để bấm "Tải lại game" và xem game vào đúng chỗ cũ.
+                // Saves: kept in this page until it closes, so "Reload" shows whether the game comes back to the same place.
+                if (type === 'load') {
+                    if (saved === null && m.old) saved = m.old.state;
+                    frame.contentWindow.postMessage({ type: 'g9k:loaded', kept: true, state: saved, previous: before !== null }, '*');
+                    return write('load  → ' + (saved === null ? 'null' : saved.length + ' ký tự · characters'));
+                }
+                if (type === 'save') {
+                    if (m.restart) before = saved;
+                    saved = m.state;
+                    return write('save  ' + saved.length + ' ký tự · characters' + (m.progress === undefined ? '' : ', progress=' + m.progress) + (m.restart ? ', restart' : ''));
+                }
+                if (type === 'restore') {
+                    var swap = saved; saved = before; before = swap;
+                    frame.contentWindow.postMessage({ type: 'g9k:loaded', kept: true, state: saved, previous: before !== null }, '*');
+                    return write('restore');
+                }
+                write(type);
+            });
+            // ?lang=en của trang này được chuyển cho game / this page's ?lang=en is passed on to the game.
+            var lang = new URLSearchParams(location.search).get('lang');
+            function load() {
+                reset();
+                frame.src = 'index.html' + (lang ? '?lang=' + encodeURIComponent(lang) : '');
+            }
+            document.getElementById('reload').addEventListener('click', function () {
+                frame.src = 'about:blank';
+                setTimeout(load, 50);
+            });
+            load();
+        })();
+    </script>
+</body>
+</html>

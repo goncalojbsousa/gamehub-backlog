@@ -44,7 +44,7 @@ export const Loading = () => {
             </div>
             
             {/* Footer */}
-            <Footer />
+            <Footer news={null} />
         </main>
     )
 }

@@ -1,44 +1,64 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import Link from "next/link";
+import { usePathname } from "@/src/lib/i18n/locale-router";
+import Link from "@/src/components/locale-link";
 import { ReviewCard } from "@/src/components/review-card";
 import { ReviewForm } from "@/src/components/review-form";
 import { useSession } from "next-auth/react";
+import { useLanguage } from "@/src/context/languageContext";
+import { apiErrorMessage } from "@/src/constants/errorCodes";
 
+import { targetQuery, type GameTarget } from '@/src/lib/gameTarget';
+
+/**
+ * `target` names the game. The query string is built from it once, so every
+ * request in this component addresses the right game.
+ */
 interface GameReviewsProps {
-  gameId: number;
+  target: GameTarget;
+  /** B6: bump to open the form (no-op for guests or a player who already reviewed). */
+  openSignal?: number;
+  /** B6: tells the play screen whether this player has a review, to skip the prompt. */
+  onReviewedChange?: (reviewed: boolean) => void;
 }
 
-export const GameReviews: React.FC<GameReviewsProps> = ({ gameId }) => {
+export const GameReviews: React.FC<GameReviewsProps> = ({ target, openSignal = 0, onReviewedChange }) => {
+  const targetQueryString = targetQuery(target);
   const { data: session, status } = useSession();
+  const { t } = useLanguage();
+  const pathname = usePathname() ?? '/';
   const [reviews, setReviews] = useState<Review[]>([]);
   const [userReview, setUserReview] = useState<Review | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [showForm, setShowForm] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // The list could not be loaded: "0 reviews" would be untrue, so the block is left out.
+  const [unavailable, setUnavailable] = useState(false);
   const [userRole, setUserRole] = useState<string | null>(null);
 
   const isAuthenticated = status === "authenticated";
 
   const fetchReviews = useCallback(async () => {
     try {
-      const response = await fetch(`/api/review/getGameReviews?gameId=${gameId}`);
+      const response = await fetch(`/api/review/game-reviews?${targetQueryString}`);
       if (response.ok) {
         const data = await response.json();
         setReviews(data);
       }
+      setUnavailable(!response.ok);
     } catch (error) {
       console.error("Erro ao buscar reviews:", error);
+      setUnavailable(true);
     }
-  }, [gameId]);
+  }, [targetQueryString]);
 
   const fetchUserReview = useCallback(async () => {
     if (!isAuthenticated) return;
 
     try {
-      const response = await fetch(`/api/review/getUserReview?gameId=${gameId}`);
+      const response = await fetch(`/api/review/user-review?${targetQueryString}`);
       if (response.ok) {
         const data = await response.json();
         setUserReview(data);
@@ -46,13 +66,13 @@ export const GameReviews: React.FC<GameReviewsProps> = ({ gameId }) => {
     } catch (error) {
       console.error("Erro ao buscar review do utilizador:", error);
     }
-  }, [gameId, isAuthenticated]);
+  }, [targetQueryString, isAuthenticated]);
 
   const fetchUserRole = useCallback(async () => {
     if (!isAuthenticated) return;
 
     try {
-      const response = await fetch("/api/user/getUserRole");
+      const response = await fetch("/api/user/role");
       if (response.ok) {
         const data = await response.json();
         setUserRole(data.role);
@@ -74,17 +94,17 @@ export const GameReviews: React.FC<GameReviewsProps> = ({ gameId }) => {
     };
 
     loadData();
-  }, [gameId, isAuthenticated, fetchReviews, fetchUserReview, fetchUserRole]);
+  }, [targetQueryString, isAuthenticated, fetchReviews, fetchUserReview, fetchUserRole]);
 
   const handleCreateReview = async (rating: number, content: string) => {
     try {
-      const response = await fetch("/api/review/createReview", {
+      const response = await fetch("/api/review/create", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          gameId,
+          ...target,
           rating,
           content: content.trim() || undefined,
         }),
@@ -96,24 +116,27 @@ export const GameReviews: React.FC<GameReviewsProps> = ({ gameId }) => {
         setReviews(prev => [...prev, newReview]);
         setShowForm(false);
         setError(null);
+        if (typeof window !== 'undefined') {
+          window.dispatchEvent(new CustomEvent('game9k:xp-awarded'));
+        }
       } else {
         const errorData = await response.json();
-        setError(errorData.error || "Error creating review");
+        setError(apiErrorMessage(errorData, t, 'reviews.errorCreating'));
       }
     } catch (error) {
-      setError("Error creating review");
+      setError(t('reviews.errorCreating'));
     }
   };
 
   const handleUpdateReview = async (rating: number, content: string) => {
     try {
-      const response = await fetch("/api/review/updateReview", {
+      const response = await fetch("/api/review/update", {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          gameId,
+          ...target,
           rating,
           content: content.trim() || undefined,
         }),
@@ -132,10 +155,10 @@ export const GameReviews: React.FC<GameReviewsProps> = ({ gameId }) => {
         setError(null);
       } else {
         const errorData = await response.json();
-        setError(errorData.error || "Error updating review");
+        setError(apiErrorMessage(errorData, t, 'reviews.errorUpdating'));
       }
     } catch (error) {
-      setError("Error updating review");
+      setError(t('reviews.errorUpdating'));
     }
   };
 
@@ -145,7 +168,7 @@ export const GameReviews: React.FC<GameReviewsProps> = ({ gameId }) => {
       
       if (userRole === 'ADMIN' && reviewId) {
         // Admin needs to pass reviewId in body
-        response = await fetch(`/api/review/deleteReview?gameId=${gameId}`, {
+        response = await fetch(`/api/review/delete?${targetQueryString}`, {
           method: "DELETE",
           headers: {
             'Content-Type': 'application/json',
@@ -154,7 +177,7 @@ export const GameReviews: React.FC<GameReviewsProps> = ({ gameId }) => {
         });
       } else {
         // Regular user doesn't need body
-        response = await fetch(`/api/review/deleteReview?gameId=${gameId}`, {
+        response = await fetch(`/api/review/delete?${targetQueryString}`, {
           method: "DELETE",
         });
       }
@@ -168,12 +191,22 @@ export const GameReviews: React.FC<GameReviewsProps> = ({ gameId }) => {
         setIsEditing(false);
       } else {
         const errorData = await response.json();
-        setError(errorData.error || "Error deleting review");
+        setError(apiErrorMessage(errorData, t, 'reviews.errorDeleting'));
       }
     } catch (error) {
-      setError("Error deleting review");
+      setError(t('reviews.errorDeleting'));
     }
   };
+
+  useEffect(() => {
+    onReviewedChange?.(Boolean(userReview));
+  }, [userReview, onReviewedChange]);
+
+  useEffect(() => {
+    if (!openSignal || !isAuthenticated || userReview) return;
+    setShowForm(true);
+    document.getElementById('reviews-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, [openSignal, isAuthenticated, userReview]);
 
   const handleEditReview = () => {
     setIsEditing(true);
@@ -221,6 +254,8 @@ export const GameReviews: React.FC<GameReviewsProps> = ({ gameId }) => {
     );
   }
 
+  if (unavailable && reviews.length === 0) return null;
+
   const allReviews = userReview 
     ? [userReview, ...reviews.filter(review => review.userId !== userReview?.userId)]
     : reviews;
@@ -234,27 +269,27 @@ export const GameReviews: React.FC<GameReviewsProps> = ({ gameId }) => {
         <div className="flex items-center justify-between">
           <div>
             <h2 className="text-3xl font-bold text-color_text mb-2">
-              Reviews
+              {t('reviews.title')}
             </h2>
             <p className="text-color_text_sec">
-              {allReviews.length} {allReviews.length === 1 ? 'review' : 'reviews'} for this game
+              {t('reviews.count', { count: allReviews.length })}
             </p>
           </div>
           {!showForm && !userReview && (
             isAuthenticated ? (
               <button
                 onClick={() => setShowForm(true)}
-                className="bg-color_reverse_sec text-color_main font-semibold py-3 px-6 rounded-xl hover:bg-color_reverse transition-all duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
+                className="bg-color_reverse_sec text-color_main font-semibold py-3 px-6 rounded-xl hover:bg-color_reverse transition duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
               >
-                Write Review
+                {t('reviews.write')}
               </button>
             ) : (
               allReviews.length === 0 ? (
                 <Link
-                  href="/auth/sign-in"
-                  className="bg-color_reverse_sec text-color_main font-semibold py-3 px-6 rounded-xl hover:bg-color_reverse transition-all duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
+                  href={`/auth/sign-in?callbackUrl=${encodeURIComponent(`${pathname}#reviews-section`)}`}
+                  className="bg-color_reverse_sec text-color_main font-semibold py-3 px-6 rounded-xl hover:bg-color_reverse transition duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
                 >
-                  Login to write a review
+                  {t('reviews.loginToWrite')}
                 </Link>
               ) : null
             )
@@ -275,10 +310,24 @@ export const GameReviews: React.FC<GameReviewsProps> = ({ gameId }) => {
       )}
 
       {/* Review Form */}
+      {/* B6: on phones the form is a bottom sheet over a dimmed page; from
+          the sm breakpoint up it sits in the flow as before. */}
       {showForm && (
-        <div className="bg-gradient-to-br from-color_sec to-color_main rounded-xl border border-border_detail shadow-lg overflow-hidden">
+        <div
+          className="fixed inset-0 z-40 bg-black/40 sm:hidden"
+          aria-hidden="true"
+          onClick={handleCancelForm}
+        />
+      )}
+      {showForm && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={isEditing ? t('reviews.title') : t('reviews.write')}
+          className="fixed inset-x-0 bottom-0 z-50 max-h-[85vh] overflow-y-auto rounded-t-2xl border border-border_detail bg-gradient-to-br from-color_sec to-color_main shadow-2xl sm:static sm:z-auto sm:max-h-none sm:overflow-hidden sm:rounded-xl sm:shadow-lg"
+        >
+          <div className="mx-auto mt-2 h-1.5 w-12 rounded-full bg-color_hover sm:hidden" aria-hidden="true" />
           <ReviewForm
-            gameId={gameId}
             initialRating={userReview?.rating || 0}
             initialContent={userReview?.content || ""}
             onSubmit={isEditing ? handleUpdateReview : handleCreateReview}
@@ -297,8 +346,8 @@ export const GameReviews: React.FC<GameReviewsProps> = ({ gameId }) => {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
               </svg>
             </div>
-            <h3 className="text-xl font-semibold text-color_text mb-2">Be the first to write a review!</h3>
-            <p className="text-color_text_sec">Share your opinion and help other players discover this game.</p>
+            <h3 className="text-xl font-semibold text-color_text mb-2">{t('reviews.emptyTitle')}</h3>
+            <p className="text-color_text_sec">{t('reviews.emptyText')}</p>
           </div>
         </div>
       ) : (
@@ -307,7 +356,7 @@ export const GameReviews: React.FC<GameReviewsProps> = ({ gameId }) => {
             <ReviewCard
               key={review.id}
               review={review}
-              gameId={gameId}
+              target={target}
               isOwnReview={review.userId === userReview?.userId}
               onEdit={review.userId === userReview?.userId ? handleEditReview : undefined}
               onDelete={canDeleteReview(review.userId) ? handleDeleteReview : undefined}

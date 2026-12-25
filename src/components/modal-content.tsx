@@ -1,11 +1,13 @@
 import React, { useState } from 'react';
+import { useLanguage } from '@/src/context/languageContext';
+import { GAME_STATUSES, gameStatusLabel } from '@/src/constants/gameStatus';
 import Modal from '@/src/components/modal';
 import { StatusIcon } from '@/src/components/svg/status';
 import { GameControlerIcon } from '@/src/components/svg/game-controler';
 import { checkIsAuthenticated } from '@/src/lib/auth/checkIsAuthenticated';
 import { getUserId } from '@/src/lib/auth/getUserIdServerAction';
 import { Notification } from '@/src/components/notification'
-import { useRouter } from 'next/navigation';
+import { useRouter } from '@/src/lib/i18n/locale-router';
 
 /**
  * Props interface for the SelectionButton component
@@ -29,7 +31,7 @@ interface ButtonProps {
  */
 const SelectionButton: React.FC<ButtonProps> = ({ text, isSelected, onClick }) => (
     <button
-        className={`p-3 px-8 rounded-lg transition-all duration-200 font-medium text-sm whitespace-nowrap ${
+        className={`p-3 px-8 rounded-lg transition duration-200 font-medium text-sm whitespace-nowrap ${
             isSelected
                 ? 'bg-color_reverse_sec text-color_main border-2 border-color_reverse_sec shadow-lg transform scale-105'
                 : 'bg-color_main text-color_text border border-border_detail hover:bg-color_click hover:border-border_detail_sec hover:shadow-md transform hover:scale-105'
@@ -67,6 +69,7 @@ interface ModalProps {
  * @returns JSX element for the complete modal content
  */
 export const ModalContent: React.FC<ModalProps> = ({ isModalOpen, closeModal, selectedOption, handleOptionClick, gameId, setCurrentOption }) => {
+    const { t } = useLanguage();
     // State management for update process and user feedback
     const [isUpdating, setIsUpdating] = useState(false);
     const [notification, setNotification] = useState<{ message: string; type: 'success' | 'error' } | null>(null);
@@ -80,7 +83,7 @@ export const ModalContent: React.FC<ModalProps> = ({ isModalOpen, closeModal, se
     const handleUpdate = async () => {
         // Validate that status is selected
         if (!selectedOption) {
-            setNotification({ message: 'Please select a status', type: 'error' });
+            setNotification({ message: t('modal.selectStatus'), type: 'error' });
             return;
         }
 
@@ -99,7 +102,7 @@ export const ModalContent: React.FC<ModalProps> = ({ isModalOpen, closeModal, se
             const userId = await getUserId();
 
             // Make API request to update game status
-            const response = await fetch('/api/game/updateGameStatus', {
+            const response = await fetch('/api/game/update-status', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -118,13 +121,13 @@ export const ModalContent: React.FC<ModalProps> = ({ isModalOpen, closeModal, se
 
             // Update local state with new values
             setCurrentOption(selectedOption);
-            setNotification({ message: 'Game status updated successfully', type: 'success' });
+            setNotification({ message: t('modal.updateSuccess'), type: 'success' });
 
             // Close modal on successful update
             closeModal();
         } catch (error) {
             console.error('Error updating game status:', error);
-            setNotification({ message: 'Failed to update game status. Please try again.', type: 'error' });
+            setNotification({ message: t('modal.updateFailed'), type: 'error' });
         } finally {
             // Reset updating state regardless of outcome
             setIsUpdating(false);
@@ -140,23 +143,23 @@ export const ModalContent: React.FC<ModalProps> = ({ isModalOpen, closeModal, se
                     <div className="text-center mb-8">
                         <div className="flex items-center justify-center mb-4">
                             <GameControlerIcon className='fill-color_icons w-8 h-8 mr-4' />
-                            <h1 className="text-color_text text-3xl font-bold">Track Your Progress</h1>
+                            <h1 className="text-color_text text-3xl font-bold">{t('modal.trackProgress')}</h1>
                         </div>
-                        <p className="text-color_text_sec text-base">Register your history with this game!</p>
+                        <p className="text-color_text_sec text-base">{t('modal.trackSubtitle')}</p>
                     </div>
 
                     {/* Game Status Selection Section */}
                     <div className="mb-8">
                         <div className="flex items-center mb-4">
                             <StatusIcon className='fill-color_icons w-6 h-6 mr-3' />
-                            <h2 className="text-color_text font-semibold text-xl">Status</h2>
+                            <h2 className="text-color_text font-semibold text-xl">{t('modal.status')}</h2>
                         </div>
                         <div className="grid grid-cols-2 gap-4">
                             {/* Status option buttons */}
-                            {['Played', 'Playing', 'Dropped', 'Plan to play'].map(option => (
+                            {GAME_STATUSES.map(option => (
                                 <SelectionButton
                                     key={option}
-                                    text={option}
+                                    text={gameStatusLabel(option, t)}
                                     isSelected={selectedOption === option}
                                     onClick={() => handleOptionClick(option)}
                                 />
@@ -168,25 +171,25 @@ export const ModalContent: React.FC<ModalProps> = ({ isModalOpen, closeModal, se
                     <div className="flex flex-col sm:flex-row gap-4">
                         {/* Update button with loading state */}
                         <button
-                            className="flex-1 bg-color_reverse_sec text-color_main py-4 px-8 rounded-lg hover:bg-color_reverse transition-all duration-200 font-semibold shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
+                            className="flex-1 bg-color_reverse_sec text-color_main py-4 px-8 rounded-lg hover:bg-color_reverse transition duration-200 font-semibold shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
                             onClick={handleUpdate}
                             disabled={isUpdating}
                         >
                             {isUpdating ? (
                                 <div className="flex items-center justify-center">
                                     <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-color_main mr-3"></div>
-                                    Updating...
+                                    {t('modal.updating')}
                                 </div>
                             ) : (
-                                'Update Status'
+                                t('modal.update')
                             )}
                         </button>
                         {/* Cancel button */}
                         <button 
-                            className="flex-1 bg-color_main text-color_text py-4 px-8 rounded-lg hover:bg-color_click transition-all duration-200 font-medium border border-border_detail hover:border-red-500"
+                            className="flex-1 bg-color_main text-color_text py-4 px-8 rounded-lg hover:bg-color_click transition duration-200 font-medium border border-border_detail hover:border-red-500"
                             onClick={closeModal}
                         >
-                            Cancel
+                            {t('cancel')}
                         </button>
                     </div>
                 </div>

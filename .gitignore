@@ -2,6 +2,8 @@
 
 # dependencies
 /node_modules
+# Mã nguồn game build bằng Vite có node_modules riêng (games/<game>/).
+/games/*/node_modules
 /.pnp
 .pnp.js
 .yarn/install-state.gz
@@ -37,3 +39,22 @@ yarn-error.log*
 next-env.d.ts
 
 certificates
+# phim 08: cache dựng phim và video xuất ra (lớn)
+/tools/film/.cache/
+/tools/film/out/
+
+# Biến môi trường chép ra để chuyển dự án Vercel (có bí mật)
+.environment
+
+# Rust build output (tools/chess-wasm: commit only public/g/chess-engine.wasm)
+/tools/chess-wasm/target/
+
+# Bộ mẫu khởi đầu cho studio: tạo lúc build bằng tools/studio/build-starter-kit.mjs (tài liệu 72)
+/public/downloads/game9k-starter-kit.zip
+/public/kits/
+
+# Bài Viết từ Chip: danh sách bài tự gom từ src/data/news/ (tools/news/list.cjs, tài liệu 94)
+/src/lib/news/all.generated.ts
+
+# Wiki Game9K: danh sách trang tự gom từ src/data/wiki/ (tools/wiki/list.cjs, tài liệu 117)
+/src/lib/wiki/all.generated.ts

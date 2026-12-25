@@ -1,0 +1,120 @@
+import type { NewsArticle } from '@/src/lib/news/types';
+
+const article: NewsArticle = {
+    game: 'g9k-river-detective',
+    topic: 'puzzle',
+    date: '2026-12-23T11:00',
+    chipOnCover: 'shown',
+    shots: [
+        {
+            from: 'docs/nghiep-vu/anh/river-detective/4-wolf-goat-cabbage-1440x900.webp',
+            crop: [280, 0, 880],
+            vi: 'Vụ "Con sói và chú dê": Chip vừa đưa dê sang, sói và bắp cải ở lại với nhau thì yên ổn.',
+            en: 'The wolf and the goat: Chip has taken the goat across, and the wolf is fine with the cabbage.',
+        },
+        {
+            from: 'docs/nghiep-vu/anh/river-detective/3-weight-8-1440x900.webp',
+            crop: [290, 40, 850],
+            vi: 'Chương Cân nặng: số trên mạn đò cho biết đang chở bao nhiêu kg và còn chở được bao nhiêu.',
+            en: 'The weight chapter: the side of the boat shows how many kg are aboard and how many it can take.',
+        },
+        {
+            from: 'docs/nghiep-vu/anh/river-detective/5-night-bridge-1440x900.webp',
+            crop: [270, 0, 880],
+            vi: 'Chương Cầu đêm: nhím 7 phút đi cùng rùa 9 phút, nên cả hai mất 9 phút.',
+            en: 'The night bridge: a 7-minute porcupine with a 9-minute tortoise takes 9 minutes.',
+        },
+    ],
+    vi: {
+        title: 'Chip Thám Tử Qua Sông: ai lên đò trước, ai quay về?',
+        dek: 'Sói, dê, bắp cải và một chiếc đò nhỏ. Mẹo suy luận để đưa cả nhóm sang sông với ít lượt nhất, đủ ba sao mỗi vụ.',
+        story: [
+            'Chip đội mũ thám tử, tay cầm kính lúp, đứng bên bờ sông. Vụ hôm nay: một con sói, một chú dê và một cây bắp cải, ai cũng đòi qua trước!',
+            'Chip chở sói đi. Quay đầu lại, chú dê đang nhìn bắp cải, miệng nhai nhai... Thôi, chèo về làm lại!',
+            'Hoá ra bí mật nằm ở chuyến về. Có lúc phải chở một bạn quay lại thì mới xong việc. Nghe ngược đời, mà đúng thật.',
+        ],
+        steps: [
+            'Chạm vào một bạn để mời lên đò, chạm lần nữa để xuống.',
+            'Chạm vào đò (hoặc mũi tên vàng) để chèo sang. Phải có người chèo về đón các bạn còn lại.',
+            'Chương Cân nặng: tổng số kg không vượt mức ghi trên mạn đò, và nhiều nhất bốn bạn.',
+            'Chương Trông nhau: Chip chèo đò. Xem hình ở phía trên để biết hai bạn nào không để ở riêng với nhau.',
+            'Chương Cầu đêm: mỗi lần nhiều nhất hai bạn, luôn mang đèn, đi theo bạn chậm hơn.',
+            'Nhìn dòng "Ít nhất" dưới số lượt. Đi đúng số đó mà không dùng gợi ý là được ba sao.',
+        ],
+        tips: [
+            'Trước khi chèo sang, hãy nghĩ xem ai sẽ chèo về. Ở chương Cân nặng, bạn nhẹ thường là người chèo về tốt nhất.',
+            'Vụ sói và dê: tìm bạn nào "gây chuyện" với cả hai bạn kia, rồi đưa bạn ấy đi trước.',
+            'Được chở một bạn quay về! Nhiều vụ chỉ giải được nhờ một chuyến tưởng như đi lùi.',
+            'Ở Cầu đêm, thử cho hai bạn chậm nhất đi cùng nhau một chuyến. Có vụ nhờ vậy mà tiết kiệm được nhiều phút.',
+            'Lỡ tay thì bấm "Lùi". Chèo sai luật cũng không mất lượt, đò chỉ lắc nhẹ và nói lý do.',
+        ],
+        facts: [
+            'Bài sói, dê và bắp cải đã hơn 1.100 tuổi. Bản chép tay cổ nhất còn giữ được là từ cuối thế kỷ 9.',
+            'Bài qua cầu ban đêm trẻ hơn nhiều: bản in cổ nhất người ta tìm được là năm 1981.',
+            'Máy tính giải câu đố này bằng cách thử mọi cách đi 1 lượt, rồi 2 lượt, 3 lượt... Lần đầu thấy cả nhóm sang bờ, đó chắc chắn là cách ít lượt nhất.',
+            'Cách ấy tên là tìm kiếm theo chiều rộng. Edward Moore tìm lại nó năm 1959, khi đi tìm đường ngắn nhất trong mê cung.',
+        ],
+        who: 'Cả nhà. Các vụ đầu hợp với bạn nhỏ, các vụ cuối đủ làm bố mẹ gãi đầu.',
+        time: 'Vài phút một vụ, có 28 vụ, thêm "Đò của ngày" mỗi ngày một câu đố.',
+        dare: 'Sói, dê, bắp cải và một chiếc đò: Chip đưa hết sang sông trong 7 lượt. Bạn mấy lượt?',
+        share: {
+            question: 'Sói, dê, bắp cải và một chiếc đò: ai nên sang sông trước',
+            topic: 'cách suy luận và tính trước',
+            subject: 'Toán',
+        },
+        note: 'Cân nặng của thú trong game là số tròn trong khoảng thường gặp. Số phút qua cầu là do câu đố đặt ra.',
+    },
+    en: {
+        title: 'Chip the River Detective: who goes first, who comes back?',
+        dek: 'A wolf, a goat, a cabbage and one small boat. Tips for getting everybody across in the fewest trips, with three stars a case.',
+        story: [
+            'I put on my detective hat, took my magnifying glass and stood by the river. Today’s case: a wolf, a goat and a cabbage, and each of them wants to go first!',
+            'I took the wolf. Then I looked back: the goat was eyeing the cabbage and chewing already... Row back, start again!',
+            'The secret is in the trip back. Sometimes you must bring a friend back to get the job done. It sounds upside down, but it works.',
+        ],
+        steps: [
+            'Tap a friend to invite them aboard, tap again to let them off.',
+            'Tap the boat (or the yellow arrow) to row across. Somebody has to row back for the others.',
+            'Weight chapter: stay within the kg shown on the side of the boat, four passengers at most.',
+            'Get along chapter: Chip rows. The pictures at the top show which pairs cannot be left alone.',
+            'Bridge chapter: two at a time at most, always with the lamp, at the pace of the slower one.',
+            'Look at the lowest possible number under your count. Match it without a hint for three stars.',
+        ],
+        tips: [
+            'Before you row over, decide who will row back. In the weight chapter a light friend is often the best one.',
+            'Wolf and goat: find the one who makes trouble with both of the others, and take that one first.',
+            'You may bring somebody back! Many cases can only be solved by a trip that seems to go the wrong way.',
+            'On the night bridge, try sending the two slowest together once. In some cases it saves many minutes.',
+            'Made a mistake? Press undo. Breaking a rule costs no trip either: the boat just rocks and says why.',
+        ],
+        facts: [
+            'The wolf, goat and cabbage puzzle is over 1,100 years old. The oldest copy we still have is from the late 9th century.',
+            'The night bridge is much younger: the oldest printed version found so far is from 1981.',
+            'A computer solves this by trying every way to make 1 trip, then 2, then 3... The first time everybody is across, that must be the fewest trips.',
+            'This is called breadth-first search. Edward Moore found it again in 1959, looking for the shortest way through a maze.',
+        ],
+        who: 'The whole family. The first cases suit young children, the last ones make parents scratch their heads.',
+        time: 'A few minutes a case, 28 cases, plus a new ferry of the day every day.',
+        dare: 'A wolf, a goat, a cabbage and one boat: Chip got them across in 7 trips. How many do you need?',
+        share: {
+            question: 'A wolf, a goat, a cabbage and one boat: who goes first',
+            topic: 'reasoning and planning ahead',
+            subject: 'maths',
+        },
+        note: 'The animals’ weights are round numbers within the usual range. The minutes on the bridge are made up for the puzzle.',
+    },
+    cards: {
+        zh: '狼、山羊、白菜和一条小船。想一想谁先走、谁划回来，用最少的次数过河。',
+        es: 'Un lobo, una cabra, una col y una barca pequeña. Piensa quién va y quién vuelve para cruzar en menos viajes.',
+        hi: 'भेड़िया, बकरी, पत्तागोभी और एक छोटी नाव। सोचें कौन पहले जाए और कौन लौटे।',
+        ar: 'ذئب وماعز وملفوف وقارب صغير. فكّر من يذهب أولًا ومن يعود لتعبروا بأقل عدد من الرحلات.',
+        fr: 'Un loup, une chèvre, un chou et une petite barque. Qui part, qui revient ? Traverse en un minimum de trajets.',
+        pt: 'Um lobo, uma cabra, uma couve e um barquinho. Pense em quem vai e quem volta para cruzar em menos viagens.',
+        ru: 'Волк, коза, капуста и одна лодка. Решите, кто плывёт первым, а кто возвращается.',
+        ja: 'オオカミ、ヤギ、キャベツと小さな舟。だれが先に渡り、だれが戻る？いちばん少ない回数で渡ろう。',
+        ko: '늑대, 염소, 양배추와 작은 배 한 척. 누가 먼저 가고 누가 돌아올지 생각해 가장 적게 건너요.',
+        it: 'Un lupo, una capra, un cavolo e una barchetta. Chi va e chi torna? Attraversa con meno viaggi possibili.',
+    },
+};
+
+export default article;

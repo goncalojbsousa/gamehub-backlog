@@ -1,0 +1,2091 @@
+# Danh sách từ do Game9K tự soạn, CC0 1.0. Kiểu bỏ dấu mới (hoà, khoẻ, thuỷ). Xem docs/nghiep-vu/64-danh-sach-tu-ghep-tieng.md
+tu	chu_de	do_kho	nghia
+anh chị	gia-dinh	1	Những người sinh ra trước mình trong nhà
+anh em	gia-dinh	1	Những người con trong cùng một nhà
+anh em họ	gia-dinh	2	Con của các anh chị em ruột bố mẹ
+anh họ	gia-dinh	2	Con trai của cô, chú, bác, lớn hơn mình
+anh trai	gia-dinh	1	Người con trai sinh ra trước mình
+ăn cơm	gia-dinh	1	Ăn bữa cơm cùng mọi người
+âu yếm	gia-dinh	2	Dịu dàng, đầy yêu thương
+bà con	gia-dinh	2	Họ hàng và người thân quen
+bà cố	gia-dinh	3	Bà của bố hoặc của mẹ mình
+ba má	gia-dinh	2	Cách gọi bố mẹ ở miền Nam
+bà ngoại	gia-dinh	1	Mẹ của mẹ mình
+bà nội	gia-dinh	1	Mẹ của bố mình
+bảo ban	gia-dinh	3	Chỉ dẫn, khuyên nhủ nhau
+bé gái	gia-dinh	1	Đứa trẻ là con gái
+bé ngoan	gia-dinh	1	Em nhỏ biết nghe lời
+bé trai	gia-dinh	1	Đứa trẻ là con trai
+bố mẹ	gia-dinh	1	Người sinh ra và nuôi mình lớn
+bữa cơm	gia-dinh	1	Lần ăn cơm cùng cả nhà
+cả nhà	gia-dinh	1	Mọi người trong gia đình
+cậu mợ	gia-dinh	2	Anh em trai của mẹ và vợ của cậu
+cha mẹ	gia-dinh	1	Bố và mẹ của mình
+chào hỏi	gia-dinh	1	Nói lời chào khi gặp nhau
+cháu chắt	gia-dinh	3	Con cháu nhiều đời sau
+cháu ngoại	gia-dinh	2	Con của con gái mình
+cháu nội	gia-dinh	2	Con của con trai mình
+chăm sóc	gia-dinh	1	Lo lắng, giúp đỡ người khác hằng ngày
+chị em	gia-dinh	1	Các chị và các em gái trong nhà
+chị gái	gia-dinh	1	Người con gái sinh ra trước mình
+chị họ	gia-dinh	2	Con gái của cô, chú, bác, lớn hơn mình
+chia sẻ	gia-dinh	1	Cùng nhau dùng hoặc kể cho nhau nghe
+chú bác	gia-dinh	2	Anh em trai của bố
+chú rể	gia-dinh	2	Người con trai trong ngày cưới
+chú thím	gia-dinh	2	Em trai của bố và vợ của chú
+con cả	gia-dinh	2	Người con lớn nhất trong nhà
+con cái	gia-dinh	2	Các con trong một gia đình
+con cháu	gia-dinh	2	Con và cháu trong họ hàng
+con gái	gia-dinh	1	Người con là bé gái
+con một	gia-dinh	2	Người con duy nhất của bố mẹ
+con trai	gia-dinh	1	Người con là bé trai
+con út	gia-dinh	1	Người con nhỏ nhất trong nhà
+cô chú	gia-dinh	1	Những người lớn bằng tuổi bố mẹ
+cô dâu	gia-dinh	2	Người con gái trong ngày cưới
+cô dì	gia-dinh	2	Chị em gái của bố hoặc của mẹ
+cuối tuần	gia-dinh	1	Thứ bảy và chủ nhật
+cưng chiều	gia-dinh	2	Yêu thương và chiều chuộng hết mực
+dạy dỗ	gia-dinh	2	Chỉ bảo điều hay lẽ phải
+dắt tay	gia-dinh	1	Cầm tay dẫn đi
+dọn dẹp	gia-dinh	1	Sắp xếp mọi thứ cho gọn gàng
+dòng họ	gia-dinh	2	Những người cùng chung một họ
+dỗ dành	gia-dinh	2	Nói ngọt ngào cho em nín khóc
+đám cưới	gia-dinh	2	Lễ mừng hai người thành vợ chồng
+đầm ấm	gia-dinh	2	Ấm cúng và đầy tình thương
+đi chợ	gia-dinh	1	Đến chợ mua đồ ăn
+đi chơi	gia-dinh	1	Ra ngoài để vui chơi
+đi ngủ	gia-dinh	1	Nằm xuống để ngủ
+đoàn tụ	gia-dinh	2	Cả nhà gặp lại nhau sau xa cách
+đưa đón	gia-dinh	1	Chở đi học và đón về nhà
+em bé	gia-dinh	1	Đứa trẻ còn rất nhỏ
+em gái	gia-dinh	1	Em là con gái, nhỏ tuổi hơn mình
+em họ	gia-dinh	2	Con của cô, chú, bác, nhỏ hơn mình
+em trai	gia-dinh	1	Em là con trai, nhỏ tuổi hơn mình
+em út	gia-dinh	1	Người em nhỏ nhất trong nhà
+gấp chăn	gia-dinh	1	Xếp chăn gọn gàng sau khi ngủ
+gia đình	gia-dinh	1	Bố mẹ và con cái sống cùng nhau
+gia phả	gia-dinh	3	Sổ ghi tên các đời trong họ
+giặt đồ	gia-dinh	1	Làm sạch quần áo bằng nước
+giúp đỡ	gia-dinh	1	Làm cùng để người khác đỡ vất vả
+hàng xóm	gia-dinh	1	Người sống ở nhà bên cạnh
+hiếu thảo	gia-dinh	2	Biết yêu thương và vâng lời cha mẹ
+họ hàng	gia-dinh	2	Những người có quan hệ ruột thịt
+hoà thuận	gia-dinh	2	Sống vui vẻ, không cãi nhau
+hỏi han	gia-dinh	2	Hỏi thăm để biết người khác thế nào
+kể chuyện	gia-dinh	1	Nói lại một câu chuyện cho người nghe
+khách khứa	gia-dinh	3	Những người đến nhà chơi
+khuyên nhủ	gia-dinh	2	Nói điều hay cho người khác nghe
+kỷ niệm	gia-dinh	2	Điều đáng nhớ từ ngày trước
+láng giềng	gia-dinh	2	Những nhà sống gần nhau
+lau nhà	gia-dinh	1	Dùng giẻ làm sạch sàn nhà
+lời ru	gia-dinh	2	Câu hát mẹ hát cho con ngủ
+mái ấm	gia-dinh	2	Ngôi nhà có tình thương gia đình
+mẹ hiền	gia-dinh	2	Người mẹ dịu dàng, tốt bụng
+mừng thọ	gia-dinh	2	Lễ chúc ông bà sống lâu
+nấu cơm	gia-dinh	1	Làm chín gạo thành cơm
+ngày nghỉ	gia-dinh	1	Ngày không phải đi học, đi làm
+ngăn nắp	gia-dinh	2	Đồ đạc được xếp đúng chỗ
+người lớn	gia-dinh	1	Người đã trưởng thành, không còn nhỏ
+người nhà	gia-dinh	1	Người trong cùng gia đình
+người thân	gia-dinh	1	Người trong gia đình, họ hàng
+nhà cửa	gia-dinh	1	Ngôi nhà và mọi thứ trong nhà
+nhà ngoại	gia-dinh	2	Nhà của ông bà bên mẹ
+nhà nội	gia-dinh	2	Nhà của ông bà bên bố
+nhường nhịn	gia-dinh	2	Chịu thiệt một chút để giữ hoà thuận
+nội trợ	gia-dinh	3	Việc nấu nướng, dọn dẹp trong nhà
+nuôi dạy	gia-dinh	2	Chăm sóc và dạy dỗ con cái
+ôm ấp	gia-dinh	2	Ôm vào lòng một cách âu yếm
+ông bà	gia-dinh	1	Cha mẹ của bố hoặc của mẹ
+ông cố	gia-dinh	3	Ông của bố hoặc của mẹ mình
+ông ngoại	gia-dinh	1	Bố của mẹ mình
+ông nội	gia-dinh	1	Bố của bố mình
+phơi đồ	gia-dinh	1	Treo quần áo ra nắng cho khô
+quà quê	gia-dinh	2	Món quà mang từ quê lên
+quây quần	gia-dinh	2	Ngồi gần nhau thành vòng ấm áp
+quét nhà	gia-dinh	1	Dùng chổi làm sạch sàn nhà
+ruột thịt	gia-dinh	2	Cùng sinh ra trong một gia đình
+rửa bát	gia-dinh	1	Làm sạch chén bát sau bữa ăn
+san sẻ	gia-dinh	2	Chia bớt cho người khác cùng dùng
+sinh đôi	gia-dinh	2	Hai em bé sinh ra cùng một lần
+sinh nhật	gia-dinh	1	Ngày kỷ niệm mình được sinh ra
+sum họp	gia-dinh	2	Mọi người tụ lại cùng nhau vui vẻ
+sum vầy	gia-dinh	2	Quây quần đông đủ bên nhau
+thăm hỏi	gia-dinh	2	Đến thăm và hỏi han sức khoẻ
+thầm thì	gia-dinh	2	Nói nhỏ nhẹ vào tai nhau
+thức dậy	gia-dinh	1	Tỉnh giấc sau khi ngủ
+thương yêu	gia-dinh	1	Quý mến và quan tâm hết lòng
+tình thân	gia-dinh	2	Tình cảm giữa những người ruột thịt
+tổ tiên	gia-dinh	3	Ông bà các đời trước rất xa xưa
+trẻ con	gia-dinh	1	Các bạn nhỏ, chưa lớn
+trẻ em	gia-dinh	1	Những bạn nhỏ tuổi
+tuổi thơ	gia-dinh	2	Quãng thời gian khi còn nhỏ
+tưới cây	gia-dinh	1	Cho cây uống nước
+vâng lời	gia-dinh	1	Nghe theo lời người lớn dạy
+việc nhà	gia-dinh	1	Công việc dọn dẹp, giúp đỡ trong nhà
+vỗ về	gia-dinh	2	Nhẹ nhàng an ủi, dỗ dành
+vợ chồng	gia-dinh	1	Hai người đã cưới nhau
+bài giảng	truong-hoc	2	Bài thầy cô dạy trên lớp
+bài học	truong-hoc	1	Điều được dạy trong một buổi học
+bài tập	truong-hoc	1	Việc thầy cô giao để luyện tập
+bài thơ	truong-hoc	1	Những câu thơ có vần điệu
+bài văn	truong-hoc	1	Bài viết kể hay tả điều gì
+bạn bè	truong-hoc	1	Những người bạn chơi với mình
+bạn cùng lớp	truong-hoc	1	Bạn học chung một lớp
+bản đồ	truong-hoc	1	Hình vẽ đất đai, sông núi thu nhỏ
+bàn ghế	truong-hoc	1	Bàn để viết và ghế để ngồi
+bạn học	truong-hoc	1	Người cùng học với mình
+bạn thân	truong-hoc	1	Người bạn gần gũi nhất
+bảng chữ cái	truong-hoc	1	Bảng in đủ các chữ cái
+bảng con	truong-hoc	1	Bảng nhỏ mỗi bạn dùng để viết
+bảng cửu chương	truong-hoc	3	Bảng ghi các phép nhân cơ bản
+bảng đen	truong-hoc	1	Tấm bảng lớn để viết phấn
+bảng trắng	truong-hoc	1	Bảng màu trắng viết bằng bút dạ
+bảng tuần hoàn	truong-hoc	3	Bảng xếp các nguyên tố hoá học
+bế giảng	truong-hoc	3	Buổi lễ kết thúc năm học
+bìa vở	truong-hoc	1	Lớp giấy bọc ngoài quyển vở
+bút bi	truong-hoc	1	Bút có viên bi nhỏ ở đầu ngòi
+bút chì	truong-hoc	1	Bút viết bằng ruột than chì
+bút chì màu	truong-hoc	1	Bút chì có nhiều màu để tô
+bút dạ	truong-hoc	2	Bút mực nước đầu to
+bút dạ quang	truong-hoc	2	Bút màu sáng để đánh dấu chữ
+bút màu	truong-hoc	1	Bút có nhiều màu để tô vẽ
+bút máy	truong-hoc	1	Bút có ống mực bên trong
+bút mực	truong-hoc	1	Bút viết bằng mực nước
+bút sáp	truong-hoc	1	Bút màu làm từ sáp
+cặp sách	truong-hoc	1	Túi để đựng sách vở đi học
+câu đố	truong-hoc	1	Câu hỏi bắt người nghe đoán
+câu hỏi	truong-hoc	1	Lời hỏi để được trả lời
+chăm học	truong-hoc	1	Siêng năng học hành mỗi ngày
+chính tả	truong-hoc	2	Viết đúng chữ khi nghe đọc
+chữ cái	truong-hoc	1	Ký hiệu để ghép thành chữ viết
+chữ đẹp	truong-hoc	1	Chữ viết rõ ràng, ngay ngắn
+chữ số	truong-hoc	1	Ký hiệu từ không đến chín
+com pa	truong-hoc	2	Dụng cụ để vẽ hình tròn
+con số	truong-hoc	1	Ký hiệu dùng để đếm và tính
+cô giáo	truong-hoc	1	Người phụ nữ dạy học
+cổng trường	truong-hoc	1	Lối ra vào của trường học
+cục tẩy	truong-hoc	1	Đồ dùng để xoá vết bút chì
+du học	truong-hoc	3	Đi học ở nước ngoài
+đại học	truong-hoc	2	Trường học cao sau trung học
+đếm số	truong-hoc	1	Đọc lần lượt các con số
+đi học	truong-hoc	1	Đến trường để học
+địa lý	truong-hoc	2	Môn học về đất đai, sông núi
+điểm mười	truong-hoc	1	Điểm cao nhất ở trường
+điểm số	truong-hoc	2	Con số chấm cho bài làm
+đọc sách	truong-hoc	1	Xem và hiểu chữ trong sách
+đố vui	truong-hoc	1	Câu đố vui để suy nghĩ
+đồng phục	truong-hoc	1	Quần áo giống nhau của học sinh
+ghi chép	truong-hoc	2	Viết lại điều cần nhớ
+ghi nhớ	truong-hoc	2	Giữ trong đầu, không quên
+giáo viên	truong-hoc	1	Người dạy học ở trường
+giấy khen	truong-hoc	1	Giấy tặng bạn học giỏi, ngoan
+giấy nháp	truong-hoc	2	Giấy để viết thử, tính thử
+giấy thủ công	truong-hoc	1	Giấy màu để gấp, cắt, dán
+giấy trắng	truong-hoc	1	Tờ giấy chưa viết gì
+giờ chơi	truong-hoc	1	Thời gian nghỉ để vui chơi
+giờ học	truong-hoc	1	Thời gian ngồi học trong lớp
+giờ ra chơi	truong-hoc	1	Lúc nghỉ giữa các tiết học
+giơ tay	truong-hoc	1	Đưa tay lên để xin phát biểu
+hiểu biết	truong-hoc	2	Biết nhiều điều về thế giới
+hiệu trưởng	truong-hoc	2	Người đứng đầu một trường học
+học bài	truong-hoc	1	Đọc và nhớ những điều được dạy
+học bổng	truong-hoc	3	Tiền thưởng giúp người học giỏi
+học bơi	truong-hoc	1	Học cách bơi dưới nước
+học đàn	truong-hoc	2	Học cách chơi đàn
+học giỏi	truong-hoc	1	Học tốt, đạt điểm cao
+học hành	truong-hoc	2	Việc học nói chung
+học hát	truong-hoc	1	Học cách hát
+học hỏi	truong-hoc	1	Tìm hiểu thêm từ người khác
+học kỳ	truong-hoc	2	Một nửa của năm học
+học nhóm	truong-hoc	1	Cùng các bạn học chung
+học sinh	truong-hoc	1	Người đi học ở trường
+học tập	truong-hoc	1	Chăm chỉ tìm hiểu kiến thức
+học thuộc	truong-hoc	2	Đọc nhiều lần cho nhớ kỹ
+học trò	truong-hoc	1	Người theo học thầy cô
+học trực tuyến	truong-hoc	2	Học qua mạng bằng máy tính
+học vẽ	truong-hoc	1	Học cách vẽ tranh
+hộp bút	truong-hoc	1	Hộp nhỏ đựng bút và thước
+khai giảng	truong-hoc	2	Ngày mở đầu năm học mới
+kiểm tra	truong-hoc	1	Làm bài để xem đã hiểu chưa
+kiến thức	truong-hoc	2	Những điều hiểu biết học được
+lễ khai giảng	truong-hoc	2	Buổi lễ mở đầu năm học mới
+lịch sử	truong-hoc	2	Môn học về chuyện ngày xưa
+lớp học	truong-hoc	1	Phòng nơi thầy cô dạy học sinh
+lớp một	truong-hoc	1	Lớp đầu tiên ở tiểu học
+lớp trưởng	truong-hoc	2	Bạn đứng đầu, giúp đỡ cả lớp
+mầm non	truong-hoc	1	Trường của các em còn rất nhỏ
+mẫu giáo	truong-hoc	1	Trường cho các bé trước lớp một
+môn học	truong-hoc	1	Một phần kiến thức được dạy riêng
+năm học	truong-hoc	1	Thời gian học từ khai giảng đến hè
+nét chữ	truong-hoc	1	Đường nét khi viết một chữ
+ngay ngắn	truong-hoc	2	Thẳng hàng, gọn gàng, đúng chỗ
+nghỉ hè	truong-hoc	1	Kỳ nghỉ dài vào mùa hè
+ngoại ngữ	truong-hoc	2	Tiếng nói của nước khác
+nhà trường	truong-hoc	1	Trường học và thầy cô nói chung
+nhãn vở	truong-hoc	1	Mảnh giấy ghi tên dán trên vở
+ôn bài	truong-hoc	1	Xem lại bài đã học
+ôn tập	truong-hoc	2	Học lại bài cũ cho nhớ lâu
+phát biểu	truong-hoc	2	Đứng lên nói ý kiến trong lớp
+phấn màu	truong-hoc	1	Phấn có nhiều màu để vẽ bảng
+phấn trắng	truong-hoc	1	Thỏi phấn để viết lên bảng
+phép chia	truong-hoc	2	Phép tính chia đều thành phần
+phép cộng	truong-hoc	1	Phép tính gộp các số lại
+phép nhân	truong-hoc	2	Phép tính cộng nhiều lần một số
+phép trừ	truong-hoc	1	Phép tính bớt đi một số
+phòng học	truong-hoc	1	Căn phòng dùng để học
+phòng thí nghiệm	truong-hoc	2	Phòng để làm thí nghiệm khoa học
+quả địa cầu	truong-hoc	2	Mô hình Trái Đất hình tròn
+quyển vở	truong-hoc	1	Tập giấy để viết bài
+ra chơi	truong-hoc	1	Lúc nghỉ giữa giờ để chơi
+sách giáo khoa	truong-hoc	2	Sách dùng để học ở trường
+sách vở	truong-hoc	1	Sách và vở dùng để học
+sân trường	truong-hoc	1	Khoảng sân rộng trong trường
+sinh viên	truong-hoc	2	Người học ở trường đại học
+sổ tay	truong-hoc	1	Quyển sổ nhỏ để ghi chép
+tan học	truong-hoc	1	Lúc kết thúc buổi học
+tập đọc	truong-hoc	1	Luyện đọc to cho rõ ràng
+tập làm văn	truong-hoc	2	Môn học tập viết bài văn
+tập vẽ	truong-hoc	1	Luyện vẽ tranh cho đẹp
+tập viết	truong-hoc	1	Luyện viết chữ cho đẹp
+thảo luận	truong-hoc	3	Cùng nhau bàn bạc một vấn đề
+thầy cô	truong-hoc	1	Những người dạy học cho mình
+thầy giáo	truong-hoc	1	Người đàn ông dạy học
+thời khoá biểu	truong-hoc	2	Bảng ghi giờ học từng môn
+thư viện	truong-hoc	1	Nơi có nhiều sách để đọc
+thước đo độ	truong-hoc	2	Thước nửa vòng tròn để đo góc
+thước kẻ	truong-hoc	1	Đồ dùng để kẻ đường thẳng
+tiểu học	truong-hoc	2	Cấp học từ lớp một đến lớp năm
+tính nhẩm	truong-hoc	1	Tính trong đầu, không viết ra
+toán đố	truong-hoc	2	Bài toán kể thành câu chuyện
+toán học	truong-hoc	2	Môn học về con số và hình
+tổ trưởng	truong-hoc	2	Bạn phụ trách một tổ trong lớp
+tốt nghiệp	truong-hoc	2	Học xong một cấp học
+trả lời	truong-hoc	1	Nói hoặc viết điều được hỏi
+trật tự	truong-hoc	2	Yên lặng và đúng nề nếp
+trống trường	truong-hoc	2	Cái trống báo giờ vào học
+trung học	truong-hoc	2	Cấp học sau tiểu học
+truyện tranh	truong-hoc	1	Truyện kể bằng nhiều bức tranh
+trường học	truong-hoc	1	Nơi các bạn đến để học bài
+từ điển	truong-hoc	2	Sách giải nghĩa các từ
+vở bài tập	truong-hoc	1	Vở in sẵn bài để làm
+vở ô li	truong-hoc	1	Vở kẻ ô nhỏ để tập viết
+xếp hàng	truong-hoc	1	Đứng nối đuôi nhau cho trật tự
+ý kiến	truong-hoc	2	Điều mình nghĩ về một việc
+bạch tuộc	con-vat	1	Con vật biển có tám xúc tu
+báo đốm	con-vat	2	Loài thú chạy nhanh, lông có đốm
+báo hoa mai	con-vat	3	Loài báo có đốm như bông hoa
+bọ cánh cứng	con-vat	2	Côn trùng có lớp cánh cứng bên ngoài
+bọ rùa	con-vat	1	Bọ cánh cứng nhỏ có chấm đen
+bò sát	con-vat	2	Loài vật như rùa, thằn lằn, cá sấu
+bò sữa	con-vat	1	Bò được nuôi để lấy sữa
+bò tót	con-vat	3	Bò rừng to, sống trong rừng
+bồ câu	con-vat	1	Chim hiền hay bay thành đàn
+cá bảy màu	con-vat	2	Cá cảnh nhỏ, đuôi nhiều màu
+cá biển	con-vat	1	Cá sống ở biển
+cá bống	con-vat	2	Cá nhỏ sống ở đáy ao
+cá cảnh	con-vat	1	Cá nhỏ đẹp nuôi để ngắm
+cá chép	con-vat	1	Cá nước ngọt, vảy vàng óng
+cá chim	con-vat	2	Cá biển thân dẹt, thịt ngon
+cá chuồn	con-vat	2	Cá biển có vây như cánh, bay trên nước
+cá cơm	con-vat	2	Cá biển nhỏ, hay làm nước mắm
+cá đồng	con-vat	2	Cá sống ở ao, ruộng
+cá đuối	con-vat	2	Cá dẹt như tấm thảm dưới biển
+cá heo	con-vat	1	Con vật biển thông minh, thích nhảy
+cá hồi	con-vat	2	Cá có thịt màu cam hồng
+cá lóc	con-vat	2	Cá đồng thân dài, đầu tròn
+cá mập	con-vat	1	Cá lớn ở biển, răng sắc
+cá mập voi	con-vat	3	Cá rất lớn nhưng hiền, ăn sinh vật nhỏ
+cá ngừ	con-vat	2	Cá biển lớn, bơi rất nhanh
+cá ngựa	con-vat	2	Cá nhỏ có đầu giống ngựa
+cá rô	con-vat	2	Cá nhỏ sống ở ao đồng
+cá rô phi	con-vat	2	Cá nước ngọt dễ nuôi, thịt ngon
+cá sấu	con-vat	2	Bò sát lớn sống dưới nước
+cá thờn bơn	con-vat	3	Cá dẹt, hai mắt cùng một bên
+cá thu	con-vat	2	Cá biển thân dài, thịt ngon
+cá trắm	con-vat	2	Cá nước ngọt to, thịt chắc
+cá trê	con-vat	2	Cá da trơn có râu dài
+cá vàng	con-vat	1	Cá nhỏ màu vàng cam nuôi trong bể
+cá voi	con-vat	1	Thú biển rất lớn, thở bằng phổi
+cá voi xanh	con-vat	2	Loài cá voi to nhất thế giới
+cào cào	con-vat	2	Côn trùng giống châu chấu, đầu nhọn
+cáo con	con-vat	1	Chú cáo còn nhỏ
+chào mào	con-vat	2	Chim nhỏ có chỏm lông trên đầu
+châu chấu	con-vat	1	Côn trùng nhảy xa trên đồng cỏ
+chim cánh cụt	con-vat	1	Chim không bay, sống ở xứ lạnh
+chim chích choè	con-vat	2	Chim nhỏ hót hay, đuôi dài
+chim chóc	con-vat	2	Các loài chim nói chung
+chim công	con-vat	2	Chim có đuôi xoè rất đẹp
+chim én	con-vat	1	Chim báo hiệu mùa xuân về
+chim gáy	con-vat	2	Chim hay kêu gù gù vào mùa lúa chín
+chim hoàng yến	con-vat	2	Chim nhỏ lông vàng, hót hay
+chim mỏ sừng	con-vat	3	Chim lớn có mỏ to cong như sừng
+chim ruồi	con-vat	2	Chim rất nhỏ, đập cánh rất nhanh
+chim sáo	con-vat	2	Chim đen biết bắt chước tiếng người
+chim sâu	con-vat	2	Chim nhỏ hay bắt sâu cho cây
+chim sẻ	con-vat	1	Chim nhỏ lông nâu hay nhảy nhót
+chim trời	con-vat	1	Chim bay tự do trên trời
+chim vẹt	con-vat	1	Chim lông sặc sỡ, biết nói theo
+chó con	con-vat	1	Chú chó còn nhỏ
+chó mực	con-vat	2	Chó có bộ lông đen
+chó sói	con-vat	2	Thú hoang giống chó, sống thành bầy
+chuồn chuồn	con-vat	1	Côn trùng có bốn cánh mỏng
+chuồng gà	con-vat	1	Nơi nuôi gà
+chuột lang	con-vat	2	Loài chuột nhỏ hiền, hay nuôi làm cảnh
+chuột nhắt	con-vat	2	Chuột nhỏ hay chạy trong nhà
+chuột túi	con-vat	1	Con vật nhảy xa, có túi trước bụng
+cò trắng	con-vat	2	Chim chân dài hay lội đồng
+con vật	con-vat	1	Loài vật nói chung
+côn trùng	con-vat	2	Loài vật nhỏ có sáu chân
+cú mèo	con-vat	2	Chim mắt to, hay thức ban đêm
+cua biển	con-vat	2	Cua sống ở biển, càng to
+cua đồng	con-vat	2	Cua nhỏ sống ở ruộng
+cún con	con-vat	1	Chú chó nhỏ dễ thương
+cừu non	con-vat	1	Chú cừu còn nhỏ
+đà điểu	con-vat	2	Chim lớn nhất, chạy rất nhanh
+đại bàng	con-vat	2	Chim lớn bay cao, mắt rất tinh
+đàn bò	con-vat	1	Nhiều con bò đi cùng nhau
+đàn cá	con-vat	1	Nhiều con cá bơi cùng nhau
+đàn chim	con-vat	1	Nhiều con chim bay cùng nhau
+đàn gà	con-vat	1	Nhiều con gà đi cùng nhau
+đom đóm	con-vat	1	Côn trùng phát sáng ban đêm
+động vật	con-vat	1	Các loài vật nói chung
+đười ươi	con-vat	2	Loài vượn lớn lông màu cam
+ếch nhái	con-vat	2	Các loài ếch, nhái nói chung
+gà con	con-vat	1	Gà nhỏ mới nở
+gà mái	con-vat	1	Gà cái, biết đẻ trứng
+gà rừng	con-vat	2	Gà hoang sống trong rừng
+gà tây	con-vat	2	Gà to, lông đuôi xoè rộng
+gà trống	con-vat	1	Gà đực, biết gáy buổi sáng
+gấu nâu	con-vat	1	Loài gấu lớn có lông nâu
+gấu trắng	con-vat	2	Gấu sống ở xứ lạnh, lông trắng
+gấu trúc	con-vat	1	Gấu lông đen trắng thích ăn tre
+gõ kiến	con-vat	2	Chim mổ thân cây tìm sâu
+hà mã	con-vat	2	Thú lớn sống ở sông, miệng rộng
+hải âu	con-vat	2	Chim lớn bay lượn trên biển
+hải cẩu	con-vat	2	Thú biển béo tròn, bơi giỏi
+heo con	con-vat	1	Chú heo còn nhỏ
+hoạ mi	con-vat	2	Chim có tiếng hót trong trẻo
+hổ con	con-vat	1	Chú hổ còn nhỏ
+hồng hạc	con-vat	2	Chim chân dài, lông màu hồng
+hươu cao cổ	con-vat	1	Con vật có cổ rất dài
+hươu sao	con-vat	2	Hươu có đốm trắng như sao
+khỉ đột	con-vat	2	Loài khỉ to lớn sống trong rừng
+khủng long	con-vat	1	Loài bò sát sống cách đây rất lâu
+kiến lửa	con-vat	2	Kiến đỏ nhỏ, cắn rất đau
+kiến vàng	con-vat	2	Kiến nhỏ màu vàng sống trên cây
+lạc đà	con-vat	1	Con vật có bướu, sống ở sa mạc
+lông vũ	con-vat	2	Lông của các loài chim
+lợn rừng	con-vat	2	Lợn hoang có lông dày, sống trong rừng
+mai rùa	con-vat	2	Lớp vỏ cứng trên lưng rùa
+mèo con	con-vat	1	Chú mèo còn nhỏ
+mèo mun	con-vat	2	Mèo có bộ lông đen tuyền
+mèo mướp	con-vat	2	Mèo có lông vằn xám
+mèo rừng	con-vat	2	Mèo hoang sống trong rừng
+mèo tam thể	con-vat	2	Mèo có bộ lông ba màu
+muông thú	con-vat	2	Các loài thú nói chung
+mực ống	con-vat	2	Mực thân dài, có túi mực
+nai con	con-vat	1	Chú nai còn nhỏ
+ngà voi	con-vat	2	Hai chiếc răng dài của voi
+nghêu sò	con-vat	3	Các loài có vỏ sống ở biển
+ngựa non	con-vat	2	Ngựa còn nhỏ tuổi
+ngựa vằn	con-vat	1	Ngựa có sọc đen trắng
+nòng nọc	con-vat	2	Ếch con khi còn có đuôi
+ong bắp cày	con-vat	3	Loài ong to, đốt rất đau
+ong mật	con-vat	1	Ong làm ra mật ngọt
+ốc bươu	con-vat	3	Ốc lớn sống ở ao ruộng
+ốc sên	con-vat	1	Con vật chậm chạp mang vỏ trên lưng
+rùa biển	con-vat	1	Rùa lớn sống ở biển
+san hô	con-vat	2	Sinh vật biển tạo thành rạn nhiều màu
+sao biển	con-vat	1	Con vật biển có năm cánh
+sò điệp	con-vat	3	Loài sò có vỏ hình quạt
+sóc bay	con-vat	2	Sóc có màng da để lượn
+sóc chuột	con-vat	2	Sóc nhỏ có sọc trên lưng
+sơn ca	con-vat	2	Chim nhỏ hót rất hay
+sư tử	con-vat	1	Loài thú lớn, con đực có bờm
+sư tử biển	con-vat	2	Thú biển biết bơi, sủa như chó
+sứa biển	con-vat	2	Con vật biển trong suốt, mềm
+tắc kè	con-vat	2	Bò sát nhỏ, kêu tắc kè
+tằm tơ	con-vat	3	Sâu nhả tơ để dệt lụa
+tê giác	con-vat	2	Thú lớn có sừng trên mũi
+thằn lằn	con-vat	2	Bò sát nhỏ có đuôi dài
+thiên nga	con-vat	2	Chim cổ dài, lông trắng muốt
+thỏ con	con-vat	1	Chú thỏ còn nhỏ
+thỏ rừng	con-vat	2	Thỏ hoang sống ngoài đồng, trong rừng
+thỏ trắng	con-vat	1	Thỏ có bộ lông trắng
+thú cưng	con-vat	1	Con vật được nuôi để chơi cùng
+tổ chim	con-vat	1	Nơi chim làm ổ, đẻ trứng
+tôm càng	con-vat	2	Tôm có đôi càng dài
+tôm hùm	con-vat	2	Tôm lớn có hai càng to
+tơ nhện	con-vat	2	Sợi mảnh do nhện chăng ra
+trâu bò	con-vat	1	Hai con vật giúp nhà nông
+trâu rừng	con-vat	2	Trâu hoang sống trong rừng
+vảy cá	con-vat	2	Lớp vảy nhỏ phủ ngoài thân cá
+vật nuôi	con-vat	1	Con vật được nuôi trong nhà
+vây cá	con-vat	2	Phần giúp cá bơi dưới nước
+ve sầu	con-vat	2	Côn trùng kêu râm ran mùa hè
+vịt con	con-vat	1	Vịt nhỏ lông vàng
+vịt trời	con-vat	2	Vịt hoang biết bay xa
+voi con	con-vat	1	Chú voi còn nhỏ
+voi rừng	con-vat	2	Voi sống tự do trong rừng
+vòi voi	con-vat	1	Chiếc mũi dài của con voi
+bãi cỏ	cay-hoa	1	Khoảng đất phủ đầy cỏ
+bằng lăng	cay-hoa	2	Cây có hoa màu tím đầu hè
+bèo tấm	cay-hoa	2	Cây nhỏ li ti nổi trên ao
+bó hoa	cay-hoa	1	Nhiều cành hoa buộc lại
+bóng mát	cay-hoa	1	Chỗ râm dưới tán cây
+bồ công anh	cay-hoa	2	Hoa có hạt bay theo gió
+bông hoa	cay-hoa	1	Một đoá hoa
+bụi tre	cay-hoa	2	Nhiều cây tre mọc thành bụi
+cành cây	cay-hoa	1	Nhánh mọc ra từ thân cây
+cánh hoa	cay-hoa	1	Từng mảnh mềm tạo nên bông hoa
+cẩm chướng	cay-hoa	2	Hoa nhiều cánh viền răng cưa
+cây ăn quả	cay-hoa	1	Cây trồng để lấy quả
+cây bàng	cay-hoa	2	Cây lá to, đỏ vào mùa đông
+cây cam	cay-hoa	1	Cây cho quả cam
+cây cảnh	cay-hoa	2	Cây trồng để ngắm cho đẹp
+cây cau	cay-hoa	2	Cây thân thẳng, cao, quả nhỏ
+cây chè	cay-hoa	2	Cây có lá dùng để pha trà
+cây chuối	cay-hoa	1	Cây lá to, cho buồng chuối
+cây cối	cay-hoa	1	Các loài cây nói chung
+cây dừa	cay-hoa	1	Cây cao, quả có nước ngọt
+cây đa	cay-hoa	2	Cây to có nhiều rễ phụ
+cây gạo	cay-hoa	2	Cây to có hoa đỏ đầu hè
+cây giống	cay-hoa	2	Cây con để đem trồng
+cây lúa	cay-hoa	1	Cây cho hạt gạo
+cây lưỡi hổ	cay-hoa	2	Cây lá dài, cứng, trồng trong chậu
+cây mía	cay-hoa	1	Cây thân ngọt để ép nước
+cây mít	cay-hoa	1	Cây cho quả mít
+cây ngô	cay-hoa	1	Cây cho bắp ngô
+cây nhãn	cay-hoa	2	Cây cho quả nhãn
+cây non	cay-hoa	1	Cây còn nhỏ, mới lớn
+cây ổi	cay-hoa	1	Cây cho quả ổi
+cây sắn	cay-hoa	2	Cây có củ to nhiều bột
+cây thông	cay-hoa	1	Cây lá kim, xanh quanh năm
+cây trầu bà	cay-hoa	2	Cây leo lá hình tim, trồng trong nhà
+cây tre	cay-hoa	1	Cây thân thẳng, có nhiều đốt
+cây vải	cay-hoa	2	Cây cho quả vải
+cây xanh	cay-hoa	1	Cây có lá xanh tươi
+cây xoài	cay-hoa	1	Cây cho quả xoài
+chậu cây	cay-hoa	1	Chậu nhỏ để trồng cây
+chồi non	cay-hoa	2	Mầm cây mới nhú
+cỏ dại	cay-hoa	2	Cỏ tự mọc không ai trồng
+cỏ may	cay-hoa	2	Cỏ có hạt hay bám vào quần
+cổ thụ	cay-hoa	2	Cây to sống đã rất lâu năm
+dương xỉ	cay-hoa	3	Cây lá xẻ, mọc nơi râm mát
+đồng cỏ	cay-hoa	1	Cánh đồng rộng mọc toàn cỏ
+gieo hạt	cay-hoa	1	Rắc hạt xuống đất để trồng
+gốc cây	cay-hoa	1	Phần dưới cùng của thân cây
+gương sen	cay-hoa	2	Đài sen chứa nhiều hạt
+hạt giống	cay-hoa	1	Hạt dùng để gieo trồng
+hạt sen	cay-hoa	2	Hạt của hoa sen, ăn bùi
+hoa ban	cay-hoa	3	Hoa trắng nở trên núi cao mùa xuân
+hoa cải	cay-hoa	2	Hoa vàng nhỏ của cây cải
+hoa cúc	cay-hoa	1	Hoa nhỏ nhiều cánh, thường màu vàng
+hoa dại	cay-hoa	2	Hoa mọc tự nhiên ngoài đồng
+hoa đào	cay-hoa	1	Hoa màu hồng nở vào dịp Tết miền Bắc
+hoa gạo	cay-hoa	2	Hoa đỏ của cây gạo đầu hè
+hoa giấy	cay-hoa	1	Hoa mỏng như giấy, nhiều màu
+hoa hồng	cay-hoa	1	Hoa có cánh mềm, thân có gai
+hoa huệ	cay-hoa	2	Hoa trắng, thơm, cành dài
+hoa lá	cay-hoa	1	Hoa và lá nói chung
+hoa lan	cay-hoa	2	Hoa đẹp, thường được treo chậu
+hoa loa kèn	cay-hoa	2	Hoa trắng hình chiếc kèn
+hoa ly	cay-hoa	2	Hoa to, cánh loe, rất thơm
+hoa mai	cay-hoa	1	Hoa vàng nở vào dịp Tết
+hoa mười giờ	cay-hoa	1	Hoa nhỏ nở lúc gần trưa
+hoa ngọc lan	cay-hoa	2	Hoa trắng nhỏ, thơm ngát
+hoa nhài	cay-hoa	2	Hoa trắng nhỏ, rất thơm
+hoa phượng	cay-hoa	1	Hoa đỏ nở vào mùa hè
+hoa sen	cay-hoa	1	Hoa mọc trong đầm, thơm thanh
+hoa sim	cay-hoa	2	Hoa tím mọc trên đồi
+hoa sữa	cay-hoa	2	Hoa trắng, thơm nồng mùa thu
+hoa thơm	cay-hoa	1	Hoa có mùi thơm dễ chịu
+hoa ti gôn	cay-hoa	2	Hoa màu hồng nhỏ, mọc thành chùm leo giàn
+hoa trái	cay-hoa	2	Hoa và quả nói chung
+hoa trạng nguyên	cay-hoa	2	Cây có lá đỏ rực vào cuối năm
+hoa tươi	cay-hoa	1	Hoa vừa hái, còn tươi
+hướng dương	cay-hoa	1	Hoa lớn luôn hướng về mặt trời
+hương hoa	cay-hoa	2	Mùi thơm của hoa
+kết trái	cay-hoa	2	Cây sinh ra quả
+lá bàng	cay-hoa	2	Lá to, chuyển đỏ vào mùa đông
+lá cây	cay-hoa	1	Phần xanh mọc trên cành
+lá chuối	cay-hoa	1	Lá to, xanh của cây chuối
+lá dừa	cay-hoa	2	Lá dài của cây dừa
+lá non	cay-hoa	1	Lá mới mọc, màu xanh nhạt
+lá phong	cay-hoa	2	Lá đỏ vàng đẹp vào mùa thu
+lá sen	cay-hoa	2	Lá to, tròn mọc trên đầm
+lá tre	cay-hoa	2	Lá nhỏ, dài của cây tre
+lá vàng	cay-hoa	1	Lá già chuyển màu vàng
+lẵng hoa	cay-hoa	2	Giỏ hoa để tặng
+lộc non	cay-hoa	2	Mầm lá mới nhú đầu xuân
+lục bình	cay-hoa	2	Cây nổi trên sông, hoa tím
+măng tre	cay-hoa	2	Mầm non của cây tre
+mầm cây	cay-hoa	1	Cây nhỏ vừa nhú lên
+nhuỵ hoa	cay-hoa	2	Phần nhỏ ở giữa bông hoa
+nở hoa	cay-hoa	1	Nụ hoa bung cánh ra
+nụ hoa	cay-hoa	1	Hoa khi chưa nở
+phấn hoa	cay-hoa	2	Bột nhỏ trong nhuỵ hoa
+ra hoa	cay-hoa	1	Cây bắt đầu nở hoa
+rễ cây	cay-hoa	1	Phần nằm dưới đất hút nước
+rêu xanh	cay-hoa	2	Lớp cây nhỏ mọc nơi ẩm
+tán lá	cay-hoa	2	Phần lá xoè rộng trên cây
+thảm cỏ	cay-hoa	1	Lớp cỏ dày như tấm thảm
+thân cây	cay-hoa	1	Phần thân to nối rễ với cành
+thuỷ tiên	cay-hoa	3	Hoa trắng thơm, mọc từ củ
+thược dược	cay-hoa	3	Hoa to nhiều cánh, hay chơi Tết
+tỉa cành	cay-hoa	2	Cắt bớt cành cho cây đẹp
+trồng cây	cay-hoa	1	Đặt cây xuống đất cho lớn
+vườn cây	cay-hoa	1	Khu vườn trồng nhiều cây
+vườn hoa	cay-hoa	1	Khu vườn trồng nhiều hoa
+vườn ươm	cay-hoa	2	Nơi gieo trồng cây con
+xương rồng	cay-hoa	1	Cây nhiều gai, ít cần nước
+ăn vặt	mon-an	1	Ăn quà nhỏ giữa các bữa
+bánh bao	mon-an	1	Bánh hấp trắng có nhân thịt
+bánh bông lan	mon-an	2	Bánh xốp mềm, thơm trứng
+bánh bột lọc	mon-an	3	Bánh trong, dai, có nhân tôm
+bánh canh	mon-an	2	Món sợi bột to, nước dùng ngon
+bánh chuối nướng	mon-an	2	Bánh nướng làm từ chuối chín
+bánh cuốn	mon-an	2	Bánh tráng mỏng cuộn nhân thịt
+bánh da lợn	mon-an	3	Bánh hấp nhiều lớp, dẻo ngọt
+bánh dày	mon-an	2	Bánh nếp tròn, dẻo, màu trắng
+bánh đa	mon-an	2	Bánh mỏng nướng giòn
+bánh đậu xanh	mon-an	2	Bánh nhỏ làm từ đậu xanh
+bánh đúc	mon-an	3	Bánh làm từ bột gạo, mềm
+bánh gạo	mon-an	1	Bánh giòn làm từ gạo
+bánh giò	mon-an	2	Bánh bột gạo gói lá chuối
+bánh ít	mon-an	3	Bánh nếp nhỏ gói lá
+bánh kem	mon-an	1	Bánh ngọt phủ kem, dùng sinh nhật
+bánh khọt	mon-an	3	Bánh nhỏ rán giòn trong khuôn
+bánh mì	mon-an	1	Bánh nướng giòn, ăn với nhân
+bánh mì nướng	mon-an	1	Bánh mì nướng giòn, phết bơ
+bánh mì que	mon-an	2	Bánh mì nhỏ dài, nướng giòn
+bánh ngọt	mon-an	1	Bánh có vị ngọt
+bánh quẩy	mon-an	2	Bánh dài rán phồng, ăn với cháo
+bánh quy	mon-an	1	Bánh nhỏ nướng giòn
+bánh rán	mon-an	2	Bánh tròn rán vàng, có nhân
+bánh su kem	mon-an	2	Bánh nhỏ vỏ xốp, nhân kem
+bánh tai heo	mon-an	3	Bánh giòn nhỏ, xoắn nhiều màu
+bánh tiêu	mon-an	3	Bánh rán phồng có hạt vừng
+bánh tráng	mon-an	2	Bánh mỏng làm từ bột gạo
+bánh tráng nướng	mon-an	2	Bánh tráng nướng giòn có trứng
+bánh tráng trộn	mon-an	2	Bánh tráng cắt nhỏ trộn rau, trứng
+bánh trôi	mon-an	2	Viên bột nếp có nhân đường
+bánh xèo	mon-an	2	Bánh rán giòn có nhân tôm thịt
+bắp cải	mon-an	1	Rau lá cuộn tròn chặt
+bắp rang	mon-an	1	Hạt ngô rang nở bung
+bí đao	mon-an	2	Quả dài vỏ xanh, nấu canh
+bí đỏ	mon-an	1	Quả to vàng cam, nấu canh
+bò bía	mon-an	2	Món cuốn ngọt hoặc mặn
+bột mì	mon-an	2	Bột xay từ lúa mì, làm bánh
+bơ lạc	mon-an	2	Lạc xay thành chất sệt, béo
+bún bò	mon-an	2	Bún nước dùng thịt bò
+bún cá	mon-an	2	Bún ăn với chả cá
+bún chả	mon-an	2	Bún ăn với thịt nướng
+bún ốc	mon-an	2	Bún ăn với ốc luộc
+bún riêu	mon-an	2	Bún với riêu cua và cà chua
+bún thang	mon-an	3	Bún với gà, trứng, giò
+bữa sáng	mon-an	1	Bữa ăn vào buổi sáng
+bữa tối	mon-an	1	Bữa ăn vào buổi tối
+bữa trưa	mon-an	1	Bữa ăn vào buổi trưa
+cà chua	mon-an	1	Quả đỏ mọng, dùng nấu ăn
+cá hấp	mon-an	2	Cá nấu chín bằng hơi nước
+cá kho	mon-an	2	Cá nấu với nước mắm, ngấm vị
+cá kho tộ	mon-an	3	Cá kho trong nồi đất nhỏ
+cá rán	mon-an	1	Cá chiên vàng trong chảo
+cà rốt	mon-an	1	Củ màu cam, ăn tốt cho mắt
+cá viên	mon-an	1	Cá xay nặn viên tròn
+canh bí	mon-an	2	Canh nấu với quả bí
+canh cá	mon-an	2	Canh nấu với cá và rau
+canh chua	mon-an	1	Canh có vị chua, nấu với cá
+canh cua	mon-an	2	Canh nấu từ cua đồng
+canh rau	mon-an	1	Canh nấu với rau xanh
+canh trứng	mon-an	2	Canh nấu với trứng đánh tan
+chả cá	mon-an	2	Cá xay viên chiên thơm
+chả giò	mon-an	2	Món cuốn chiên giòn
+cháo gà	mon-an	1	Cháo nấu với thịt gà
+cháo sườn	mon-an	2	Cháo mịn ăn với sườn
+chè ba màu	mon-an	2	Chè có ba lớp màu đẹp mắt
+chè chuối	mon-an	2	Chè nấu với chuối và nước cốt dừa
+chè đậu xanh	mon-an	2	Chè nấu từ hạt đậu xanh
+chè đỗ đen	mon-an	3	Chè nấu từ hạt đỗ đen
+chè ngô	mon-an	2	Chè nấu từ hạt ngô ngọt
+chè thập cẩm	mon-an	2	Chè có nhiều loại đậu và thạch
+chè trôi nước	mon-an	2	Viên nếp nhân đỗ trong nước đường gừng
+cơm cháy	mon-an	2	Lớp cơm giòn ở đáy nồi
+cơm chiên	mon-an	1	Cơm đảo trên chảo với trứng
+cơm gà	mon-an	1	Cơm ăn kèm thịt gà
+cơm nắm	mon-an	1	Cơm nén chặt thành nắm
+cơm niêu	mon-an	3	Cơm nấu trong nồi đất nhỏ
+cơm rang	mon-an	1	Cơm xào với trứng và rau
+cơm tấm	mon-an	2	Cơm từ gạo vỡ, ăn với sườn
+cơm trắng	mon-an	1	Cơm nấu từ gạo trắng
+củ cải	mon-an	1	Củ trắng, dài, nấu canh
+dầu ăn	mon-an	1	Dầu dùng để rán, xào
+dưa cải	mon-an	2	Rau cải muối chua
+dưa chuột	mon-an	1	Quả xanh dài, ăn sống giòn
+đậu đỏ	mon-an	2	Hạt nhỏ màu đỏ nấu chè
+đậu hũ	mon-an	2	Tên khác của đậu phụ
+đậu phộng	mon-an	2	Hạt lạc, tên gọi ở miền Nam
+đậu phụ	mon-an	1	Món làm từ đậu nành, mềm trắng
+đậu que	mon-an	2	Quả đậu dài, xanh
+đậu xanh	mon-an	1	Hạt nhỏ màu xanh nấu chè
+đồ ăn	mon-an	1	Những thứ dùng để ăn
+đường phèn	mon-an	3	Đường kết tinh thành cục
+gà luộc	mon-an	2	Gà nấu chín trong nước
+gà nướng	mon-an	1	Gà chín vàng trên lửa
+gà rán	mon-an	1	Thịt gà chiên giòn
+gạo nếp	mon-an	2	Gạo dẻo để nấu xôi, gói bánh
+gạo tẻ	mon-an	2	Gạo thường để nấu cơm
+gia vị	mon-an	2	Muối, đường, tiêu cho món ăn ngon
+giò lụa	mon-an	2	Thịt lợn xay gói lá, luộc chín
+gỏi cuốn	mon-an	2	Bánh tráng cuộn tôm, thịt, rau
+hành phi	mon-an	3	Hành thái mỏng rán giòn
+hạt điều	mon-an	2	Hạt cong, béo bùi, hay rang muối
+hạt tiêu	mon-an	2	Hạt nhỏ, cay, làm gia vị
+hủ tiếu	mon-an	2	Món sợi nhỏ với nước dùng
+kem dừa	mon-an	1	Kem làm từ nước cốt dừa
+kem ốc quế	mon-an	2	Kem đặt trong vỏ bánh hình nón
+kem que	mon-an	1	Kem đông lại trên que gỗ
+kẹo bông gòn	mon-an	1	Kẹo đường xốp như đám mây
+kẹo dẻo	mon-an	1	Kẹo mềm, dai, nhiều màu
+kẹo dừa	mon-an	2	Kẹo dẻo làm từ nước cốt dừa
+kẹo lạc	mon-an	2	Kẹo giòn làm từ lạc và mật
+kẹo mút	mon-an	1	Kẹo cứng gắn trên que
+khoai lang	mon-an	1	Củ ngọt, nướng hay luộc đều ngon
+khoai môn	mon-an	2	Củ có thịt tím, nấu chè
+khoai nướng	mon-an	1	Khoai chín trên lửa than
+khoai tây	mon-an	1	Củ tròn dùng chiên, luộc
+lạc rang	mon-an	2	Hạt lạc rang giòn
+lạp xưởng	mon-an	3	Xúc xích khô màu đỏ
+mật ong	mon-an	1	Chất ngọt do ong làm ra
+mì xào	mon-an	1	Mì đảo trên chảo với rau
+miến gà	mon-an	2	Miến nấu với thịt gà
+món ăn	mon-an	1	Thức ăn đã nấu sẵn
+muối vừng	mon-an	2	Muối rang với hạt vừng
+mướp đắng	mon-an	2	Quả xanh có vị đắng
+nấm hương	mon-an	2	Nấm khô thơm, nấu canh
+nấm rơm	mon-an	2	Nấm mọc trên rơm, nấu canh
+nấu ăn	mon-an	1	Làm chín thức ăn để ăn
+nem rán	mon-an	2	Món cuốn rán vàng giòn
+ngô luộc	mon-an	1	Bắp ngô nấu chín trong nước
+ngô nướng	mon-an	1	Bắp ngô nướng trên lửa than
+nồi lẩu	mon-an	2	Nồi nước dùng sôi để nhúng đồ ăn
+nước dùng	mon-an	2	Nước nấu từ xương để chan
+nước mắm	mon-an	2	Nước chấm làm từ cá và muối
+nước tương	mon-an	2	Nước chấm làm từ đậu nành
+nướng bánh	mon-an	1	Làm chín bánh trong lò
+phở bò	mon-an	1	Món sợi bánh phở với thịt bò
+phở cuốn	mon-an	2	Bánh phở cuộn thịt bò, rau thơm
+phở gà	mon-an	1	Món sợi bánh phở với thịt gà
+quà vặt	mon-an	2	Món ăn nhỏ ăn chơi
+rau cải	mon-an	1	Rau lá xanh, nấu canh ngon
+rau củ	mon-an	1	Các loại rau và củ
+rau dền	mon-an	2	Rau lá đỏ tía, nấu canh
+rau luộc	mon-an	1	Rau nấu chín trong nước sôi
+rau má	mon-an	2	Rau lá tròn nhỏ, ăn mát
+rau muống	mon-an	1	Rau thân rỗng, hay xào tỏi
+rau sống	mon-an	1	Rau ăn tươi, không nấu
+rau thơm	mon-an	1	Rau có mùi thơm ăn kèm
+rau xanh	mon-an	1	Các loại rau có lá xanh
+sắn luộc	mon-an	2	Củ sắn nấu chín trong nước
+súp lơ	mon-an	2	Rau có bông trắng hoặc xanh
+sữa chua	mon-an	1	Sữa lên men, vị chua ngọt
+sườn xào	mon-an	2	Sườn nấu chua ngọt
+thịt bò	mon-an	1	Thịt của con bò
+thịt gà	mon-an	1	Thịt của con gà
+thịt kho	mon-an	2	Thịt nấu với nước mắm ngọt
+thịt kho trứng	mon-an	2	Thịt và trứng kho nước dừa
+thịt lợn	mon-an	1	Thịt của con lợn
+thịt nướng	mon-an	1	Thịt chín trên lửa than
+thức ăn	mon-an	1	Những gì ta ăn hằng ngày
+tôm nướng	mon-an	1	Tôm chín trên lửa than
+tôm rang	mon-an	2	Tôm đảo khô với mắm
+trứng gà	mon-an	1	Trứng do gà mái đẻ
+trứng luộc	mon-an	1	Trứng nấu chín trong nước
+trứng rán	mon-an	1	Trứng chiên trên chảo
+trứng vịt	mon-an	1	Trứng do vịt đẻ
+xôi đỗ	mon-an	2	Xôi nấu với hạt đỗ
+xôi gà	mon-an	2	Xôi ăn kèm thịt gà xé
+xôi gấc	mon-an	2	Xôi màu đỏ nấu với quả gấc
+xôi lạc	mon-an	2	Xôi nấu cùng hạt lạc
+xôi ngô	mon-an	2	Xôi nấu cùng hạt ngô
+xôi xéo	mon-an	3	Xôi có đỗ xanh và hành phi
+xúc xích	mon-an	1	Thịt xay nhồi trong vỏ dài
+ca cao	do-uong	2	Thức uống nâu làm từ hạt ca cao
+đá bào	do-uong	2	Đá xay nhỏ rưới nước đường
+giải khát	do-uong	2	Uống cho đỡ khát
+khát nước	do-uong	1	Muốn uống nước
+nước ấm	do-uong	1	Nước hơi nóng, dễ uống
+nước bí đao	do-uong	2	Nước nấu từ quả bí đao, mát
+nước cam	do-uong	1	Nước vắt từ quả cam
+nước chanh	do-uong	1	Nước pha từ chanh và đường
+nước chanh dây	do-uong	2	Nước pha từ quả chanh dây, chua thơm
+nước cốt dừa	do-uong	2	Nước béo vắt từ cơm dừa
+nước dừa	do-uong	1	Nước ngọt trong quả dừa
+nước đá	do-uong	1	Nước đông lạnh thành cục
+nước ép	do-uong	1	Nước vắt từ trái cây
+nước gừng	do-uong	2	Nước ấm pha gừng, uống cho ấm
+nước khoáng	do-uong	2	Nước lấy từ lòng đất, có khoáng chất
+nước lọc	do-uong	1	Nước sạch để uống
+nước mật ong	do-uong	2	Nước ấm pha mật ong
+nước mía	do-uong	1	Nước ép từ cây mía
+nước mơ	do-uong	3	Nước ngâm quả mơ chua ngọt
+nước nóng	do-uong	1	Nước vừa đun sôi
+nước rau má	do-uong	2	Nước xay từ rau má, mát
+nước sạch	do-uong	1	Nước không bẩn, uống được
+nước sâm	do-uong	3	Nước mát nấu từ rễ và lá cây
+nước sấu	do-uong	3	Nước ngâm quả sấu, chua ngọt
+sinh tố	do-uong	1	Trái cây xay nhuyễn với sữa
+sinh tố bơ	do-uong	1	Bơ xay mịn với sữa
+sữa bột	do-uong	2	Sữa ở dạng bột để pha
+sữa dâu	do-uong	1	Sữa có vị dâu tây
+sữa đậu nành	do-uong	1	Thức uống làm từ hạt đậu nành
+sữa hạt	do-uong	2	Sữa làm từ các loại hạt
+sữa ngô	do-uong	2	Sữa nấu từ hạt ngô ngọt
+sữa tươi	do-uong	1	Sữa bò nguyên chất để uống
+trà chanh	do-uong	2	Trà pha với chanh và đường
+trà đá	do-uong	2	Trà pha để nguội có đá
+trà đào	do-uong	2	Trà pha với quả đào
+trà gừng	do-uong	2	Trà ấm có vị gừng cay
+trà hoa cúc	do-uong	2	Trà pha từ hoa cúc khô
+trà sen	do-uong	2	Trà ướp hương hoa sen
+trà sữa	do-uong	1	Trà pha với sữa, ngọt thơm
+bơ sáp	trai-cay	2	Bơ có thịt dẻo, béo
+buồng chuối	trai-cay	2	Cả chùm lớn gồm nhiều nải chuối
+cam sành	trai-cay	2	Cam vỏ xanh sần, ngọt
+chanh dây	trai-cay	2	Quả vỏ tím, ruột nhiều hạt chua thơm
+chôm chôm	trai-cay	1	Quả đỏ có nhiều lông mềm
+chua ngọt	trai-cay	1	Vừa chua vừa ngọt
+chùm nho	trai-cay	1	Nhiều quả nho mọc cùng cuống
+chuối sứ	trai-cay	2	Chuối quả ngắn, mập
+chuối tiêu	trai-cay	2	Chuối quả dài, thơm, chín vàng
+cơm dừa	trai-cay	2	Phần trắng bên trong quả dừa
+dâu tây	trai-cay	1	Quả đỏ hình tim, có hạt nhỏ
+dưa gang	trai-cay	3	Dưa dài, vỏ xanh, ăn mát
+dưa hấu	trai-cay	1	Quả to vỏ xanh, ruột đỏ
+dưa lê	trai-cay	2	Dưa nhỏ, thơm, ngọt mát
+dưa lưới	trai-cay	2	Dưa có vỏ vân như lưới
+dừa sáp	trai-cay	3	Dừa có cơm dẻo, đặc
+dừa xiêm	trai-cay	2	Dừa nhỏ, nước rất ngọt
+đu đủ	trai-cay	1	Quả dài, ruột cam, ăn ngọt
+hoa quả	trai-cay	1	Các loại quả nói chung
+hồng xiêm	trai-cay	2	Quả nâu, thịt mềm rất ngọt
+khế chua	trai-cay	2	Quả có năm múi như ngôi sao
+mãng cầu	trai-cay	2	Tên khác của quả na
+mãng cầu xiêm	trai-cay	3	Quả vỏ gai mềm, vị chua ngọt
+măng cụt	trai-cay	2	Quả vỏ tím, múi trắng ngọt
+mận hậu	trai-cay	2	Mận chín đỏ, vị chua ngọt
+me chua	trai-cay	2	Quả chua dùng nấu canh, làm mứt
+mọng nước	trai-cay	2	Nhiều nước bên trong
+mùa vải	trai-cay	2	Thời gian quả vải chín đỏ
+múi cam	trai-cay	1	Từng phần nhỏ của quả cam
+nải chuối	trai-cay	2	Nhiều quả chuối mọc thành hàng
+ngọt lịm	trai-cay	2	Ngọt rất đậm
+nhãn lồng	trai-cay	2	Nhãn quả to, cùi dày
+nho xanh	trai-cay	1	Nho có quả màu xanh
+quả bơ	trai-cay	1	Quả xanh, thịt béo như bơ
+quả cam	trai-cay	1	Quả tròn, vỏ cam, nhiều nước
+quả chanh	trai-cay	1	Quả chua, dùng pha nước
+quả chín	trai-cay	1	Quả đã ăn được, ngọt
+quả chuối	trai-cay	1	Quả dài, vỏ vàng khi chín
+quả cóc	trai-cay	2	Quả xanh, giòn, vị chua
+quả dừa	trai-cay	1	Quả to, vỏ cứng, có nước ngọt
+quả dứa	trai-cay	1	Quả có nhiều mắt, đầu có lá
+quả đào	trai-cay	1	Quả tròn, lông mịn, thơm ngọt
+quả gấc	trai-cay	2	Quả đỏ, nấu xôi màu đẹp
+quả hồng	trai-cay	2	Quả vàng cam, chín mềm ngọt
+quả lê	trai-cay	1	Quả mọng nước, giòn ngọt
+quả lựu	trai-cay	2	Quả có nhiều hạt đỏ mọng
+quả mận	trai-cay	1	Quả nhỏ, vỏ đỏ hoặc tím
+quả mít	trai-cay	1	Quả to nhiều gai, múi vàng
+quả mơ	trai-cay	2	Quả nhỏ, chua, hay ngâm nước
+quả na	trai-cay	1	Quả có nhiều múi, hạt đen
+quả nhãn	trai-cay	1	Quả nhỏ, vỏ nâu, cùi ngọt
+quả nho	trai-cay	1	Quả nhỏ mọc thành chùm
+quả ổi	trai-cay	1	Quả xanh, giòn, nhiều hạt
+quả quýt	trai-cay	1	Quả nhỏ như cam, dễ bóc
+quả sấu	trai-cay	3	Quả nhỏ chua, ngâm đường hay nấu canh
+quả sung	trai-cay	3	Quả nhỏ mọc thành chùm trên thân
+quả táo	trai-cay	1	Quả tròn, giòn, đỏ hoặc xanh
+quả thị	trai-cay	3	Quả vàng, thơm, ăn mềm
+quả xanh	trai-cay	1	Quả chưa chín
+quả xoài	trai-cay	1	Quả vàng, thịt ngọt thơm
+sầu riêng	trai-cay	2	Quả nhiều gai, mùi rất nồng
+táo đỏ	trai-cay	1	Táo có vỏ màu đỏ
+táo xanh	trai-cay	1	Táo có vỏ màu xanh
+thanh long	trai-cay	1	Quả vỏ hồng, ruột trắng hạt đen
+thơm ngon	trai-cay	1	Có mùi thơm và vị ngon
+trái cây	trai-cay	1	Các loại quả ăn được
+vải thiều	trai-cay	2	Quả vỏ đỏ, cùi trắng ngọt
+xoài cát	trai-cay	2	Xoài thơm ngọt, thịt vàng
+ánh nắng	thoi-tiet	1	Tia sáng của mặt trời
+ấm áp	thoi-tiet	1	Hơi nóng, dễ chịu
+âm u	thoi-tiet	2	Trời tối, nhiều mây
+ban đêm	thoi-tiet	1	Thời gian trời tối
+ban ngày	thoi-tiet	1	Thời gian trời còn sáng
+băng giá	thoi-tiet	2	Lạnh đến mức nước đóng băng
+bầu trời	thoi-tiet	1	Khoảng không phía trên đầu
+bình minh	thoi-tiet	2	Lúc mặt trời mọc
+bốn mùa	thoi-tiet	1	Xuân, hạ, thu, đông
+bông tuyết	thoi-tiet	1	Hạt băng nhỏ, hình sáu cánh
+buổi chiều	thoi-tiet	1	Sau buổi trưa, trước buổi tối
+buổi sáng	thoi-tiet	1	Thời gian đầu của ngày
+buổi tối	thoi-tiet	1	Lúc trời tối, sau buổi chiều
+buổi trưa	thoi-tiet	1	Khoảng giữa ngày
+cầu vồng	thoi-tiet	1	Dải bảy màu trên trời sau mưa
+cơn bão	thoi-tiet	1	Gió rất mạnh kèm mưa to
+cơn gió	thoi-tiet	1	Một đợt gió thổi
+cơn mưa	thoi-tiet	1	Một lần mưa
+dự báo	thoi-tiet	2	Đoán trước thời tiết sắp tới
+đám mây	thoi-tiet	1	Nhiều hơi nước tụ lại trên trời
+đầu xuân	thoi-tiet	1	Những ngày đầu của mùa xuân
+đêm khuya	thoi-tiet	2	Lúc đã rất muộn trong đêm
+đêm trăng	thoi-tiet	1	Đêm có trăng sáng
+độ ẩm	thoi-tiet	2	Lượng hơi nước trong không khí
+gió bấc	thoi-tiet	3	Gió lạnh thổi từ phương bắc
+gió heo may	thoi-tiet	3	Gió nhẹ, hơi lạnh đầu thu
+gió lạnh	thoi-tiet	1	Gió thổi buốt da
+gió mát	thoi-tiet	1	Gió thổi dễ chịu
+gió mùa	thoi-tiet	2	Gió thổi theo từng mùa
+giọt sương	thoi-tiet	2	Hạt nước nhỏ đọng trên lá
+hạn hán	thoi-tiet	3	Lâu ngày không mưa, đất khô
+hanh khô	thoi-tiet	3	Trời khô, da dễ nẻ
+hạt mưa	thoi-tiet	1	Giọt nước rơi từ mây
+hoàng hôn	thoi-tiet	2	Lúc mặt trời lặn
+khí hậu	thoi-tiet	3	Thời tiết của một vùng qua nhiều năm
+làn gió	thoi-tiet	1	Một luồng gió nhẹ
+lạnh giá	thoi-tiet	2	Rất lạnh, như có băng tuyết
+mát mẻ	thoi-tiet	1	Không nóng, dễ chịu
+mây đen	thoi-tiet	1	Mây sẫm màu báo sắp mưa
+mây trắng	thoi-tiet	1	Đám mây màu trắng như bông
+mùa đông	thoi-tiet	1	Mùa lạnh nhất trong năm
+mùa hạ	thoi-tiet	2	Tên khác của mùa hè
+mùa hè	thoi-tiet	1	Mùa nắng nóng, được nghỉ học
+mùa khô	thoi-tiet	1	Thời gian trong năm ít mưa
+mùa mưa	thoi-tiet	1	Thời gian trong năm mưa nhiều
+mùa nắng	thoi-tiet	1	Thời gian trong năm nắng nhiều
+mùa thu	thoi-tiet	1	Mùa mát mẻ, lá vàng rơi
+mùa xuân	thoi-tiet	1	Mùa ấm áp, cây đâm chồi
+mưa bóng mây	thoi-tiet	3	Mưa nhẹ khi trời vẫn nắng
+mưa đá	thoi-tiet	2	Mưa rơi thành viên đá nhỏ
+mưa ngâu	thoi-tiet	3	Mưa dầm vào tháng bảy âm lịch
+mưa phùn	thoi-tiet	2	Mưa nhỏ, hạt li ti
+mưa rào	thoi-tiet	2	Mưa to, đến nhanh và tạnh nhanh
+mưa sao băng	thoi-tiet	2	Nhiều sao băng vụt qua trong một đêm
+mưa xuân	thoi-tiet	2	Mưa nhỏ, ấm vào mùa xuân
+nắng ấm	thoi-tiet	1	Ánh nắng dễ chịu
+nắng chiều	thoi-tiet	2	Ánh nắng dịu buổi chiều
+nắng hè	thoi-tiet	1	Nắng gay gắt của mùa hè
+nắng nóng	thoi-tiet	1	Trời nhiều nắng và oi bức
+nắng sớm	thoi-tiet	1	Ánh nắng buổi sáng sớm
+nắng vàng	thoi-tiet	1	Ánh nắng có màu vàng ươm
+ngày mưa	thoi-tiet	1	Ngày trời có mưa
+ngày nắng	thoi-tiet	1	Ngày trời có nhiều nắng
+nhiệt độ	thoi-tiet	2	Mức nóng hay lạnh
+nồm ẩm	thoi-tiet	3	Trời ẩm ướt, sàn nhà đọng nước
+nửa đêm	thoi-tiet	2	Giữa đêm khuya
+oi bức	thoi-tiet	2	Nóng và ngột ngạt
+rét đậm	thoi-tiet	2	Trời lạnh kéo dài nhiều ngày
+sáng sớm	thoi-tiet	1	Lúc trời vừa sáng
+sấm sét	thoi-tiet	2	Tiếng nổ và tia sáng khi giông
+se lạnh	thoi-tiet	2	Hơi lạnh nhẹ
+sương giá	thoi-tiet	2	Sương đóng băng khi trời rất lạnh
+sương mù	thoi-tiet	2	Hơi nước dày làm khó nhìn xa
+sương sớm	thoi-tiet	2	Giọt nước đọng buổi sáng
+tạnh mưa	thoi-tiet	2	Mưa đã ngừng rơi
+thời tiết	thoi-tiet	1	Trời nắng, mưa, nóng, lạnh mỗi ngày
+tia chớp	thoi-tiet	1	Vệt sáng loé trên trời khi mưa
+trời đêm	thoi-tiet	1	Bầu trời lúc ban đêm
+trời mưa	thoi-tiet	1	Lúc có mưa rơi
+trời nắng	thoi-tiet	1	Trời có nhiều nắng
+trời quang	thoi-tiet	2	Bầu trời sạch mây
+trời rét	thoi-tiet	1	Trời lạnh buốt
+trời tối	thoi-tiet	1	Lúc không còn ánh nắng
+trời xanh	thoi-tiet	1	Bầu trời trong, không mây
+tuyết rơi	thoi-tiet	1	Những bông tuyết từ trời rơi xuống
+ánh trăng	thien-nhien	1	Ánh sáng dịu của mặt trăng
+ao hồ	thien-nhien	2	Ao và hồ nói chung
+bãi biển	thien-nhien	1	Bờ cát ven biển
+bãi bồi	thien-nhien	3	Đất cát bồi lên ven sông
+bãi cát	thien-nhien	1	Khoảng đất phủ đầy cát
+bán đảo	thien-nhien	3	Đất nhô ra biển, ba mặt là nước
+biển cả	thien-nhien	2	Biển rộng mênh mông
+biển xanh	thien-nhien	1	Biển có nước màu xanh
+bờ biển	thien-nhien	1	Nơi biển gặp đất liền
+bờ sông	thien-nhien	1	Mép đất ven sông
+cảnh đẹp	thien-nhien	1	Khung cảnh trông rất đẹp
+cánh đồng	thien-nhien	1	Vùng đất rộng để trồng trọt
+cát trắng	thien-nhien	1	Cát màu trắng trên bãi biển
+cát vàng	thien-nhien	1	Cát màu vàng mịn
+chân trời	thien-nhien	2	Đường xa nơi trời và đất gặp nhau
+con suối	thien-nhien	1	Dòng nước nhỏ chảy từ núi
+cồn cát	thien-nhien	2	Đồi cát do gió thổi tụ lại
+cửa sông	thien-nhien	2	Nơi sông chảy ra biển
+dãy núi	thien-nhien	1	Nhiều ngọn núi nối liền nhau
+dòng chảy	thien-nhien	2	Hướng nước chạy đi
+dòng sông	thien-nhien	1	Dòng nước chảy dài ra biển
+đá cuội	thien-nhien	2	Đá nhỏ tròn, nhẵn
+đá ngầm	thien-nhien	3	Đá nằm dưới mặt nước biển
+đá vôi	thien-nhien	2	Loại đá trắng, có nhiều ở núi
+đại dương	thien-nhien	2	Biển lớn rộng mênh mông
+đầm lầy	thien-nhien	2	Vùng đất trũng đầy bùn nước
+đất đai	thien-nhien	2	Đất để ở và trồng trọt
+đất đỏ	thien-nhien	2	Đất có màu đỏ ở vùng đồi
+đất liền	thien-nhien	2	Vùng đất không phải đảo
+đất sét	thien-nhien	2	Đất mịn, dẻo, nặn được
+đỉnh núi	thien-nhien	1	Chỗ cao nhất của ngọn núi
+đồi núi	thien-nhien	1	Đồi và núi nói chung
+đồng lúa	thien-nhien	1	Cánh đồng trồng lúa
+gió biển	thien-nhien	1	Gió thổi từ phía biển vào
+giọt nước	thien-nhien	1	Hạt nước nhỏ
+hang động	thien-nhien	2	Khoảng trống lớn trong lòng núi
+hoang dã	thien-nhien	2	Còn nguyên vẻ tự nhiên
+hòn đảo	thien-nhien	1	Đất nổi giữa biển hoặc hồ
+hồ nước	thien-nhien	1	Vùng nước rộng nằm trong đất liền
+hồ sen	thien-nhien	1	Hồ có nhiều hoa sen
+kênh rạch	thien-nhien	3	Đường nước nhỏ chằng chịt
+không khí	thien-nhien	2	Thứ ta hít thở mỗi ngày
+khu rừng	thien-nhien	1	Vùng đất có nhiều cây
+lá rụng	thien-nhien	1	Lá cây rơi xuống đất
+mặt biển	thien-nhien	1	Bề mặt nước biển
+mặt đất	thien-nhien	1	Lớp đất ta đứng lên
+mặt hồ	thien-nhien	1	Bề mặt nước của hồ
+mặt nước	thien-nhien	1	Bề mặt của ao, hồ, sông
+mặt trăng	thien-nhien	1	Vệ tinh của Trái Đất, sáng ban đêm
+mặt trời	thien-nhien	1	Ngôi sao chiếu sáng ban ngày
+mây trời	thien-nhien	1	Mây trên bầu trời
+môi trường	thien-nhien	2	Mọi thứ quanh ta: đất, nước, không khí
+nắng gió	thien-nhien	2	Nắng và gió ngoài trời
+ngọn đồi	thien-nhien	1	Đất nhô cao, thấp hơn núi
+ngọn núi	thien-nhien	1	Khối đất đá cao lớn
+nguồn nước	thien-nhien	2	Nơi lấy nước để dùng
+nham thạch	thien-nhien	3	Đá nóng chảy phun ra từ núi lửa
+núi đá	thien-nhien	1	Núi có nhiều đá lớn
+núi lửa	thien-nhien	2	Núi có thể phun lửa và đá nóng
+núi non	thien-nhien	2	Các dãy núi nói chung
+núi rừng	thien-nhien	1	Núi và rừng nói chung
+nước biển	thien-nhien	1	Nước mặn ngoài biển
+nước mặn	thien-nhien	1	Nước biển có vị mặn
+nước ngọt	thien-nhien	1	Nước không mặn ở sông, hồ
+ốc đảo	thien-nhien	3	Chỗ có nước, cây giữa sa mạc
+phong cảnh	thien-nhien	2	Cảnh đẹp của núi sông
+rạn san hô	thien-nhien	2	Khu san hô nhiều màu dưới biển
+ráng chiều	thien-nhien	3	Mây đỏ rực lúc chiều tà
+rừng ngập mặn	thien-nhien	2	Rừng mọc ở bờ biển nước lợ
+rừng nhiệt đới	thien-nhien	2	Rừng rậm ở vùng nóng, mưa nhiều
+rừng rậm	thien-nhien	2	Rừng có cây mọc dày đặc
+rừng thông	thien-nhien	1	Rừng có nhiều cây thông
+rừng tre	thien-nhien	1	Rừng mọc toàn tre
+rừng xanh	thien-nhien	1	Rừng có nhiều cây xanh
+sa mạc	thien-nhien	2	Vùng đất cát khô, rất ít mưa
+sao trời	thien-nhien	1	Những ngôi sao trên bầu trời
+sóng biển	thien-nhien	1	Nước biển nhấp nhô vỗ vào bờ
+sông băng	thien-nhien	3	Khối băng lớn trôi chậm trên núi
+sông ngòi	thien-nhien	2	Các dòng sông lớn nhỏ
+sông suối	thien-nhien	2	Sông và suối nói chung
+suối nước nóng	thien-nhien	2	Suối có nước ấm từ lòng đất
+sườn đồi	thien-nhien	2	Phần dốc của quả đồi
+tảng băng	thien-nhien	2	Khối nước đóng băng rất lớn
+thác nước	thien-nhien	1	Nước đổ từ trên cao xuống
+thảo nguyên	thien-nhien	3	Đồng cỏ rộng mênh mông
+thiên nhiên	thien-nhien	2	Núi, sông, cây cỏ, trời đất quanh ta
+thung lũng	thien-nhien	2	Vùng đất thấp giữa hai dãy núi
+thuỷ triều	thien-nhien	3	Nước biển dâng lên rút xuống
+tiếng chim	thien-nhien	1	Âm thanh chim hót
+trăng khuyết	thien-nhien	2	Mặt trăng chỉ còn một phần
+trăng tròn	thien-nhien	1	Mặt trăng có hình tròn đầy
+tự nhiên	thien-nhien	2	Có sẵn, không do người làm ra
+vỏ sò	thien-nhien	1	Lớp vỏ cứng của con sò
+ấm nước	do-dung	1	Bình có vòi để đun nước
+ấm siêu tốc	do-dung	2	Ấm điện đun sôi nước rất nhanh
+bàn ăn	do-dung	1	Bàn để dọn cơm ăn
+bàn chải	do-dung	1	Đồ dùng có lông để chải
+ban công	do-dung	2	Chỗ nhô ra ngoài ở tầng trên
+bàn gỗ	do-dung	1	Bàn làm bằng gỗ
+bàn học	do-dung	1	Bàn để ngồi học bài
+bàn là	do-dung	2	Đồ dùng làm phẳng quần áo
+bàn trà	do-dung	2	Bàn nhỏ để uống trà, tiếp khách
+bát cơm	do-dung	1	Bát dùng để ăn cơm
+bát đĩa	do-dung	1	Bát và đĩa để đựng thức ăn
+băng dính	do-dung	1	Băng có keo để dán
+bếp củi	do-dung	2	Bếp đun bằng củi
+bếp điện từ	do-dung	2	Bếp nấu bằng điện, mặt kính phẳng
+bếp ga	do-dung	2	Bếp nấu bằng khí ga
+bình hoa	do-dung	1	Bình để cắm hoa
+bình nóng lạnh	do-dung	2	Bình đun nước nóng để tắm
+bình nước	do-dung	1	Bình để đựng nước uống
+bình sữa	do-dung	1	Bình có núm cho em bé uống sữa
+bình tưới	do-dung	2	Bình có vòi để tưới cây
+bóng đèn	do-dung	1	Vật phát sáng khi có điện
+bức tường	do-dung	1	Vách ngăn bao quanh phòng
+cặp lồng	do-dung	2	Hộp có nắp để mang cơm
+cầu thang	do-dung	1	Những bậc để lên xuống tầng
+cây lau nhà	do-dung	2	Dụng cụ lau sàn có cán dài
+chảo rán	do-dung	2	Chảo để rán, xào thức ăn
+chăn bông	do-dung	1	Chăn dày, ấm, đắp khi lạnh
+chậu rửa	do-dung	2	Chậu để rửa mặt, rửa tay
+chìa khoá	do-dung	1	Vật nhỏ để mở khoá
+chiếc ô	do-dung	1	Vật che mưa che nắng
+chổi rơm	do-dung	2	Chổi làm bằng rơm để quét nhà
+chuông cửa	do-dung	1	Chuông báo có khách đến
+cốc thuỷ tinh	do-dung	2	Cốc trong suốt làm bằng thuỷ tinh
+cửa chính	do-dung	1	Cửa lớn để ra vào nhà
+cửa gỗ	do-dung	1	Cửa làm bằng gỗ
+cửa kính	do-dung	1	Cửa làm bằng kính trong
+cửa sổ	do-dung	1	Lỗ cửa để đón gió và ánh sáng
+dầu gội	do-dung	1	Nước dùng để gội đầu
+dây điện	do-dung	2	Dây dẫn điện trong nhà
+đèn bàn	do-dung	1	Đèn nhỏ đặt trên bàn học
+đèn dầu	do-dung	2	Đèn thắp bằng dầu ngày xưa
+đèn điện	do-dung	1	Đèn sáng nhờ điện
+đèn ngủ	do-dung	1	Đèn sáng dịu để ngủ
+đèn pin	do-dung	1	Đèn nhỏ cầm tay, chạy bằng pin
+điện thoại	do-dung	1	Máy dùng để gọi và nghe
+điều hoà	do-dung	2	Máy làm mát hoặc ấm phòng
+đồ dùng	do-dung	1	Những vật dùng hằng ngày
+đồ đạc	do-dung	2	Các đồ vật trong nhà
+đôi đũa	do-dung	1	Hai que dài dùng để gắp
+đồng hồ	do-dung	1	Đồ dùng để xem giờ
+đồng hồ cát	do-dung	2	Đồng hồ đo giờ bằng cát chảy
+ghế dài	do-dung	1	Ghế ngồi được nhiều người
+ghế đẩu	do-dung	2	Ghế nhỏ không có lưng tựa
+ghế gỗ	do-dung	1	Ghế làm bằng gỗ
+ghế nhựa	do-dung	1	Ghế làm bằng nhựa
+giá sách	do-dung	1	Kệ nhiều ngăn để sách
+giường ngủ	do-dung	1	Chỗ nằm ngủ
+gối đầu	do-dung	1	Gối kê dưới đầu khi ngủ
+gối ôm	do-dung	1	Gối dài để ôm khi ngủ
+gương soi	do-dung	1	Tấm kính để soi mặt
+hộp cơm	do-dung	1	Hộp đựng cơm mang đi
+hộp thư	do-dung	2	Hộp nhận thư trước nhà
+kem đánh răng	do-dung	1	Kem dùng để chải răng
+keo dán	do-dung	1	Chất dính để gắn đồ vật
+khăn mặt	do-dung	1	Khăn nhỏ để lau mặt
+khăn tắm	do-dung	1	Khăn lớn để lau người khi tắm
+khăn trải bàn	do-dung	2	Tấm vải phủ lên mặt bàn
+khung ảnh	do-dung	1	Khung để lồng ảnh
+kim chỉ	do-dung	2	Kim và chỉ để khâu vá
+lọ hoa	do-dung	1	Lọ để cắm hoa
+lò nướng	do-dung	1	Lò dùng để nướng bánh, thịt
+lò vi sóng	do-dung	2	Lò hâm nóng thức ăn rất nhanh
+lược gỗ	do-dung	2	Lược làm bằng gỗ để chải tóc
+mái nhà	do-dung	1	Phần che phía trên ngôi nhà
+máy giặt	do-dung	1	Máy giặt sạch quần áo
+máy hút bụi	do-dung	1	Máy hút sạch bụi trong nhà
+máy lạnh	do-dung	1	Máy làm mát căn phòng
+máy lọc nước	do-dung	2	Máy làm nước sạch để uống
+máy rửa bát	do-dung	2	Máy tự rửa sạch bát đĩa
+máy sấy tóc	do-dung	1	Máy thổi gió nóng làm khô tóc
+máy xay	do-dung	1	Máy xay nhỏ thức ăn
+mâm cơm	do-dung	1	Mâm bày thức ăn cho cả nhà
+móc áo	do-dung	1	Móc để treo quần áo
+ngăn kéo	do-dung	1	Ngăn có thể kéo ra đẩy vào
+nhà bếp	do-dung	1	Nơi nấu ăn trong nhà
+nhà vệ sinh	do-dung	1	Phòng có bồn cầu để đi vệ sinh
+nồi áp suất	do-dung	3	Nồi đậy kín nấu chín rất nhanh
+nồi cơm điện	do-dung	1	Nồi nấu cơm bằng điện
+nồi đất	do-dung	2	Nồi nặn bằng đất nung
+ổ cắm	do-dung	2	Chỗ cắm phích điện
+ổ khoá	do-dung	2	Đồ dùng để khoá cửa
+ống hút	do-dung	1	Ống nhỏ để hút nước uống
+phích nước	do-dung	2	Bình giữ nước nóng lâu
+phòng khách	do-dung	1	Phòng tiếp khách trong nhà
+phòng ngủ	do-dung	1	Phòng để đi ngủ
+phòng tắm	do-dung	1	Phòng để tắm rửa
+quạt điện	do-dung	1	Quạt chạy bằng điện cho mát
+quạt giấy	do-dung	1	Quạt gấp làm bằng giấy
+quạt nan	do-dung	2	Quạt tay đan bằng tre
+quạt trần	do-dung	2	Quạt gắn trên trần nhà
+rèm cửa	do-dung	1	Tấm vải che cửa sổ
+rổ rá	do-dung	3	Đồ đan bằng tre để đựng rau
+sàn nhà	do-dung	1	Mặt nền trong nhà
+thảm chùi chân	do-dung	2	Tấm thảm nhỏ để lau chân
+thớt gỗ	do-dung	2	Tấm gỗ để thái thức ăn
+thùng rác	do-dung	1	Thùng để bỏ rác
+ti vi	do-dung	1	Máy để xem phim, xem tin
+trần nhà	do-dung	1	Mặt phẳng phía trên của căn phòng
+tủ giày	do-dung	1	Tủ để cất giày dép
+tủ gỗ	do-dung	1	Tủ làm bằng gỗ
+tủ lạnh	do-dung	1	Tủ giữ cho đồ ăn mát lâu
+tủ quần áo	do-dung	1	Tủ để cất quần áo
+tủ sách	do-dung	1	Tủ để xếp sách
+xà phòng	do-dung	1	Chất tạo bọt để rửa tay
+xoong nồi	do-dung	2	Các loại nồi để nấu ăn
+xô nước	do-dung	2	Thùng nhỏ có quai để xách nước
+áo ấm	quan-ao	1	Áo dày mặc khi trời lạnh
+áo bà ba	quan-ao	2	Áo truyền thống của miền Nam
+áo ba lỗ	quan-ao	2	Áo không tay, mặc mát mùa hè
+áo bông	quan-ao	2	Áo có lớp bông dày
+áo choàng	quan-ao	2	Áo rộng khoác bên ngoài
+áo cưới	quan-ao	2	Áo cô dâu mặc ngày cưới
+áo dài	quan-ao	1	Áo truyền thống có tà dài
+áo gió	quan-ao	2	Áo mỏng chắn gió
+áo khoác	quan-ao	1	Áo mặc ngoài cho ấm
+áo len	quan-ao	1	Áo đan bằng len cho ấm
+áo phông	quan-ao	1	Áo vải mềm, cổ tròn, ngắn tay
+áo sơ mi	quan-ao	1	Áo có cổ, cài cúc phía trước
+áo thun	quan-ao	1	Áo vải co giãn, mặc thoải mái
+áo trắng	quan-ao	1	Áo màu trắng, đồng phục học sinh
+ba lô	quan-ao	1	Túi đeo trên lưng
+chân váy	quan-ao	2	Váy mặc phía dưới, từ eo trở xuống
+cổ áo	quan-ao	1	Phần áo quanh cổ
+cúc áo	quan-ao	1	Hạt nhỏ để cài áo
+dây buộc tóc	quan-ao	2	Dây nhỏ để buộc tóc
+dây giày	quan-ao	1	Dây buộc giày cho chặt
+dép lê	quan-ao	2	Dép đi trong nhà
+dép quai hậu	quan-ao	2	Dép có quai sau gót
+dép tổ ong	quan-ao	2	Dép nhựa có nhiều lỗ như tổ ong
+đồ bơi	quan-ao	1	Quần áo mặc khi đi bơi
+đồ ngủ	quan-ao	1	Quần áo mặc khi đi ngủ
+đôi ủng	quan-ao	2	Giày cao cổ đi mưa
+găng tay	quan-ao	1	Bao mang vào tay cho ấm
+giày búp bê	quan-ao	2	Giày nữ mũi tròn, đế bằng
+giày da	quan-ao	2	Giày làm bằng da
+giày dép	quan-ao	1	Giày và dép nói chung
+giày thể thao	quan-ao	1	Giày mềm để chạy nhảy
+giày vải	quan-ao	2	Giày làm bằng vải mềm
+kẹp tóc	quan-ao	1	Đồ nhỏ để giữ tóc
+khăn len	quan-ao	2	Khăn đan bằng len
+khăn mùi soa	quan-ao	3	Khăn vuông nhỏ bỏ túi
+khăn quàng	quan-ao	1	Khăn quấn quanh cổ cho ấm
+khăn rằn	quan-ao	3	Khăn kẻ ô của người miền Nam
+khăn tay	quan-ao	1	Khăn nhỏ để lau tay, lau mặt
+khoá kéo	quan-ao	2	Khoá có răng kéo lên kéo xuống
+kính râm	quan-ao	2	Kính màu che nắng
+may vá	quan-ao	2	Cắt may và vá quần áo
+mặc áo	quan-ao	1	Khoác áo lên người
+mũ bảo hiểm	quan-ao	1	Mũ cứng đội khi đi xe
+mũ len	quan-ao	1	Mũ đan bằng len cho ấm
+mũ lưỡi trai	quan-ao	1	Mũ có vành nhô ra phía trước
+mũ nồi	quan-ao	3	Mũ tròn, dẹt, không vành
+mũ tai bèo	quan-ao	2	Mũ vải mềm có vành tròn
+nón lá	quan-ao	1	Nón đan bằng lá, chóp nhọn
+nơ hồng	quan-ao	1	Chiếc nơ màu hồng xinh xắn
+quần áo	quan-ao	1	Đồ mặc trên người
+quần bò	quan-ao	2	Quần vải dày, màu xanh
+quần dài	quan-ao	1	Quần dài tới mắt cá chân
+quần đùi	quan-ao	1	Quần ngắn mặc mùa hè
+quần yếm	quan-ao	2	Quần có yếm và dây đeo vai
+tay áo	quan-ao	1	Phần áo che cánh tay
+tất chân	quan-ao	1	Bao vải mang vào chân
+thay đồ	quan-ao	1	Đổi sang bộ quần áo khác
+thắt lưng	quan-ao	2	Dây đeo quanh eo giữ quần
+thời trang	quan-ao	2	Cách ăn mặc hợp thời
+trang phục	quan-ao	2	Quần áo mặc cho một dịp
+túi áo	quan-ao	1	Túi nhỏ may trên áo
+túi vải	quan-ao	1	Túi làm bằng vải, dùng nhiều lần
+túi xách	quan-ao	1	Túi có quai để xách
+vải bông	quan-ao	2	Vải mềm làm từ bông
+vải hoa	quan-ao	2	Vải có in hình hoa
+vải lụa	quan-ao	2	Vải mềm, mịn, bóng
+váy hoa	quan-ao	1	Váy có in hình hoa
+váy liền	quan-ao	2	Váy may liền cả áo
+vòng tay	quan-ao	2	Vòng đeo ở cổ tay
+ảo thuật gia	nghe-nghiep	2	Người làm trò biến hoá tài tình
+bác sĩ	nghe-nghiep	1	Người khám và chữa bệnh
+bán hàng	nghe-nghiep	1	Đưa hàng cho khách và nhận tiền
+bảo mẫu	nghe-nghiep	2	Người trông trẻ nhỏ
+bệnh viện	nghe-nghiep	1	Nơi chữa bệnh cho mọi người
+biên tập viên	nghe-nghiep	3	Người đọc và sửa bài trước khi in
+bưu tá	nghe-nghiep	2	Người đưa thư đến từng nhà
+ca sĩ	nghe-nghiep	1	Người hát cho mọi người nghe
+cảnh sát	nghe-nghiep	1	Người giữ trật tự, giúp đỡ mọi người
+cày cấy	nghe-nghiep	3	Làm đất và trồng lúa
+cầu thủ	nghe-nghiep	1	Người đá bóng trong đội
+chăn nuôi	nghe-nghiep	2	Nuôi gà, lợn, trâu, bò
+chú hề	nghe-nghiep	1	Người diễn trò cho mọi người cười
+công nhân	nghe-nghiep	1	Người làm việc trong nhà máy
+công việc	nghe-nghiep	1	Việc mình làm hằng ngày
+cửa hàng	nghe-nghiep	1	Nơi bày bán hàng hoá
+cứu hộ	nghe-nghiep	2	Việc cứu người gặp nạn
+diễn viên	nghe-nghiep	1	Người đóng phim, đóng kịch
+dược sĩ	nghe-nghiep	2	Người làm và bán thuốc chữa bệnh
+đánh cá	nghe-nghiep	1	Bắt cá để bán hoặc ăn
+đầu bếp	nghe-nghiep	1	Người nấu ăn giỏi
+đi làm	nghe-nghiep	1	Đến chỗ làm việc
+gặt lúa	nghe-nghiep	2	Cắt lúa chín đem về
+giám đốc	nghe-nghiep	2	Người đứng đầu một công ty
+hoạ sĩ	nghe-nghiep	1	Người vẽ tranh
+huấn luyện viên	nghe-nghiep	3	Người dạy tập luyện thể thao
+hướng dẫn viên	nghe-nghiep	2	Người dẫn khách đi tham quan
+kế toán	nghe-nghiep	2	Người tính toán sổ sách tiền
+kiến trúc sư	nghe-nghiep	2	Người vẽ thiết kế nhà cửa
+kỹ sư	nghe-nghiep	1	Người thiết kế, làm công trình
+làm ruộng	nghe-nghiep	2	Cày cấy trên đồng
+làm vườn	nghe-nghiep	1	Trồng và chăm sóc cây trong vườn
+lao công	nghe-nghiep	2	Người quét dọn đường phố
+lập trình viên	nghe-nghiep	2	Người viết chương trình máy tính
+luật sư	nghe-nghiep	2	Người giúp mọi người hiểu luật
+nghề giáo	nghe-nghiep	2	Nghề dạy học
+nghề gốm	nghe-nghiep	2	Nghề nặn và nung đồ gốm
+nghề may	nghe-nghiep	2	Nghề cắt may quần áo
+nghề nghiệp	nghe-nghiep	2	Công việc người ta làm hằng ngày
+nghệ nhân	nghe-nghiep	2	Người làm đồ thủ công rất giỏi
+nghề nông	nghe-nghiep	2	Nghề trồng trọt, chăn nuôi
+nghỉ ngơi	nghe-nghiep	1	Ngừng làm việc cho khoẻ lại
+ngư dân	nghe-nghiep	2	Người đánh bắt cá trên biển
+nhà báo	nghe-nghiep	2	Người viết tin tức
+nhà khoa học	nghe-nghiep	1	Người nghiên cứu khoa học
+nhà máy	nghe-nghiep	2	Nơi có nhiều máy làm ra hàng hoá
+nhà nghiên cứu	nghe-nghiep	3	Người tìm tòi để biết điều mới
+nhà nông	nghe-nghiep	2	Người làm nghề trồng trọt
+nha sĩ	nghe-nghiep	1	Bác sĩ chữa răng
+nhà soạn nhạc	nghe-nghiep	3	Người viết ra các bản nhạc
+nhà thám hiểm	nghe-nghiep	2	Người đi khám phá nơi xa lạ
+nhà thiết kế	nghe-nghiep	2	Người nghĩ ra kiểu dáng đồ vật
+nhà thơ	nghe-nghiep	1	Người làm thơ
+nhà văn	nghe-nghiep	1	Người viết truyện, viết sách
+nhạc sĩ	nghe-nghiep	1	Người sáng tác bài hát
+nhân viên	nghe-nghiep	2	Người làm việc cho một nơi
+nhiếp ảnh gia	nghe-nghiep	3	Người chụp ảnh chuyên nghiệp
+nông dân	nghe-nghiep	1	Người trồng lúa, trồng rau
+phát thanh viên	nghe-nghiep	3	Người đọc tin trên đài
+phi công	nghe-nghiep	1	Người lái máy bay
+phi hành gia	nghe-nghiep	1	Người bay vào vũ trụ
+phòng khám	nghe-nghiep	2	Nơi bác sĩ khám bệnh
+phóng viên	nghe-nghiep	2	Người đi lấy tin để đưa lên báo
+siêu thị	nghe-nghiep	1	Cửa hàng lớn bán đủ thứ
+tài xế	nghe-nghiep	1	Người lái xe
+thợ cắt tóc	nghe-nghiep	1	Người cắt tóc cho mọi người
+thợ điện	nghe-nghiep	1	Người sửa chữa điện
+thợ gốm	nghe-nghiep	2	Người nặn đồ bằng đất sét
+thợ khoá	nghe-nghiep	2	Người làm và sửa ổ khoá
+thợ làm bánh	nghe-nghiep	1	Người làm ra bánh ngọt
+thợ lặn	nghe-nghiep	2	Người làm việc dưới nước sâu
+thợ may	nghe-nghiep	1	Người cắt may quần áo
+thợ máy	nghe-nghiep	2	Người sửa chữa máy móc
+thợ mộc	nghe-nghiep	2	Người làm đồ bằng gỗ
+thợ sơn	nghe-nghiep	2	Người sơn tường, sơn nhà
+thợ sửa xe	nghe-nghiep	1	Người sửa chữa xe hỏng
+thợ xây	nghe-nghiep	1	Người xây nhà cửa
+thủ môn	nghe-nghiep	1	Người bắt bóng giữ khung thành
+thu ngân	nghe-nghiep	2	Người nhận tiền ở cửa hàng
+thủ thư	nghe-nghiep	2	Người trông coi thư viện
+thú y	nghe-nghiep	2	Nghề chữa bệnh cho con vật
+thuỷ thủ	nghe-nghiep	2	Người làm việc trên tàu biển
+thuyền trưởng	nghe-nghiep	2	Người chỉ huy con tàu
+tiếp viên	nghe-nghiep	2	Người phục vụ khách trên máy bay
+trọng tài	nghe-nghiep	2	Người điều khiển trận đấu
+trồng trọt	nghe-nghiep	2	Gieo trồng cây lương thực
+văn phòng	nghe-nghiep	2	Nơi làm việc bằng giấy tờ, máy tính
+vận động viên	nghe-nghiep	2	Người thi đấu thể thao
+vũ công	nghe-nghiep	2	Người múa chuyên nghiệp
+y tá	nghe-nghiep	1	Người chăm sóc người bệnh
+an toàn	phuong-tien	1	Không bị nguy hiểm
+bánh xe	phuong-tien	1	Phần tròn lăn giúp xe chạy
+bến cảng	phuong-tien	2	Nơi tàu thuyền cập bờ
+bến đò	phuong-tien	2	Chỗ đò đón khách
+bến xe	phuong-tien	1	Nơi xe khách đón trả khách
+biển báo	phuong-tien	2	Tấm biển chỉ dẫn trên đường
+ca nô	phuong-tien	2	Thuyền máy nhỏ chạy nhanh
+cất cánh	phuong-tien	2	Máy bay rời mặt đất bay lên
+cầu vượt	phuong-tien	2	Cây cầu bắc qua đường
+cây cầu	phuong-tien	1	Lối đi bắc qua sông
+chèo thuyền	phuong-tien	1	Dùng mái chèo cho thuyền đi
+chở khách	phuong-tien	2	Đưa người đi nơi khác
+còi xe	phuong-tien	1	Tiếng kêu báo hiệu của xe
+dây an toàn	phuong-tien	2	Dây giữ người ngồi trên xe
+đạp xe	phuong-tien	1	Dùng chân đạp cho xe chạy
+đèn đường	phuong-tien	1	Đèn chiếu sáng trên đường
+đèn giao thông	phuong-tien	1	Đèn xanh, vàng, đỏ trên đường
+đi bộ	phuong-tien	1	Đi bằng hai chân
+đò ngang	phuong-tien	3	Đò chở khách qua sông
+đường bay	phuong-tien	2	Lối đi của máy bay trên trời
+đường bộ	phuong-tien	2	Đường đi trên mặt đất
+đường cao tốc	phuong-tien	2	Đường rộng cho xe chạy nhanh
+đường hầm	phuong-tien	2	Đường đi xuyên qua núi
+đường phố	phuong-tien	1	Con đường trong thành phố
+đường ray	phuong-tien	2	Đường sắt cho tàu hoả chạy
+đường sắt	phuong-tien	2	Đường ray dành cho tàu hoả
+đường thuỷ	phuong-tien	2	Đường đi bằng tàu thuyền trên sông, biển
+giao thông	phuong-tien	2	Việc đi lại trên đường
+hạ cánh	phuong-tien	2	Máy bay đáp xuống mặt đất
+hành khách	phuong-tien	2	Người đi trên xe, tàu
+khinh khí cầu	phuong-tien	2	Túi khí nóng lớn bay lên trời
+lái xe	phuong-tien	1	Điều khiển xe chạy
+làn đường	phuong-tien	2	Phần đường dành cho từng loại xe
+mái chèo	phuong-tien	2	Thanh gỗ để chèo thuyền
+máy bay	phuong-tien	1	Phương tiện bay trên trời
+máy xúc	phuong-tien	2	Xe có gầu lớn để xúc đất
+ngã ba	phuong-tien	1	Chỗ ba con đường gặp nhau
+ngã tư	phuong-tien	1	Chỗ hai con đường cắt nhau
+nhà ga	phuong-tien	1	Nơi tàu dừng đón khách
+ô tô	phuong-tien	1	Xe bốn bánh chạy bằng máy
+phanh xe	phuong-tien	2	Bộ phận làm xe dừng lại
+sân bay	phuong-tien	1	Nơi máy bay cất và hạ cánh
+tàu biển	phuong-tien	1	Tàu lớn đi trên biển
+tàu cá	phuong-tien	2	Tàu nhỏ đi đánh cá
+tàu cao tốc	phuong-tien	2	Tàu hoả chạy rất nhanh
+tàu điện	phuong-tien	2	Tàu chạy bằng điện trong thành phố
+tàu hoả	phuong-tien	1	Tàu chạy trên đường ray
+tàu thuỷ	phuong-tien	1	Tàu lớn chạy trên biển
+tay lái	phuong-tien	2	Bộ phận để điều khiển xe
+thang cuốn	phuong-tien	2	Cầu thang tự chạy lên xuống
+thang máy	phuong-tien	1	Buồng đưa người lên xuống tầng
+thuyền buồm	phuong-tien	1	Thuyền chạy nhờ gió thổi vào buồm
+thuyền chài	phuong-tien	2	Thuyền nhỏ để đánh cá
+thuyền thúng	phuong-tien	3	Thuyền tròn đan bằng tre
+trạm xe buýt	phuong-tien	1	Chỗ đứng chờ xe buýt
+trực thăng	phuong-tien	2	Máy bay có cánh quạt trên đầu
+vé tàu	phuong-tien	1	Tấm vé để đi tàu
+vỉa hè	phuong-tien	1	Lối đi bộ bên đường
+vô lăng	phuong-tien	2	Vòng tròn để lái ô tô
+xe ba bánh	phuong-tien	1	Xe nhỏ có ba bánh cho bé
+xe bò	phuong-tien	2	Xe do con bò kéo
+xe bồn	phuong-tien	2	Xe có bồn lớn để chở nước
+xe buýt	phuong-tien	1	Xe lớn chở nhiều khách theo tuyến
+xe cẩu	phuong-tien	2	Xe có cần cẩu nhấc đồ nặng
+xe cộ	phuong-tien	2	Các loại xe nói chung
+xe cứu hoả	phuong-tien	1	Xe màu đỏ đi dập lửa
+xe cứu thương	phuong-tien	1	Xe chở người bệnh đến bệnh viện
+xe đạp	phuong-tien	1	Xe hai bánh đạp bằng chân
+xe đẩy	phuong-tien	1	Xe nhỏ dùng tay đẩy
+xe điện	phuong-tien	1	Xe chạy bằng điện
+xe đua	phuong-tien	2	Xe chạy rất nhanh trong cuộc đua
+xe hơi	phuong-tien	1	Tên khác của ô tô
+xe khách	phuong-tien	2	Xe lớn chở khách đi xa
+xe lu	phuong-tien	2	Xe nặng để lăn phẳng đường
+xe lửa	phuong-tien	1	Tàu chạy trên đường ray
+xe máy	phuong-tien	1	Xe hai bánh chạy bằng động cơ
+xe ngựa	phuong-tien	2	Xe do con ngựa kéo
+xe nôi	phuong-tien	1	Xe nhỏ đẩy em bé đi chơi
+xe rác	phuong-tien	1	Xe đi gom rác
+xe tải	phuong-tien	1	Xe lớn để chở hàng
+xích lô	phuong-tien	2	Xe ba bánh có người đạp phía sau
+xuồng ba lá	phuong-tien	3	Thuyền nhỏ đáy bằng ở miền Nam
+yên xe	phuong-tien	2	Chỗ ngồi trên xe đạp, xe máy
+áo đấu	the-thao	2	Áo mặc khi thi đấu
+bàn thắng	the-thao	1	Lần đưa bóng vào lưới đối thủ
+bể bơi	the-thao	1	Hồ nước để tập bơi
+bóng bàn	the-thao	1	Môn đánh bóng nhỏ trên bàn
+bóng bầu dục	the-thao	3	Môn ôm bóng hình bầu dục chạy
+bóng chày	the-thao	2	Môn đánh bóng bằng gậy dài
+bóng chuyền	the-thao	1	Môn đập bóng qua lưới
+bóng đá	the-thao	1	Môn đá bóng vào khung thành
+bóng ném	the-thao	2	Môn ném bóng vào khung thành
+bóng rổ	the-thao	1	Môn ném bóng vào rổ cao
+bơi ếch	the-thao	2	Kiểu bơi giống con ếch
+bơi lội	the-thao	1	Môn bơi dưới nước
+bơi ngửa	the-thao	2	Kiểu bơi nằm ngửa trên nước
+bơi sải	the-thao	2	Kiểu bơi vươn tay dài
+cầu lông	the-thao	1	Môn đánh quả cầu lông qua lưới
+cây vợt	the-thao	2	Dụng cụ có lưới để đánh cầu, đánh bóng
+chạy bền	the-thao	2	Chạy đường dài, không nghỉ
+chạy bộ	the-thao	1	Chạy chậm để rèn sức khoẻ
+chạy đua	the-thao	1	Thi chạy xem ai nhanh hơn
+chạy tiếp sức	the-thao	2	Chạy thay nhau trao gậy
+chuyền bóng	the-thao	1	Đưa bóng cho đồng đội
+cổ vũ	the-thao	1	Hò reo để động viên
+cờ tướng	the-thao	2	Cờ có quân tướng, sĩ, tượng
+cờ vua	the-thao	1	Trò chơi trí tuệ trên bàn cờ
+cử tạ	the-thao	2	Môn nâng vật nặng lên cao
+dẻo dai	the-thao	2	Khoẻ và bền bỉ lâu
+đá cầu	the-thao	1	Dùng chân tâng quả cầu
+đẩy tạ	the-thao	3	Môn ném quả tạ nặng thật xa
+đội bóng	the-thao	1	Nhóm người cùng chơi bóng
+đối thủ	the-thao	2	Người hay đội thi đấu với mình
+đội tuyển	the-thao	2	Đội gồm người giỏi nhất được chọn
+đồng đội	the-thao	2	Những người cùng một đội
+đua thuyền	the-thao	2	Thi chèo thuyền xem ai nhanh
+đua xe đạp	the-thao	2	Cuộc thi xem ai đạp xe nhanh hơn
+ghi bàn	the-thao	1	Đưa bóng vào khung thành
+giải đấu	the-thao	2	Cuộc thi có nhiều trận đấu
+huy chương	the-thao	2	Phần thưởng hình tròn đeo cổ
+khán đài	the-thao	2	Chỗ ngồi xem thi đấu
+khoẻ mạnh	the-thao	1	Có sức khoẻ tốt
+khởi động	the-thao	2	Vận động nhẹ trước khi tập
+khúc côn cầu	the-thao	3	Môn dùng gậy cong đánh bóng
+khung thành	the-thao	2	Nơi thủ môn đứng giữ bóng
+leo núi	the-thao	1	Trèo lên những ngọn núi cao
+lướt sóng	the-thao	2	Đứng trên ván lướt trên sóng
+ném bóng	the-thao	1	Tung bóng đi xa
+nhào lộn	the-thao	2	Lộn người trên không
+nhảy bao bố	the-thao	2	Chui vào bao rồi nhảy về đích
+nhảy cao	the-thao	1	Nhảy qua thanh xà thật cao
+nhảy dây	the-thao	1	Nhảy qua sợi dây đang quay
+nhảy xa	the-thao	1	Chạy lấy đà rồi nhảy thật xa
+quả bóng	the-thao	1	Vật tròn để đá, ném
+quần vợt	the-thao	2	Môn đánh bóng bằng vợt trên sân
+rèn luyện	the-thao	2	Tập nhiều lần cho thành thạo
+sân bóng	the-thao	1	Nơi để chơi bóng đá
+sân vận động	the-thao	2	Sân lớn có khán đài để thi đấu
+sút bóng	the-thao	2	Đá mạnh quả bóng
+sức khoẻ	the-thao	1	Trạng thái cơ thể khoẻ hay yếu
+tập luyện	the-thao	1	Làm đi làm lại cho giỏi
+thăng bằng	the-thao	2	Đứng vững không bị ngã
+thể dục	the-thao	1	Tập luyện cho cơ thể khoẻ
+thể thao	the-thao	1	Các môn vận động và thi đấu
+thi đấu	the-thao	1	Cùng nhau tranh tài
+trận đấu	the-thao	1	Một lần hai đội thi đấu
+trượt băng	the-thao	2	Lướt trên mặt băng bằng giày
+trượt tuyết	the-thao	2	Lướt trên tuyết bằng ván dài
+về đích	the-thao	1	Chạy tới vạch kết thúc
+vô địch	the-thao	2	Người hay đội đứng đầu
+xà đơn	the-thao	3	Thanh ngang để đu, tập tay
+âm nhạc	nghe-thuat	1	Nghệ thuật của âm thanh và giai điệu
+bài hát	nghe-thuat	1	Lời ca có giai điệu để hát
+ban nhạc	nghe-thuat	2	Nhóm người cùng chơi nhạc
+bản nhạc	nghe-thuat	2	Tờ giấy ghi các nốt nhạc
+bảo tàng	nghe-thuat	2	Nơi giữ và trưng bày đồ xưa
+biểu diễn	nghe-thuat	2	Trình bày tiết mục cho khán giả
+bộ phim	nghe-thuat	1	Câu chuyện quay thành phim
+bút lông	nghe-thuat	2	Bút có đầu lông để vẽ
+bức tranh	nghe-thuat	1	Hình vẽ trên giấy hay vải
+bức tượng	nghe-thuat	1	Hình người hay vật bằng đá, gỗ
+ca dao	nghe-thuat	2	Câu hát dân gian truyền miệng
+ca hát	nghe-thuat	1	Hát cho vui
+ca nhạc	nghe-thuat	2	Hát và chơi nhạc cho mọi người nghe
+cải lương	nghe-thuat	3	Loại kịch hát của miền Nam
+cắt dán	nghe-thuat	1	Cắt giấy rồi dán thành tranh
+câu chuyện	nghe-thuat	1	Điều được kể lại
+chụp ảnh	nghe-thuat	1	Dùng máy ghi lại hình ảnh
+dàn nhạc	nghe-thuat	2	Nhiều người cùng chơi nhạc cụ
+dân ca	nghe-thuat	2	Bài hát dân gian của mỗi vùng
+diễn kịch	nghe-thuat	2	Đóng vai trong một vở kịch
+dương cầm	nghe-thuat	3	Đàn lớn có phím đen trắng
+đàn bầu	nghe-thuat	2	Đàn Việt có một dây
+đàn đá	nghe-thuat	3	Đàn làm từ những phiến đá
+đàn ghi ta	nghe-thuat	1	Đàn có sáu dây, gảy bằng tay
+đàn nguyệt	nghe-thuat	3	Đàn hai dây, thân tròn như trăng
+đàn nhị	nghe-thuat	3	Đàn hai dây kéo bằng vĩ
+đàn tì bà	nghe-thuat	3	Đàn bốn dây, thân hình quả lê
+đàn tranh	nghe-thuat	2	Đàn Việt có nhiều dây
+đánh trống	nghe-thuat	1	Gõ vào trống cho kêu
+điêu khắc	nghe-thuat	3	Nghệ thuật tạc tượng
+đọc thơ	nghe-thuat	1	Đọc to bài thơ
+đồng dao	nghe-thuat	2	Bài hát dân gian của trẻ em
+giá vẽ	nghe-thuat	2	Khung đỡ tranh khi vẽ
+giai điệu	nghe-thuat	2	Chuỗi âm thanh tạo nên bài hát
+giọng hát	nghe-thuat	1	Âm thanh khi một người hát
+gốm sứ	nghe-thuat	3	Đồ làm bằng đất nung
+hát đối	nghe-thuat	2	Hai bên hát đáp lại nhau
+hát ru	nghe-thuat	2	Hát nhẹ nhàng cho em ngủ
+hình vẽ	nghe-thuat	1	Hình được vẽ ra
+hoà nhạc	nghe-thuat	2	Buổi chơi nhạc cho nhiều người nghe
+hội hoạ	nghe-thuat	3	Nghệ thuật vẽ tranh
+hợp xướng	nghe-thuat	3	Nhiều người cùng hát chung
+kèn đồng	nghe-thuat	2	Kèn bằng đồng, tiếng vang
+khán giả	nghe-thuat	2	Người xem biểu diễn
+khiêu vũ	nghe-thuat	3	Nhảy múa theo đôi
+làm thơ	nghe-thuat	1	Viết ra bài thơ
+màu nước	nghe-thuat	2	Màu pha nước để vẽ
+máy ảnh	nghe-thuat	1	Máy dùng để chụp ảnh
+múa ba lê	nghe-thuat	2	Điệu múa nhón chân nhẹ nhàng
+múa hát	nghe-thuat	1	Vừa múa vừa hát
+múa nón	nghe-thuat	2	Điệu múa cầm nón lá
+múa quạt	nghe-thuat	2	Điệu múa cầm quạt
+múa rối	nghe-thuat	2	Diễn trò bằng con rối
+múa rối nước	nghe-thuat	2	Múa rối trên mặt nước
+mỹ thuật	nghe-thuat	2	Môn học vẽ và làm đồ đẹp
+nặn tượng	nghe-thuat	2	Dùng đất sét tạo hình
+nét vẽ	nghe-thuat	2	Đường nét trong bức tranh
+nghệ sĩ	nghe-thuat	2	Người làm nghệ thuật
+nghệ thuật	nghe-thuat	2	Cách làm ra cái đẹp
+nhà hát	nghe-thuat	2	Toà nhà để xem biểu diễn
+nhạc cụ	nghe-thuat	1	Đồ dùng để chơi nhạc
+nhạc thiếu nhi	nghe-thuat	1	Bài hát dành cho các bạn nhỏ
+nhảy múa	nghe-thuat	1	Chuyển động theo tiếng nhạc
+nhiếp ảnh	nghe-thuat	3	Nghệ thuật chụp ảnh
+nhịp điệu	nghe-thuat	2	Nhịp nhanh chậm đều đặn của nhạc
+nốt nhạc	nghe-thuat	1	Ký hiệu ghi âm thanh trong bản nhạc
+phim ảnh	nghe-thuat	2	Phim và ảnh nói chung
+phim hoạt hình	nghe-thuat	1	Phim có hình vẽ chuyển động
+phim tài liệu	nghe-thuat	2	Phim kể chuyện có thật
+rạp chiếu phim	nghe-thuat	1	Nơi chiếu phim cho mọi người xem
+sáo trúc	nghe-thuat	2	Ống sáo làm bằng trúc
+sân khấu	nghe-thuat	2	Nơi diễn viên biểu diễn
+tác phẩm	nghe-thuat	3	Thứ do nghệ sĩ làm ra
+thủ công	nghe-thuat	2	Làm đồ vật bằng tay
+tiếng đàn	nghe-thuat	1	Âm thanh của cây đàn
+tiếng hát	nghe-thuat	1	Giọng hát của ai đó
+tô màu	nghe-thuat	1	Dùng bút màu tô kín hình
+tranh cát	nghe-thuat	2	Tranh làm bằng cát nhiều màu
+tranh dân gian	nghe-thuat	2	Tranh vẽ cảnh sinh hoạt ngày xưa
+tranh sơn mài	nghe-thuat	3	Tranh vẽ sơn trên gỗ, bóng loáng
+tranh thêu	nghe-thuat	2	Tranh thêu bằng chỉ màu
+triển lãm	nghe-thuat	3	Nơi trưng bày tranh, ảnh cho xem
+trống cơm	nghe-thuat	3	Trống nhỏ thon, hai mặt
+trống đồng	nghe-thuat	2	Trống bằng đồng thời xưa
+truyện cổ tích	nghe-thuat	1	Truyện kể ngày xưa cho trẻ em
+truyện cười	nghe-thuat	2	Truyện ngắn làm người nghe bật cười
+truyện ngắn	nghe-thuat	2	Truyện viết ngắn gọn
+tục ngữ	nghe-thuat	3	Câu nói ngắn chứa bài học
+vẽ tranh	nghe-thuat	1	Dùng bút màu tạo ra bức tranh
+vở kịch	nghe-thuat	2	Câu chuyện được diễn trên sân khấu
+xếp giấy	nghe-thuat	1	Gấp giấy thành hình con vật
+bàn chân	co-the	1	Phần dưới cùng của chân
+bàn tay	co-the	1	Phần cuối cánh tay có năm ngón
+bắp chân	co-the	2	Phần thịt phía sau cẳng chân
+bộ não	co-the	2	Bộ phận giúp ta suy nghĩ
+bộ xương	co-the	2	Toàn bộ xương trong cơ thể
+bước chân	co-the	1	Một lần đặt chân đi
+cánh tay	co-the	1	Phần từ vai đến bàn tay
+cẳng chân	co-the	2	Phần chân từ gối xuống
+cắt tóc	co-the	1	Làm tóc ngắn lại
+cân nặng	co-the	1	Cơ thể nặng bao nhiêu
+chân tay	co-the	1	Chân và tay nói chung
+chiều cao	co-the	1	Độ cao của cơ thể
+con ngươi	co-the	3	Chấm đen giữa mắt
+cổ chân	co-the	2	Chỗ nối bàn chân với cẳng chân
+cổ tay	co-the	1	Chỗ nối bàn tay với cánh tay
+cơ bắp	co-the	2	Phần thịt giúp ta cử động
+cơ thể	co-the	1	Toàn bộ thân người
+dạ dày	co-the	2	Nơi chứa và tiêu thức ăn
+đánh răng	co-the	1	Chải răng cho sạch
+đầu gối	co-the	1	Chỗ khớp gập ở giữa chân
+đôi chân	co-the	1	Hai chân để đi, chạy
+đôi mắt	co-the	1	Hai mắt để nhìn
+đôi môi	co-the	1	Hai môi trên và dưới
+đôi tai	co-the	1	Hai tai để nghe
+đôi tay	co-the	1	Hai tay để cầm nắm
+đôi vai	co-the	1	Hai vai hai bên cổ
+giác quan	co-the	2	Năm cách cảm nhận: nhìn, nghe, ngửi, nếm, sờ
+giấc ngủ	co-the	1	Lúc ngủ để nghỉ ngơi
+giọng nói	co-the	1	Âm thanh khi một người nói
+gót chân	co-the	1	Phần sau của bàn chân
+gội đầu	co-the	1	Rửa tóc cho sạch
+hàm răng	co-the	1	Hàng răng trong miệng
+hệ tiêu hoá	co-the	3	Các bộ phận biến thức ăn thành chất bổ
+hơi thở	co-the	1	Không khí hít vào thở ra
+khuôn mặt	co-the	1	Phần trước của đầu
+khuỷu tay	co-the	2	Chỗ gập ở giữa cánh tay
+khứu giác	co-the	3	Khả năng ngửi mùi
+lá phổi	co-the	2	Bộ phận giúp ta hít thở
+làn da	co-the	1	Lớp ngoài bao quanh cơ thể
+lòng bàn chân	co-the	1	Mặt dưới của bàn chân
+lòng bàn tay	co-the	1	Mặt trong của bàn tay
+lỗ mũi	co-the	1	Hai lỗ nhỏ để thở
+lông mi	co-the	1	Hàng lông nhỏ ở mí mắt
+má lúm	co-the	2	Vết lõm nhỏ trên má khi cười
+mái tóc	co-the	1	Tóc trên đầu
+mắt cá chân	co-the	2	Chỗ xương nhô ở cổ chân
+mặt mũi	co-the	2	Khuôn mặt nói chung
+mí mắt	co-the	2	Lớp da che mắt khi nhắm
+móng chân	co-the	1	Lớp cứng ở đầu ngón chân
+móng tay	co-the	1	Lớp cứng ở đầu ngón tay
+mu bàn tay	co-the	2	Mặt ngoài của bàn tay
+nắm tay	co-the	1	Cầm tay nhau thật chặt
+ngón chân	co-the	1	Các nhánh nhỏ trên bàn chân
+ngón tay	co-the	1	Năm nhánh nhỏ trên bàn tay
+ngón tay cái	co-the	1	Ngón tay to và ngắn nhất
+ngón trỏ	co-the	1	Ngón dùng để chỉ
+ngón út	co-the	1	Ngón nhỏ nhất của bàn tay
+nhịp tim	co-the	2	Số lần tim đập
+răng cửa	co-the	1	Răng phía trước để cắn
+răng hàm	co-the	2	Răng to ở trong để nhai
+răng sữa	co-the	1	Răng đầu tiên của em bé
+rửa tay	co-the	1	Làm sạch tay bằng xà phòng
+sống mũi	co-the	2	Phần nhô cao giữa mũi
+sợi tóc	co-the	1	Một cọng tóc
+tắm rửa	co-the	1	Làm sạch cơ thể bằng nước
+thị giác	co-the	3	Khả năng nhìn thấy
+thính giác	co-the	3	Khả năng nghe thấy
+trái tim	co-the	1	Bộ phận đập để nuôi cơ thể
+vành tai	co-the	2	Phần ngoài của tai
+vị giác	co-the	3	Khả năng nếm vị
+vỗ tay	co-the	1	Đập hai bàn tay vào nhau
+xúc giác	co-the	3	Khả năng cảm nhận khi chạm
+xương sống	co-the	2	Chuỗi xương dọc giữa lưng
+an tâm	cam-xuc	2	Yên lòng, không lo
+an ủi	cam-xuc	2	Nói lời giúp người buồn vơi đi
+ấm lòng	cam-xuc	2	Thấy vui và cảm động
+bất ngờ	cam-xuc	1	Không nghĩ trước là sẽ xảy ra
+biết ơn	cam-xuc	1	Nhớ ơn người đã giúp mình
+bình yên	cam-xuc	2	Yên ổn, không lo lắng
+cảm động	cam-xuc	2	Xúc động trước điều tốt đẹp
+cảm ơn	cam-xuc	1	Lời nói khi được giúp đỡ
+cảm xúc	cam-xuc	2	Điều ta cảm thấy trong lòng
+cười tươi	cam-xuc	1	Cười rạng rỡ
+dễ chịu	cam-xuc	1	Thấy thoải mái, không khó chịu
+dễ thương	cam-xuc	1	Xinh xắn, đáng yêu
+đam mê	cam-xuc	2	Rất thích, dành nhiều thời gian cho nó
+đáng yêu	cam-xuc	1	Dễ thương, ai cũng thích
+động viên	cam-xuc	2	Nói lời làm người khác vững lòng
+êm đềm	cam-xuc	2	Nhẹ nhàng, yên ả
+hài lòng	cam-xuc	2	Thấy vừa ý
+hạnh phúc	cam-xuc	1	Thấy đủ đầy và rất vui
+háo hức	cam-xuc	2	Mong chờ điều vui sắp đến
+hào hứng	cam-xuc	2	Thích thú, muốn làm ngay
+hân hoan	cam-xuc	3	Vui mừng rộn ràng
+hồn nhiên	cam-xuc	2	Ngây thơ, tự nhiên
+hớn hở	cam-xuc	2	Vui ra mặt
+hy vọng	cam-xuc	2	Mong điều tốt sẽ đến
+khích lệ	cam-xuc	3	Khuyến khích để cố gắng hơn
+lạc quan	cam-xuc	2	Luôn nghĩ về điều tốt
+lòng tốt	cam-xuc	1	Tấm lòng muốn giúp người khác
+mỉm cười	cam-xuc	1	Cười nhẹ, không thành tiếng
+mong chờ	cam-xuc	1	Đợi điều mình thích
+mừng rỡ	cam-xuc	2	Vui mừng lắm
+ngạc nhiên	cam-xuc	1	Bất ngờ trước điều lạ
+ngộ nghĩnh	cam-xuc	2	Lạ và đáng yêu
+nhớ nhà	cam-xuc	1	Mong được về nhà
+nhớ thương	cam-xuc	2	Nhớ và thương ai đó
+niềm vui	cam-xuc	1	Cảm giác vui trong lòng
+nô đùa	cam-xuc	2	Chơi đùa vui vẻ
+nụ cười	cam-xuc	1	Khuôn mặt khi đang cười
+phấn chấn	cam-xuc	3	Vui và đầy sức sống
+phấn khởi	cam-xuc	2	Vui và hăng hái
+quý mến	cam-xuc	2	Yêu thích và trân trọng
+rạng rỡ	cam-xuc	2	Tươi sáng, đầy niềm vui
+reo hò	cam-xuc	2	Kêu to vì vui mừng
+thanh thản	cam-xuc	3	Lòng nhẹ nhàng, không lo nghĩ
+thân mật	cam-xuc	2	Gần gũi, thân thiết
+thân thương	cam-xuc	2	Gần gũi và đáng yêu
+thích chí	cam-xuc	2	Rất vui vì được như ý
+thích thú	cam-xuc	1	Rất thích điều gì đó
+thoải mái	cam-xuc	1	Dễ chịu, không gò bó
+thú vị	cam-xuc	1	Hay, làm mình muốn biết thêm
+thư giãn	cam-xuc	2	Nghỉ ngơi cho đầu óc nhẹ nhàng
+tiếng cười	cam-xuc	1	Âm thanh khi cười
+tin tưởng	cam-xuc	2	Tin vào ai đó
+tình bạn	cam-xuc	1	Tình cảm giữa những người bạn
+tình cảm	cam-xuc	2	Sự yêu mến, gắn bó
+tình thương	cam-xuc	1	Lòng yêu thương
+tò mò	cam-xuc	1	Muốn biết thêm điều mới
+trìu mến	cam-xuc	3	Đầy yêu thương, âu yếm
+tự hào	cam-xuc	2	Hãnh diện về điều tốt
+tươi cười	cam-xuc	1	Mặt vui, luôn cười
+ước mơ	cam-xuc	1	Điều mình mong muốn làm được
+vui chơi	cam-xuc	1	Chơi cho vui
+vui lòng	cam-xuc	1	Cảm thấy vui trong lòng
+vui mừng	cam-xuc	1	Rất vui khi có điều tốt
+vui tươi	cam-xuc	1	Vui và tươi tắn
+vui vẻ	cam-xuc	1	Cảm thấy vui, hay cười
+xinh xắn	cam-xuc	1	Nhỏ nhắn và đẹp
+xúc động	cam-xuc	2	Lòng rung động mạnh
+yên tâm	cam-xuc	1	Không phải lo lắng
+yêu quý	cam-xuc	1	Thương mến, coi là quý
+yêu thương	cam-xuc	1	Quý mến, quan tâm sâu sắc
+bao dung	tinh-cach	2	Rộng lòng tha thứ
+bình tĩnh	tinh-cach	2	Không vội vàng, không hoảng hốt
+can đảm	tinh-cach	2	Gan dạ, dám làm việc khó
+cần cù	tinh-cach	2	Chịu khó làm việc
+cẩn thận	tinh-cach	1	Làm kỹ, tránh sai sót
+chăm chỉ	tinh-cach	1	Siêng năng làm việc, học bài
+chăm ngoan	tinh-cach	1	Chăm học và ngoan ngoãn
+chịu khó	tinh-cach	1	Không ngại vất vả
+chu đáo	tinh-cach	2	Lo lắng đầy đủ mọi việc
+dịu dàng	tinh-cach	1	Nhẹ nhàng, êm ái
+dũng cảm	tinh-cach	1	Không sợ khó, không sợ nguy hiểm
+đảm đang	tinh-cach	2	Giỏi lo việc nhà
+điềm tĩnh	tinh-cach	3	Luôn bình tĩnh trước mọi việc
+đoàn kết	tinh-cach	2	Cùng nhau gắn bó một lòng
+đúng giờ	tinh-cach	1	Làm việc đúng thời gian
+gan dạ	tinh-cach	2	Không biết sợ hãi
+giản dị	tinh-cach	2	Đơn giản, không cầu kỳ
+gọn gàng	tinh-cach	1	Ngăn nắp, không bừa bộn
+gương mẫu	tinh-cach	2	Làm tốt để người khác noi theo
+ham học	tinh-cach	1	Thích học, học không chán
+hào phóng	tinh-cach	2	Rộng rãi, hay cho người khác
+hiền hậu	tinh-cach	2	Hiền lành và phúc hậu
+hiền hoà	tinh-cach	2	Hiền lành và ôn hoà
+hiền lành	tinh-cach	1	Dịu dàng, không làm hại ai
+hiếu động	tinh-cach	2	Thích chạy nhảy, vận động
+hiếu học	tinh-cach	2	Rất thích học hỏi
+hiếu khách	tinh-cach	2	Thích đón tiếp khách đến chơi
+hoà đồng	tinh-cach	2	Dễ hoà vào mọi người
+hoạt bát	tinh-cach	2	Nhanh nhẹn và vui vẻ
+khéo léo	tinh-cach	1	Làm việc gì cũng giỏi tay
+khéo tay	tinh-cach	1	Làm đồ thủ công giỏi
+khiêm tốn	tinh-cach	2	Không khoe khoang về mình
+kiên nhẫn	tinh-cach	2	Bền lòng chờ đợi, không vội
+kiên trì	tinh-cach	2	Bền bỉ làm đến cùng
+lanh lợi	tinh-cach	2	Nhanh trí, khôn ngoan
+lễ phép	tinh-cach	1	Biết chào hỏi, cư xử đúng mực
+lịch sự	tinh-cach	1	Cư xử nhã nhặn, đúng mực
+mạnh mẽ	tinh-cach	1	Khoẻ và vững vàng
+năng động	tinh-cach	2	Hoạt bát, thích làm nhiều việc
+ngay thẳng	tinh-cach	2	Thẳng thắn, không gian dối
+ngoan ngoãn	tinh-cach	1	Biết nghe lời và lễ phép
+nhanh nhẹn	tinh-cach	1	Làm việc nhanh, không chậm chạp
+nhanh trí	tinh-cach	2	Nghĩ ra cách rất nhanh
+nhân hậu	tinh-cach	2	Thương người, tốt bụng
+nhẹ nhàng	tinh-cach	1	Không mạnh tay, êm dịu
+quyết tâm	tinh-cach	2	Đã định thì làm cho bằng được
+rộng lượng	tinh-cach	2	Dễ tha thứ cho người khác
+sạch sẽ	tinh-cach	1	Không bẩn, gọn gàng
+sáng dạ	tinh-cach	2	Học đâu nhớ đấy
+sáng tạo	tinh-cach	2	Nghĩ ra cái mới
+siêng năng	tinh-cach	1	Luôn làm việc, không lười
+tận tâm	tinh-cach	3	Hết lòng với công việc
+tha thứ	tinh-cach	2	Bỏ qua lỗi của người khác
+thẳng thắn	tinh-cach	2	Nói rõ điều mình nghĩ
+thân thiện	tinh-cach	1	Dễ gần, hay giúp đỡ
+thật lòng	tinh-cach	2	Nói và làm đúng như mình nghĩ
+thật thà	tinh-cach	1	Nói đúng sự thật
+thông minh	tinh-cach	1	Hiểu nhanh, học giỏi
+tỉ mỉ	tinh-cach	2	Làm kỹ từng chi tiết nhỏ
+tinh nghịch	tinh-cach	2	Hay nghịch nhưng đáng yêu
+tốt bụng	tinh-cach	1	Hay giúp đỡ người khác
+trách nhiệm	tinh-cach	2	Làm tròn việc mình được giao
+trung thực	tinh-cach	1	Thật thà, không nói dối
+tự lập	tinh-cach	2	Tự làm lấy việc của mình
+tử tế	tinh-cach	2	Đối xử tốt với mọi người
+tự tin	tinh-cach	1	Tin vào khả năng của mình
+vị tha	tinh-cach	3	Biết nghĩ cho người khác
+vui tính	tinh-cach	1	Hay pha trò, dễ gần
+vững vàng	tinh-cach	2	Chắc chắn, không lung lay
+ý chí	tinh-cach	3	Sức mạnh trong lòng để vượt khó
+bảng màu	mau-hinh	1	Tấm có nhiều màu để chọn
+chấm tròn	mau-hinh	1	Dấu chấm nhỏ hình tròn
+chiều dài	mau-hinh	1	Độ dài của một vật
+chiều rộng	mau-hinh	1	Độ rộng của một vật
+đen nhánh	mau-hinh	2	Đen và bóng
+đỏ thắm	mau-hinh	2	Đỏ đậm và tươi
+đỏ tươi	mau-hinh	1	Màu đỏ thắm, sáng
+đường chéo	mau-hinh	2	Đường nối hai góc đối nhau
+đường cong	mau-hinh	1	Đường uốn lượn
+đường gấp khúc	mau-hinh	3	Đường gồm nhiều đoạn thẳng nối nhau
+đường thẳng	mau-hinh	1	Đường không cong
+đường tròn	mau-hinh	2	Đường khép kín, đều quanh tâm
+góc vuông	mau-hinh	2	Góc như góc quyển vở
+hình ảnh	mau-hinh	1	Cái được nhìn thấy, vẽ hay chụp
+hình bầu dục	mau-hinh	2	Hình tròn dẹt như quả trứng
+hình bình hành	mau-hinh	2	Hình bốn cạnh, hai cặp cạnh song song
+hình cầu	mau-hinh	2	Khối tròn như quả bóng
+hình chữ nhật	mau-hinh	1	Hình có bốn góc vuông
+hình dạng	mau-hinh	1	Bề ngoài của một vật
+hình học	mau-hinh	2	Môn học về các hình
+hình khối	mau-hinh	2	Vật có chiều dài, rộng, cao
+hình lập phương	mau-hinh	2	Khối có sáu mặt vuông
+hình lục giác	mau-hinh	3	Hình có sáu cạnh như tổ ong
+hình ngũ giác	mau-hinh	3	Hình có năm cạnh
+hình nón	mau-hinh	2	Khối có đáy tròn, đầu nhọn
+hình sao	mau-hinh	1	Hình giống ngôi sao năm cánh
+hình tam giác	mau-hinh	1	Hình có ba cạnh
+hình thoi	mau-hinh	2	Hình bốn cạnh bằng nhau, hai góc nhọn
+hình trái tim	mau-hinh	1	Hình giống quả tim
+hình tròn	mau-hinh	1	Hình giống mặt trăng rằm
+hình trụ	mau-hinh	2	Khối tròn dài như cái ống
+hình vuông	mau-hinh	1	Hình có bốn cạnh bằng nhau
+hồng cánh sen	mau-hinh	3	Màu hồng đậm như hoa sen
+hồng phấn	mau-hinh	2	Màu hồng nhạt nhẹ nhàng
+kẻ sọc	mau-hinh	2	Có nhiều vạch kẻ song song
+kích thước	mau-hinh	2	Độ to nhỏ, dài ngắn
+lấp lánh	mau-hinh	1	Sáng lóng lánh từng chút
+màu bạc	mau-hinh	2	Màu sáng lấp lánh như kim loại
+màu cam	mau-hinh	1	Màu của quả cam chín
+màu đen	mau-hinh	1	Màu tối như bầu trời đêm
+màu đỏ	mau-hinh	1	Màu của quả cà chua chín
+màu hồng	mau-hinh	1	Màu của hoa đào
+màu nâu	mau-hinh	1	Màu của đất và gỗ
+màu sắc	mau-hinh	1	Các màu như đỏ, xanh, vàng
+màu tím	mau-hinh	1	Màu của hoa bằng lăng
+màu trắng	mau-hinh	1	Màu của mây và tuyết
+màu vàng	mau-hinh	1	Màu của nắng và hoa mai
+màu xám	mau-hinh	1	Màu giữa đen và trắng
+màu xanh	mau-hinh	1	Màu của lá cây hay bầu trời
+óng ánh	mau-hinh	2	Bóng loáng, phản chiếu ánh sáng
+ô vuông	mau-hinh	1	Ô nhỏ hình vuông
+pha màu	mau-hinh	1	Trộn màu để ra màu mới
+rực rỡ	mau-hinh	1	Sáng chói, rất đẹp
+sắc màu	mau-hinh	2	Màu sắc nói chung
+sặc sỡ	mau-hinh	2	Có nhiều màu tươi rực
+tím biếc	mau-hinh	3	Tím đậm và đẹp
+tím hoa cà	mau-hinh	3	Màu tím nhạt, nhẹ nhàng
+trắng muốt	mau-hinh	2	Trắng mịn và sáng
+trắng tinh	mau-hinh	1	Trắng hoàn toàn, rất sạch
+vàng óng	mau-hinh	2	Vàng và bóng đẹp
+vàng tươi	mau-hinh	1	Màu vàng sáng rực
+xanh biếc	mau-hinh	2	Xanh trong và đẹp
+xanh da trời	mau-hinh	1	Màu xanh nhạt như bầu trời
+xanh dương	mau-hinh	1	Màu xanh của bầu trời
+xanh lá	mau-hinh	1	Màu xanh của lá cây
+xanh lam	mau-hinh	2	Màu xanh của nước biển
+xanh ngắt	mau-hinh	2	Xanh thăm thẳm
+xanh nước biển	mau-hinh	2	Màu xanh đậm như biển sâu
+áo mới	tet-le-hoi	1	Áo mới mặc ngày Tết
+ăn tết	tet-le-hoi	1	Vui chơi, ăn uống dịp Tết
+âm lịch	tet-le-hoi	2	Lịch tính theo mặt trăng
+bánh chưng	tet-le-hoi	1	Bánh nếp vuông gói lá dong
+bánh dẻo	tet-le-hoi	2	Bánh trung thu mềm, màu trắng
+bánh nướng	tet-le-hoi	2	Bánh trung thu nướng vàng
+bánh tét	tet-le-hoi	2	Bánh nếp gói dài ngày Tết
+bánh trung thu	tet-le-hoi	1	Bánh ăn vào dịp rằm tháng tám
+bữa tiệc	tet-le-hoi	1	Bữa ăn vui có nhiều khách
+cành đào	tet-le-hoi	1	Cành hoa đào chưng ngày Tết
+cành mai	tet-le-hoi	1	Cành hoa mai vàng ngày Tết
+canh măng	tet-le-hoi	3	Canh nấu măng khô ngày Tết
+câu đối	tet-le-hoi	3	Hai câu viết đối nhau treo ngày Tết
+cây quất	tet-le-hoi	1	Cây có quả vàng chưng ngày Tết
+chợ hoa	tet-le-hoi	1	Chợ bán hoa ngày Tết
+chợ tết	tet-le-hoi	1	Chợ đông vui ngày cuối năm
+chúc mừng	tet-le-hoi	1	Nói lời vui với người khác
+chúc tết	tet-le-hoi	1	Nói lời chúc khi Tết đến
+dọn nhà	tet-le-hoi	1	Làm sạch nhà cửa trước Tết
+du xuân	tet-le-hoi	2	Đi chơi ngày đầu xuân
+dưa hành	tet-le-hoi	2	Hành muối chua ăn ngày Tết
+dương lịch	tet-le-hoi	2	Lịch tính theo mặt trời
+đầu lân	tet-le-hoi	2	Mặt nạ hình con lân để múa
+đèn kéo quân	tet-le-hoi	2	Đèn có hình quay vòng khi thắp
+đèn lồng	tet-le-hoi	1	Đèn có khung, bọc giấy hay vải
+đèn ông sao	tet-le-hoi	1	Đèn hình ngôi sao chơi Trung thu
+đêm hội	tet-le-hoi	2	Buổi tối có lễ hội vui
+đón tết	tet-le-hoi	1	Chuẩn bị và chờ Tết đến
+đu quay	tet-le-hoi	1	Vòng quay lớn để ngồi chơi
+giao thừa	tet-le-hoi	2	Lúc chuyển từ năm cũ sang năm mới
+gói bánh	tet-le-hoi	1	Bọc lá cho bánh chưng, bánh tét
+gói quà	tet-le-hoi	1	Bọc món quà cho đẹp
+hạt dưa	tet-le-hoi	2	Hạt dưa đỏ cắn ăn ngày Tết
+hội chợ	tet-le-hoi	1	Nơi bày bán, vui chơi đông người
+hội làng	tet-le-hoi	2	Lễ hội của một ngôi làng
+hội trăng rằm	tet-le-hoi	2	Lễ vui chơi đêm Trung thu
+hộp quà	tet-le-hoi	1	Hộp đựng món quà
+lá dong	tet-le-hoi	2	Lá xanh to để gói bánh chưng
+lạt tre	tet-le-hoi	3	Sợi tre mỏng để buộc bánh
+lễ hội	tet-le-hoi	1	Ngày vui chung của nhiều người
+lì xì	tet-le-hoi	1	Phong bao tiền mừng tuổi
+liên hoan	tet-le-hoi	2	Buổi ăn uống vui chơi cùng nhau
+lời chúc	tet-le-hoi	1	Câu nói mong điều tốt cho người khác
+mâm ngũ quả	tet-le-hoi	2	Mâm bày năm loại quả ngày Tết
+món quà	tet-le-hoi	1	Đồ vật đem tặng
+múa lân	tet-le-hoi	1	Múa con lân vui nhộn dịp lễ
+múa sư tử	tet-le-hoi	2	Múa đầu sư tử theo tiếng trống
+mùng một	tet-le-hoi	1	Ngày đầu tiên của tháng âm lịch
+mừng tuổi	tet-le-hoi	1	Tặng quà chúc tuổi ngày Tết
+mứt dừa	tet-le-hoi	2	Mứt làm từ cơm dừa
+mứt gừng	tet-le-hoi	2	Mứt cay ngọt làm từ gừng
+mứt tết	tet-le-hoi	1	Mứt ăn vào dịp Tết
+năm mới	tet-le-hoi	1	Năm vừa bắt đầu
+ném còn	tet-le-hoi	3	Trò tung quả còn qua vòng
+ngày tết	tet-le-hoi	1	Dịp đầu năm mới âm lịch
+ngọn nến	tet-le-hoi	1	Cây nến nhỏ đang cháy sáng
+phá cỗ	tet-le-hoi	2	Ăn bánh trái đêm Trung thu
+pháo giấy	tet-le-hoi	2	Giấy màu tung ra khi chúc mừng
+pháo hoa	tet-le-hoi	1	Chùm ánh sáng nhiều màu nở trên trời
+phong bao	tet-le-hoi	2	Bao giấy đỏ đựng tiền mừng tuổi
+quà tặng	tet-le-hoi	1	Món quà để tặng người khác
+rước đèn	tet-le-hoi	1	Cầm đèn đi thành đoàn đêm Trung thu
+tất niên	tet-le-hoi	3	Bữa tiệc cuối năm cũ
+tết nguyên đán	tet-le-hoi	2	Tết lớn nhất, đầu năm âm lịch
+tết thiếu nhi	tet-le-hoi	2	Ngày vui của các bạn nhỏ, mùng một tháng sáu
+tết trung thu	tet-le-hoi	1	Tết rằm tháng tám của thiếu nhi
+tháng giêng	tet-le-hoi	2	Tháng đầu tiên của năm âm lịch
+thiệp mừng	tet-le-hoi	2	Tấm thiệp ghi lời chúc
+thịt đông	tet-le-hoi	3	Thịt nấu đông lại khi trời lạnh
+trang trí	tet-le-hoi	1	Bày biện cho đẹp
+tranh tết	tet-le-hoi	2	Tranh treo trong nhà ngày Tết
+trăng rằm	tet-le-hoi	2	Trăng tròn vào ngày rằm
+trống hội	tet-le-hoi	2	Tiếng trống trong ngày lễ hội
+ao cá	que-huong	1	Ao nuôi cá
+bến sông	que-huong	2	Chỗ thuyền đỗ bên sông
+bếp lửa	que-huong	2	Bếp đun bằng củi
+bờ ao	que-huong	2	Mép đất quanh ao
+bờ đê	que-huong	2	Đường đất cao ngăn nước
+bưu điện	que-huong	2	Nơi gửi thư, gửi hàng
+cao nguyên	que-huong	3	Vùng đất cao và rộng
+cầu ao	que-huong	3	Bậc gỗ hay đá bên ao để rửa đồ
+cầu khỉ	que-huong	2	Cây cầu nhỏ bằng một cây tre
+cầu tre	que-huong	2	Cây cầu làm bằng tre
+chợ nổi	que-huong	2	Chợ họp trên thuyền giữa sông
+chợ phiên	que-huong	2	Chợ họp vào ngày nhất định
+chợ quê	que-huong	1	Chợ nhỏ ở làng quê
+con đò	que-huong	2	Thuyền nhỏ chở khách qua sông
+cổng làng	que-huong	2	Cổng vào của một ngôi làng
+công viên	que-huong	1	Nơi có cây xanh để vui chơi
+đất nước	que-huong	1	Vùng đất và người dân của một nước
+đồi chè	que-huong	2	Quả đồi trồng toàn chè
+đồng bằng	que-huong	2	Vùng đất rộng và bằng phẳng
+đồng quê	que-huong	1	Cánh đồng và làng quê
+đống rơm	que-huong	2	Rơm chất thành đống cao
+đường làng	que-huong	1	Con đường nhỏ trong làng
+đường quê	que-huong	1	Con đường ở vùng quê
+giếng làng	que-huong	2	Cái giếng chung của cả làng
+giếng nước	que-huong	2	Hố sâu để lấy nước
+hàng rào	que-huong	1	Dãy cọc hay cây quanh nhà
+khói bếp	que-huong	2	Khói bay lên từ bếp
+khu phố	que-huong	1	Một vùng có nhiều phố gần nhau
+khu vui chơi	que-huong	1	Nơi có nhiều trò chơi
+làng chài	que-huong	2	Làng của người đánh cá
+làng cổ	que-huong	2	Ngôi làng có từ rất lâu
+làng nghề	que-huong	2	Làng chuyên làm một nghề thủ công
+làng quê	que-huong	1	Vùng nông thôn có nhiều ruộng
+luỹ tre	que-huong	2	Hàng tre bao quanh làng
+mái ngói	que-huong	2	Mái nhà lợp bằng ngói đỏ
+mái tranh	que-huong	3	Mái nhà lợp bằng cỏ tranh
+mảnh vườn	que-huong	1	Một khoảnh đất nhỏ để trồng cây
+miền biển	que-huong	2	Vùng đất gần biển
+miền núi	que-huong	2	Vùng có nhiều đồi núi
+mùa gặt	que-huong	2	Lúc lúa chín, cả làng đi gặt
+ngõ nhỏ	que-huong	1	Đường hẹp dẫn vào nhà
+ngôi làng	que-huong	1	Một làng ở vùng quê
+ngôi nhà	que-huong	1	Một căn nhà để ở
+nhà cao tầng	que-huong	1	Ngôi nhà có rất nhiều tầng
+nhà gỗ	que-huong	1	Ngôi nhà dựng bằng gỗ
+nhà ống	que-huong	2	Nhà hẹp và dài ở phố
+nhà sàn	que-huong	2	Nhà dựng trên cột cao
+nhà thiếu nhi	que-huong	2	Nơi các bạn nhỏ đến học năng khiếu
+nhà văn hoá	que-huong	2	Nơi sinh hoạt chung của khu phố
+nhà vườn	que-huong	2	Ngôi nhà có vườn cây xung quanh
+nông thôn	que-huong	2	Vùng quê, nhiều ruộng vườn
+nương rẫy	que-huong	3	Đất trồng trọt trên đồi núi
+phố cổ	que-huong	2	Khu phố có nhà cửa xưa
+phố đi bộ	que-huong	1	Con phố chỉ dành cho người đi bộ
+phố phường	que-huong	2	Các phố ở thành thị
+quảng trường	que-huong	2	Bãi rộng giữa thành phố
+quê hương	que-huong	1	Nơi mình sinh ra và lớn lên
+quê ngoại	que-huong	2	Quê hương của mẹ
+quê nhà	que-huong	2	Nơi gia đình mình sinh sống từ lâu
+quê nội	que-huong	2	Quê hương của bố
+rơm rạ	que-huong	2	Thân lúa khô sau khi gặt
+ruộng bậc thang	que-huong	2	Ruộng làm thành bậc trên sườn núi
+ruộng đồng	que-huong	2	Ruộng và đồng nói chung
+ruộng lúa	que-huong	1	Đồng ruộng trồng lúa
+sân chơi	que-huong	1	Chỗ để trẻ em vui chơi
+sân gạch	que-huong	2	Khoảng sân lát gạch trước nhà
+thành phố	que-huong	1	Nơi đông người, nhiều nhà cao
+thị trấn	que-huong	2	Khu dân cư nhỏ hơn thành phố
+thôn xóm	que-huong	2	Các nhà ở gần nhau trong làng
+toà nhà	que-huong	1	Ngôi nhà lớn, nhiều tầng
+trạm y tế	que-huong	2	Nơi khám bệnh nhỏ ở xã
+về quê	que-huong	1	Đi về thăm quê hương
+vườn rau	que-huong	1	Khu vườn trồng rau
+vườn thú	que-huong	1	Nơi nuôi nhiều con vật cho xem
+xóm làng	que-huong	2	Những người cùng làng
+ánh sáng	khoa-hoc	1	Thứ giúp ta nhìn thấy mọi vật
+âm thanh	khoa-hoc	1	Những gì tai ta nghe được
+bàn phím	khoa-hoc	1	Bảng có nhiều phím để gõ chữ
+bóng tối	khoa-hoc	1	Nơi không có ánh sáng
+bốc hơi	khoa-hoc	2	Nước biến thành hơi bay lên
+chòm sao	khoa-hoc	2	Nhóm sao tạo thành hình
+chuỗi thức ăn	khoa-hoc	3	Loài này ăn loài kia nối thành chuỗi
+dải ngân hà	khoa-hoc	2	Dải sáng do vô số ngôi sao tạo thành
+dòng điện	khoa-hoc	2	Điện chạy trong dây dẫn
+điện gió	khoa-hoc	2	Điện tạo ra từ sức gió
+đo đạc	khoa-hoc	3	Đo xem dài, nặng bao nhiêu
+đông đặc	khoa-hoc	3	Chất lỏng biến thành rắn
+hành tinh	khoa-hoc	1	Thiên thể lớn quay quanh ngôi sao
+hệ mặt trời	khoa-hoc	2	Mặt Trời và các hành tinh quanh nó
+hệ sinh thái	khoa-hoc	3	Các sinh vật sống cùng nơi và gắn bó
+hoá học	khoa-hoc	2	Môn học về các chất
+hoá thạch	khoa-hoc	3	Dấu vết sinh vật xưa trong đá
+hơi nước	khoa-hoc	1	Nước bay lên thành khí
+khám phá	khoa-hoc	1	Tìm ra điều chưa biết
+khoa học	khoa-hoc	1	Cách tìm hiểu thế giới quanh ta
+không gian	khoa-hoc	2	Khoảng trống bao la ngoài Trái Đất
+kim loại	khoa-hoc	2	Chất cứng như sắt, đồng, nhôm
+kính bảo hộ	khoa-hoc	2	Kính đeo che mắt khi làm thí nghiệm
+kính hiển vi	khoa-hoc	2	Kính để nhìn vật rất nhỏ
+kính lúp	khoa-hoc	1	Kính phóng to vật nhỏ
+kính thiên văn	khoa-hoc	2	Ống kính để nhìn các vì sao
+la bàn	khoa-hoc	2	Dụng cụ chỉ phương hướng
+lăng kính	khoa-hoc	3	Khối thuỷ tinh tách ánh sáng thành bảy màu
+lỗ đen	khoa-hoc	2	Vùng hút mọi thứ, kể cả ánh sáng
+lực hút	khoa-hoc	2	Sức kéo vật lại gần
+màn hình	khoa-hoc	1	Mặt kính hiện hình ảnh
+máy phát điện	khoa-hoc	2	Máy tạo ra dòng điện
+máy tính	khoa-hoc	1	Máy giúp tính toán và làm việc
+nam châm	khoa-hoc	1	Vật hút được sắt
+nam châm điện	khoa-hoc	3	Nam châm có được nhờ dòng điện
+nảy mầm	khoa-hoc	1	Hạt nứt ra mọc mầm
+năng lượng	khoa-hoc	2	Sức để vật chạy, sáng, nóng lên
+ngôi sao	khoa-hoc	1	Quả cầu khí nóng phát sáng
+nguyên tố	khoa-hoc	3	Chất cơ bản như sắt, vàng, oxy
+nguyệt thực	khoa-hoc	2	Bóng Trái Đất che Mặt Trăng
+người máy	khoa-hoc	1	Rô bốt có hình dáng con người
+nhật thực	khoa-hoc	2	Mặt Trăng che khuất Mặt Trời
+nhiệt kế	khoa-hoc	2	Dụng cụ đo nóng lạnh
+ống nghiệm	khoa-hoc	2	Ống thuỷ tinh dùng làm thí nghiệm
+phát minh	khoa-hoc	2	Nghĩ ra và làm ra cái mới
+phương hướng	khoa-hoc	2	Bắc, nam, đông, tây
+pin mặt trời	khoa-hoc	2	Tấm thu ánh nắng tạo ra điện
+quan sát	khoa-hoc	2	Nhìn kỹ để thấy rõ
+quang hợp	khoa-hoc	3	Lá cây dùng ánh nắng làm ra thức ăn
+quỹ đạo	khoa-hoc	3	Đường bay vòng quanh của thiên thể
+rô bốt	khoa-hoc	1	Máy biết làm việc như người
+sao băng	khoa-hoc	1	Vệt sáng vụt qua bầu trời đêm
+sao chổi	khoa-hoc	2	Thiên thể có đuôi sáng dài
+sao hải vương	khoa-hoc	3	Hành tinh xa nhất hệ Mặt Trời
+sao hoả	khoa-hoc	1	Hành tinh đỏ, thứ tư từ Mặt Trời
+sao kim	khoa-hoc	2	Hành tinh sáng nhất trên trời đêm
+sao mộc	khoa-hoc	1	Hành tinh lớn nhất hệ Mặt Trời
+sao thiên vương	khoa-hoc	3	Hành tinh lạnh nằm nghiêng
+sao thổ	khoa-hoc	1	Hành tinh có vành đai rất đẹp
+sao thuỷ	khoa-hoc	2	Hành tinh gần Mặt Trời nhất
+sinh học	khoa-hoc	2	Môn học về sự sống
+sinh vật	khoa-hoc	2	Những gì có sự sống
+tái chế	khoa-hoc	2	Làm đồ cũ thành đồ dùng mới
+tan chảy	khoa-hoc	2	Chất rắn biến thành lỏng
+tàu thăm dò	khoa-hoc	3	Tàu không người lái đi khám phá vũ trụ
+tàu vũ trụ	khoa-hoc	1	Tàu bay ra ngoài không gian
+tế bào	khoa-hoc	3	Phần nhỏ nhất tạo nên sinh vật
+thí nghiệm	khoa-hoc	2	Làm thử để tìm ra điều mới
+thiên hà	khoa-hoc	2	Hệ gồm hàng tỉ ngôi sao
+thiên thạch	khoa-hoc	2	Đá từ vũ trụ rơi xuống
+thiên văn	khoa-hoc	2	Môn học về các vì sao
+thuỷ tinh	khoa-hoc	2	Vật liệu trong suốt, dễ vỡ
+tia sáng	khoa-hoc	1	Một luồng ánh sáng nhỏ
+tiết kiệm	khoa-hoc	2	Dùng vừa đủ, không phí
+tiểu hành tinh	khoa-hoc	3	Khối đá nhỏ bay quanh Mặt Trời
+tìm hiểu	khoa-hoc	1	Hỏi, xem để biết rõ hơn
+trái đất	khoa-hoc	1	Hành tinh nơi chúng ta sống
+trạm vũ trụ	khoa-hoc	2	Nơi phi hành gia sống ngoài không gian
+trọng lực	khoa-hoc	2	Sức kéo mọi vật về mặt đất
+vành đai	khoa-hoc	2	Dải bụi đá bay quanh hành tinh
+vật lý	khoa-hoc	2	Môn học về lực, ánh sáng, điện
+vệ tinh	khoa-hoc	2	Vật bay vòng quanh một hành tinh
+vi khuẩn	khoa-hoc	2	Sinh vật rất nhỏ, mắt không thấy
+vũ trụ	khoa-hoc	1	Mọi thứ, gồm cả các vì sao
+bập bênh	do-choi	1	Ván dài hai đầu lên xuống
+bể cát	do-choi	1	Khu cát để các bé xúc chơi
+bi ve	do-choi	2	Viên bi thuỷ tinh để búng
+bóng bay	do-choi	1	Quả bóng thổi phồng bay lên
+bong bóng	do-choi	1	Bọt nước tròn bay lơ lửng
+bóng nhựa	do-choi	1	Quả bóng nhẹ làm bằng nhựa
+búp bê	do-choi	1	Đồ chơi hình em bé
+cánh diều	do-choi	1	Chiếc diều bay trên trời
+câu cá	do-choi	1	Thả mồi bắt cá cho vui
+cầu trượt	do-choi	1	Máng dốc để trượt xuống
+cầu trượt nước	do-choi	2	Máng trượt dài có nước chảy
+chong chóng	do-choi	1	Đồ chơi có cánh quay theo gió
+chơi bi	do-choi	1	Búng những viên bi nhỏ
+chơi chuyền	do-choi	2	Tung que và bắt bằng một tay
+chơi đùa	do-choi	1	Cùng nhau chơi vui
+con quay	do-choi	1	Đồ chơi xoay tít trên mặt đất
+con rối	do-choi	2	Búp bê điều khiển bằng dây hay tay
+cờ gánh	do-choi	3	Cờ dân gian đi quân trên các đường kẻ
+diều giấy	do-choi	1	Diều làm bằng giấy để thả
+đá bóng	do-choi	1	Dùng chân đá quả bóng
+đánh khăng	do-choi	3	Trò dùng que dài đánh que ngắn
+đất nặn	do-choi	1	Đất mềm nhiều màu để nặn
+đi cà kheo	do-choi	3	Đi trên hai cây gậy cao
+đóng vai	do-choi	1	Giả làm một người khác khi chơi
+đồ chơi	do-choi	1	Vật dùng để chơi
+đố chữ	do-choi	2	Trò đoán chữ, đoán từ
+đồ hàng	do-choi	2	Trò chơi bán hàng giả vờ
+đuổi bắt	do-choi	1	Chạy đuổi theo để bắt bạn
+gấu bông	do-choi	1	Gấu nhồi bông mềm để ôm
+giấy màu	do-choi	1	Giấy có nhiều màu để cắt dán
+hạt cườm	do-choi	2	Hạt nhỏ có lỗ để xâu vòng
+kéo co	do-choi	1	Hai đội kéo một sợi dây
+lắc vòng	do-choi	1	Xoay vòng quanh eo
+lắp ghép	do-choi	1	Ghép các khối thành mô hình
+lật đật	do-choi	1	Đồ chơi đẩy ngã lại tự đứng dậy
+lâu đài cát	do-choi	1	Lâu đài nặn bằng cát ở bãi biển
+lò cò	do-choi	1	Nhảy bằng một chân qua ô
+mặt nạ	do-choi	1	Đồ đeo che mặt cho vui
+mèo đuổi chuột	do-choi	1	Trò một bạn đuổi, một bạn chạy
+ném vòng	do-choi	1	Tung vòng cho lọt vào cọc
+ngựa gỗ	do-choi	1	Ngựa đồ chơi bằng gỗ để cưỡi
+nhà bóng	do-choi	1	Khu chơi đầy bóng nhựa
+nhà búp bê	do-choi	1	Ngôi nhà nhỏ để búp bê ở
+nhà phao	do-choi	1	Nhà bơm hơi để nhảy nhót
+nhảy sạp	do-choi	2	Nhảy qua các thanh tre đang gõ nhịp
+ô ăn quan	do-choi	2	Trò chơi rải sỏi vào các ô
+ô chữ	do-choi	2	Trò đoán chữ điền vào ô
+rồng rắn	do-choi	2	Trò các bạn nối đuôi nhau thành hàng
+sáo diều	do-choi	3	Ống sáo gắn trên diều kêu vi vu
+tàu lượn	do-choi	1	Đường ray lên xuống chạy rất nhanh
+thả diều	do-choi	1	Cho diều bay cao trong gió
+thú nhồi bông	do-choi	1	Con vật đồ chơi mềm, nhồi bông
+thuyền giấy	do-choi	1	Thuyền gấp bằng giấy thả nước
+tò he	do-choi	2	Đồ chơi nặn bằng bột màu
+trò chơi	do-choi	1	Hoạt động vui chơi có luật
+trốn tìm	do-choi	1	Một bạn đi tìm, các bạn đi trốn
+trống bỏi	do-choi	3	Trống nhỏ có hai hạt lắc kêu
+ú tim	do-choi	2	Trò che mặt rồi ló ra trêu em bé
+ván trượt	do-choi	1	Tấm ván có bánh để lướt
+xe điều khiển	do-choi	2	Xe đồ chơi chạy bằng điều khiển
+xếp hình	do-choi	1	Ghép các mảnh thành hình
+xích đu	do-choi	1	Ghế treo để đu đưa
+xúc cát	do-choi	1	Dùng xẻng nhỏ xúc cát chơi

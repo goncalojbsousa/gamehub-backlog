@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Lật thẻ trí nhớ</title>
+<link rel="stylesheet" href="shell.css">
+<style>
+.board { display: grid; gap: 8px; width: min(100%, 460px); }
+.card { aspect-ratio: 1; border-radius: 12px; background: var(--panel); font-size: clamp(24px, 9vw, 42px); display: grid; place-items: center; padding: 0; max-height: 17vh; width: 100%; }
+.card span { visibility: hidden; }
+.card.open, .card.done { background: var(--ink); }
+.card.open span, .card.done span { visibility: visible; }
+.card.done { opacity: .45; }
+</style>
+</head>
+<body>
+<div class="hud"><div><small id="l1"></small><b id="level">1/3</b></div><div><small id="l2"></small><b id="time">0</b></div><div><small id="l3"></small><b id="score">0</b></div></div>
+<div class="stage"><div class="board" id="board"></div></div>
+<script src="g9k.js"></script>
+<script src="shell.js"></script>
+<script src="memory-match.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+"chip.profile.title": ["Chip của bạn","Your Chip","你的 Chip","Tu Chip","आपका Chip","Chip الخاص بك","Ton Chip","O seu Chip","Твой Chip","あなたのChip","나의 Chip","Il tuo Chip"],
+"chip.profile.tricks": ["{n}/{total} trò đã học","{n}/{total} tricks learned","已学会 {n}/{total} 个本领","{n}/{total} trucos aprendidos","{n}/{total} करतब सीखे","تعلّم {n}/{total} حيل","{n}/{total} tours appris","{n}/{total} truques aprendidos","Выучено трюков: {n}/{total}","{n}/{total} 個のわざを覚えた","재주 {n}/{total}개 배움","{n}/{total} trucchi imparati"],
+"chip.growth.baby": ["Chip bé","Baby Chip","小宝宝 Chip","Chip bebé","नन्हा Chip","Chip الرضيع","Bébé Chip","Chip bebê","Малыш Chip","赤ちゃんChip","아기 Chip","Chip cucciolo"],
+"chip.growth.kid": ["Chip nhỏ","Little Chip","小 Chip","Chip pequeño","छोटा Chip","Chip الصغير","Petit Chip","Chip pequeno","Маленький Chip","ちびChip","꼬마 Chip","Chip piccolo"],
+"chip.growth.grown": ["Chip lớn","Big Chip","大 Chip","Chip mayor","बड़ा Chip","Chip الكبير","Grand Chip","Chip grande","Большой Chip","おとなChip","큰 Chip","Chip grande"],
+"chip.growth.navigator": ["Chip hoa tiêu","Navigator Chip","领航员 Chip","Chip navegante","नाविक Chip","Chip الملّاح","Chip navigateur","Chip navegador","Chip-штурман","航海士Chip","항해사 Chip","Chip navigatore"]
+}

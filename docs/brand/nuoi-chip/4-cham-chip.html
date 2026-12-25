@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bản phác 4 · Chạm Chip</title>
+<link rel="stylesheet" href="style.css">
+<style>
+    .steps { display: grid; gap: 14px; padding-top: 14px; }
+    @media (min-width: 1024px) { .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 20px; } }
+    .step { padding: 16px; }
+    .tag { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 6px; }
+    .me { display: flex; align-items: center; gap: 10px; margin: 10px 0 12px; }
+    .me img { width: 52px; height: 52px; border-radius: 14px; background: var(--cream); }
+    .me b { display: block; font-size: 15px; }
+    .qrbox { position: relative; margin: 0 auto; width: 220px; padding: 12px; border-radius: 20px; border: 3px solid var(--ink); background: #fff; }
+    .qrbox img.qr { width: 100%; }
+    .qrbox img.face { position: absolute; left: 50%; top: 50%; width: 52px; height: 52px; transform: translate(-50%, -50%); background: #fff; border-radius: 12px; padding: 3px; }
+    .code { text-align: center; font-family: ui-monospace, Menlo, monospace; font-size: 20px; font-weight: 800; letter-spacing: .18em; margin-top: 10px; }
+    .small { font-size: 12.5px; color: var(--muted); text-align: center; margin-top: 4px; }
+    .acts { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+    .ask { display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 16px; background: #f8f9fc; border: 1px solid var(--line); margin: 10px 0; }
+    .ask img { width: 60px; }
+    .row { display: flex; gap: 8px; }
+    .row .btn { flex: 1; }
+    .meet { position: relative; height: 210px; border-radius: 18px; background: linear-gradient(#fef3c7, #fff7ed); display: flex; align-items: flex-end; justify-content: center; gap: 0; overflow: hidden; margin: 10px 0; }
+    .meet img { width: 150px; margin-bottom: -4px; }
+    .meet img.flip { transform: scaleX(-1); }
+    .meet .hi { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); background: #fff; border: 2px solid var(--ink); border-radius: 14px; padding: 6px 12px; font-weight: 700; font-size: 14px; white-space: nowrap; }
+    .sticker { display: flex; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 14px; background: #f0fdf4; border: 1px solid #bbf7d0; font-size: 13.5px; }
+    .sticker b { font-size: 28px; }
+    ul.rules { margin: 10px 0 0; padding-left: 18px; font-size: 12.5px; color: var(--muted); }
+    .nfc { margin-top: 12px; padding: 10px 12px; border-radius: 12px; border: 1px dashed var(--line); font-size: 12.5px; color: var(--muted); }
+</style>
+</head>
+<body>
+<header class="nav">
+    <div class="logo"><b>9K</b>Game9K</div>
+    <div class="search">Tìm game…</div>
+    <div class="xp">Nhà mình · 4 Chip</div>
+</header>
+<main class="page">
+    <div class="steps">
+        <section class="card step" aria-label="Chip của tôi">
+            <div class="tag">1 · Mở “Chip của tôi”</div>
+            <h2>Chạm Chip</h2>
+            <div class="me"><img src="chip/chip-chan-dung.svg" alt=""><div><b>Chip của Minh</b><span class="muted" style="font-size:13px">Chip bé · khăn xanh, ván trượt</span></div></div>
+            <div class="qrbox"><img class="qr" src="qr-mau.svg" alt="Mã QR Chip của tôi (mẫu)"><img class="face" src="chip/chip-chan-dung.svg" alt=""></div>
+            <div class="code">K7M3 Q9PX</div>
+            <div class="small">Người kia quét bằng camera điện thoại. Mã chỉ dùng được 5 phút, một lần.</div>
+            <div class="acts">
+                <a class="btn main">📷 Quét Chip của người khác</a>
+                <a class="btn">Nhập mã</a>
+            </div>
+            <div class="nfc">Có thẻ NFC dán ốp lưng? Android: “Ghi Chip vào thẻ”. iPhone đọc thẻ được, chỉ không ghi được.</div>
+        </section>
+
+        <section class="card step" aria-label="Xác nhận">
+            <div class="tag">2 · Trên máy Bà, sau khi quét</div>
+            <h2>Chào Chip của Minh?</h2>
+            <div class="ask"><img src="chip/chip-vay-tay.svg" alt=""><div><b>Chip của Minh</b><br><span class="muted" style="font-size:13px">Cùng nhóm Gia đình “Nhà mình”</span></div></div>
+            <div class="row"><a class="btn">Để sau</a><a class="btn main">Chào nhau</a></div>
+            <ul class="rules">
+                <li>Minh đồng ý khi tự mở mã; Bà đồng ý khi bấm “Chào nhau”. Chưa cùng nhóm thì đi qua lời mời nhóm, chờ người kia nhận.</li>
+                <li>Không gửi vị trí, không lưu chỗ gặp.</li>
+                <li>Dưới 18 tuổi: chỉ chạm với người trong nhóm Gia đình, hoặc khi bố mẹ cho phép.</li>
+                <li>Người lạ quét được mã thì chỉ thấy “một Chip của Game9K”, không thấy tên.</li>
+            </ul>
+        </section>
+
+        <section class="card step" aria-label="Hai Chip chào nhau">
+            <div class="tag">3 · Trên cả hai máy</div>
+            <h2>Chip của Minh gặp Chip của Bà</h2>
+            <div class="meet">
+                <span class="hi">“Chào Chip nhà Bà!”</span>
+                <img src="chip/chip-vay-tay.svg" alt="Chip của Minh">
+                <img class="flip" src="chip/chip-vui-mung.svg" alt="Chip của Bà">
+            </div>
+            <div class="sticker"><b>👵</b><div>Nhận sticker <strong>“Gặp Chip của Bà”</strong>. Mỗi người trong nhà một sticker, ai chạm cũng có.</div></div>
+            <div class="row" style="margin-top:12px"><a class="btn">Sổ tay</a><a class="btn main">▶ Chơi cùng Bà</a></div>
+        </section>
+    </div>
+    <p class="note">Bản phác 4 · “Chạm Chip” (giai đoạn 2). Cách chính là mã QR, chạy trên mọi máy vì camera điện thoại đọc được QR. Web NFC chỉ là tuỳ chọn trên Chrome Android. Phần thưởng cố định, không ngẫu nhiên. Mã QR trong ảnh là mẫu.</p>
+</main>
+</body>
+</html>

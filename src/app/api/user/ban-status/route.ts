@@ -1,0 +1,28 @@
+import { NextResponse } from 'next/server';
+import { auth } from '@/src/lib/auth/authConfig';
+import { prisma } from '@/src/lib/prisma';
+
+
+export async function GET() {
+  try {
+    const session = await auth();
+    
+    if (!session?.user?.id) {
+      return NextResponse.json({ isBanned: false, error: 'Not authenticated' }, { status: 401 });
+    }
+
+    const user = await prisma.user.findUnique({
+      where: { id: session.user.id },
+      select: { isBanned: true }
+    });
+
+    if (!user) {
+      return NextResponse.json({ isBanned: false, error: 'User not found' }, { status: 404 });
+    }
+
+    return NextResponse.json({ isBanned: user.isBanned });
+  } catch (error) {
+    console.error('Error checking user ban status:', error);
+    return NextResponse.json({ isBanned: false, error: 'Internal server error' }, { status: 500 });
+  }
+} 

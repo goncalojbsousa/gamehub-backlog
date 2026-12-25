@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Cờ vua Thang Đấu</title>
+<link rel="preload" href="vendor/three-r128.min.js" as="script">
+<link rel="stylesheet" href="shell.css">
+<style>
+/* Phòng cờ buổi tối. Bảng màu: nâu cà phê #17110e, óc chó #5a3a28, gỗ phong #d9b98c,
+   đèn hổ phách #f2b45a, ngà #efe3c8, xanh xô thơm #8fbf9a, đỏ đất #d2553f. Phông hệ thống. */
+:root { --bg: #17110e; --panel: rgba(36, 25, 19, .82); --line: rgba(242, 180, 90, .2); --ink: #efe3c8; --soft: #c9b593; --accent: #f2b45a; --ok: #8fbf9a; --bad: #d2553f; --wood: #5a3a28; --serif: Georgia, 'Times New Roman', serif; }
+body { background: var(--bg); color: var(--ink); }
+#room { position: fixed; inset: -12px; width: calc(100% + 24px); height: calc(100% + 24px); filter: blur(5px) saturate(1.05); z-index: 0; pointer-events: none; }
+body::after { content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0; background: radial-gradient(120% 90% at 50% 45%, transparent 45%, rgba(8, 5, 3, .7) 100%); }
+.screen { position: relative; z-index: 1; flex: 1; min-height: 0; }
+.screen[hidden] { display: none !important; }
+h1, h2, .name { font-family: var(--serif); font-weight: 700; letter-spacing: .01em; }
+.btn { min-height: 44px; padding: 10px 18px; border-radius: 12px; font-weight: 700; background: rgba(239, 227, 200, .08); border: 1px solid var(--line); color: var(--ink); display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.btn.main { background: linear-gradient(180deg, #f6c46e, #e09c3c); color: #2a170b; border-color: transparent; box-shadow: 0 6px 16px rgba(224, 156, 60, .25); }
+.btn:disabled { opacity: .4; cursor: default; }
+.btn small { font-weight: 600; color: var(--soft); }
+.face { display: block; border-radius: 50%; flex: none; box-shadow: 0 0 0 2px rgba(242, 180, 90, .35), 0 6px 14px rgba(0, 0, 0, .35); }
+
+/* ─── Thang đấu ─── */
+#ladder { overflow-y: auto; padding: max(14px, env(safe-area-inset-top)) 14px 80px; -webkit-overflow-scrolling: touch; }
+.top { max-width: 1180px; margin: 0 auto 14px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px 20px; }
+.top h1 { margin: 0; font-size: 30px; line-height: 1.1; color: #f8ecd2; }
+.top p { margin: 4px 0 0; color: var(--soft); max-width: 46ch; }
+.stats { display: flex; gap: 8px; flex-wrap: wrap; }
+.stats div { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 6px 12px; min-width: 92px; }
+.stats small { display: block; font-size: 13px; color: var(--soft); }
+.stats b { font-size: 18px; font-variant-numeric: tabular-nums; }
+.rungs { list-style: none; margin: 0 auto; padding: 0; max-width: 1180px; display: grid; gap: 10px; grid-template-columns: 1fr; }
+.rung { position: relative; display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 12px; box-shadow: 0 8px 20px rgba(0, 0, 0, .25); }
+.rung.next { border-color: rgba(242, 180, 90, .7); box-shadow: 0 0 0 1px rgba(242, 180, 90, .4), 0 8px 24px rgba(242, 180, 90, .14); }
+.rung.locked { opacity: .62; }
+.rung.locked .face { filter: grayscale(.85) brightness(.7); }
+.rung .step { position: absolute; top: 10px; right: 12px; font: 700 13px/1 var(--serif); color: var(--soft); }
+.rung .name { font-size: 19px; margin: 0; padding-right: 36px; }
+.rung .elo { display: inline-block; font: 700 13px/1 system-ui, sans-serif; color: #2a170b; background: var(--accent); border-radius: 999px; padding: 3px 8px; margin-left: 6px; vertical-align: 2px; }
+.rung .role { margin: 2px 0 0; color: var(--soft); font-size: 14px; }
+.rung .style { margin: 2px 0 0; font-size: 14px; }
+.rung .foot { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 6px; }
+.rung .rec { font-size: 14px; color: var(--soft); font-variant-numeric: tabular-nums; }
+.rung .rec b { color: var(--ok); }
+.lock { font-size: 14px; color: var(--soft); }
+@media (min-width: 700px) { .rungs { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1100px) { .rungs { grid-template-columns: repeat(4, 1fr); } .rung { grid-template-columns: 1fr; justify-items: start; } .rung .face { width: 76px; height: 76px; } .rung .foot { flex-direction: column; align-items: stretch; } }
+
+/* ─── Ván đấu ─── */
+#match { display: flex; flex-direction: column; }
+.opp { display: flex; align-items: center; gap: 10px; padding: max(8px, env(safe-area-inset-top)) 12px 6px; }
+.opp .face { width: 48px; height: 48px; }
+.opp .who { min-width: 0; flex: 1; }
+.opp .name { font-size: 18px; margin: 0; }
+.opp .elo { font: 700 12px/1 system-ui, sans-serif; color: #2a170b; background: var(--accent); border-radius: 999px; padding: 2px 7px; margin-left: 6px; vertical-align: 2px; }
+.opp .role, .opp .style, .opp .rec { display: none; }
+.bubble { position: relative; margin: 3px 0 0; background: #efe3c8; color: #2a1a10; border-radius: 12px; padding: 6px 10px; font-size: 14px; line-height: 1.3; min-height: 32px; box-shadow: 0 4px 10px rgba(0, 0, 0, .3); }
+.bubble::before { content: ''; position: absolute; left: -6px; top: 10px; border: 6px solid transparent; border-left: 0; border-right-color: #efe3c8; }
+.bubble:empty { visibility: hidden; }
+.bubble i { font-style: normal; display: inline-flex; gap: 3px; }
+.bubble i span { width: 6px; height: 6px; border-radius: 50%; background: #7a5a3c; animation: think 1s infinite; }
+.bubble i span:nth-child(2) { animation-delay: .15s; } .bubble i span:nth-child(3) { animation-delay: .3s; }
+@keyframes think { 50% { transform: translateY(-4px); opacity: .5; } }
+.boardwrap { position: relative; flex: 1; min-height: 0; }
+#view { position: absolute; inset: 0; touch-action: none; outline: none; cursor: pointer; }
+#view:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; border-radius: 12px; }
+#view canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.side { padding: 4px 10px max(8px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 6px; }
+.caps { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; color: var(--soft); min-height: 22px; }
+.caps span { display: inline-flex; align-items: center; gap: 2px; }
+.caps svg { width: 16px; height: 20px; overflow: visible; }
+/* Quân đen nằm trên bảng tối: nền gỗ sáng hơn và viền ngà để đọc rõ (người chơi luôn cầm trắng). */
+#capMe svg path { fill: #6b4029; stroke: #f3dfb8; stroke-width: 5; paint-order: stroke; }
+.caps em { font-style: normal; font-weight: 800; color: var(--accent); margin-left: 4px; }
+.movesbox { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+.movesbox h2 { display: none; }
+#log { list-style: none; margin: 0; padding: 6px 8px; display: flex; gap: 10px; overflow-x: auto; white-space: nowrap; font-size: 15px; font-variant-numeric: tabular-nums; scrollbar-width: none; min-height: 34px; }
+#log li { display: inline-flex; gap: 6px; }
+#log li i { font-style: normal; color: var(--soft); }
+#log li span.me { color: #f8ecd2; } #log li span.cpu { color: #d9c09a; }
+#log li.empty { color: var(--soft); }
+.acts { display: flex; gap: 8px; align-items: center; }
+.acts .btn { flex: 1; padding: 8px 10px; }
+.acts .fx-sound { position: static; flex: none; background: rgba(239, 227, 200, .08); border: 1px solid var(--line); }
+.overlay { position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 16px; text-align: center; background: rgba(15, 10, 7, .78); backdrop-filter: blur(2px); }
+.overlay[hidden] { display: none; }
+.overlay h2 { margin: 0; font-size: 28px; color: #f8ecd2; }
+.overlay .score { font: 800 48px/1 system-ui, sans-serif; color: var(--accent); }
+.overlay p { margin: 0; color: var(--soft); max-width: 36ch; }
+.overlay .row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.overlay:not([hidden]) h2, .overlay:not([hidden]) .score { animation: cover-in .45s cubic-bezier(.2, 1.4, .4, 1) both; }
+.overlay .unlock { display: flex; align-items: center; gap: 10px; background: var(--panel); border: 1px solid rgba(242, 180, 90, .6); border-radius: 14px; padding: 8px 12px; text-align: left; }
+.promo button { width: 64px; height: 72px; border-radius: 14px; background: linear-gradient(180deg, #f6ecd6, #d8c39a); box-shadow: 0 6px 16px rgba(0, 0, 0, .4); }
+.promo button svg { width: 40px; height: 56px; }
+.toast { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); background: rgba(15, 10, 7, .85); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-size: 14px; z-index: 3; pointer-events: none; transition: opacity .3s; white-space: nowrap; }
+.toast:empty { opacity: 0; }
+/* Điện thoại cầm ngang: bàn bên trái, thông tin bên phải. */
+@media (max-height: 559px) and (min-width: 600px) {
+  #match { display: grid; grid-template-columns: 1fr minmax(240px, 40%); grid-template-rows: auto 1fr; }
+  .boardwrap { grid-column: 1; grid-row: 1 / 3; }
+  .opp { grid-column: 2; padding: max(6px, env(safe-area-inset-top)) 10px 4px 0; }
+  .side { grid-column: 2; grid-row: 2; justify-content: flex-end; padding-left: 0; }
+  .acts .btn { padding: 6px 8px; font-size: 14px; }
+  .overlay { gap: 6px; padding: 8px; }
+  .overlay h2 { font-size: 20px; } .overlay .score { font-size: 34px; }
+  .overlay .unlock small { display: none; }
+}
+@media (min-width: 900px) and (min-height: 560px) {
+  #match { display: grid; grid-template-columns: 290px 1fr 300px; grid-template-rows: 1fr; gap: 12px; padding: 14px; }
+  /* Cảnh 3D tràn cả màn hình, hai cột thông tin nổi bên trên như bàn cờ đặt giữa phòng. */
+  .boardwrap { position: fixed; inset: 0; z-index: 1; }
+  .boardwrap:has(.overlay:not([hidden])) { z-index: 3; }
+  .opp, .side { position: relative; z-index: 2; }
+  .side { grid-column: 3; }
+  .opp { flex-direction: column; align-items: stretch; text-align: left; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 16px; align-self: center; gap: 8px; }
+  .opp .face { width: 120px; height: 120px; align-self: center; }
+  .opp .name { font-size: 24px; text-align: center; }
+  .opp .role, .opp .style, .opp .rec { display: block; margin: 0; font-size: 14px; color: var(--soft); }
+  .opp .style { color: var(--ink); }
+  .opp .bubble { font-size: 15px; margin-top: 6px; }
+  .opp .bubble::before { left: 24px; top: -6px; border: 6px solid transparent; border-top: 0; border-bottom-color: #efe3c8; }
+  .side { align-self: center; gap: 10px; padding: 0; }
+  .movesbox { padding: 10px 12px; }
+  .movesbox h2 { display: block; margin: 0 0 6px; font-size: 16px; color: var(--soft); }
+  #log { display: grid; grid-template-columns: 2.4em 1fr 1fr; gap: 2px 8px; max-height: 340px; overflow-y: auto; white-space: normal; padding: 0; }
+  #log li { display: contents; }
+  #log li.empty { display: block; grid-column: 1 / -1; }
+  .caps { flex-direction: column; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; }
+  .acts { display: grid; grid-template-columns: 1fr 1fr auto; }
+  .acts .btn { white-space: nowrap; }
+}
+</style>
+</head>
+<body>
+<canvas id="room" aria-hidden="true"></canvas>
+<section class="screen" id="ladder">
+  <div class="top"><div><h1 id="title"></h1><p id="lead"></p></div><div class="stats" id="stats"></div></div>
+  <ol class="rungs" id="rungs"></ol>
+</section>
+<section class="screen" id="match" hidden>
+  <aside class="opp" id="opp"></aside>
+  <div class="boardwrap" id="wrap">
+    <div id="view" tabindex="0" role="application"></div>
+    <div class="toast" id="toast" role="status"></div>
+    <div class="overlay promo" id="promo" hidden><p id="promoText"></p><div class="row" id="promoBtns"></div></div>
+    <div class="overlay" id="end" hidden></div>
+  </div>
+  <aside class="side">
+    <div class="caps" aria-live="off"><span id="capMe"></span><span id="capCpu"></span></div>
+    <div class="movesbox"><h2 id="logTitle"></h2><ol id="log"></ol></div>
+    <div class="acts" id="acts"><button class="btn" id="undo"></button><button class="btn" id="resign"></button><button class="btn" id="mode"></button></div>
+  </aside>
+</section>
+<script src="g9k.js"></script>
+<script src="shell.js"></script>
+<script src="fx.js"></script>
+<script src="vendor/three-r128.min.js"></script>
+<script src="chess-core.js"></script>
+<script src="chess-ladder-opponents.js"></script>
+<script src="chess-board-2d.js"></script>
+<script src="chess-ladder-3d.js"></script>
+<script src="chess-ladder.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+/* Shared look of Game9K's own games. One fixed palette: the game sits in a
+   frame and should look the same in the light and the dark theme. */
+:root { --bg: #1e1b4b; --panel: #312e81; --ink: #f5f3ff; --soft: #c4b5fd; --accent: #fbbf24; --ok: #34d399; --bad: #fb7185; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; }
+body { font: 16px/1.4 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: var(--ink); background: var(--bg); display: flex; flex-direction: column; overflow: hidden; user-select: none; -webkit-user-select: none; }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; }
+button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.hud { display: flex; justify-content: space-between; gap: 8px; padding: 10px 12px; }
+.hud div { flex: 1; background: var(--panel); border-radius: 10px; padding: 4px 8px; text-align: center; }
+.hud small { display: block; font-size: 12px; color: var(--soft); }
+.hud b { font-size: 20px; font-variant-numeric: tabular-nums; }
+.stage { flex: 1; min-height: 0; padding: 4px 12px 12px; display: flex; align-items: center; justify-content: center; position: relative; }
+.cover { position: absolute; inset: 0; z-index: 5; background: rgba(30, 27, 75, .96); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px; gap: 12px; }
+.cover[hidden] { display: none; }
+.cover h1 { margin: 0; font-size: 26px; }
+.cover p { margin: 0; max-width: 34ch; color: var(--soft); }
+.cover .score { font-size: 52px; font-weight: 800; color: var(--accent); line-height: 1; }
+.go { background: var(--accent); color: #1e1b4b; font-weight: 800; padding: 14px 34px; border-radius: 999px; font-size: 18px; }
+.link { background: none; color: var(--soft); text-decoration: underline; padding: 8px; font-size: 14px; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+/* Độ nảy chung (fx.js): nút tiếng, màn kết thúc bật lên. */
+.fx-sound { position: fixed; right: max(8px, env(safe-area-inset-right)); bottom: max(8px, env(safe-area-inset-bottom)); z-index: 6; width: 44px; height: 44px; border-radius: 50%; background: var(--panel); font-size: 20px; box-shadow: 0 2px 8px rgba(0, 0, 0, .3); }
+.cover:not([hidden]) h1, .cover:not([hidden]) .score { animation: cover-in .45s cubic-bezier(.2, 1.4, .4, 1) both; }
+.cover:not([hidden]) .score { animation-delay: .08s; }
+@keyframes cover-in { from { transform: scale(.6) translateY(12px); opacity: 0; } }

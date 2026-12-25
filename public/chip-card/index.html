@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="vi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Thiệp 3D của Chip</title>
+
+
+
+<style id="css">
+/* VOICE: warm, quiet, festive; a card you'd keep on the mantel.
+   IDEA: a die-cut pop-up card on a wooden table at night, in three designs: a snowy village with a toy train, a skating pond under the northern lights, a rooftop party at midnight.
+   PICTURE: the 3D card itself, opening; everything else stays out of its way.
+   COLOUR and TYPE: evergreen night, snow paper, gold foil, one cranberry accent. Baloo 2 titles, Be Vietnam Pro UI; Baloo 2 and Patrick Hand on the card.
+   LAYOUT: stage left, one calm panel right; on phones the stage on top and the panel below. The friend's view is the stage alone. */
+:root{color-scheme:dark;--night:#0b1a13;--panel:#11271d;--panel2:#173326;--line:#284a3a;--snow:#f4efe6;--mut:#b5c6ba;--gold:#d9b25e;--gold2:#f0d894;--berry:#b3303b;--ink:#1b130d}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--night);color:var(--snow)}
+body{font:16px/1.55 Be Vietnam Pro,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+[hidden]{display:none!important}
+h1,h2{font-family:Baloo 2,Georgia,serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,3.4vw,42px)}
+h2{font-size:19px;margin-bottom:10px}
+p{margin:0 0 12px}
+.mut{color:var(--mut)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,440px);height:100dvh}
+#stage{position:relative;min-height:0;overflow:hidden;background:#110c09}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+#gl:active{cursor:grabbing}
+.side{display:flex;flex-direction:column;overflow:auto;background:var(--panel);border-left:1px solid var(--line);padding:30px 28px 44px}
+body.m-recv .layout{grid-template-columns:minmax(0,1fr)}
+body.m-recv .side{display:none}
+.side>section{flex:none}
+.credit{margin-top:auto;padding-top:28px;align-self:flex-end;font-size:14px;color:var(--mut)}
+.credit a{color:inherit;text-decoration:none;font-weight:600}
+.credit a:hover{color:var(--gold2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:99px;border:1px solid var(--line);background:rgba(17,39,29,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-weight:600;white-space:nowrap}
+.btn:hover:not(:disabled){background:var(--panel2)}
+.btn.pri{background:linear-gradient(#f0d894,#cfa04b);color:var(--ink);border-color:transparent;box-shadow:0 6px 22px rgba(0,0,0,.35)}
+.btn.pri:hover:not(:disabled){filter:brightness(1.06)}
+.btn.wide{width:100%}
+.lnk{color:var(--gold2);text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.stagebar{position:absolute;left:0;right:0;bottom:max(18px,env(safe-area-inset-bottom));z-index:3;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:0 16px;pointer-events:none}
+.stagebar>*{pointer-events:auto}
+.sample{position:absolute;top:16px;right:18px;z-index:3;font-size:13px;color:var(--mut);background:rgba(11,26,19,.6);padding:4px 10px;border-radius:99px}
+/* tour */
+.tpls{display:grid;gap:10px;margin:18px 0 22px}
+.tpl{display:flex;align-items:center;gap:14px;text-align:left;padding:10px 14px 10px 10px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.02);min-height:64px}
+.tpl:hover:not(:disabled){border-color:var(--gold)}
+.tpl.on{border-color:var(--gold);background:rgba(217,178,94,.08)}
+.tpl .sw{flex:none;width:76px;height:92px;border-radius:8px;object-fit:cover;background:#1a1410;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.tpl b{display:block;font-weight:600}
+.tpl small{display:block;color:var(--mut);font-size:13px}
+.tpl:disabled{opacity:.6}
+.lede{font-size:17px;color:var(--mut);margin:12px 0 0}
+.fine{font-size:13px;color:var(--mut);margin-top:14px}
+/* maker */
+.step{padding:20px 0;border-top:1px solid var(--line)}
+.step:first-of-type{border-top:0;padding-top:14px}
+.step h2 span{font:500 13px/1 Be Vietnam Pro,sans-serif;color:var(--mut);margin-left:6px}
+label.f{display:block;margin-bottom:12px;font-size:14px;color:var(--mut)}
+label.f input,label.f textarea{display:block;width:100%;margin-top:6px;font-size:16px;padding:11px 13px;border-radius:11px;border:1px solid var(--line);background:#0d2018;color:var(--snow)}
+label.f textarea{resize:vertical;min-height:132px;line-height:1.45}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.count{display:block;text-align:right;font-size:12px;margin-top:4px}
+.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:110px;border:1.5px dashed var(--line);border-radius:14px;text-align:center;padding:14px;cursor:pointer}
+.drop:hover,.drop.over{border-color:var(--gold)}
+.drop b{color:var(--gold2)}
+.drop small{color:var(--mut);font-size:13px}
+.drop input{position:absolute;width:1px;height:1px;opacity:0}
+.ph{display:flex;align-items:center;gap:14px}
+.ph img{width:92px;height:92px;object-fit:contain;background:#0d2018;border-radius:10px;border:1px solid var(--line)}
+.err{color:#ff9b8f;font-size:14px;margin:8px 0 0}
+.savebar{position:sticky;bottom:-44px;margin:4px -28px -44px;padding:16px 28px 22px;background:linear-gradient(rgba(17,39,29,0),var(--panel) 22%)}
+.note{font-size:13px;color:var(--mut);margin:10px 0 0}
+ol.steps{margin:18px 0 22px;padding:0;list-style:none;display:grid;gap:14px;counter-reset:s}
+ol.steps li{position:relative;padding-left:44px;counter-increment:s}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:var(--ink);font-weight:700;font-size:14px}
+ol.steps b{display:block}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+details{margin-top:24px;border-top:1px solid var(--line);padding-top:16px}
+summary{cursor:pointer;color:var(--mut)}
+.tabs{display:flex;gap:4px;padding:4px;margin:0 0 22px;border-radius:99px;background:#0d2018;border:1px solid var(--line)}
+.tabs button{flex:1;min-height:40px;border-radius:99px;font-weight:600;color:var(--mut)}
+.tabs button.on{background:var(--panel2);color:var(--snow);box-shadow:inset 0 0 0 1px var(--line)}
+.stp{border:1px solid var(--line);border-radius:16px;padding:16px;margin:16px 0}
+.stp.cur{border-color:rgba(217,178,94,.6);background:rgba(217,178,94,.06)}
+.stp.wait .stp-h,.stp.wait>p{opacity:.5}
+.stp-h{display:flex;align-items:center;gap:10px}
+.stp-h h2{margin:0;font-size:19px}
+.stp .num{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:var(--ink);font-weight:700;font-size:14px}
+.stp.done .num{background:none;border:1.5px solid var(--gold);color:var(--gold);font-size:0}
+.stp.done .num::after{content:"✓";font-size:15px}
+.stp p.mut{margin:10px 0 12px;font-size:15px}
+.stp.done p.mut{margin-bottom:0}
+.cards{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.crd{border:1px solid var(--line);border-radius:14px;padding:10px;background:rgba(255,255,255,.02);display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px 10px}
+.crd.on{border-color:var(--gold);background:rgba(217,178,94,.08)}
+.crd-main{display:flex;align-items:center;gap:12px;min-width:0;text-align:left}
+.crd-main img{flex:none;width:44px;height:54px;border-radius:6px;object-fit:cover}
+.crd-main b{display:block}
+.crd-main small{display:block;color:var(--mut);font-size:13px}
+.crd-sub{grid-column:1/-1;display:flex;gap:18px;padding-left:56px;font-size:14px}
+.crd-sub .lnk{font-weight:500;color:var(--mut)}
+.crd-sub .lnk.danger{color:#f2a08a}
+.crd .linkbox{grid-column:1/-1;margin-top:0}
+.btn.sm{min-height:38px;padding:0 14px;font-size:14px}
+.linkbox{display:block;width:100%;margin-top:8px;padding:9px 11px;border-radius:9px;border:1px solid var(--line);background:#0d2018;font-size:14px}
+.stp form{display:flex;gap:8px;flex-wrap:wrap}
+.stp input{flex:1 1 200px;min-height:46px;padding:0 13px;border-radius:11px;border:1px solid var(--line);background:#0d2018;font-size:16px}
+.danger{background:#5d1c22!important;border-color:#7d2a31!important;color:#ffd9d4}
+/* friend's view */
+.rhead{position:absolute;top:max(22px,env(safe-area-inset-top));left:0;right:0;z-index:3;text-align:center;padding:0 16px;pointer-events:none;transition:opacity .6s}
+.rhead h1{font-size:clamp(28px,4.6vw,46px)}
+.rhead p{margin:6px 0 0;color:var(--mut);font-size:17px}
+body.opened .rhead,body.opening .rhead{opacity:0}
+body.opened #gl{cursor:pointer}
+.taphint{position:absolute;left:50%;top:max(26px,env(safe-area-inset-top));transform:translateX(-50%);z-index:3;padding:8px 15px;border-radius:99px;background:rgba(20,16,12,.6);color:#f4ecdf;font-size:14px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .6s;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.taphint.on{opacity:1}
+body.no-db.m-recv .stagebar{bottom:max(80px,calc(env(safe-area-inset-bottom) + 68px))}
+#r-mine{text-decoration:none;border-color:rgba(236,196,100,.75);color:var(--gold2)}
+.pbar{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;justify-content:center;gap:12px;align-items:center;padding:8px 12px;background:var(--gold);color:var(--ink);font-weight:600;font-size:14px}
+.pbar button{text-decoration:underline;text-underline-offset:3px}
+/* dialogs */
+.modal{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:18px;background:rgba(4,10,7,.66)}
+.modal section{width:min(540px,100%);max-height:100%;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:26px 24px 22px;box-shadow:0 24px 70px rgba(0,0,0,.6)}
+.x{float:right;width:40px;height:40px;margin:-10px -8px 0 8px;border-radius:10px;display:grid;place-items:center}
+.x:hover{background:rgba(255,255,255,.08)}
+.modal .reader{background:#f5efe2;color:#2b2622;border-color:#e4dccb}
+#reader{background:rgba(4,10,7,.4)}
+@media (max-aspect-ratio:9/10){#reader{place-items:end center;padding-bottom:max(18px,env(safe-area-inset-bottom))}}
+.reader h2{font-size:17px;letter-spacing:.04em;text-transform:uppercase;color:#8a7d68!important;margin:0 0 10px}
+.reader .x{color:#2b2622}
+.reader h2{color:#2b2622}
+.reader img{display:block;width:100%;max-height:30vh;object-fit:contain;border-radius:8px;margin:16px 0 0;background:#e9e1d1}
+.reader .msg{font:600 34px/1.25 Patrick Hand,cursive;white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 10px}
+.reader .from{font:600 32px/1.3 Patrick Hand,cursive;text-align:right;margin:0}
+#toast{position:fixed;z-index:30;left:50%;top:18px;transform:translateX(-50%);background:var(--snow);color:var(--ink);padding:10px 16px;border-radius:12px;font-weight:600;box-shadow:0 8px 30px rgba(0,0,0,.45);max-width:calc(100% - 32px)}
+#flat{position:absolute;inset:0;display:grid;place-items:center;padding:60px 20px 90px}
+#flat div{display:flex;gap:4px;max-width:100%;max-height:100%}
+#flat img{max-width:50%;max-height:70dvh;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+#flat div.one img{max-width:100%}
+#loading{position:absolute;inset:0;display:grid;place-items:center;z-index:2;color:var(--mut);font-size:14px;letter-spacing:.02em;transition:opacity .6s}
+#loading.gone{opacity:0;pointer-events:none}
+@media (max-width:860px){
+  .layout{grid-template-columns:minmax(0,1fr);grid-template-rows:58dvh auto;height:auto}
+  body.m-recv .layout{grid-template-rows:100dvh}
+  .side{border-left:0;border-top:1px solid var(--line);padding:24px 18px 40px;overflow:visible}
+  .savebar{margin:4px -18px -40px;padding:14px 18px 20px;bottom:0}
+}
+@media (max-width:420px){.two{grid-template-columns:1fr}.btn{padding:0 16px}}
+@media (max-width:560px){body.no-db.m-recv .stagebar{bottom:max(84px,calc(env(safe-area-inset-bottom) + 72px))}}
+@media (prefers-reduced-motion:reduce){.rhead,#loading{transition:none}}
+
+/* Chip Game9K */
+:root{--night:#14123a;--panel:#1e1b4b;--panel2:#2e2a6e;--line:#46418f;--mut:#c9c7ee;--gold:#fbbf24;--gold2:#fde68a;--berry:#f97316}
+.brand{display:block;width:100%;max-width:300px;flex:none;background:#fff;border-radius:16px;margin:0 0 22px}
+.btn.pri{background:#f97316;color:#1e1b4b}
+label.f input,label.f textarea,.tabs,.linkbox,.stp input{background:#15133c}
+.btn{background:rgba(30,27,75,.85)}.savebar{background:linear-gradient(rgba(30,27,75,0),var(--panel) 22%)}
+.tpl .sw{object-fit:contain;background:#dbeafe;padding:4px}.crd-main img{object-fit:contain;background:#dbeafe}
+.step:has(#drop),#tabs,#t-orig{display:none!important}
+</style><link rel="stylesheet" href="fonts.css"><base target="_top"></head><body>
+<template id="tpl">
+<div class="layout">
+  <div id="stage">
+    <canvas id="gl" aria-label="A 3D holiday card"></canvas>
+    <div class="taphint" id="taphint" aria-hidden="true">Chạm vào lời nhắn hoặc nhân vật</div>
+    <div id="flat" hidden=""></div>
+    <div id="loading">Đang dựng cảnh…</div>
+    <span class="sample" id="sample" hidden="">Thiệp mẫu</span>
+    <div class="rhead" id="rhead" hidden=""><h1 id="r-title">Thiệp gửi bạn</h1><p id="r-from"></p></div>
+    <div class="stagebar" id="bar-recv" hidden="">
+      <button class="btn pri" id="r-open">Mở thiệp</button>
+      <button class="btn" id="r-close" hidden="">Đóng</button>
+      <a class="btn pri" id="r-back" hidden="" target="_blank" rel="noopener">Tự làm thiệp</a>
+      <a class="btn" id="r-mine" hidden="" target="_blank" rel="noopener">Tự làm thiệp</a>
+    </div>
+    <div class="stagebar" id="bar-prev" hidden=""><button class="btn" id="p-toggle">Xem bìa</button></div>
+  </div>
+  <div class="side" id="side">
+    <img class="brand" alt="ChipFox và Game9K" src="data:image/png;base64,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">
+    <section id="tour" hidden="">
+      <h1>Gửi thiệp 3D cùng Chip</h1>
+      <p class="lede">Chọn một cảnh, viết lời chúc. Mỗi người bạn nhận một link riêng, không cần tài khoản.</p>
+      <div class="tpls" id="tour-tpls"></div>
+      <button class="btn pri wide" id="t-make">Tự làm thiệp</button>
+      <a class="btn pri wide" id="t-orig" hidden="" target="_blank" rel="noopener">Tự làm thiệp</a>
+      <p class="fine">Tạo thiệp miễn phí. Lời chúc nằm ngay trong link.</p>
+    </section>
+    <section id="maker" hidden="">
+      <div class="tabs" id="tabs" role="tablist" hidden=""><button type="button" role="tab" id="tab-make">Làm thiệp</button><button type="button" role="tab" id="tab-cards">Thiệp đã lưu<span id="tab-n"></span></button></div>
+      <p class="err" id="no-store" hidden="">Your cards can’t be saved in this view. Open your own copy on claude.ai.</p>
+      <div id="pane-make">
+        <div id="mk-pick">
+          <h1>Làm thiệp cùng Chip</h1>
+          <p class="lede">Chọn một cảnh. Mỗi người bạn có thiệp và link riêng.</p>
+          <div class="tpls" id="pick-tpls"></div>
+          <button class="btn pri wide" id="mk-start">Viết thiệp</button>
+          <p class="fine" id="pick-full" hidden="">This copy holds 10 cards, the most it can. Remove one in Your cards, or duplicate the template again for more.</p>
+        </div>
+        <div id="mk-edit" hidden="">
+          <h1 id="mk-title">Thiệp của bạn</h1>
+          <div class="step"><h2>Mẫu thiệp</h2><div class="tpls" id="mk-tpls" style="margin:0"></div></div>
+          <div class="step"><h2>Lời chúc</h2>
+            <label class="f">Gửi đến <input id="f-to" maxlength="40" autocomplete="off" placeholder="Ana"></label>
+            <label class="f">Lời nhắn <textarea id="f-msg" maxlength="500" placeholder="Viết điều bạn muốn họ giữ mãi."></textarea><span class="count mut" id="f-count">0 / 500</span></label>
+            <label class="f">Người gửi <input id="f-from" maxlength="40" autocomplete="off" placeholder="Tên bạn"></label>
+          </div>
+          <div class="step" style="display:none"><h2>Ảnh <span>không bắt buộc</span></h2>
+            <label class="drop" id="drop"><input type="file" id="f-photo" accept="image/jpeg,image/png,image/webp,image/gif"><b>Thêm ảnh</b></label>
+            <div class="ph" id="ph" hidden=""><img id="ph-img" alt="Your photo"><div><button class="btn" id="ph-swap">Change</button> <button class="btn" id="ph-rm">Remove</button></div></div>
+            <p class="err" id="ph-err" hidden=""></p>
+          </div>
+          <div class="savebar">
+            <div class="row"><button class="btn pri" id="save" style="flex:1">Lưu thiệp</button><button class="btn" id="mk-cancel">Huỷ</button></div>
+            <p class="err" id="save-err" hidden=""></p>
+          </div>
+        </div>
+      </div>
+      <div id="pane-cards" hidden="">
+        <h1>Thiệp đã lưu</h1>
+        <section class="stp" id="stp1">
+          <div class="stp-h"><span class="num">1</span><h2>Turn on sharing</h2></div>
+          <div id="share-setup">
+            <p class="mut">Click <b>Share</b> at the top of this page and choose <b>Anyone with the link</b>. Then copy that link and paste it here.</p>
+            <form id="share-form"><input id="share-url" type="url" inputmode="url" autocomplete="off" placeholder="Paste the link" aria-label="This page's share link"><button class="btn pri" type="submit">Save</button></form>
+            <p class="err" id="share-err" hidden=""></p>
+          </div>
+          <p class="mut" id="share-done" hidden="">Sharing is on. <button type="button" class="lnk" id="share-change">Change link</button><span id="share-at" hidden=""></span></p>
+        </section>
+        <section class="stp" id="stp2">
+          <div class="stp-h"><span class="num">2</span><h2>Send each friend their link</h2></div>
+          <p class="mut" id="stp2-say">Copy a card’s link and text or email it to that friend. It opens only their card.</p>
+          <ul class="cards" id="card-list"></ul>
+          <p class="err" id="cards-err" hidden=""></p>
+        </section>
+        <button class="btn wide" id="mk-new">Make another card</button>
+      </div>
+    </section>
+    <p class="credit">Built by: <a href="https://game9k.com" target="_blank" rel="noopener">Game9K</a></p>
+  </div>
+</div>
+<div class="pbar" id="pbar" hidden="">Previewing what your friend sees <button id="pbar-back">Back to your cards</button></div>
+<div class="modal" id="howto" hidden="" role="dialog" aria-modal="true" aria-labelledby="howto-t"><section>
+  <button class="x" id="howto-x" aria-label="Close"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+  <h2 id="howto-t" style="font-size:26px">Make your own in three steps</h2>
+  <ol class="steps">
+    <li><b>Duplicate this page.</b><span class="mut">Open the menu next to the page title at the top and choose Duplicate. Your copy is private to you.</span></li>
+    <li><b>Make a card for each friend.</b><span class="mut">In your copy, pick a design, write a note and add a photo. One copy holds up to 10 cards.</span></li>
+    <li><b>Send each friend their link.</b><span class="mut">Turn on link sharing once, then copy each friend’s link. It opens only their card, and they don’t need an account.</span></li>
+  </ol>
+  <button class="btn pri wide" id="howto-ok">Got it</button>
+</section></div>
+<div class="modal" id="reader" hidden="" role="dialog" aria-modal="true" aria-labelledby="rd-t"><section class="reader">
+  <button class="x" id="rd-x" aria-label="Close"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+  <h2 id="rd-t">Thiệp gửi bạn</h2>
+  <p class="msg" id="rd-msg"></p><p class="from" id="rd-from"></p>
+  <img id="rd-img" alt="" hidden="">
+</section></div>
+<div id="toast" hidden="" role="status"></div>
+</template>
+<div id="root"></div>
+<script type="application/json" id="state">{"v":2,"owner":null,"cards":[]}</script>
+
+<script type="module" src="app.js"></script>
+</body></html>

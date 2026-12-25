@@ -1,0 +1,44 @@
+{
+  "finder.bot": [
+    "Chip",
+    "Chip",
+    "Chip",
+    "Chip",
+    "Chip",
+    "Chip",
+    "Chip",
+    "Chip",
+    "Chip",
+    "Chip",
+    "Chip",
+    "Chip"
+  ],
+  "finder.lead": [
+    "Gõ như đang nhắn tin: bạn có bao nhiêu phút, chơi với ai, muốn nhẹ nhàng hay kịch tính. Chip chọn từ kho game tuyển chọn và nói rõ vì sao.",
+    "Type it like a message: how many minutes you have, who you're playing with, calm or intense. Chip picks from the hand-picked library and says why.",
+    "像发消息一样输入：有几分钟、和谁一起玩、想轻松还是刺激。Chip 从精选游戏库中挑选，并说明理由。",
+    "Escríbelo como un mensaje: cuántos minutos tienes, con quién juegas, tranquilo o intenso. Chip elige de la biblioteca seleccionada y dice por qué.",
+    "मैसेज की तरह लिखें: कितने मिनट हैं, किसके साथ खेलेंगे, आरामदायक या रोमांचक। Chip चुनी हुई लाइब्रेरी से गेम चुनता है और वजह बताता है।",
+    "اكتبها كرسالة: كم دقيقة لديك، مع من ستلعب، هادئة أم حماسية. يختار Chip من المكتبة المنتقاة ويقول السبب.",
+    "Écris comme un message : combien de minutes tu as, avec qui tu joues, calme ou intense. Chip choisit dans la sélection et dit pourquoi.",
+    "Escreva como uma mensagem: quantos minutos você tem, com quem vai jogar, calmo ou intenso. O Chip escolhe da biblioteca selecionada e diz por quê.",
+    "Напишите как сообщение: сколько у вас минут, с кем играете, спокойно или азартно. Chip выберет из отобранной библиотеки и объяснит почему.",
+    "メッセージのように入力してください：何分あるか、誰と遊ぶか、のんびりかスリルか。Chip が厳選ライブラリから選び、理由も伝えます。",
+    "메시지처럼 적어 보세요: 몇 분 있는지, 누구와 하는지, 잔잔한지 짜릿한지. Chip이 엄선한 라이브러리에서 고르고 이유도 알려 드려요.",
+    "Scrivilo come un messaggio: quanti minuti hai, con chi giochi, tranquillo o intenso. Chip sceglie dalla selezione e spiega perché."
+  ],
+  "search.finderLine": [
+    "Chip đã chọn sẵn vài game hợp ý bạn ở bên dưới.",
+    "Chip picked a few games for you below.",
+    "Chip 在下方为你挑了几款游戏。",
+    "Chip eligió algunos juegos para ti abajo.",
+    "Chip ने नीचे आपके लिए कुछ गेम चुने हैं।",
+    "اختار Chip لك بعض الألعاب في الأسفل.",
+    "Chip a choisi quelques jeux pour toi ci-dessous.",
+    "O Chip escolheu alguns jogos para você abaixo.",
+    "Chip подобрал для тебя несколько игр ниже.",
+    "下で Chip があなたに合うゲームを選びました。",
+    "아래에 Chip이 고른 게임이 있어요.",
+    "Chip ha scelto qui sotto alcuni giochi per te."
+  ]
+}

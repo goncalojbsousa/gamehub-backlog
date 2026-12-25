@@ -1,10 +1,10 @@
 'use server';
 
 import { auth } from '@/src/lib/auth/authConfig';
-import { PrismaClient } from '@prisma/client';
+import { prisma } from '@/src/lib/prisma';
+import '@/src/lib/zod-jitless';
 import { z } from 'zod';
 
-const prisma = new PrismaClient();
 
 const unbanUserSchema = z.object({
   userId: z.string().uuid()
@@ -60,7 +60,5 @@ export async function unbanUser(userId: string) {
     
     console.error('Error unbanning user:', error);
     return { success: false, error: 'Internal server error' };
-  } finally {
-    await prisma.$disconnect();
   }
 } 

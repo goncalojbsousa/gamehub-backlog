@@ -1,0 +1,30 @@
+{
+ "planet.spinStop": [
+  "Dừng xoay",
+  "Stop spinning",
+  "停止旋转",
+  "Detener giro",
+  "घूमना रोकें",
+  "إيقاف الدوران",
+  "Arrêter la rotation",
+  "Parar de girar",
+  "Остановить вращение",
+  "回転を止める",
+  "회전 멈추기",
+  "Ferma rotazione"
+ ],
+ "planet.spinStart": [
+  "Tự xoay",
+  "Auto-spin",
+  "自动旋转",
+  "Girar solo",
+  "अपने आप घुमाएँ",
+  "دوران تلقائي",
+  "Rotation auto",
+  "Girar sozinho",
+  "Автовращение",
+  "自動で回す",
+  "자동 회전",
+  "Rotazione auto"
+ ]
+}

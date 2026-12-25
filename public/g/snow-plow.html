@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#1d1631" />
+  <title>Xe ủi tuyết</title>
+  <!-- Tải three.js và mã game song song với CSS; cả ba nằm trên site, không gọi CDN. -->
+  <link rel="preload" href="vendor/three-r128.min.js" as="script" />
+  <link rel="preload" href="snow-plow.js" as="script" />
+  <link rel="stylesheet" href="snow-plow.css" />
+</head>
+<body>
+
+  <div id="canvas-container"></div>
+  <div id="anime-overlay"></div>
+  <div id="speed-lines"></div>
+  <div id="vfx-letterbox-top"></div>
+  <div id="vfx-letterbox-bottom"></div>
+  <div id="world-floating-hud"></div>
+  <div id="manga-fx-layer"></div>
+
+  <!-- MÀN BẮT ĐẦU: chọn phi công, phi công xoay 3D ở giữa -->
+  <div id="char-select-overlay" class="char-select-overlay">
+    <div class="select-top-stack">
+      <div class="select-header-banner">
+        <div class="select-kicker">Chọn phi công · ← / → hoặc chạm để xem</div>
+        <div class="select-title">Xe ủi tuyết</div>
+        <div class="select-round-rule">Dọn nhiều tuyết nhất trong 3 phút</div>
+      </div>
+    </div>
+
+    <div class="select-bottom-panel">
+      <div class="pilot-cards-grid">
+        <button class="pilot-select-card selected" data-pilot="0" type="button">
+          <span style="font-size: 20px;" aria-hidden="true">🦊</span>
+          <div>
+            <div class="pilot-card-name">Chip <span class="pilot-card-key">[F1]</span></div>
+            <div class="pilot-card-role">Xoáy lửa sưởi · 🔥</div>
+          </div>
+        </button>
+        <button class="pilot-select-card" data-pilot="1" type="button">
+          <span style="font-size: 20px;" aria-hidden="true">🐻</span>
+          <div>
+            <div class="pilot-card-name">Kuma-Tetsu <span class="pilot-card-key">[F2]</span></div>
+            <div class="pilot-card-role">Xe ủi hạng nặng · 💥</div>
+          </div>
+        </button>
+        <button class="pilot-select-card" data-pilot="2" type="button">
+          <span style="font-size: 20px;" aria-hidden="true">🐰</span>
+          <div>
+            <div class="pilot-card-name">Usagi-Nova <span class="pilot-card-key">[F3]</span></div>
+            <div class="pilot-card-role">Lướt cực quang · ⚡</div>
+          </div>
+        </button>
+        <button class="pilot-select-card" data-pilot="3" type="button">
+          <span style="font-size: 20px;" aria-hidden="true">🐸</span>
+          <div>
+            <div class="pilot-card-name">Gama-Kaze <span class="pilot-card-key">[F4]</span></div>
+            <div class="pilot-card-role">Lốc xoáy cóc · 🌀</div>
+          </div>
+        </button>
+      </div>
+
+      <div class="combat-explainer-banner">
+        <div class="explainer-cards-row">
+          <div class="explainer-card card-universal">
+            <div class="explainer-card-top">
+              <span class="key-pill universal-key">Space / Chạm</span>
+              <span style="font-size:11px;font-weight:400;">Ném bóng tuyết</span>
+              <span class="explainer-tag">Phản đòn trùm</span>
+            </div>
+            <p class="explainer-card-desc" id="explainer-space">Ai cũng có. Ném quả bóng tuyết đang kéo về phía trước: bóng càng to đánh càng mạnh, đào hố tuyết càng rộng!</p>
+          </div>
+          <div class="explainer-card card-special">
+            <div class="explainer-card-top">
+              <span class="key-pill special-key">Phím E</span>
+              <span style="font-size:11px;font-weight:400;">Chiêu riêng của phi công</span>
+              <span class="explainer-tag">Dọn vùng rộng</span>
+            </div>
+            <p class="explainer-card-desc" id="explainer-e">Chiêu của Chip: vòng xoáy lửa sưởi 360° làm tan cả vùng tuyết rộng và đánh trùm ở gần!</p>
+          </div>
+        </div>
+        <p class="explainer-howto">Lái bằng W A S D / phím mũi tên hoặc cần điều khiển. Dọn tuyết để lấy ✦ sao, tiêu sao nâng cấp lưỡi ủi (1) và tốc độ (2). Dọn 90% tuyết và hạ trùm để sang màn mới.</p>
+      </div>
+
+      <div class="deploy-action-row">
+        <button class="deploy-btn" id="start-mission-btn" type="button">Bắt đầu dọn tuyết <span class="desktop-enter-hint">[Enter]</span></button>
+        <button class="coop-open-btn" id="coop-open-btn" type="button" aria-haspopup="dialog"><span aria-hidden="true">👥</span> <span class="coop-open-label">Chơi cùng bạn</span></button>
+        <button class="mobile-sheet-trigger-btn" id="mobile-sheet-trigger-btn" type="button" title="Cách chơi" aria-label="Cách chơi">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"></path><circle cx="12" cy="17" r=".6"></circle>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Ngăn kéo "Cách chơi" trên điện thoại -->
+    <div class="mobile-start-sheet-backdrop" id="mobile-start-sheet-backdrop">
+      <div class="mobile-start-sheet" id="mobile-start-sheet" role="dialog" aria-label="Cách chơi">
+        <div class="mobile-sheet-grabber"></div>
+        <div class="mobile-sheet-header">
+          <span class="mobile-sheet-title">Cách chơi</span>
+          <button class="mobile-sheet-close-btn" id="mobile-sheet-close-btn" type="button" aria-label="Đóng">✕</button>
+        </div>
+        <div>
+          <div id="mobile-sheet-room-slot"></div>
+          <div id="mobile-sheet-controls-slot"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button id="show-ui-pill" type="button" title="Hiện giao diện [H]">Hiện giao diện [H]</button>
+
+  <div id="countdown-overlay">
+    <div class="countdown-kicker" id="countdown-kicker">3 · 2 · 1 · Bắt đầu</div>
+    <div class="countdown-numeral" id="countdown-numeral">3</div>
+    <div class="countdown-subtext" id="countdown-subtext">Ném bóng tuyết · Chiêu riêng · Bóng càng to đánh càng mạnh!</div>
+  </div>
+
+  <!-- TRÊN TRÁI: tên game, đổi cảnh hành tinh, bảng điểm -->
+  <aside class="hud-zone-top-left gameplay-hud-zone" id="hud-zone-top-left">
+    <div class="brand-bar">
+      <div class="brand-logo">Xe ủi tuyết</div>
+      <div class="planet-selector">
+        <button class="planet-chip active" data-planet="0" type="button">Anh đào</button>
+        <button class="planet-chip" data-planet="1" type="button">Trà xanh</button>
+        <button class="planet-chip" data-planet="2" type="button">Cực quang</button>
+      </div>
+    </div>
+
+    <div class="snowball-leaderboard" id="mp-leaderboard">
+      <div class="lb-header" id="standings-toggle-btn" title="Thu gọn / mở bảng điểm">
+        <span>Bảng điểm (bạn và 3 phi công máy)</span>
+        <span id="standings-chevron" style="font-size: 11px; color: var(--text-secondary);">▾</span>
+      </div>
+      <div id="racer-rows-container"></div>
+    </div>
+    <div class="infinite-achievements-card" id="infinite-achievements-card">
+      <div class="inf-header-row">
+        <span class="inf-loop-pill" id="infinite-loop-badge">Vòng 1 · Màn 1</span>
+        <span class="inf-goal-pill" id="biggest-ball-record">Bóng: ⚪ 1.1m</span>
+      </div>
+      <div class="inf-stats-row">
+        <span id="enemy-threat-label">Trùm của màn: 0 / 1</span>
+        <span id="penalty-rule-label">Bị trùm đánh: bóng -50% · 0 lần</span>
+      </div>
+      <div class="inf-damage-row" id="inf-damage-row">
+        <span class="inf-damage-label">⚔️ Sức đánh</span>
+        <span class="inf-damage-val" id="player-measured-atk-val">Ném 100 · Chiêu 145 (x1.0)</span>
+      </div>
+      <div class="ach-grid" id="achievements-grid">
+        <div class="ach-badge" id="ach-ball-3"><span class="ach-icon">⚪</span><span>Bóng 3m</span></div>
+        <div class="ach-badge" id="ach-ball-6"><span class="ach-icon">⚪</span><span>Bóng khổng lồ 6m</span></div>
+        <div class="ach-badge" id="ach-ball-10"><span class="ach-icon">⚪</span><span>Bóng siêu to 10m</span></div>
+        <div class="ach-badge" id="ach-ball-15"><span class="ach-icon">👑</span><span>Bóng 15m+</span></div>
+        <div class="ach-badge" id="ach-loop-2"><span class="ach-icon">♾️</span><span>Vòng 2+</span></div>
+        <div class="ach-badge" id="ach-boss-5"><span class="ach-icon">⚔️</span><span>Hạ 5 trùm</span></div>
+        <div class="ach-badge" id="ach-stage-1"><span class="ach-icon">❄️</span><span>Qua màn 1</span></div>
+        <div class="ach-badge" id="ach-rig-6"><span class="ach-icon">⚙️</span><span>Máy ủi cấp 6</span></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- GIỮA TRÊN: đồng hồ lượt, tuyết đã dọn, trùm -->
+  <header class="hud-zone-top-center gameplay-hud-zone" id="hud-zone-top-center">
+    <div class="planet-status-bar">
+      <div class="planet-status-top-row">
+        <div class="round-clock" id="round-clock" role="timer" aria-label="Thời gian còn lại">3:00</div>
+        <div class="planet-snow-label" id="progress-text">Tuyết đã dọn 0%</div>
+        <div class="enemies-remaining-pill" id="boss-badge">Trùm: 0/1</div>
+      </div>
+      <div class="planet-snow-track">
+        <div class="planet-snow-fill" id="progress-fill"></div>
+      </div>
+    </div>
+
+    <div class="locked-enemy-hud" id="locked-enemy-hud">
+      <div class="locked-enemy-top">
+        <span class="locked-enemy-name" id="locked-enemy-name">Trùm Sừng Đỏ</span>
+        <span>·</span>
+        <span class="locked-enemy-state-badge state-patrol" id="locked-enemy-state">Đang tuần tra</span>
+      </div>
+      <div class="locked-enemy-hp-track">
+        <div class="locked-enemy-hp-fill" id="locked-enemy-hp-fill"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- TRÊN PHẢI: nút điều khiển (trên điện thoại nằm trong menu ☰) -->
+  <nav class="hud-zone-top-right gameplay-hud-zone" id="hud-zone-top-right">
+    <div class="top-right-row">
+      <button class="top-control-pill" id="toggle-stats-btn" type="button" title="Thành tích [I]">
+        <span>Thành tích</span>
+        <span class="hotkey-hint">[I]</span>
+      </button>
+      <button class="top-control-pill" id="sound-toggle" type="button" title="Bật / tắt nhạc [M]">
+        <span id="sound-toggle-label">♪ Nhạc</span>
+        <span class="hotkey-hint">[M]</span>
+      </button>
+      <button class="top-control-pill" id="hide-ui-btn" type="button" title="Ẩn giao diện [H]">
+        <span>Ẩn giao diện</span>
+        <span class="hotkey-hint">[H]</span>
+      </button>
+    </div>
+    <div class="top-right-row">
+      <button class="top-control-pill next-stage-pill" id="next-stage-top-btn" type="button" title="Sang màn tiếp [N]">
+        <span id="next-stage-top-label">🔒 Màn tiếp</span>
+        <span class="hotkey-hint">[N]</span>
+      </button>
+      <button class="top-control-pill finish-run-pill" id="finish-run-btn" type="button" title="Kết thúc lượt và xem điểm [Q]">
+        <span>🏁 Kết thúc lượt</span>
+        <span class="hotkey-hint">[Q]</span>
+      </button>
+    </div>
+  </nav>
+
+  <button class="mobile-hud-menu-btn gameplay-hud-zone" id="mobile-hud-menu-btn" type="button" title="Menu" aria-label="Mở menu">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+      <line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line>
+    </svg>
+  </button>
+
+  <div class="mobile-start-sheet-backdrop mobile-hud-sheet-backdrop" id="mobile-hud-sheet-backdrop">
+    <div class="mobile-start-sheet mobile-hud-sheet" id="mobile-hud-sheet" role="dialog" aria-label="Menu">
+      <div class="mobile-sheet-grabber"></div>
+      <div class="mobile-sheet-header">
+        <span class="mobile-sheet-title">Menu · đồng hồ đang dừng</span>
+        <button class="mobile-sheet-close-btn" id="mobile-hud-sheet-close-btn" type="button" aria-label="Đóng">✕</button>
+      </div>
+      <div>
+        <div class="mobile-sheet-section-label">Bảng điểm</div>
+        <div id="mobile-hud-leaderboard-slot"></div>
+      </div>
+      <div>
+        <div class="mobile-sheet-section-label">Điều khiển</div>
+        <div id="mobile-hud-controls-slot"></div>
+      </div>
+      <div>
+        <div class="mobile-sheet-section-label">Cảnh hành tinh</div>
+        <div id="mobile-hud-biome-slot"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Qua màn -->
+  <div class="celebration-banner" id="celebration-banner">
+    <span style="font-size: 18px;" id="celebration-icon">✦</span>
+    <div>
+      <div style="font-size: 10px; font-weight: 400; letter-spacing: 0.1em; color: var(--warm-gold); text-transform: uppercase;" id="celebration-sub">Qua màn</div>
+      <div style="font-size: 13px; font-weight: 300;" id="celebration-title">Sang màn mới để có thêm tuyết mà dọn</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <button class="launch-btn" id="banner-launch-btn" type="button" style="border-color:rgba(245,212,135,0.65);color:#fff9e6;">Màn tiếp [N] →</button>
+    </div>
+  </div>
+
+  <!-- THANH DƯỚI: sao, nâng cấp, ném, chiêu -->
+  <footer class="hud-zone-bottom-deck gameplay-hud-zone" id="bottom-dock">
+    <div class="deck-coin-vault" id="coin-pill" title="Sao có được khi dọn tuyết">
+      <span class="coin-star-badge">✦</span>
+      <span class="coin-count" id="coin-count">120</span>
+    </div>
+
+    <div class="deck-upgrades-group">
+      <button class="upgrade-card" id="upg-rig" type="button" title="Phím 1: nâng cấp lưỡi ủi (dọn rộng hơn)">
+        <span class="upgrade-ready-dot"></span>
+        <div class="upgrade-pill-text">
+          <span class="upgrade-key">[1]</span>
+          <span class="upgrade-label" id="rig-name">Lưỡi ủi</span>
+          <span class="upgrade-sep">·</span>
+          <span class="upgrade-lvl-badge" id="rig-lvl">cấp 1</span>
+          <span class="upgrade-sep">·</span>
+          <span class="upgrade-cost" id="rig-cost">450</span>
+        </div>
+        <span id="rig-pips" style="display:none;"></span>
+        <div class="upgrade-progress-track">
+          <div class="upgrade-progress-fill" id="rig-prog"></div>
+        </div>
+      </button>
+
+      <button class="upgrade-card" id="upg-speed" type="button" title="Phím 2: nâng cấp tốc độ">
+        <span class="upgrade-ready-dot"></span>
+        <div class="upgrade-pill-text">
+          <span class="upgrade-key">[2]</span>
+          <span class="upgrade-label" id="speed-name">Tốc độ</span>
+          <span class="upgrade-sep">·</span>
+          <span class="upgrade-lvl-badge" id="speed-lvl">cấp 1</span>
+          <span class="upgrade-sep">·</span>
+          <span class="upgrade-cost" id="speed-cost">360</span>
+        </div>
+        <span id="speed-pips" style="display:none;"></span>
+        <div class="upgrade-progress-track">
+          <div class="upgrade-progress-fill" id="speed-prog"></div>
+        </div>
+      </button>
+    </div>
+
+    <div class="deck-combat-group" id="combat-action-bar">
+      <button class="combat-trigger-btn slam-btn" id="dash-attack-btn" type="button" title="Space hoặc chạm: ném bóng tuyết">
+        <span class="combat-key" id="dash-attack-key">[Space]</span>
+        <span id="dash-attack-label">Ném</span>
+        <span>·</span>
+        <span class="combat-meta" id="dash-snowball-size">100</span>
+      </button>
+
+      <button class="combat-trigger-btn overdrive-btn" id="ability-btn" type="button" title="Phím E: chiêu riêng của phi công">
+        <span class="combat-key" id="ability-key">[E]</span>
+        <span id="ability-icon">🔥</span>
+        <span id="ability-label">Chiêu</span>
+        <span>·</span>
+        <span class="combat-meta" id="ability-status-tag">145</span>
+      </button>
+    </div>
+  </footer>
+
+  <!-- Cần điều khiển cảm ứng -->
+  <div class="joystick-zone gameplay-hud-zone" id="joystick-zone" aria-hidden="true">
+    <div class="joystick-ring">
+      <div class="joystick-knob" id="joystick-knob"></div>
+    </div>
+  </div>
+
+  <!-- MÀN KẾT THÚC LƯỢT -->
+  <div class="run-summary-modal" id="run-summary-modal" role="dialog" aria-labelledby="summary-title">
+    <div class="run-summary-card">
+      <div class="run-summary-kicker" id="summary-kicker">Hết giờ · 3 phút</div>
+      <div class="run-summary-title" id="summary-title">Điểm lượt này</div>
+      <div class="run-summary-score" id="summary-score">0</div>
+      <div class="run-summary-grid">
+        <div class="run-stat-box">
+          <div class="run-stat-label">Tuyết bạn đã dọn</div>
+          <div class="run-stat-val" id="summary-snow-val">0 khối</div>
+        </div>
+        <div class="run-stat-box">
+          <div class="run-stat-label">Tốc độ dọn</div>
+          <div class="run-stat-val" id="summary-rate-val">0 khối/phút</div>
+        </div>
+        <div class="run-stat-box">
+          <div class="run-stat-label">Trùm đã hạ</div>
+          <div class="run-stat-val" id="summary-boss-val">0 trùm</div>
+        </div>
+        <div class="run-stat-box">
+          <div class="run-stat-label">Đi được tới</div>
+          <div class="run-stat-val" id="summary-loop-val">Vòng 1 · Màn 1</div>
+        </div>
+      </div>
+      <p class="run-summary-note">Điểm = số khối tuyết bạn tự dọn, tính theo tốc độ trên cả 3 phút.</p>
+      <div class="run-summary-actions">
+        <button class="summary-action-btn btn-restart" id="summary-restart-btn" type="button">↻ Chơi lại [Enter]</button>
+        <button class="summary-action-btn btn-lobby" id="summary-lobby-btn" type="button">🦊 Đổi phi công [C]</button>
+        <button class="summary-action-btn btn-coop" id="summary-coop-btn" type="button" aria-haspopup="dialog">👥 Chơi cùng bạn</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHƠI CÙNG BẠN (tối đa 4 người). Phần mạng chỉ tải khi mở phòng. Không có trò chuyện. -->
+  <div class="coop-backdrop" id="coop-panel" hidden>
+    <div class="coop-sheet" role="dialog" aria-modal="true" aria-labelledby="coop-title">
+      <div class="coop-head">
+        <h2 id="coop-title">Chơi cùng bạn</h2>
+        <button class="coop-close" id="coop-close" type="button" aria-label="Đóng">✕</button>
+      </div>
+      <p class="coop-status" id="coop-status" role="status">Đang mở phòng…</p>
+      <div class="coop-share">
+        <div class="coop-qr" id="coop-qr" aria-hidden="true"></div>
+        <div class="coop-code-box">
+          <div class="coop-label">Mã phòng</div>
+          <div class="coop-code" id="coop-code">········</div>
+          <div class="coop-share-btns">
+            <button class="coop-btn" id="coop-copy" type="button">Sao chép link</button>
+            <button class="coop-btn" id="coop-send" type="button">Gửi cho bạn</button>
+            <button class="coop-btn coop-btn-group" id="coop-group" type="button" hidden>Chơi cùng nhóm</button>
+          </div>
+          <div class="coop-link" id="coop-link"></div>
+        </div>
+      </div>
+      <label class="coop-label" for="coop-name">Biệt danh (cả phòng thấy, tối đa 16 ký tự)</label>
+      <input class="coop-input" id="coop-name" type="text" maxlength="16" autocomplete="off" spellcheck="false" enterkeyhint="done" />
+      <div class="coop-label">Trong phòng · <span id="coop-count">1</span>/4</div>
+      <ul class="coop-roster" id="coop-roster"></ul>
+      <form class="coop-join" id="coop-join-form">
+        <label class="coop-label" for="coop-join">Có mã phòng của bạn? Vào phòng đó</label>
+        <div class="coop-join-row">
+          <input class="coop-input" id="coop-join" type="text" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Mã phòng" enterkeyhint="go" />
+          <button class="coop-btn" type="submit">Vào</button>
+        </div>
+      </form>
+      <div class="coop-actions">
+        <button class="deploy-btn" id="coop-start" type="button">Bắt đầu dọn tuyết</button>
+        <button class="coop-btn coop-leave" id="coop-leave" type="button">Rời phòng</button>
+      </div>
+      <p class="coop-note">Cả phòng dọn chung một hành tinh, đánh chung trùm; mỗi người tính điểm riêng. Không có trò chuyện, chỉ hiện biệt danh.</p>
+    </div>
+  </div>
+  <button class="coop-pill" id="coop-pill" type="button" aria-haspopup="dialog" hidden><span aria-hidden="true">👥</span> <span id="coop-pill-text">Phòng</span></button>
+  <div class="coop-toast" id="coop-toast" role="status" aria-live="polite"></div>
+
+  <!-- Máy không chạy được đồ hoạ 3D -->
+  <div class="gl-note" id="gl-note" hidden>
+    <h1>Xe ủi tuyết</h1>
+    <p>Máy hoặc trình duyệt này chưa chạy được đồ hoạ 3D (WebGL). Thử trình duyệt Chrome hoặc Safari bản mới.</p>
+  </div>
+
+  <!-- Nút đã hiện mà game (three.js + snow-plow.js) chưa tải xong: nhớ cú bấm, snow-plow.js vào lượt ngay khi sẵn sàng. -->
+  <script>
+    document.getElementById('start-mission-btn').addEventListener('click', function (e) {
+      if (!window.snowPlowReady) e.currentTarget.setAttribute('aria-busy', 'true');
+    });
+  </script>
+  <script src="g9k.js"></script>
+  <script src="realtime-config.js"></script>
+  <script src="vendor/three-r128.min.js"></script>
+  <script src="snow-plow.js"></script>
+</body>
+</html>

@@ -3,7 +3,21 @@
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { formatDistanceToNow } from 'date-fns';
-import { enUS } from 'date-fns/locale';
+import {
+  enUS, vi as dfVi, zhCN as dfZh, es as dfEs, hi as dfHi, ar as dfAr,
+  fr as dfFr, ptBR as dfPt, ru as dfRu, ja as dfJa, ko as dfKo, it as dfIt,
+} from 'date-fns/locale';
+import { useLanguage } from '@/src/context/languageContext';
+import { apiErrorMessage } from '@/src/constants/errorCodes';
+import { ConfirmDialog } from '@/src/components/confirm-dialog';
+import { Notification } from '@/src/components/notification';
+import { useToast } from '@/src/components/use-toast';
+
+/** Maps an app locale onto the matching date-fns locale for relative timestamps. */
+const DATE_FNS_LOCALES = {
+  vi: dfVi, en: enUS, zh: dfZh, es: dfEs, hi: dfHi, ar: dfAr,
+  fr: dfFr, pt: dfPt, ru: dfRu, ja: dfJa, ko: dfKo, it: dfIt,
+} as const;
 
 /**
  * Review interface - Represents a game review for management
@@ -16,7 +30,8 @@ interface Review {
   isEdited: boolean;             // Whether the review has been edited
   createdAt: string;             // Review creation timestamp
   updatedAt: string;             // Last edit timestamp
-  gameId: number;                // ID of the game being reviewed
+  playComboId: string | null;    // Catalogue slug of the reviewed game
+  gameTitle: string | null;      // Its name in the catalogue (null when it left)
   user: {                        // User who wrote the review
     id: string;                  // User unique identifier
     name: string;                // User's display name
@@ -34,6 +49,11 @@ interface Review {
  * @returns JSX element representing the complete review management interface
  */
 export const ReviewManagement: React.FC = () => {
+  const { t, locale } = useLanguage();
+  const { toast, showError, clear } = useToast();
+  // Which review is awaiting confirmation. Null when no dialog is open.
+  const [pendingDelete, setPendingDelete] = useState<Review | null>(null);
+
   // State management for reviews data and UI
   const [reviews, setReviews] = useState<Review[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -52,7 +72,7 @@ export const ReviewManagement: React.FC = () => {
    */
   const fetchReviews = async () => {
     try {
-      const response = await fetch('/api/admin/getReviews');
+      const response = await fetch('/api/admin/reviews');
       if (response.ok) {
         const data = await response.json();
         setReviews(data.reviews);
@@ -69,15 +89,14 @@ export const ReviewManagement: React.FC = () => {
    * Sends delete request to API and refreshes review list on success
    * 
    * @param reviewId - The ID of the review to delete
-   * @param gameId - The ID of the game the review belongs to
+   * @param review - The review, for the game it belongs to
    */
-  const handleDeleteReview = async (reviewId: number, gameId: number) => {
-    if (!confirm('Are you sure you want to delete this review? This action cannot be undone.')) {
-      return;
-    }
-
+  const handleDeleteReview = async (reviewId: number, review: Review) => {
     try {
-      const response = await fetch(`/api/review/deleteReview?gameId=${gameId}`, {
+      // Admins delete by review id; the target only has to be present for the
+      // non-admin path, but sending it keeps one code path on the server.
+      const query = `playComboId=${encodeURIComponent(review.playComboId ?? '')}`;
+      const response = await fetch(`/api/review/delete?${query}`, {
         method: 'DELETE',
         headers: {
           'Content-Type': 'application/json',
@@ -90,11 +109,11 @@ export const ReviewManagement: React.FC = () => {
       if (response.ok) {
         fetchReviews(); // Refresh the list
       } else {
-        alert(result.error || 'Error deleting review');
+        showError(apiErrorMessage(result, t, 'adm.deleteReviewError'));
       }
     } catch (error) {
       console.error('Error deleting review:', error);
-      alert('Error deleting review');
+      showError(t('adm.deleteReviewError'));
     }
   };
 
@@ -132,13 +151,13 @@ export const ReviewManagement: React.FC = () => {
     <div className="p-6">
       {/* Header and filters section */}
       <div className="mb-6">
-        <h2 className="text-2xl font-bold text-color_text mb-4">Review Management</h2>
+        <h2 className="text-2xl font-bold text-color_text mb-4">{t('adm.tabReviews')}</h2>
         
         {/* Search and filter controls */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
           <input
             type="text"
-            placeholder="Search reviews..."
+            placeholder={t('adm.searchReviews')}
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             className="px-4 py-2 border border-border_detail rounded-lg bg-color_main text-color_text placeholder-color_text_sec"
@@ -149,12 +168,12 @@ export const ReviewManagement: React.FC = () => {
             onChange={(e) => setFilterRating(e.target.value as any)}
             className="px-4 py-2 border border-border_detail rounded-lg bg-color_main text-color_text"
           >
-            <option value="ALL">All Ratings</option>
-            <option value="5">5 Stars</option>
-            <option value="4">4 Stars</option>
-            <option value="3">3 Stars</option>
-            <option value="2">2 Stars</option>
-            <option value="1">1 Star</option>
+            <option value="ALL">{t('adm.allRatings')}</option>
+            <option value="5">{t('adm.stars', { count: 5 })}</option>
+            <option value="4">{t('adm.stars', { count: 4 })}</option>
+            <option value="3">{t('adm.stars', { count: 3 })}</option>
+            <option value="2">{t('adm.stars', { count: 2 })}</option>
+            <option value="1">{t('adm.stars', { count: 1 })}</option>
           </select>
           
           <select
@@ -162,13 +181,13 @@ export const ReviewManagement: React.FC = () => {
             onChange={(e) => setFilterStatus(e.target.value as any)}
             className="px-4 py-2 border border-border_detail rounded-lg bg-color_main text-color_text"
           >
-            <option value="ALL">All Reviews</option>
-            <option value="EDITED">Edited</option>
-            <option value="ORIGINAL">Original</option>
+            <option value="ALL">{t('adm.allReviews')}</option>
+            <option value="EDITED">{t('adm.edited')}</option>
+            <option value="ORIGINAL">{t('adm.original')}</option>
           </select>
           
           <div className="text-sm text-color_text_sec flex items-center justify-center">
-            {filteredReviews.length} reviews found
+            {t('adm.reviewsFound', { count: filteredReviews.length })}
           </div>
         </div>
       </div>
@@ -178,7 +197,7 @@ export const ReviewManagement: React.FC = () => {
         {filteredReviews.map((review) => (
           <div
             key={review.id}
-            className={`p-4 rounded-lg border transition-all duration-200 ${
+            className={`p-4 rounded-lg border transition duration-200 ${
               review.user.isBanned
                 ? 'bg-red-50 border-red-200'
                 : 'bg-color_main border-border_detail hover:border-border_detail_sec'
@@ -190,7 +209,7 @@ export const ReviewManagement: React.FC = () => {
                 <div className="flex items-center gap-3 mb-3">
                   <Image
                     src={review.user.image || '/placeholder-user.webp'}
-                    alt={`${review.user.name} avatar`}
+                    alt={review.user.name}
                     width={40}
                     height={40}
                     className="rounded-full"
@@ -201,24 +220,27 @@ export const ReviewManagement: React.FC = () => {
                       <h3 className="font-semibold text-color_text">{review.user.name}</h3>
                       {review.user.isBanned && (
                         <span className="px-2 py-1 text-xs bg-red-100 text-red-800 rounded-full">
-                          Banned
+                          {t('adm.bannedBadge')}
                         </span>
                       )}
                       {review.isEdited && (
                         <span className="px-2 py-1 text-xs bg-blue-100 text-blue-800 rounded-full">
-                          Edited
+                          {t('adm.edited')}
                         </span>
                       )}
                     </div>
                     
                     <p className="text-sm text-color_text_sec">
-                      Review for Game ID: <span className="font-medium">{review.gameId}</span>
+                      {t('adm.reviewForGame')}{' '}
+                      <span className="font-medium">
+                        {review.gameTitle ?? review.playComboId}
+                      </span>
                     </p>
                     
                     <p className="text-xs text-color_text_sec">
-                      {formatDistanceToNow(new Date(review.createdAt), { 
-                        addSuffix: true, 
-                        locale: enUS 
+                      {formatDistanceToNow(new Date(review.createdAt), {
+                        addSuffix: true,
+                        locale: DATE_FNS_LOCALES[locale]
                       })}
                     </p>
                   </div>
@@ -243,9 +265,9 @@ export const ReviewManagement: React.FC = () => {
               {/* Action buttons */}
               <div className="flex items-center gap-2 ml-4">
                 <button
-                  onClick={() => handleDeleteReview(review.id, review.gameId)}
+                  onClick={() => setPendingDelete(review)}
                   className="px-3 py-1 text-xs bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors"
-                  title="Delete review"
+                  title={t('adm.deleteReview')}
                 >
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
@@ -256,6 +278,29 @@ export const ReviewManagement: React.FC = () => {
           </div>
         ))}
       </div>
+
+      <ConfirmDialog
+        open={pendingDelete !== null}
+        title={t('review.deleteTitle')}
+        message={t('review.deleteConfirmAdmin')}
+        confirmLabel={t('review.deleteAsAdmin')}
+        destructive
+        onCancel={() => setPendingDelete(null)}
+        onConfirm={() => {
+          if (!pendingDelete) return;
+          handleDeleteReview(pendingDelete.id, pendingDelete);
+          setPendingDelete(null);
+        }}
+      />
+
+      {toast && (
+        <Notification
+          message={toast.message}
+          type={toast.type}
+          position="bottom-right"
+          onClose={clear}
+        />
+      )}
     </div>
   );
 }; 

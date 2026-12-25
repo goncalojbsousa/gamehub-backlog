@@ -1,0 +1,5 @@
+{
+  "chipTalk.open": ["Hỏi Chip", "Ask Chip", "问问 Chip", "Pregunta a Chip", "Chip से पूछो", "اسأل Chip", "Demande à Chip", "Pergunte ao Chip", "Спроси Chip", "Chip に聞く", "Chip에게 묻기", "Chiedi a Chip"],
+  "chipTalk.card": ["Hỏi Chip về {game}", "Ask Chip about {game}", "问问 Chip 关于 {game}", "Pregunta a Chip sobre {game}", "{game} के बारे में Chip से पूछो", "اسأل Chip عن {game}", "Demande à Chip à propos de {game}", "Pergunte ao Chip sobre {game}", "Спроси Chip про {game}", "{game} について Chip に聞く", "{game}에 대해 Chip에게 묻기", "Chiedi a Chip di {game}"],
+  "chipTalk.cardGeneral": ["Hỏi Chip về chơi game", "Ask Chip about playing games", "问问 Chip 关于玩游戏", "Pregunta a Chip sobre jugar", "खेलने के बारे में Chip से पूछो", "اسأل Chip عن اللعب", "Demande à Chip comment bien jouer", "Pergunte ao Chip sobre jogar", "Спроси Chip об играх", "ゲームのことを Chip に聞く", "게임에 대해 Chip에게 묻기", "Chiedi a Chip sui giochi"]
+}

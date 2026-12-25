@@ -1,0 +1,725 @@
+{
+ "version": 1,
+ "notes": [
+  {
+   "id": "sure-first",
+   "kind": "tip",
+   "title": {
+    "vi": "Tìm toa chắc nhất trước",
+    "en": "Start from what you know"
+   },
+   "text": {
+    "vi": "Chưa biết năm thì tìm trên tàu một toa mình chắc chắn. Rồi hỏi: toa mới có trước hay sau toa đó? Mỗi lần hỏi là bỏ được nhiều chỗ.",
+    "en": "If you do not know the year, find one wagon you are sure about. Then ask: did the new one come before or after it? Each question rules out many places."
+   }
+  },
+  {
+   "id": "before-christ",
+   "kind": "tip",
+   "title": {
+    "vi": "Năm trước Công nguyên đếm lùi",
+    "en": "BC years count down"
+   },
+   "text": {
+    "vi": "Trước Công nguyên, số càng lớn thì càng xa xưa. Năm 776 TCN có trước năm 221 TCN.",
+    "en": "Before year 1, a bigger number is longer ago. The year 776 BC came before 221 BC."
+   }
+  },
+  {
+   "id": "century",
+   "kind": "tip",
+   "title": {
+    "vi": "Thế kỷ đi trước con số",
+    "en": "Centuries run one ahead"
+   },
+   "text": {
+    "vi": "Thế kỷ 15 là từ năm 1401 đến 1500, nên năm 1428 thuộc thế kỷ 15. Lấy hai số đầu cộng thêm một là ra thế kỷ, trừ những năm tròn trăm.",
+    "en": "The 15th century runs from 1401 to 1500, so 1428 is in the 15th century. Add one to the first two digits, except for years ending in 00."
+   }
+  },
+  {
+   "id": "needs-first",
+   "kind": "tip",
+   "title": {
+    "vi": "Cái gì cần có trước?",
+    "en": "What had to come first?"
+   },
+   "text": {
+    "vi": "Phát minh này thường cần phát minh khác. Điện thoại cần dòng điện, nên phải có sau pin của Volta năm 1800.",
+    "en": "One invention often needs another. The telephone needs an electric current, so it came after Volta’s battery of 1800."
+   }
+  },
+  {
+   "id": "materials",
+   "kind": "tip",
+   "title": {
+    "vi": "Nhìn vật liệu",
+    "en": "Look at the material"
+   },
+   "text": {
+    "vi": "Vật liệu là một manh mối. Những công trình lớn bằng sắt thép như tháp Eiffel và cầu Long Biên có sau những toà thành bằng đá rất lâu.",
+    "en": "Materials are a clue. Great works of iron and steel, such as the Eiffel Tower and Long Biên Bridge, came long after citadels of stone."
+   }
+  },
+  {
+   "id": "same-year",
+   "kind": "tip",
+   "title": {
+    "vi": "Hai việc cùng một năm",
+    "en": "Two things in one year"
+   },
+   "text": {
+    "vi": "Có những việc xảy ra cùng năm ở hai nơi. Năm 1789 vừa có trận Ngọc Hồi – Đống Đa, vừa có Cách mạng Pháp. Đặt toa nào trước cũng đúng.",
+    "en": "Some things happen in the same year far apart. In 1789 came both Ngọc Hồi – Đống Đa and the French Revolution. Either order is right."
+   }
+  },
+  {
+   "id": "paper",
+   "kind": "found",
+   "title": {
+    "vi": "Năm 105: Giấy của Thái Luân",
+    "en": "105: Cai Lun’s paper"
+   },
+   "text": {
+    "vi": "Sử nhà Hán ghi Thái Luân trình vua cách làm giấy từ vỏ cây, sợi gai, giẻ và lưới cũ. Khảo cổ còn tìm thấy mảnh giấy sớm hơn nữa.",
+    "en": "Han records say Cai Lun showed the emperor how to make paper from bark, hemp, rags and nets. Even older scraps have been dug up."
+   }
+  },
+  {
+   "id": "printing",
+   "kind": "found",
+   "title": {
+    "vi": "Khoảng 1455: Sách in Gutenberg",
+    "en": "About 1455: Gutenberg’s book"
+   },
+   "text": {
+    "vi": "Cuốn sách lớn đầu tiên ở châu Âu in bằng chữ kim loại rời: một bộ Kinh Thánh khoảng 180 bản, in ở Mainz, Đức.",
+    "en": "The first major book in Europe printed with movable metal type: a Bible of about 180 copies, made in Mainz, Germany."
+   }
+  },
+  {
+   "id": "copernicus",
+   "kind": "found",
+   "title": {
+    "vi": "Năm 1543: Mặt Trời ở giữa",
+    "en": "1543: The Sun in the middle"
+   },
+   "text": {
+    "vi": "Copernicus in sách nói Trái Đất và các hành tinh quay quanh Mặt Trời. Phải hơn một thế kỷ sau ý này mới được nhiều người chấp nhận.",
+    "en": "Copernicus’s book put the Earth and planets in orbit around the Sun. It took over a century to be widely accepted."
+   }
+  },
+  {
+   "id": "jupiter-moons",
+   "kind": "found",
+   "title": {
+    "vi": "Năm 1610: Mặt trăng Sao Mộc",
+    "en": "1610: Moons of Jupiter"
+   },
+   "text": {
+    "vi": "Galileo thấy bốn chấm sáng đổi chỗ quanh Sao Mộc. Đó là bốn mặt trăng lớn nhất của hành tinh này.",
+    "en": "Galileo saw four dots changing places around Jupiter. They are the planet’s four largest moons."
+   }
+  },
+  {
+   "id": "gravity",
+   "kind": "found",
+   "title": {
+    "vi": "Năm 1687: Định luật Newton",
+    "en": "1687: Newton’s laws"
+   },
+   "text": {
+    "vi": "Sách Principia của Newton nêu ba định luật chuyển động và định luật vạn vật hấp dẫn.",
+    "en": "Newton’s Principia set out three laws of motion and the law of universal gravitation."
+   }
+  },
+  {
+   "id": "watt-engine",
+   "kind": "found",
+   "title": {
+    "vi": "Năm 1769: Máy hơi nước Watt",
+    "en": "1769: Watt’s steam engine"
+   },
+   "text": {
+    "vi": "James Watt nhận bằng sáng chế cho bình ngưng riêng, giúp máy tốn ít than hơn hẳn. Ông cải tiến máy hơi nước đã có từ trước.",
+    "en": "James Watt patented the separate condenser, which saved a lot of coal. He improved an engine that already existed."
+   }
+  },
+  {
+   "id": "balloon",
+   "kind": "found",
+   "title": {
+    "vi": "Năm 1783: Khinh khí cầu",
+    "en": "1783: Hot-air balloon"
+   },
+   "text": {
+    "vi": "Hai người bay qua Paris bằng khinh khí cầu của anh em Montgolfier. Hai tháng trước đó, một con cừu, một con vịt và một con gà trống đã bay thử.",
+    "en": "Two men flew over Paris in a Montgolfier balloon. Two months earlier a sheep, a duck and a rooster had gone first."
+   }
+  },
+  {
+   "id": "vaccine",
+   "kind": "found",
+   "title": {
+    "vi": "Năm 1796: Vắc-xin đậu mùa",
+    "en": "1796: Smallpox vaccine"
+   },
+   "text": {
+    "vi": "Bác sĩ Jenner dùng mủ đậu bò để phòng bệnh đậu mùa. Năm 1980, thế giới tuyên bố đã xoá sổ bệnh này.",
+    "en": "Doctor Jenner used cowpox to protect against smallpox. In 1980 the world declared the disease gone."
+   }
+  },
+  {
+   "id": "battery",
+   "kind": "found",
+   "title": {
+    "vi": "Năm 1800: Pin Volta",
+    "en": "1800: Volta’s battery"
+   },
+   "text": {
+    "vi": "Volta chồng các đĩa kim loại xen với vải tẩm nước muối. Đây là nguồn đầu tiên cho dòng điện chạy liên tục.",
+    "en": "Volta stacked metal discs with salty cloth between them: the first source of a steady electric current."
+   }
+  },
+  {
+   "id": "first-railway",
+   "kind": "found",
+   "title": {
+    "vi": "Năm 1825: Đường sắt hơi nước",
+    "en": "1825: Steam railway"
+   },
+   "text": {
+    "vi": "Tuyến Stockton – Darlington ở Anh khai trương. Đây là đường sắt công cộng đầu tiên dùng đầu máy hơi nước.",
+    "en": "The Stockton and Darlington line opened in England: the first public railway to use steam locomotives."
+   }
+  },
+  {
+   "id": "periodic-table",
+   "kind": "found",
+   "title": {
+    "vi": "Năm 1869: Bảng tuần hoàn",
+    "en": "1869: Periodic table"
+   },
+   "text": {
+    "vi": "Mendeleev xếp các nguyên tố thành bảng và chừa ô trống cho chất chưa ai biết. Sáu năm sau, gallium được tìm ra, khớp với một ô.",
+    "en": "Mendeleev left gaps in his table for elements nobody knew. Six years later gallium was found, and it fitted one."
+   }
+  },
+  {
+   "id": "telephone",
+   "kind": "found",
+   "title": {
+    "vi": "Năm 1876: Điện thoại Bell",
+    "en": "1876: Bell’s telephone"
+   },
+   "text": {
+    "vi": "Bell nhận bằng sáng chế điện thoại. Ba ngày sau, trợ lý Watson ở phòng bên nghe rõ ông nói qua dây.",
+    "en": "Bell received his telephone patent. Three days later his helper Watson heard him clearly from another room."
+   }
+  },
+  {
+   "id": "x-ray",
+   "kind": "found",
+   "title": {
+    "vi": "Năm 1895: Tia X",
+    "en": "1895: X-rays"
+   },
+   "text": {
+    "vi": "Röntgen tìm ra một loại tia đi xuyên qua da nhưng bị xương cản lại. Ông chụp bàn tay của vợ mình.",
+    "en": "Röntgen found rays that pass through skin but are stopped by bone. He took a picture of his wife’s hand."
+   }
+  },
+  {
+   "id": "airplane",
+   "kind": "found",
+   "title": {
+    "vi": "Năm 1903: Máy bay Wright",
+    "en": "1903: Wright airplane"
+   },
+   "text": {
+    "vi": "Máy bay có động cơ của anh em Wright bay được 12 giây, xa chừng 37 mét.",
+    "en": "The Wright brothers’ powered airplane flew for 12 seconds and about 37 metres."
+   }
+  },
+  {
+   "id": "penicillin",
+   "kind": "found",
+   "title": {
+    "vi": "Năm 1928: Penicillin",
+    "en": "1928: Penicillin"
+   },
+   "text": {
+    "vi": "Fleming thấy vi khuẩn chết quanh một vết mốc trong đĩa nuôi. Từ đó có penicillin, một thuốc kháng sinh.",
+    "en": "Fleming saw bacteria die around a patch of mould. That led to penicillin, an antibiotic."
+   }
+  },
+  {
+   "id": "dna",
+   "kind": "found",
+   "title": {
+    "vi": "Năm 1953: Chuỗi xoắn DNA",
+    "en": "1953: DNA double helix"
+   },
+   "text": {
+    "vi": "Watson và Crick công bố hình chuỗi xoắn kép. Ảnh tia X của Rosalind Franklin đăng cùng số tạp chí.",
+    "en": "Watson and Crick published the double helix. Rosalind Franklin’s X-ray image appeared in the same issue."
+   }
+  },
+  {
+   "id": "moon-landing",
+   "kind": "found",
+   "title": {
+    "vi": "Năm 1969: Lên Mặt Trăng",
+    "en": "1969: Moon landing"
+   },
+   "text": {
+    "vi": "Neil Armstrong và Buzz Aldrin đi trên Mặt Trăng trong chuyến Apollo 11. Michael Collins bay chờ trên quỹ đạo.",
+    "en": "Neil Armstrong and Buzz Aldrin walked on the Moon on Apollo 11 while Michael Collins stayed in orbit."
+   }
+  },
+  {
+   "id": "black-hole",
+   "kind": "found",
+   "title": {
+    "vi": "Năm 2019: Ảnh hố đen",
+    "en": "2019: Black hole picture"
+   },
+   "text": {
+    "vi": "Các nhà khoa học công bố ảnh hố đen đầu tiên, ở thiên hà M87. Các đài khắp Trái Đất ghép lại như một kính khổng lồ.",
+    "en": "Scientists showed the first image of a black hole, in galaxy M87. Telescopes around the Earth worked as one giant eye."
+   }
+  },
+  {
+   "id": "great-pyramid",
+   "kind": "found",
+   "title": {
+    "vi": "Khoảng 2560 TCN: Kim tự tháp Giza",
+    "en": "About 2560 BC: Pyramid of Giza"
+   },
+   "text": {
+    "vi": "Đại kim tự tháp là lăng của vua Khufu, ban đầu cao khoảng 146 mét. Năm xây chỉ được ước tính.",
+    "en": "The Great Pyramid is the tomb of King Khufu and first stood about 146 metres high. Its date is an estimate."
+   }
+  },
+  {
+   "id": "ancient-olympics",
+   "kind": "found",
+   "title": {
+    "vi": "Năm 776 TCN: Thế vận hội cổ đại",
+    "en": "776 BC: Ancient Olympics"
+   },
+   "text": {
+    "vi": "Đây là kỳ Thế vận hội cổ đại đầu tiên còn ghi chép. Koroibos thắng cuộc chạy. Có thể đã có những kỳ sớm hơn.",
+    "en": "The first ancient Olympics on record. Koroibos won the foot race. There may have been earlier Games."
+   }
+  },
+  {
+   "id": "qin-unification",
+   "kind": "found",
+   "title": {
+    "vi": "Năm 221 TCN: Nhà Tần thống nhất",
+    "en": "221 BC: Qin unites China"
+   },
+   "text": {
+    "vi": "Tần Thuỷ Hoàng thống nhất Trung Quốc rồi dùng chung một kiểu chữ, một loại tiền và một hệ cân đo.",
+    "en": "Qin Shi Huang united China, then set one script, one money and one system of measures."
+   }
+  },
+  {
+   "id": "colosseum",
+   "kind": "found",
+   "title": {
+    "vi": "Năm 80: Đấu trường La Mã",
+    "en": "80: The Colosseum"
+   },
+   "text": {
+    "vi": "Hoàng đế Titus mở cửa đấu trường, chứa được khoảng 50.000 khán giả.",
+    "en": "Emperor Titus opened the arena, which held about 50,000 people."
+   }
+  },
+  {
+   "id": "magna-carta",
+   "kind": "found",
+   "title": {
+    "vi": "Năm 1215: Đại Hiến chương",
+    "en": "1215: Magna Carta"
+   },
+   "text": {
+    "vi": "Vua John của Anh đóng ấn vào Magna Carta. Từ đó có ý tưởng: vua cũng không đứng trên luật.",
+    "en": "King John of England sealed Magna Carta, with its idea that even a king is not above the law."
+   }
+  },
+  {
+   "id": "forbidden-city",
+   "kind": "found",
+   "title": {
+    "vi": "Năm 1420: Tử Cấm Thành",
+    "en": "1420: Forbidden City"
+   },
+   "text": {
+    "vi": "Cung điện của nhà Minh ở Bắc Kinh hoàn thành sau khoảng 14 năm. Các hoàng đế sống ở đây gần năm thế kỷ.",
+    "en": "The Ming palace in Beijing was finished after about 14 years. Emperors lived there for nearly five centuries."
+   }
+  },
+  {
+   "id": "columbus",
+   "kind": "found",
+   "title": {
+    "vi": "Năm 1492: Columbus tới châu Mỹ",
+    "en": "1492: Columbus’s voyage"
+   },
+   "text": {
+    "vi": "Đoàn tàu của Columbus tới quần đảo Bahamas. Người Taíno đã sống ở đó từ trước.",
+    "en": "Columbus’s ships reached the Bahamas, where the Taíno people were already living."
+   }
+  },
+  {
+   "id": "around-the-world",
+   "kind": "found",
+   "title": {
+    "vi": "Năm 1522: Vòng quanh thế giới",
+    "en": "1522: Around the world"
+   },
+   "text": {
+    "vi": "Đoàn của Magellan đi vòng quanh Trái Đất. Ông mất dọc đường, Elcano đưa tàu Victoria về cùng 18 người.",
+    "en": "Magellan’s fleet circled the Earth. He died on the way; Elcano brought the Victoria home with 18 people."
+   }
+  },
+  {
+   "id": "us-independence",
+   "kind": "found",
+   "title": {
+    "vi": "Năm 1776: Nước Mỹ độc lập",
+    "en": "1776: US independence"
+   },
+   "text": {
+    "vi": "Ngày 4 tháng 7, mười ba thuộc địa thông qua Tuyên ngôn Độc lập. Nước Mỹ ra đời.",
+    "en": "On 4 July thirteen colonies adopted the Declaration of Independence. The United States was born."
+   }
+  },
+  {
+   "id": "french-revolution",
+   "kind": "found",
+   "title": {
+    "vi": "Năm 1789: Cách mạng Pháp",
+    "en": "1789: French Revolution"
+   },
+   "text": {
+    "vi": "Cách mạng Pháp bắt đầu. Tháng 8, Quốc hội thông qua Tuyên ngôn Nhân quyền và Dân quyền.",
+    "en": "The French Revolution began. In August the Assembly adopted the Declaration of the Rights of Man."
+   }
+  },
+  {
+   "id": "eiffel-tower",
+   "kind": "found",
+   "title": {
+    "vi": "Năm 1889: Tháp Eiffel",
+    "en": "1889: Eiffel Tower"
+   },
+   "text": {
+    "vi": "Tháp Eiffel xây xong sau khoảng hai năm, kịp cho hội chợ thế giới ở Paris.",
+    "en": "The Eiffel Tower was finished in about two years, in time for the World’s Fair in Paris."
+   }
+  },
+  {
+   "id": "women-vote",
+   "kind": "found",
+   "title": {
+    "vi": "Năm 1893: Phụ nữ được bầu cử",
+    "en": "1893: Women win the vote"
+   },
+   "text": {
+    "vi": "New Zealand là nước tự quản đầu tiên cho mọi phụ nữ trưởng thành quyền bầu cử.",
+    "en": "New Zealand became the first self-governing country to give all adult women the vote."
+   }
+  },
+  {
+   "id": "modern-olympics",
+   "kind": "found",
+   "title": {
+    "vi": "Năm 1896: Olympic hiện đại",
+    "en": "1896: Modern Olympics"
+   },
+   "text": {
+    "vi": "Kỳ Olympic hiện đại đầu tiên diễn ra ở Athens, có vận động viên của 14 nước.",
+    "en": "The first modern Olympic Games were held in Athens, with athletes from 14 nations."
+   }
+  },
+  {
+   "id": "first-world-cup",
+   "kind": "found",
+   "title": {
+    "vi": "Năm 1930: World Cup đầu tiên",
+    "en": "1930: First World Cup"
+   },
+   "text": {
+    "vi": "Uruguay đăng cai và vô địch kỳ World Cup bóng đá đầu tiên. Có 13 đội tham dự.",
+    "en": "Uruguay hosted and won the first football World Cup. Thirteen teams took part."
+   }
+  },
+  {
+   "id": "united-nations",
+   "kind": "found",
+   "title": {
+    "vi": "Năm 1945: Liên Hợp Quốc",
+    "en": "1945: United Nations"
+   },
+   "text": {
+    "vi": "Liên Hợp Quốc ra đời ngày 24 tháng 10 với 51 nước thành viên đầu tiên.",
+    "en": "The United Nations began on 24 October with 51 founding members."
+   }
+  },
+  {
+   "id": "everest",
+   "kind": "found",
+   "title": {
+    "vi": "Năm 1953: Lên đỉnh Everest",
+    "en": "1953: Top of Everest"
+   },
+   "text": {
+    "vi": "Tenzing Norgay và Edmund Hillary là hai người đầu tiên được ghi nhận lên tới đỉnh Everest.",
+    "en": "Tenzing Norgay and Edmund Hillary were the first people known to reach the top of Everest."
+   }
+  },
+  {
+   "id": "asean",
+   "kind": "found",
+   "title": {
+    "vi": "Năm 1967: ASEAN ra đời",
+    "en": "1967: ASEAN is founded"
+   },
+   "text": {
+    "vi": "Indonesia, Malaysia, Philippines, Singapore và Thái Lan lập ASEAN. Việt Nam gia nhập năm 1995.",
+    "en": "Indonesia, Malaysia, the Philippines, Singapore and Thailand founded ASEAN. Viet Nam joined in 1995."
+   }
+  },
+  {
+   "id": "child-rights",
+   "kind": "found",
+   "title": {
+    "vi": "Năm 1989: Quyền trẻ em",
+    "en": "1989: Rights of the child"
+   },
+   "text": {
+    "vi": "Liên Hợp Quốc thông qua Công ước về Quyền trẻ em. Việt Nam là nước châu Á đầu tiên phê chuẩn, năm 1990.",
+    "en": "The UN adopted the Convention on the Rights of the Child. Viet Nam was the first in Asia to ratify it, in 1990."
+   }
+  },
+  {
+   "id": "trung-sisters",
+   "kind": "found",
+   "title": {
+    "vi": "Năm 40: Hai Bà Trưng",
+    "en": "40: The Trưng Sisters"
+   },
+   "text": {
+    "vi": "Mùa xuân, Trưng Trắc và Trưng Nhị dựng cờ khởi nghĩa ở Hát Môn, chống lại sự cai trị của nhà Hán.",
+    "en": "In spring, Trưng Trắc and Trưng Nhị began their uprising at Hát Môn against Han rule."
+   }
+  },
+  {
+   "id": "van-xuan",
+   "kind": "found",
+   "title": {
+    "vi": "Năm 544: Nước Vạn Xuân",
+    "en": "544: Vạn Xuân"
+   },
+   "text": {
+    "vi": "Lý Bí lên ngôi vua, đặt tên nước là Vạn Xuân, dựng kinh đô ở vùng cửa sông Tô Lịch.",
+    "en": "Lý Bí became king, named the state Vạn Xuân and set his capital by the mouth of the Tô Lịch river."
+   }
+  },
+  {
+   "id": "bach-dang-938",
+   "kind": "found",
+   "title": {
+    "vi": "Năm 938: Bạch Đằng, Ngô Quyền",
+    "en": "938: Bạch Đằng, Ngô Quyền"
+   },
+   "text": {
+    "vi": "Ngô Quyền thắng quân Nam Hán trên sông Bạch Đằng, mở ra thời kì độc lập lâu dài.",
+    "en": "Ngô Quyền defeated the Southern Han on the Bạch Đằng river and opened a long era of independence."
+   }
+  },
+  {
+   "id": "thang-long",
+   "kind": "found",
+   "title": {
+    "vi": "Năm 1010: Dời đô Thăng Long",
+    "en": "1010: Move to Thăng Long"
+   },
+   "text": {
+    "vi": "Lý Thái Tổ dời đô từ Hoa Lư ra thành Đại La và đổi tên thành Thăng Long, nay là Hà Nội.",
+    "en": "King Lý Thái Tổ moved the capital from Hoa Lư to Đại La and renamed it Thăng Long, today’s Hà Nội."
+   }
+  },
+  {
+   "id": "temple-of-literature",
+   "kind": "found",
+   "title": {
+    "vi": "Năm 1070: Dựng Văn Miếu",
+    "en": "1070: Temple of Literature"
+   },
+   "text": {
+    "vi": "Văn Miếu được dựng thời vua Lý Thánh Tông. Vài năm sau, Quốc Tử Giám được lập ở cùng khu.",
+    "en": "The Temple of Literature was built under King Lý Thánh Tông. The Imperial Academy followed a few years later."
+   }
+  },
+  {
+   "id": "bach-dang-1288",
+   "kind": "found",
+   "title": {
+    "vi": "Năm 1288: Bạch Đằng, nhà Trần",
+    "en": "1288: Bạch Đằng, the Trần"
+   },
+   "text": {
+    "vi": "Trần Hưng Đạo dùng cọc gỗ và nước thuỷ triều, thắng quân Nguyên trên sông Bạch Đằng.",
+    "en": "Trần Hưng Đạo used wooden stakes and the tide to defeat the Yuan fleet on the Bạch Đằng river."
+   }
+  },
+  {
+   "id": "ho-citadel",
+   "kind": "found",
+   "title": {
+    "vi": "Năm 1397: Thành nhà Hồ",
+    "en": "1397: Hồ Citadel"
+   },
+   "text": {
+    "vi": "Toà thành ở Thanh Hoá được dựng bằng những khối đá vôi lớn. Nay là di sản thế giới.",
+    "en": "This citadel in Thanh Hoá was built of huge limestone blocks. It is now a World Heritage site."
+   }
+  },
+  {
+   "id": "le-loi",
+   "kind": "found",
+   "title": {
+    "vi": "Năm 1428: Lê Lợi lên ngôi",
+    "en": "1428: Lê Lợi is crowned"
+   },
+   "text": {
+    "vi": "Khởi nghĩa Lam Sơn thắng lợi, Lê Lợi lên ngôi vua, mở đầu triều Lê sơ.",
+    "en": "The Lam Sơn uprising succeeded and Lê Lợi became king, starting the Later Lê dynasty."
+   }
+  },
+  {
+   "id": "doctoral-steles",
+   "kind": "found",
+   "title": {
+    "vi": "Năm 1484: Bia tiến sĩ đầu tiên",
+    "en": "1484: Doctoral steles"
+   },
+   "text": {
+    "vi": "Vua Lê Thánh Tông cho dựng những tấm bia tiến sĩ đầu tiên ở Văn Miếu. Nay còn 82 tấm.",
+    "en": "King Lê Thánh Tông had the first steles for doctoral graduates set up at the Temple of Literature. 82 remain."
+   }
+  },
+  {
+   "id": "ngoc-hoi",
+   "kind": "found",
+   "title": {
+    "vi": "Năm 1789: Ngọc Hồi – Đống Đa",
+    "en": "1789: Ngọc Hồi – Đống Đa"
+   },
+   "text": {
+    "vi": "Vua Quang Trung chỉ huy quân Tây Sơn thắng quân Thanh ở Ngọc Hồi và Đống Đa.",
+    "en": "King Quang Trung led the Tây Sơn army to victory over the Qing at Ngọc Hồi and Đống Đa."
+   }
+  },
+  {
+   "id": "saigon-my-tho",
+   "kind": "found",
+   "title": {
+    "vi": "Năm 1885: Tàu Sài Gòn – Mỹ Tho",
+    "en": "1885: Sài Gòn – Mỹ Tho train"
+   },
+   "text": {
+    "vi": "Tuyến đường sắt đầu tiên của Việt Nam bắt đầu chạy, dài khoảng 70 km.",
+    "en": "Viet Nam’s first railway line began to run. It was about 70 km long."
+   }
+  },
+  {
+   "id": "long-bien-bridge",
+   "kind": "found",
+   "title": {
+    "vi": "Năm 1902: Cầu Long Biên",
+    "en": "1902: Long Biên Bridge"
+   },
+   "text": {
+    "vi": "Cầu Long Biên ở Hà Nội khánh thành sau hơn ba năm xây. Tàu hoả vẫn chạy trên cầu.",
+    "en": "Long Biên Bridge in Hà Nội opened after more than three years of work. Trains still cross it."
+   }
+  },
+  {
+   "id": "independence",
+   "kind": "found",
+   "title": {
+    "vi": "Năm 1945: Tuyên ngôn Độc lập",
+    "en": "1945: Independence 2 Sept"
+   },
+   "text": {
+    "vi": "Ngày 2 tháng 9, Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập. Nước Việt Nam Dân chủ Cộng hoà ra đời.",
+    "en": "On 2 September President Hồ Chí Minh read the Declaration of Independence of the Democratic Republic of Vietnam."
+   }
+  },
+  {
+   "id": "dien-bien-phu",
+   "kind": "found",
+   "title": {
+    "vi": "Năm 1954: Điện Biên Phủ",
+    "en": "1954: Điện Biên Phủ"
+   },
+   "text": {
+    "vi": "Chiến dịch Điện Biên Phủ kết thúc thắng lợi ngày 7 tháng 5. Hiệp định Giơ-ne-vơ được ký trong tháng 7.",
+    "en": "The Điện Biên Phủ campaign ended in victory on 7 May. The Geneva Accords were signed in July."
+   }
+  },
+  {
+   "id": "reunification",
+   "kind": "found",
+   "title": {
+    "vi": "Năm 1975: Thống nhất đất nước",
+    "en": "1975: Reunification"
+   },
+   "text": {
+    "vi": "Ngày 30 tháng 4, Chiến dịch Hồ Chí Minh toàn thắng, chiến tranh kết thúc, đất nước thống nhất.",
+    "en": "On 30 April the Hồ Chí Minh Campaign ended in victory. The war was over and the country was reunified."
+   }
+  },
+  {
+   "id": "pham-tuan",
+   "kind": "found",
+   "title": {
+    "vi": "Năm 1980: Phạm Tuân bay lên",
+    "en": "1980: Phạm Tuân in space"
+   },
+   "text": {
+    "vi": "Phạm Tuân bay trên tàu Soyuz 37 cùng Viktor Gorbatko. Ông cũng là người châu Á đầu tiên vào vũ trụ.",
+    "en": "Phạm Tuân flew on Soyuz 37 with Viktor Gorbatko. He was also the first Asian in space."
+   }
+  },
+  {
+   "id": "hue-heritage",
+   "kind": "found",
+   "title": {
+    "vi": "Năm 1993: Huế, di sản thế giới",
+    "en": "1993: Huế World Heritage"
+   },
+   "text": {
+    "vi": "Quần thể di tích Cố đô Huế là di sản thế giới đầu tiên của Việt Nam được UNESCO ghi danh.",
+    "en": "The Complex of Huế Monuments was the first World Heritage site in Viet Nam listed by UNESCO."
+   }
+  },
+  {
+   "id": "vinasat",
+   "kind": "found",
+   "title": {
+    "vi": "Năm 2008: Vệ tinh VINASAT-1",
+    "en": "2008: VINASAT-1"
+   },
+   "text": {
+    "vi": "VINASAT-1, vệ tinh viễn thông đầu tiên của Việt Nam, được tên lửa Ariane 5 đưa lên quỹ đạo.",
+    "en": "VINASAT-1, Viet Nam’s first telecom satellite, was carried to orbit by an Ariane 5 rocket."
+   }
+  }
+ ]
+}

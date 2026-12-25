@@ -1,9 +1,14 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { useLanguage } from '@/src/context/languageContext';
+import { targetQuery, type GameTarget } from '@/src/lib/gameTarget';
 
 interface GameRatingStarsProps {
-  gameId: number;
+  /** Either catalogue; the query string carries the discriminator. */
+  target: GameTarget;
+  /** S12: say "no review yet" instead of rendering nothing (play page sidebar). */
+  emptyHint?: boolean;
 }
 
 interface RatingData {
@@ -12,14 +17,18 @@ interface RatingData {
   hasReviews: boolean;
 }
 
-export const GameRatingStars: React.FC<GameRatingStarsProps> = ({ gameId }) => {
+export const GameRatingStars: React.FC<GameRatingStarsProps> = ({ target, emptyHint = false }) => {
+  const { t } = useLanguage();
   const [ratingData, setRatingData] = useState<RatingData | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+  // Stable string form: callers pass an object literal, so depending on the
+  // object itself would refetch on every render.
+  const targetQs = targetQuery(target);
 
   useEffect(() => {
     const fetchRating = async () => {
       try {
-        const response = await fetch(`/api/game/getGameRating?gameId=${gameId}`);
+        const response = await fetch(`/api/game/rating?${targetQs}`);
         if (response.ok) {
           const data = await response.json();
           setRatingData(data);
@@ -32,7 +41,7 @@ export const GameRatingStars: React.FC<GameRatingStarsProps> = ({ gameId }) => {
     };
 
     fetchRating();
-  }, [gameId]);
+  }, [targetQs]);
 
   if (isLoading) {
     return (
@@ -42,8 +51,18 @@ export const GameRatingStars: React.FC<GameRatingStarsProps> = ({ gameId }) => {
     );
   }
 
+  // S12: never an empty heading above the game (the DOM read "Đánh giá…" glued to
+  // the frame's "Đang tải game…"). No review yet says so, and points to the form.
   if (!ratingData || !ratingData.hasReviews) {
-    return null;
+    if (!emptyHint) return null;
+    return (
+      <p className="text-sm text-color_text_sec">
+        {t('s12.rating.none')}{' '}
+        <a href="#reviews-section" className="inline-flex min-h-6 items-center font-medium text-color_text underline underline-offset-4">
+          {t('s12.rating.first')}
+        </a>
+      </p>
+    );
   }
 
   const renderStars = (rating: number) => {
@@ -94,14 +113,14 @@ export const GameRatingStars: React.FC<GameRatingStarsProps> = ({ gameId }) => {
     <div 
       className="flex items-center gap-2 cursor-pointer hover:opacity-80 transition-opacity duration-200 group"
       onClick={scrollToReviews}
-      title="Click to view reviews"
+      title={t('rating.clickToViewReviews')}
     >
       {renderStars(ratingData.averageRating)}
       <span className="text-color_text text-sm font-medium">
         {ratingData.averageRating.toFixed(1)}
       </span>
       <span className="text-color_text_sec text-xs">
-        ({ratingData.reviewCount} reviews)
+        {t('rating.reviewCount', { count: ratingData.reviewCount })}
       </span>
       <svg 
         className="w-4 h-4 text-color_text_sec group-hover:text-color_text transition-colors duration-200" 

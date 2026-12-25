@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from 'react';
 import { signOut } from 'next-auth/react';
+import { useLanguage } from '@/src/context/languageContext';
+import { useUser } from '@/src/context/userContext';
 
 /**
  * BannedUserMessage component - Displays account suspension notification
@@ -12,17 +14,28 @@ import { signOut } from 'next-auth/react';
  * @returns JSX element for ban notification modal or null if not banned
  */
 export default function BannedUserMessage() {
+  const { t } = useLanguage();
+  const { isAuthenticated } = useUser();
   const [isBanned, setIsBanned] = useState<boolean | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
+    // A signed-out visitor has no ban to check: asking the session-only endpoint
+    // anyway produced a 401 in every anonymous page's console. The user
+    // context knows whether there is a session, so only ask when there is.
+    if (!isAuthenticated) {
+      setIsBanned(false);
+      setIsLoading(false);
+      return;
+    }
+
     /**
      * Checks the user's ban status by making an API call
      * Updates the component state based on the response
      */
     const checkBanStatus = async () => {
       try {
-        const response = await fetch('/api/user/checkBanStatus');
+        const response = await fetch('/api/user/ban-status');
         if (response.ok) {
           const result = await response.json();
           setIsBanned(result.isBanned);
@@ -38,7 +51,7 @@ export default function BannedUserMessage() {
     };
 
     checkBanStatus();
-  }, []);
+  }, [isAuthenticated]);
 
   /**
    * Handles user sign out when they acknowledge the ban
@@ -71,24 +84,23 @@ export default function BannedUserMessage() {
           
           {/* Ban message */}
           <h2 className="text-2xl font-bold text-red-600 dark:text-red-400 mb-2">
-            Account Suspended
+            {t('banned.title')}
           </h2>
           
           <p className="text-color_text_sec mb-6">
-            Your account has been suspended for violating the terms of use. 
-            You cannot access any site functionality.
+            {t('banned.text')}
           </p>
           
           <p className="text-sm text-color_text_sec mb-6">
-            If you believe this was an error, contact the support team.
+            {t('banned.contact')}
           </p>
           
           {/* Sign out button */}
           <button
             onClick={handleSignOut}
-            className="bg-red-600 hover:bg-red-700 dark:bg-red-500 dark:hover:bg-red-600 text-white px-6 py-2 rounded-lg transition-colors duration-200"
+            className="bg-red-600 hover:bg-red-700 dark:bg-red-600 dark:hover:bg-red-700 text-white px-6 py-2 rounded-lg transition-colors duration-200"
           >
-            Sign Out
+            {t('banned.signOut')}
           </button>
         </div>
       </div>

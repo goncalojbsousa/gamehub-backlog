@@ -1,0 +1,350 @@
+{
+    "g9k-lat-the": {
+        "kb": 28,
+        "webgl": false,
+        "fps": 60,
+        "slow": 0
+    },
+    "g9k-tinh-nham": {
+        "kb": 28,
+        "webgl": false,
+        "fps": 60,
+        "slow": 0
+    },
+    "g9k-2048": {
+        "kb": 28,
+        "webgl": false,
+        "fps": 60,
+        "slow": 0
+    },
+    "g9k-cham-nhanh": {
+        "kb": 28,
+        "webgl": false,
+        "fps": 60,
+        "slow": 0
+    },
+    "g9k-xe-ui-tuyet": {
+        "kb": 282,
+        "webgl": true,
+        "fps": 8,
+        "slow": 12
+    },
+    "g9k-dau-phao-tuyet": {
+        "kb": 54,
+        "webgl": false,
+        "fps": 20,
+        "slow": 34
+    },
+    "g9k-me-cung-giang-sinh": {
+        "kb": 47,
+        "webgl": false,
+        "fps": 29,
+        "slow": 6
+    },
+    "g9k-xay-thap": {
+        "kb": 41,
+        "webgl": false,
+        "fps": 16,
+        "slow": 68
+    },
+    "g9k-ban-sao": {
+        "kb": 49,
+        "webgl": false,
+        "fps": 8,
+        "slow": 98
+    },
+    "g9k-sudoku": {
+        "kb": 46,
+        "webgl": false,
+        "fps": 58,
+        "slow": 0
+    },
+    "g9k-o-an-quan": {
+        "kb": 42,
+        "webgl": false,
+        "fps": 26,
+        "slow": 25
+    },
+    "g9k-co-caro": {
+        "kb": 38,
+        "webgl": false,
+        "fps": 27,
+        "slow": 15
+    },
+    "g9k-co-vua-3d": {
+        "kb": 224,
+        "webgl": true,
+        "fps": 23,
+        "slow": 15
+    },
+    "g9k-co-vua-thang-dau": {
+        "kb": 228,
+        "webgl": true,
+        "fps": 22,
+        "slow": 16
+    },
+    "g9k-xep-bi": {
+        "kb": 35,
+        "webgl": false,
+        "fps": 60,
+        "slow": 0
+    },
+    "g9k-ran-san-moi": {
+        "kb": 35,
+        "webgl": false,
+        "fps": 55,
+        "slow": 0
+    },
+    "g9k-do-min": {
+        "kb": 38,
+        "webgl": false,
+        "fps": 44,
+        "slow": 2
+    },
+    "g9k-noi-so": {
+        "kb": 35,
+        "webgl": false,
+        "fps": 48,
+        "slow": 2
+    },
+    "g9k-gap-chuoi": {
+        "kb": 46,
+        "webgl": true,
+        "fps": 22,
+        "slow": 12
+    },
+    "g9k-chip-courier": {
+        "kb": 310,
+        "webgl": true,
+        "fps": 18,
+        "slow": 10
+    },
+    "g9k-chip-taxi-puzzle": {
+        "kb": 63,
+        "webgl": true,
+        "fps": 20,
+        "slow": 32
+    },
+    "g9k-forest-reveal": {
+        "kb": 84,
+        "webgl": false,
+        "fps": 5,
+        "slow": 66
+    },
+    "g9k-grid-reveal": {
+        "kb": 54,
+        "webgl": false,
+        "fps": 50,
+        "slow": 1
+    },
+    "g9k-pond-drop": {
+        "kb": 133,
+        "webgl": false,
+        "fps": 15,
+        "slow": 61
+    },
+    "g9k-leaf-cell": {
+        "kb": 127,
+        "webgl": false,
+        "fps": 27,
+        "slow": 13
+    },
+    "g9k-molecule-lab": {
+        "kb": 104,
+        "webgl": false,
+        "fps": 47,
+        "slow": 2
+    },
+    "g9k-nerve-path": {
+        "kb": 99,
+        "webgl": false,
+        "fps": 35,
+        "slow": 6
+    },
+    "g9k-heart-beat": {
+        "kb": 93,
+        "webgl": false,
+        "fps": 16,
+        "slow": 52
+    },
+    "g9k-rice-field": {
+        "kb": 119,
+        "webgl": false,
+        "fps": 17,
+        "slow": 37
+    },
+    "g9k-pea-garden": {
+        "kb": 120,
+        "webgl": false,
+        "fps": 45,
+        "slow": 3
+    },
+    "g9k-meal-journey": {
+        "kb": 127,
+        "webgl": false,
+        "fps": 40,
+        "slow": 3
+    },
+    "g9k-carbon-chain": {
+        "kb": 113,
+        "webgl": false,
+        "fps": 40,
+        "slow": 2
+    },
+    "g9k-immune-team": {
+        "kb": 96,
+        "webgl": false,
+        "fps": 44,
+        "slow": 0
+    },
+    "g9k-organ-tank": {
+        "kb": 102,
+        "webgl": false,
+        "fps": 45,
+        "slow": 2
+    },
+    "g9k-light-city": {
+        "kb": 125,
+        "webgl": false,
+        "fps": 59,
+        "slow": 0
+    },
+    "g9k-cell-patrol": {
+        "kb": 116,
+        "webgl": false,
+        "fps": 36,
+        "slow": 1
+    },
+    "g9k-river-detective": {
+        "kb": 102,
+        "webgl": false,
+        "fps": 59,
+        "slow": 0
+    },
+    "g9k-chip-runner": {
+        "kb": 131,
+        "webgl": false,
+        "fps": 38,
+        "slow": 2
+    },
+    "g9k-command-car": {
+        "kb": 130,
+        "webgl": false,
+        "fps": 60,
+        "slow": 0
+    },
+    "g9k-fair-slice": {
+        "kb": 88,
+        "webgl": false,
+        "fps": 60,
+        "slow": 0
+    },
+    "g9k-animal-guess": {
+        "kb": 90,
+        "webgl": false,
+        "fps": 60,
+        "slow": 0
+    },
+    "g9k-music-hall": {
+        "kb": 140,
+        "webgl": false,
+        "fps": 25,
+        "slow": 16
+    },
+    "g9k-winter-bells": {
+        "kb": 114,
+        "webgl": false,
+        "fps": 33,
+        "slow": 7
+    },
+    "g9k-english-hunt": {
+        "kb": 363,
+        "webgl": false,
+        "fps": 57,
+        "slow": 0
+    },
+    "g9k-earth-pin": {
+        "kb": 589,
+        "webgl": false,
+        "fps": 55,
+        "slow": 1
+    },
+    "g9k-bridge-builder": {
+        "kb": 112,
+        "webgl": false,
+        "fps": 25,
+        "slow": 7
+    },
+    "g9k-orbit-launch": {
+        "kb": 119,
+        "webgl": false,
+        "fps": 31,
+        "slow": 5
+    },
+    "g9k-time-train": {
+        "kb": 133,
+        "webgl": false,
+        "fps": 59,
+        "slow": 0
+    },
+    "g9k-chip-family-tree-18": {
+        "kb": 121,
+        "webgl": false,
+        "fps": 59,
+        "slow": 0
+    },
+    "g9k-rice-breeder": {
+        "kb": 128,
+        "webgl": false,
+        "fps": 51,
+        "slow": 3
+    },
+    "g9k-chip-spot-the-mistake": {
+        "kb": 264,
+        "webgl": true,
+        "fps": 46,
+        "slow": 5
+    },
+    "g9k-color-lab": {
+        "kb": 97,
+        "webgl": false,
+        "fps": 57,
+        "slow": 1
+    },
+    "g9k-chip-spine-disc": {
+        "kb": 110,
+        "webgl": false,
+        "fps": 40,
+        "slow": 1
+    },
+    "g9k-chip-tallest-tower": {
+        "kb": 129,
+        "webgl": false,
+        "fps": 43,
+        "slow": 0
+    },
+    "g9k-tide-maze": {
+        "kb": 102,
+        "webgl": false,
+        "fps": 39,
+        "slow": 1
+    },
+    "g9k-chip-garden-design": {
+        "kb": 450,
+        "webgl": true,
+        "fps": 15,
+        "slow": 51
+    },
+    "g9k-chip-zoo": {
+        "kb": 122,
+        "webgl": false,
+        "fps": 49,
+        "slow": 0
+    },
+    "g9k-green-village": {
+        "kb": 115,
+        "webgl": false,
+        "fps": 38,
+        "slow": 2
+    }
+}

@@ -1,9 +1,8 @@
 'use server'
 
 import { auth } from "@/src/lib/auth/authConfig";
-import { PrismaClient } from '@prisma/client'
+import { prisma } from '@/src/lib/prisma';
 
-const prisma = new PrismaClient()
 
 export const getUserRole = async () => {
     const session = await auth();
@@ -17,14 +16,10 @@ export const getUserRole = async () => {
             throw new Error("Invalid UUID");
         };
 
-        try {
-            const user = await prisma.user.findUnique({
-                where: { id: uuid },
-                select: { role: true }
-            });
-            return user?.role;
-        } finally {
-            await prisma.$disconnect();
-        }
+        const user = await prisma.user.findUnique({
+            where: { id: uuid },
+            select: { role: true }
+        });
+        return user?.role;
     }
 };

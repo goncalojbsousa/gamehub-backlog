@@ -5,6 +5,9 @@ import { Navbar } from "@/src/components/navbar/navbar";
 import Image from "next/image";
 import { useState } from "react";
 import { isGoogleImage } from "@/src/utils/imageUtils";
+import { useLanguage } from "@/src/context/languageContext";
+import { FaBan } from 'react-icons/fa';
+import Link from '@/src/components/locale-link';
 
 /**
  * Props interface for the BannedUserProfile component
@@ -34,6 +37,7 @@ export const BannedUserProfile: React.FC<BannedUserProfileProps> = ({
   userName, 
   joinDate 
 }) => {
+  const { t, locale } = useLanguage();
   const [imageError, setImageError] = useState(false);
   
   const validUserImage = !imageError ? (userImage || "/placeholder-user.webp") : "/placeholder-user.webp";
@@ -43,15 +47,15 @@ export const BannedUserProfile: React.FC<BannedUserProfileProps> = ({
     try {
       const dateObj = typeof date === 'string' ? new Date(date) : date;
       if (isNaN(dateObj.getTime())) {
-        return 'Unknown';
+        return t('profile.unknown');
       }
-      return dateObj.toLocaleDateString('en-US', { 
-        year: 'numeric', 
-        month: 'long' 
+      return dateObj.toLocaleDateString(locale, {
+        year: 'numeric',
+        month: 'long'
       });
     } catch (error) {
       console.error('Error formatting date:', error);
-      return 'Unknown';
+      return t('profile.unknown');
     }
   };
 
@@ -69,7 +73,7 @@ export const BannedUserProfile: React.FC<BannedUserProfileProps> = ({
 
   return (
     <div className="min-h-screen flex flex-col">
-      <main className="transition-colors duration-200 pt-24 relative flex-1 bg-background" style={mainStyle}>
+      <main className="transition-colors duration-200 pt-20 sm:pt-32 lg:pt-24 relative flex-1 bg-background" style={mainStyle}>
         {/* Navigation bar */}
         <Navbar />
 
@@ -86,7 +90,7 @@ export const BannedUserProfile: React.FC<BannedUserProfileProps> = ({
                     <div className="relative">
                       <Image
                         src={validUserImage}
-                        alt="User profile image"
+                        alt={t('a11y.userProfileImage', { name })}
                         width={120}
                         height={120}
                         className="w-24 h-24 lg:w-32 lg:h-32 rounded-full border-4 border-color_reverse_sec shadow-lg"
@@ -105,7 +109,7 @@ export const BannedUserProfile: React.FC<BannedUserProfileProps> = ({
                       </h1>
                       <p className="text-lg text-color_text_sec mb-2">@{userName}</p>
                       <p className="text-sm text-color_text_sec">
-                        Member since {formatJoinDate(joinDate)}
+                        {t('profile.memberSince', { date: formatJoinDate(joinDate) })}
                       </p>
                     </div>
                   </div>
@@ -120,14 +124,20 @@ export const BannedUserProfile: React.FC<BannedUserProfileProps> = ({
         <div className="container mx-auto px-4 lg:px-8 pb-16">
           <div className="max-w-2xl mx-auto text-center">
             <div className="bg-red-100 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-xl p-8 shadow-lg animate-slide-in-up">
-              <div className="text-5xl mb-4">🚫</div>
-              <h2 className="text-2xl font-bold text-red-600 dark:text-red-400 mb-2">Account Suspended</h2>
+              <div className="mb-4 text-color_error"><FaBan className="w-12 h-12" /></div>
+              <h2 className="text-2xl font-bold text-red-600 dark:text-red-400 mb-2">{t('banned.title')}</h2>
               <p className="text-color_text_sec mb-4">
-                This account has been suspended and is no longer accessible.
+                {t('banned.text')}
               </p>
               <p className="text-sm text-color_text_sec">
-                If you believe this is a mistake, please contact support.
+                {t('banned.contact')}
               </p>
+              <Link
+                href="/"
+                className="mt-6 inline-flex items-center justify-center rounded-lg bg-color_reverse_sec px-5 py-3 font-medium text-color_main transition hover:bg-color_reverse"
+              >
+                {t('error.home')}
+              </Link>
             </div>
           </div>
         </div>

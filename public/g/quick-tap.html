@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Chạm nhanh</title>
+<link rel="stylesheet" href="shell.css">
+<style>
+.field { position: absolute; inset: 0 12px 12px; border-radius: 16px; background: var(--panel); overflow: hidden; touch-action: manipulation; }
+.dot { position: absolute; width: 68px; height: 68px; border-radius: 50%; background: var(--ok); color: #064e3b; font-size: 28px; font-weight: 800; display: grid; place-items: center; padding: 0; }
+.dot.trap { background: var(--bad); color: #4c0519; border-radius: 14px; }
+.plus { position: absolute; font-weight: 800; pointer-events: none; animation: up .5s forwards; }
+@keyframes up { to { transform: translateY(-34px); opacity: 0; } }
+</style>
+</head>
+<body>
+<div class="hud"><div><small id="l1"></small><b id="time">45</b></div><div><small id="l2"></small><b id="hits">0</b></div><div><small id="l3"></small><b id="score">0</b></div></div>
+<div class="stage"><div class="field" id="field"></div></div>
+<script src="g9k.js"></script>
+<script src="shell.js"></script>
+<script src="quick-tap.js"></script>
+</body>
+</html>

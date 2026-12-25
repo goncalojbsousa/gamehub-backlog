@@ -1,0 +1,293 @@
+{
+ "version": 1,
+ "notes": [
+  {
+   "id": "garden-coconut",
+   "kind": "found",
+   "title": {
+    "vi": "Dừa",
+    "en": "Coconut palm"
+   },
+   "text": {
+    "vi": "Dừa cần nắng cả ngày và quen với đất mặn, nên mọc được sát biển. Ong hay tới lấy phấn hoa dừa.",
+    "en": "Coconut needs sun all day and is used to salty soil, so it can grow right by the sea. Bees often collect its pollen."
+   }
+  },
+  {
+   "id": "garden-mango",
+   "kind": "found",
+   "title": {
+    "vi": "Xoài",
+    "en": "Mango"
+   },
+   "text": {
+    "vi": "Xoài cần nắng cả ngày. Cây lớn cao khoảng 9 tới 18 m, tán rộng gần 15 m, nên đừng trồng sát nhà.",
+    "en": "Mango needs sun all day. A grown tree is about 9 to 18 m tall and almost 15 m wide, so do not plant it against the house."
+   }
+  },
+  {
+   "id": "garden-almond",
+   "kind": "found",
+   "title": {
+    "vi": "Bàng",
+    "en": "Sea almond"
+   },
+   "text": {
+    "vi": "Bàng chịu được gió mạnh và hơi muối biển. Cây rụng lá vào mùa khô, có nơi rụng hai lần một năm.",
+    "en": "Sea almond stands strong wind and salty air. It drops its leaves in the dry season, in some places twice a year."
+   }
+  },
+  {
+   "id": "garden-flame",
+   "kind": "found",
+   "title": {
+    "vi": "Phượng vĩ",
+    "en": "Flame tree"
+   },
+   "text": {
+    "vi": "Phượng chịu hạn giỏi khi đã bén rễ. Cành dễ gãy và rễ nổi có thể làm hỏng lối đi, nên trồng cách lối đi khoảng 3 m.",
+    "en": "Once rooted, the flame tree handles drought well. Its branches break easily and its surface roots can damage paving, so keep it about 3 m from a path."
+   }
+  },
+  {
+   "id": "garden-myrtle",
+   "kind": "found",
+   "title": {
+    "vi": "Bằng lăng",
+    "en": "Queen’s crape myrtle"
+   },
+   "text": {
+    "vi": "Bằng lăng cần nắng cả ngày, chịu hạn giỏi nhưng không chịu đất mặn. Ong giúp hoa thụ phấn.",
+    "en": "This tree needs sun all day. It handles drought well but not salty soil. Bees help pollinate its flowers."
+   }
+  },
+  {
+   "id": "garden-cajuput",
+   "kind": "found",
+   "title": {
+    "vi": "Tràm",
+    "en": "Cajuput"
+   },
+   "text": {
+    "vi": "Rừng tràm từng phủ kín những vùng đất phèn ngập theo mùa ở Đồng bằng sông Cửu Long. Hoa tràm hút ong.",
+    "en": "Cajuput forests once covered the acid soils of the Mekong Delta that flood every year. The flowers attract bees."
+   }
+  },
+  {
+   "id": "garden-mangrove",
+   "kind": "found",
+   "title": {
+    "vi": "Bần chua",
+    "en": "Mangrove apple"
+   },
+   "text": {
+    "vi": "Bần chua mọc ở vùng nước lợ và ven sông có thuỷ triều. Hoa nở lúc chập tối, chỉ một đêm, và dơi giúp thụ phấn.",
+    "en": "Mangrove apple grows in brackish water and along tidal rivers. Its flowers open at dusk for a single night, and bats pollinate them."
+   }
+  },
+  {
+   "id": "garden-pomelo",
+   "kind": "found",
+   "title": {
+    "vi": "Bưởi",
+    "en": "Pomelo"
+   },
+   "text": {
+    "vi": "Rễ cây có múi dễ hư khi đất ngập từ ba ngày trở lên lúc trời nóng. Bưởi cũng bị cháy lá khi đất quá mặn.",
+    "en": "Citrus roots are easily damaged when the soil stays flooded for three days or more in hot weather. Pomelo leaves also burn when the soil is too salty."
+   }
+  },
+  {
+   "id": "garden-areca",
+   "kind": "found",
+   "title": {
+    "vi": "Cau",
+    "en": "Areca palm"
+   },
+   "text": {
+    "vi": "Cau cần đất ẩm đều và thoát nước. Khô kéo dài thì phải tưới. Cây con cần được che nắng gắt.",
+    "en": "Areca palm needs evenly moist soil that drains well, and watering in a long dry spell. Young palms need cover from strong sun."
+   }
+  },
+  {
+   "id": "garden-nipa",
+   "kind": "found",
+   "title": {
+    "vi": "Dừa nước",
+    "en": "Nipa palm"
+   },
+   "text": {
+    "vi": "Dừa nước sống được trong nước lợ lẫn nước ngọt. Đừng để gốc bị khô.",
+    "en": "Nipa palm lives in brackish water and in fresh water. Never let its base dry out."
+   }
+  },
+  {
+   "id": "garden-hibiscus",
+   "kind": "found",
+   "title": {
+    "vi": "Dâm bụt",
+    "en": "Hibiscus"
+   },
+   "text": {
+    "vi": "Dâm bụt thích nắng và chịu được chút bóng. Đất mặn làm cây yếu.",
+    "en": "Hibiscus likes sun and accepts a little shade. Salty soil makes it weak."
+   }
+  },
+  {
+   "id": "garden-jasmine",
+   "kind": "found",
+   "title": {
+    "vi": "Nguyệt quế",
+    "en": "Orange jasmine"
+   },
+   "text": {
+    "vi": "Nguyệt quế hay được trồng làm hàng rào. Cây chịu hạn giỏi, hoa trắng rất thơm.",
+    "en": "Orange jasmine is often grown as a hedge. It handles drought well and its white flowers smell sweet."
+   }
+  },
+  {
+   "id": "garden-oleander",
+   "kind": "found",
+   "title": {
+    "vi": "Trúc đào",
+    "en": "Oleander"
+   },
+   "text": {
+    "vi": "Trúc đào chịu hạn và chịu mặn giỏi, nhưng mọi bộ phận đều rất độc với người, chó, mèo và ngựa. Không trồng gần trẻ nhỏ, không đốt cành lá vì khói cũng độc.",
+    "en": "Oleander handles drought and salt well, but every part of it is very poisonous to people, dogs, cats and horses. Do not plant it near small children, and never burn it: the smoke is poisonous too."
+   }
+  },
+  {
+   "id": "garden-paper",
+   "kind": "found",
+   "title": {
+    "vi": "Hoa giấy",
+    "en": "Bougainvillea"
+   },
+   "text": {
+    "vi": "Hoa giấy ưa nắng và đất khô ráo. Tưới nhiều quá thì rễ dễ thối, lá nhiều mà hoa ít. Cành có gai.",
+    "en": "Bougainvillea likes sun and dry soil. With too much water its roots rot, and it grows many leaves but few flowers. The branches have thorns."
+   }
+  },
+  {
+   "id": "garden-pea",
+   "kind": "found",
+   "title": {
+    "vi": "Đậu biếc",
+    "en": "Butterfly pea"
+   },
+   "text": {
+    "vi": "Đậu biếc leo giàn, ưa nắng và chịu khô khá tốt. Cây không chịu được đất úng lâu.",
+    "en": "Butterfly pea climbs a trellis, likes sun and copes fairly well with dry soil. It cannot stand in wet soil for long."
+   }
+  },
+  {
+   "id": "garden-pepper",
+   "kind": "found",
+   "title": {
+    "vi": "Lá lốt",
+    "en": "Wild betel"
+   },
+   "text": {
+    "vi": "Lá lốt mọc tốt dưới bóng cây, ở chỗ đất ẩm, nên hợp làm thảm xanh dưới tán.",
+    "en": "Wild betel grows well under trees in moist soil, so it makes a good green carpet in the shade."
+   }
+  },
+  {
+   "id": "garden-taro",
+   "kind": "found",
+   "title": {
+    "vi": "Khoai môn",
+    "en": "Taro"
+   },
+   "text": {
+    "vi": "Khoai môn sống được ở đất ướt. Lá và củ sống có tinh thể canxi oxalat gây bỏng rát miệng, phải nấu chín kỹ mới ăn được.",
+    "en": "Taro can live in wet soil. Raw leaves and roots hold calcium oxalate crystals that burn the mouth; it must be cooked well before eating."
+   }
+  },
+  {
+   "id": "garden-grass",
+   "kind": "found",
+   "title": {
+    "vi": "Cỏ lá gừng",
+    "en": "Carpet grass"
+   },
+   "text": {
+    "vi": "Cỏ lá gừng chịu được bóng râm và đất ướt. Rễ nông nên cỏ mau héo khi trời khô.",
+    "en": "Carpet grass accepts shade and wet soil. Its roots are shallow, so it wilts quickly in dry weather."
+   }
+  },
+  {
+   "id": "garden-lotus",
+   "kind": "found",
+   "title": {
+    "vi": "Sen",
+    "en": "Lotus"
+   },
+   "text": {
+    "vi": "Sen cần nắng cả ngày và ao có nước. Sen lan rất nhanh, nên người ta hay trồng trong chậu đặt dưới ao.",
+    "en": "Lotus needs sun all day and a pond with water. It spreads fast, so people often grow it in a pot set in the pond."
+   }
+  },
+  {
+   "id": "garden-mulch",
+   "kind": "found",
+   "title": {
+    "vi": "Phủ gốc giữ ẩm",
+    "en": "Mulch keeps soil moist"
+   },
+   "text": {
+    "vi": "Rơm hoặc cỏ khô phủ quanh gốc giữ ẩm cho đất. Đại học Georgia ghi lớp phủ dày khoảng 8 tới 10 cm có thể giảm một nửa lượng nước tưới.",
+    "en": "Straw or dry grass around a plant keeps the soil moist. The University of Georgia notes that a layer about 8 to 10 cm thick can cut watering in half."
+   }
+  },
+  {
+   "id": "garden-salt",
+   "kind": "found",
+   "title": {
+    "vi": "Mùa nước mặn",
+    "en": "The salty season"
+   },
+   "text": {
+    "vi": "Ở Đồng bằng sông Cửu Long, nước mặn thường theo sông vào đất liền từ tháng 12 tới tháng 5. Nhà vườn đo độ mặn trước khi lấy nước tưới.",
+    "en": "In the Mekong Delta, salt water usually moves up the rivers from December to May. Growers measure the salt before they use the water."
+   }
+  },
+  {
+   "id": "garden-store",
+   "kind": "found",
+   "title": {
+    "vi": "Trữ nước ngọt",
+    "en": "Storing fresh water"
+   },
+   "text": {
+    "vi": "Các nhà nghiên cứu thử trữ nước ngọt trong mương của vườn bưởi ở Tiền Giang. Nước trữ đủ tưới hai tới ba tháng trong lúc hạn và mặn.",
+    "en": "Researchers tried storing fresh water in the ditches of a pomelo orchard in Tiền Giang. It was enough for two to three months of watering during drought and salt."
+   }
+  },
+  {
+   "id": "garden-mound",
+   "kind": "found",
+   "title": {
+    "vi": "Trồng trên đất cao",
+    "en": "Planting on raised soil"
+   },
+   "text": {
+    "vi": "Ở nơi hay ngập, cây có múi cần được trồng trên luống cao, có rãnh cho nước thoát đi.",
+    "en": "Where land often floods, citrus trees need raised beds, with ditches that let the water drain away."
+   }
+  },
+  {
+   "id": "garden-guests",
+   "kind": "found",
+   "title": {
+    "vi": "Hoa nối nhau quanh năm",
+    "en": "Flowers all year round"
+   },
+   "text": {
+    "vi": "Ong cần hoa nở nối tiếp nhau qua các tháng. Trồng nhiều loài, mỗi loài thành một cụm, thì vườn có khách lâu hơn.",
+    "en": "Bees need flowers that follow one another month after month. Many species, each planted in a cluster, keep visitors coming longer."
+   }
+  }
+ ]
+}

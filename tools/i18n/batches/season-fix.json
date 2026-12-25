@@ -1,0 +1,30 @@
+{
+  "event.xmas.subtitle": [
+    "14 ngày, mỗi ngày một game tuyển chọn, từ 18/12 đến 31/12. Chơi cùng nhóm bạn và nhận huy hiệu Giáng Sinh 2026.",
+    "14 days, one hand-picked game a day, from 18 to 31 December. Play with your friend group and earn the Christmas 2026 badge.",
+    "12 月 18 日至 31 日，共 14 天，每天一款精选游戏。和好友群组一起玩，赢取 2026 圣诞徽章。",
+    "14 días, un juego seleccionado al día, del 18 al 31 de diciembre. Juega con tu grupo de amigos y gana la insignia Navidad 2026.",
+    "18 से 31 दिसंबर तक 14 दिन, हर दिन एक चुना हुआ गेम। अपने दोस्तों के समूह के साथ खेलें और क्रिसमस 2026 बैज पाएँ।",
+    "14 يومًا، لعبة مختارة كل يوم، من 18 إلى 31 ديسمبر. العب مع مجموعة أصدقائك واحصل على شارة عيد الميلاد 2026.",
+    "14 jours, un jeu sélectionné par jour, du 18 au 31 décembre. Jouez avec votre groupe d'amis et gagnez le badge Noël 2026.",
+    "14 dias, um jogo selecionado por dia, de 18 a 31 de dezembro. Jogue com seu grupo de amigos e ganhe o emblema Natal 2026.",
+    "14 дней, каждый день — отобранная игра, с 18 по 31 декабря. Играйте с группой друзей и получите значок «Рождество 2026».",
+    "12月18日から31日までの14日間、毎日ひとつの厳選ゲーム。フレンドグループと遊んでクリスマス 2026 バッジを手に入れよう。",
+    "12월 18일부터 31일까지 14일 동안 매일 엄선한 게임 하나. 친구 그룹과 함께 플레이하고 크리스마스 2026 배지를 받으세요.",
+    "14 giorni, un gioco selezionato al giorno, dal 18 al 31 dicembre. Gioca con il tuo gruppo di amici e ottieni il badge Natale 2026."
+  ],
+  "event.banner.upcoming": [
+    "Giáng Sinh 2026 bắt đầu sau {n} ngày: 14 ngày, 14 game tuyển chọn",
+    "Christmas 2026 starts in {n} days: 14 days, 14 hand-picked games",
+    "2026 圣诞节 {n} 天后开始：14 天，14 款精选游戏",
+    "Navidad 2026 empieza en {n} días: 14 días, 14 juegos seleccionados",
+    "क्रिसमस 2026 {n} दिन में: 14 दिन, 14 चुने हुए गेम",
+    "عيد الميلاد 2026 يبدأ بعد {n} أيام: 14 يومًا و14 لعبة مختارة",
+    "Noël 2026 commence dans {n} jours : 14 jours, 14 jeux sélectionnés",
+    "Natal 2026 começa em {n} dias: 14 dias, 14 jogos selecionados",
+    "Рождество 2026 через {n} дн.: 14 дней, 14 отобранных игр",
+    "クリスマス 2026 まであと{n}日：14日間で14の厳選ゲーム",
+    "크리스마스 2026까지 {n}일: 14일, 엄선한 게임 14개",
+    "Natale 2026 inizia tra {n} giorni: 14 giorni, 14 giochi selezionati"
+  ]
+}

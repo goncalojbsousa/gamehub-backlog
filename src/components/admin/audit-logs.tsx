@@ -2,7 +2,19 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import { formatDistanceToNow } from 'date-fns';
-import { enUS } from 'date-fns/locale';
+import {
+  enUS, vi as dfVi, zhCN as dfZh, es as dfEs, hi as dfHi, ar as dfAr,
+  fr as dfFr, ptBR as dfPt, ru as dfRu, ja as dfJa, ko as dfKo, it as dfIt,
+} from 'date-fns/locale';
+import { useLanguage } from '@/src/context/languageContext';
+import { FiCheckCircle, FiTrash2, FiKey, FiFileText } from 'react-icons/fi';
+import { FaBan } from 'react-icons/fa';
+
+/** Maps an app locale onto the matching date-fns locale for relative timestamps. */
+const DATE_FNS_LOCALES = {
+  vi: dfVi, en: enUS, zh: dfZh, es: dfEs, hi: dfHi, ar: dfAr,
+  fr: dfFr, pt: dfPt, ru: dfRu, ja: dfJa, ko: dfKo, it: dfIt,
+} as const;
 
 /**
  * AdminLog interface - Represents an administrative action log entry
@@ -42,6 +54,41 @@ interface LogsResponse {
  * @returns JSX element representing the complete audit logs interface
  */
 export const AuditLogs: React.FC = () => {
+  const { t, locale } = useLanguage();
+
+  /**
+   * Localized label for a stored action name. Unknown actions (newly added
+   * ones) fall through to the raw value so nothing ever renders blank.
+   */
+  const actionLabel = (action: string) => {
+    switch (action) {
+      case 'USER_BANNED':
+        return t('adm.actionUserBanned');
+      case 'USER_UNBANNED':
+        return t('adm.actionUserUnbanned');
+      case 'REVIEW_DELETED':
+        return t('adm.actionReviewDeleted');
+      case 'ADMIN_LOGIN':
+        return t('adm.actionAdminLogin');
+      default:
+        return action;
+    }
+  };
+
+  /** Localized label for the stored target type (USER, REVIEW, SYSTEM...). */
+  const targetTypeLabel = (type?: string) => {
+    switch (type) {
+      case 'USER':
+        return t('adm.typeUser');
+      case 'REVIEW':
+        return t('adm.typeReview');
+      case 'SYSTEM':
+        return t('adm.typeSystem');
+      default:
+        return type ?? '';
+    }
+  };
+
   // State management for logs data and pagination
   const [logs, setLogs] = useState<AdminLog[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -75,7 +122,7 @@ export const AuditLogs: React.FC = () => {
         ...(filters.endDate && { endDate: filters.endDate })
       });
 
-      const response = await fetch(`/api/admin/getLogs?${params}`);
+      const response = await fetch(`/api/admin/logs?${params}`);
       if (response.ok) {
         const data: LogsResponse = await response.json();
         setLogs(data.logs);
@@ -145,20 +192,20 @@ export const AuditLogs: React.FC = () => {
    * Provides visual representation of different action types
    * 
    * @param action - The action type to get icon for
-   * @returns Emoji string representing the action
+   * @returns Icon element representing the action
    */
   const getActionIcon = (action: string) => {
     switch (action) {
       case 'USER_BANNED':
-        return '🚫';
+        return <FaBan />;
       case 'USER_UNBANNED':
-        return '✅';
+        return <FiCheckCircle />;
       case 'REVIEW_DELETED':
-        return '🗑️';
+        return <FiTrash2 />;
       case 'ADMIN_LOGIN':
-        return '🔑';
+        return <FiKey />;
       default:
-        return '📝';
+        return <FiFileText />;
     }
   };
 
@@ -182,9 +229,9 @@ export const AuditLogs: React.FC = () => {
     <div className="p-6">
       {/* Header and description */}
       <div className="mb-6">
-        <h2 className="text-2xl font-bold text-color_text mb-4">Audit Logs</h2>
+        <h2 className="text-2xl font-bold text-color_text mb-4">{t('adm.auditTitle')}</h2>
         <p className="text-color_text_sec mb-4">
-          View all admin actions for security and compliance purposes
+          {t('adm.auditSubtitle')}
         </p>
         
         {/* Filter controls */}
@@ -192,7 +239,7 @@ export const AuditLogs: React.FC = () => {
           <div>
             <input
               type="text"
-              placeholder="Filter by action..."
+              placeholder={t('adm.filterByAction')}
               value={filters.action}
               onChange={(e) => setFilters(prev => ({ ...prev, action: e.target.value }))}
               className="px-4 py-2 border border-border_detail rounded-lg bg-color_main text-color_text placeholder-color_text_sec w-full"
@@ -202,7 +249,7 @@ export const AuditLogs: React.FC = () => {
           {/* Admin ID filter with validation */}
           <input
             type="text"
-            placeholder="Filter by admin ID (UUID format)..."
+            placeholder={t('adm.filterByAdminId')}
             value={filters.adminId}
             onChange={(e) => handleAdminIdChange(e.target.value)}
             className={`px-4 py-2 border rounded-lg bg-color_main text-color_text placeholder-color_text_sec ${
@@ -212,8 +259,8 @@ export const AuditLogs: React.FC = () => {
             }`}
           />
           {filters.adminId && !isValidUUID(filters.adminId) && (
-            <div className="text-red-500 text-xs mt-1">
-              Invalid UUID format. Expected: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
+            <div className="text-color_error text-xs mt-1">
+              {t('adm.invalidUuid')}
             </div>
           )}
           
@@ -222,10 +269,10 @@ export const AuditLogs: React.FC = () => {
             onChange={(e) => setFilters(prev => ({ ...prev, targetType: e.target.value }))}
             className="px-4 py-2 border border-border_detail rounded-lg bg-color_main text-color_text"
           >
-            <option value="">All Types</option>
-            <option value="USER">User</option>
-            <option value="REVIEW">Review</option>
-            <option value="SYSTEM">System</option>
+            <option value="">{t('adm.allTypes')}</option>
+            <option value="USER">{t('adm.typeUser')}</option>
+            <option value="REVIEW">{t('adm.typeReview')}</option>
+            <option value="SYSTEM">{t('adm.typeSystem')}</option>
           </select>
           
           <input
@@ -245,7 +292,7 @@ export const AuditLogs: React.FC = () => {
         
         {/* Results summary */}
         <div className="text-sm text-color_text_sec mb-4">
-          {totalLogs} logs found • Page {currentPage} of {totalPages}
+          {t('adm.logsFound', { count: totalLogs, page: currentPage, total: totalPages })}
         </div>
       </div>
 
@@ -254,7 +301,7 @@ export const AuditLogs: React.FC = () => {
         {logs.map((log) => (
           <div
             key={log.id}
-            className="bg-color_main rounded-lg p-4 border border-border_detail hover:border-border_detail_sec transition-all duration-200"
+            className="bg-color_main rounded-lg p-4 border border-border_detail hover:border-border_detail_sec transition duration-200"
           >
             <div className="flex items-start justify-between">
               <div className="flex-1">
@@ -263,12 +310,12 @@ export const AuditLogs: React.FC = () => {
                   <span className="text-2xl">{getActionIcon(log.action)}</span>
                   <div className="flex items-center gap-2">
                     <span className={`px-2 py-1 text-xs rounded-full font-medium ${getActionColor(log.action)}`}>
-                      {log.action}
+                      {actionLabel(log.action)}
                     </span>
                     <span className="text-xs text-color_text_sec">
-                      {formatDistanceToNow(new Date(log.timestamp), { 
-                        addSuffix: true, 
-                        locale: enUS 
+                      {formatDistanceToNow(new Date(log.timestamp), {
+                        addSuffix: true,
+                        locale: DATE_FNS_LOCALES[locale]
                       })}
                     </span>
                   </div>
@@ -277,18 +324,18 @@ export const AuditLogs: React.FC = () => {
                 {/* Log details */}
                 <div className="space-y-1 text-sm">
                   <p className="text-color_text">
-                    <span className="font-medium">Admin:</span> {log.adminEmail}
+                    <span className="font-medium">{t('adm.labelAdmin')}</span> {log.adminEmail}
                   </p>
                   
                   {log.targetId && (
                     <p className="text-color_text_sec">
-                      <span className="font-medium">Target:</span> {log.targetType} ({log.targetId})
+                      <span className="font-medium">{t('adm.labelTarget')}</span> {targetTypeLabel(log.targetType)} ({log.targetId})
                     </p>
                   )}
                   
                   {log.details && (
                     <p className="text-color_text_sec">
-                      <span className="font-medium">Details:</span> {log.details}
+                      <span className="font-medium">{t('adm.labelDetails')}</span> {log.details}
                     </p>
                   )}
                   
@@ -316,21 +363,21 @@ export const AuditLogs: React.FC = () => {
           <button
             onClick={() => setCurrentPage(prev => Math.max(1, prev - 1))}
             disabled={currentPage === 1}
-            className="px-4 py-2 border border-border_detail text-color_text rounded-lg hover:bg-color_hover transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="px-4 py-2 border border-border_detail text-color_text rounded-lg hover:bg-color_hover transition duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            Previous
+            {t('adm.previous')}
           </button>
           
           <span className="px-4 py-2 text-color_text">
-            {currentPage} of {totalPages}
+            {t('adm.pageOf', { page: currentPage, total: totalPages })}
           </span>
           
           <button
             onClick={() => setCurrentPage(prev => Math.min(totalPages, prev + 1))}
             disabled={currentPage === totalPages}
-            className="px-4 py-2 border border-border_detail text-color_text rounded-lg hover:bg-color_hover transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="px-4 py-2 border border-border_detail text-color_text rounded-lg hover:bg-color_hover transition duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            Next
+            {t('adm.next')}
           </button>
         </div>
       )}

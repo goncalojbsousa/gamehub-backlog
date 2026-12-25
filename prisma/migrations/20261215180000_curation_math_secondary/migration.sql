@@ -1,0 +1,60 @@
+-- B2: the catalogue has no maths category, so MATH had no games and the
+-- skill could never be scored. 2048 games (adding numbers) and two number
+-- quizzes get MATH as their secondary skill (weight 0.5) where none is set.
+-- Admins can change it later in /playground.
+UPDATE "GameCuration"
+   SET "secondarySkill" = 'MATH', "updatedAt" = now()
+ WHERE "secondarySkill" IS NULL
+   AND "primarySkill" IS DISTINCT FROM 'MATH'
+   AND "gameSlug" IN (
+    'sycm7cktc',
+    'fxoj4bgmc',
+    'ys20fs3pc',
+    'ael1hcnxb',
+    'r3gf6jpgf',
+    '3wzgucuh2',
+    'xcmezf2h1',
+    '851xip4t3',
+    'zc8v529x1',
+    'xj6lni0we',
+    'gfptrlbdq',
+    'zvf1uody4',
+    '57caoj55y',
+    'k53hztto1',
+    'essnlfy5s',
+    '1sdtnjep6',
+    'vvke3g85c',
+    'ul7wf8dj0',
+    'e6a2afhmm',
+    'rpsthw1u0',
+    'tqtzxs7gn',
+    's9djpc0qg',
+    'yue8px2f2',
+    'ry15k70mi',
+    '9elp3v61f',
+    'qmvpsz9y6',
+    'nvzh0sja5',
+    'r78yr9zm3',
+    'is3xh1gm2',
+    'c73uissl9',
+    '8esrvvvw4',
+    '0pxvji5va',
+    '7ajxzc4jk',
+    '39k6p18d4',
+    'smfwd8vak',
+    'gfi3w1fvz',
+    'ajt4bbks8',
+    '4fi1o6383',
+    'yaj17zfao',
+    '06ysg8d95',
+    'neuycpvel',
+    'ts6cke71w',
+    'h2xp4objn',
+    'kqzxlqdub',
+    'd699hxqjo',
+    '3tocfzpb1',
+    '7e7aoq77j',
+    't7r4famwa',
+    'guessthenumb',
+    'numbermaster'
+   );

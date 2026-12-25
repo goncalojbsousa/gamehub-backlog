@@ -1,0 +1,9 @@
+{
+  "home.shelf.updated": ["Có bản mới cho bạn", "Updated for you", "为你更新", "Actualizados para ti", "आपके लिए नया संस्करण", "تحديثات لك", "Mis à jour pour vous", "Atualizados para você", "Обновления для вас", "あなたへのアップデート", "새 버전이 나왔어요", "Aggiornati per te"],
+  "home.updated.badge": ["Bản mới", "New version", "新版本", "Nueva versión", "नया संस्करण", "إصدار جديد", "Nouvelle version", "Nova versão", "Новая версия", "新バージョン", "새 버전", "Nuova versione"],
+  "home.updated.today": ["Hôm nay", "Today", "今天", "Hoy", "आज", "اليوم", "Aujourd'hui", "Hoje", "Сегодня", "今日", "오늘", "Oggi"],
+  "home.updated.yesterday": ["Hôm qua", "Yesterday", "昨天", "Ayer", "कल", "أمس", "Hier", "Ontem", "Вчера", "昨日", "어제", "Ieri"],
+  "home.updated.daysAgo": ["{n} ngày trước", "{n} days ago", "{n} 天前", "Hace {n} días", "{n} दिन पहले", "قبل {n} أيام", "Il y a {n} jours", "Há {n} dias", "{n} дн. назад", "{n}日前", "{n}일 전", "{n} giorni fa"],
+  "devlog.play.whatsNew": ["Có gì mới", "What's new", "新内容", "Novedades", "नया क्या है", "ما الجديد", "Nouveautés", "Novidades", "Что нового", "新着情報", "새로운 점", "Novità"],
+  "devlog.play.version": ["Bản {version}", "Version {version}", "版本 {version}", "Versión {version}", "संस्करण {version}", "الإصدار {version}", "Version {version}", "Versão {version}", "Версия {version}", "バージョン {version}", "버전 {version}", "Versione {version}"]
+}

@@ -1,18 +1,29 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { useLanguage } from '@/src/context/languageContext';
 import { UserManagement } from './user-management';
 import { ReviewManagement } from './review-management';
 import { ReportManagement } from './report-management';
 import { SystemStats } from './system-stats';
 import { SecuritySettings } from './security-settings';
 import { AuditLogs } from './audit-logs';
+import { GrowthStats } from './growth-stats';
+import { CurationPanel } from './curation-panel';
+import { StudioPanel } from './studio-panel';
+import { FeedbackPanel } from './feedback-panel';
+import { MomentReportsPanel } from './moment-reports-panel';
+import { LinkHealthPanel } from './link-health-panel';
+import { useLinkHealthCopy } from './link-health-copy';
+import { useFeedbackCopy } from '@/src/app/[lang]/feedback/copy';
+import { FiUsers, FiFileText, FiFlag, FiBarChart2, FiLock, FiList, FiShare2, FiCheckSquare, FiPackage, FiAward, FiMessageSquare, FiHeart, FiLink } from 'react-icons/fi';
+import Link from '@/src/components/locale-link';
 
 /**
  * TabType - Available admin dashboard tabs
  * Defines the different sections available in the admin dashboard
  */
-type TabType = 'users' | 'reviews' | 'reports' | 'stats' | 'security' | 'audit';
+type TabType = 'curation' | 'studio' | 'links' | 'feedback' | 'moments' | 'users' | 'reviews' | 'reports' | 'stats' | 'growth' | 'security' | 'audit';
 
 /**
  * AdminDashboard component - Main administrative interface
@@ -23,8 +34,12 @@ type TabType = 'users' | 'reviews' | 'reports' | 'stats' | 'security' | 'audit';
  * @returns JSX element representing the complete admin dashboard interface
  */
 export const AdminDashboard: React.FC = () => {
+  const { t } = useLanguage();
+  const feedbackCopy = useFeedbackCopy();
+  const linkCopy = useLinkHealthCopy();
+
   // State management for active tab and loading state
-  const [activeTab, setActiveTab] = useState<TabType>('users');
+  const [activeTab, setActiveTab] = useState<TabType>('curation');
   const [isLoading, setIsLoading] = useState(true);
 
   // Initialize dashboard on component mount
@@ -34,12 +49,21 @@ export const AdminDashboard: React.FC = () => {
 
   // Configuration for dashboard tabs
   const tabs = [
-    { id: 'users', name: 'User Management', icon: '👥' },
-    { id: 'reviews', name: 'Review Management', icon: '📝' },
-    { id: 'reports', name: 'Reports', icon: '🚩' },
-    { id: 'stats', name: 'System Statistics', icon: '📊' },
-    { id: 'security', name: 'Security Settings', icon: '🔒' },
-    { id: 'audit', name: 'Audit Logs', icon: '📋' }
+    // E5: game review first - the daily job of an admin in phase 1.
+    { id: 'curation', name: t('adm.tabCuration'), icon: <FiCheckSquare /> },
+    // E1: studio invites and the QA queue for games studios send.
+    { id: 'studio', name: t('adm.tabStudio'), icon: <FiPackage /> },
+    // Doc 33: games the nightly link check took off the shelves.
+    { id: 'links', name: linkCopy.tab, icon: <LinkIcon /> },
+    { id: 'feedback', name: feedbackCopy.adm_tab, icon: <FiMessageSquare /> },
+    { id: 'moments', name: t('moment.adm.tab'), icon: <FiFlag /> },
+    { id: 'users', name: t('adm.tabUsers'), icon: <FiUsers /> },
+    { id: 'reviews', name: t('adm.tabReviews'), icon: <FiFileText /> },
+    { id: 'reports', name: t('adm.tabReports'), icon: <FiFlag /> },
+    { id: 'stats', name: t('adm.tabStats'), icon: <FiBarChart2 /> },
+    { id: 'growth', name: t('adm.tabGrowth'), icon: <FiShare2 /> },
+    { id: 'security', name: t('adm.tabSecurity'), icon: <FiLock /> },
+    { id: 'audit', name: t('adm.tabAudit'), icon: <FiList /> }
   ];
 
   // Loading state with skeleton animation
@@ -62,12 +86,12 @@ export const AdminDashboard: React.FC = () => {
     <div className="space-y-6">
       {/* Tab navigation header */}
       <div className="bg-color_sec rounded-xl border border-border_detail overflow-hidden">
-        <div className="flex">
+        <div className="flex overflow-x-auto">
           {tabs.map((tab) => (
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id as TabType)}
-              className={`flex-1 px-6 py-4 text-sm font-medium transition-all duration-200 ${
+              className={`flex-1 whitespace-nowrap px-4 py-4 text-sm font-medium transition duration-200 ${
                 activeTab === tab.id
                   ? 'bg-color_main text-color_text border-b-2 border-color_reverse_sec'
                   : 'text-color_text_sec hover:text-color_text hover:bg-color_hover'
@@ -79,19 +103,44 @@ export const AdminDashboard: React.FC = () => {
               </div>
             </button>
           ))}
+          {/* S4: the expert area has its own page (docs/nghiep-vu/17-tien-si-xac-nhan-game.md). */}
+          <Link href="/admin/expert" className="flex flex-1 items-center justify-center gap-2 whitespace-nowrap px-4 py-4 text-sm font-medium text-color_text_sec transition duration-200 hover:bg-color_hover hover:text-color_text"><span className="text-lg"><FiAward /></span><span>{t('xp.tab')}</span></Link>
+          {/* S7: planet reports from the 9K map (docs/nghiep-vu/20-noi-con-lai-v5.md §2). */}
+          <Link href="/admin/planets" className="flex flex-1 items-center justify-center gap-2 whitespace-nowrap px-4 py-4 text-sm font-medium text-color_text_sec transition duration-200 hover:bg-color_hover hover:text-color_text"><span className="text-lg"><FiFlag /></span><span>{t('s7.admin.planetsTab')}</span></Link>
+          {/* Doc 96: sharing and SEO of the articles. */}
+          <Link href="/admin/share-seo" className="flex flex-1 items-center justify-center gap-2 whitespace-nowrap px-4 py-4 text-sm font-medium text-color_text_sec transition duration-200 hover:bg-color_hover hover:text-color_text"><span className="text-lg"><FiShare2 /></span><span>{t('adm.tabShareSeo')}</span></Link>
+          {/* Doc 36: sponsors that lend their name to a seasonal event (admin tool, Vietnamese). */}
+          <Link href="/admin/sponsors" className="flex flex-1 items-center justify-center gap-2 whitespace-nowrap px-4 py-4 text-sm font-medium text-color_text_sec transition duration-200 hover:bg-color_hover hover:text-color_text"><span className="text-lg"><FiHeart /></span><span>Nhà tài trợ</span></Link>
+          <Link href="/admin/connector" className="flex flex-1 items-center justify-center gap-2 whitespace-nowrap px-4 py-4 text-sm font-medium text-color_text_sec transition duration-200 hover:bg-color_hover hover:text-color_text"><span className="text-lg"><FiLink /></span><span>Connector Claude</span></Link>
         </div>
       </div>
 
       {/* Tab content container */}
       <div className="bg-color_sec rounded-xl border border-border_detail">
         {/* Conditional rendering of tab content based on active tab */}
+        {activeTab === 'links' && <LinkHealthPanel />}
+        {activeTab === 'feedback' && <FeedbackPanel />}
+        {activeTab === 'moments' && <MomentReportsPanel />}
         {activeTab === 'users' && <UserManagement />}
         {activeTab === 'reviews' && <ReviewManagement />}
         {activeTab === 'reports' && <ReportManagement />}
         {activeTab === 'stats' && <SystemStats />}
+        {activeTab === 'curation' && <CurationPanel />}
+        {activeTab === 'studio' && <StudioPanel />}
+        {activeTab === 'growth' && <GrowthStats />}
         {activeTab === 'security' && <SecuritySettings />}
         {activeTab === 'audit' && <AuditLogs />}
       </div>
     </div>
   );
-}; 
+};
+
+/** Inline so the shared react-icons chunk of other pages does not grow (npm run perf:budget). */
+function LinkIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+      <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+    </svg>
+  );
+}

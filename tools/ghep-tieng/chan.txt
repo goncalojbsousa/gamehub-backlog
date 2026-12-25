@@ -1,0 +1,510 @@
+# Danh sách chặn của "Ghép tiếng cùng Chip". Game9K tự soạn, CC0 1.0.
+# Tài liệu: docs/nghiep-vu/64-danh-sach-tu-ghep-tieng.md. File này KHÔNG được chép vào public/.
+#
+# Cách đọc:
+# - Một tiếng trên một dòng: tiếng không bao giờ có trong từ của danh sách, cũng không được đặt lên bàn.
+# - Hai hoặc ba tiếng trên một dòng: không từ nào được trùng hay chứa cụm này, và trên bàn không được có
+#   đường ô kề nhau đọc ra cụm này theo bất kỳ chiều nào. Các tiếng trong cụm thường là tiếng bình thường
+#   có trong danh sách (vd. "đỏ", "đen"); chỉ khi đứng cạnh nhau mới thành nghĩa xấu.
+# - Chữ sau dấu # là ghi chú.
+
+# --- Nhóm 1. Tiếng tục, chửi, chỉ bộ phận kín hay chuyện tình dục
+lồn
+buồi
+cặc
+đụ
+địt
+đéo
+đít
+dái
+cu
+bím
+vú
+háng
+nứng
+dâm
+chịch
+xoạc
+đĩ
+điếm
+phò
+bướm  # nghĩa lóng tục phổ biến, nên bỏ cả "bươm bướm"
+bưởi  # nghĩa lóng phổ biến
+dế  # có nơi dùng làm nghĩa lóng tục
+liếm
+bú
+sục
+rên
+cởi
+khoả
+đái
+ỉa
+cứt
+tao
+thằng
+mẹ mày
+bố mày
+cha mày
+con mày
+quay tay
+thổi kèn
+lên đỉnh
+làm tình
+lên giường
+chuyện ấy
+cái ấy
+vùng kín
+của quý
+đi khách
+chơi gái
+gái gọi
+gái bao
+gái điếm
+bán thân
+nhà nghỉ
+tàu nhanh
+ăn bánh
+gà móng
+chim to
+chim bé
+chim nhỏ
+chim non  # có người dùng theo nghĩa lóng tục; bỏ khỏi danh sách để chắc chắn
+mặt dày
+trà xanh  # nghĩa lóng chê bai phổ biến
+râu xanh
+áo mưa  # nghĩa lóng phổ biến; bỏ khỏi danh sách ở lượt rà
+bao cao su
+quan hệ
+tình dục
+tình một đêm
+gái nhảy
+trai bao
+phi công trẻ
+# Theo góp ý phiên duyệt, chủ dự án đồng ý 25/12/2026
+mê gái
+tán gái
+cua gái
+cặp bồ
+tiểu tam
+ngoại tình
+sinh dục
+# Rà thêm cùng loại 25/12/2026, chờ chủ dự án xem (tài liệu 64 §5)
+bắt bồ
+bồ nhà
+cặp kè
+cắm sừng
+người tình
+tình nhân
+tình địch
+tình tay ba
+vợ bé
+vợ nhỏ
+ly hôn
+ly dị
+ly thân
+thả thính
+trăng hoa
+nguyệt hoa
+động phòng
+hôn môi
+hôn lưỡi
+mê trai
+tán trai
+cua trai
+dại trai
+ham trai
+dại gái
+ham gái
+gái tơ
+trai tơ
+gái ôm
+làm gái
+gái bán hoa
+làng chơi
+nhà thổ
+vũ trường
+hộp đêm
+chăn dắt
+chăn rau
+hàng ngon
+mát xa
+phim nóng
+phim đen
+phim heo
+phim con heo
+cảnh nóng
+ảnh nóng
+vòng một
+vòng ba
+dạng chân
+háo sắc
+sắc dục
+sắc tình
+xuân tình
+xuân dược
+hứng tình
+kích dục
+dục vọng
+tính dục
+động dục
+thú tính
+giao hợp
+giao hoan
+hành lạc
+hoan lạc
+lạc thú
+sinh lý
+thụ tinh
+tinh trùng
+tinh hoàn
+dương vật
+quy đầu
+cậu nhỏ
+âm đạo
+âm hộ
+âm vật
+đầu ti
+hậu môn
+
+# --- Nhóm 2. Chửi, xúc phạm, kỳ thị
+ngu
+khốn
+điên
+khùng
+ngáo
+láo
+câm
+điếc
+què
+lùn
+mọi
+mán
+khựa
+đần  # bỏ "đỡ đần" ở lượt rà để tiếng này không đứng lẻ trên bàn
+cút đi
+trẻ trâu
+mặt lợn
+mặt khỉ
+đồ khỉ
+da đen
+đồ chó
+đồ đần
+chó má
+mặt chó
+đồ lợn
+đồ heo
+đồ bò
+đầu bò
+đầu đất
+đầu gấu
+con mẹ
+mất dạy
+đồng bóng
+tây đen
+bê đê
+pê đê
+mày  # bỏ "lông mày" (25/12/2026) để tiếng này không đứng lẻ trên bàn
+cút  # bỏ "chim cút", "trứng cút" (25/12/2026)
+
+# --- Nhóm 3. Bạo lực, vũ khí, chiến tranh, chết chóc, bệnh nặng
+chết
+giết
+máu
+súng
+đạn
+bom
+kiếm
+chém
+bắn
+cướp
+trộm
+cắp
+tù
+ngục
+chiến
+giặc
+đấm
+tát
+mồ
+mả
+tang
+vong
+ung
+đánh nhau
+đâm chém
+tự tử
+tử vong
+quan tài
+ung thư
+ăn trộm
+đi tù
+hội đen
+hàng nóng
+đánh người
+cắt cổ
+cắt tay
+nhảy cầu
+phóng hoả
+bắt cóc
+bệnh nặng
+bệnh tim
+đuối nước
+quân đội
+bộ đội
+lính thuỷ
+pháo đài
+đâm  # bỏ "đâm chồi" (25/12/2026)
+lính  # bỏ "lính cứu hoả" (25/12/2026)
+# Theo góp ý phiên duyệt, chủ dự án đồng ý 25/12/2026
+đại pháo
+pháo kích
+tử hình
+tử thi
+tử trận
+tử sĩ
+thắt cổ
+# Rà thêm cùng loại 25/12/2026, chờ chủ dự án xem (tài liệu 64 §5)
+tự sát
+tự rạch
+rạch tay
+rạch mặt
+nhảy sông
+buộc cổ
+nhịn ăn
+sinh tử
+cảm tử
+quyết tử
+tử thương
+
+# --- Nhóm 4. Rượu, bia, thuốc lá, chất cấm
+rượu
+bia
+nhậu
+thuốc
+say
+phê
+ke
+hút cỏ
+chơi đá
+hít đá
+đập đá
+kẹo lắc
+bóng cười
+bột trắng
+hàng trắng
+chơi hàng
+cần sa
+bay lắc
+
+# --- Nhóm 5. Cờ bạc, đỏ đen, cá cược, xổ số
+cược
+xổ
+sòng
+xỉu
+xóc
+đỏ đen
+cờ bạc
+đánh bạc
+đánh bài
+chơi bài
+lá bài
+cá độ
+xổ số
+lô đề
+đánh đề
+lô tô
+bầu cua
+nhà cái
+ăn tiền
+quay thưởng
+trúng thưởng
+trúng số
+# Theo góp ý phiên duyệt, chủ dự án đồng ý 25/12/2026
+tổ tôm
+tam cúc
+xì tố
+# Rà thêm cùng loại 25/12/2026, chờ chủ dự án xem (tài liệu 64 §5)
+ba cây
+bài cào
+bài tây
+bài ba lá
+bài bạc
+cát tê
+bộ bài
+quân bài
+con bài
+ván bài
+bốc bài
+chia bài
+cắt bài
+lật bài
+con bạc
+chơi bạc
+thắng bạc
+nhà bạc
+chiếu bạc
+canh bạc
+ván bạc
+cờ gian
+lắc bầu
+đá gà
+bán độ
+bắt độ
+vé số
+dò số
+quay số
+chơi số
+số đỏ
+soi cầu
+đánh lô
+chơi lô
+con lô
+quay hũ
+
+# --- Nhóm 6. Tôn giáo, mê tín, ma quỷ, chuyện kỳ bí chưa kiểm chứng
+chùa
+thờ
+phật
+thánh
+chúa
+bùa
+xem bói
+bói toán
+thầy cúng
+cúng bái
+thầy bói
+bói bài
+mâm cúng
+đồ cúng
+cúng cơm
+ông trời
+đền
+miếu
+bụt
+thần
+ma
+quỷ
+phù
+nhà thờ
+đi lễ
+lễ chùa
+đi chùa
+nhà sư
+sư thầy
+cầu nguyện
+yêu tinh
+cô tiên
+nàng tiên
+bà tiên
+linh hồn
+âm phủ
+thiên đường
+phù thuỷ
+ngoài hành
+đĩa bay
+cúng  # bỏ "ấm cúng" (25/12/2026)
+bói  # bỏ "chim bói cá" (25/12/2026)
+# Theo góp ý phiên duyệt, chủ dự án đồng ý 25/12/2026
+ông tiên
+cô hồn
+cầu hồn
+# Rà thêm cùng loại 25/12/2026, chờ chủ dự án xem (tài liệu 64 §5)
+âm hồn
+hương hồn
+bắt hồn
+âm ti
+âm gian
+dương gian
+người âm
+suối vàng
+chín suối
+về trời
+hồi dương
+áo quan
+đầu lâu
+xương người
+nhà hoang
+hồ ly
+thành tinh
+người sói
+siêu nhiên
+đồng cô
+bà đồng
+thầy đồng
+bà cốt
+thầy bà
+thầy tướng
+tướng số
+tử vi
+lá số
+hoàng đạo
+phong thuỷ
+cầu cơ
+giải hạn
+vận hạn
+sao quả tạ
+vàng mã
+hàng mã
+hoá vàng
+cầu an
+cầu siêu
+cầu tự
+cầu tài
+cầu may
+cầu phúc
+tế lễ
+tế trời
+thổ địa
+thổ công
+ông địa
+tiên cá
+tiên đồng
+tiên nhân
+thành tiên
+tam bảo
+đạo sĩ
+đạo giáo
+đạo hồi
+giáo hội
+giáo sĩ
+hành hương
+
+# --- Nhóm 7. Chính trị
+đảng
+cộng sản
+chính trị
+biểu tình
+phản động
+lãnh tụ
+bác hồ
+cờ đỏ
+# Theo góp ý phiên duyệt, chủ dự án đồng ý 25/12/2026
+cờ vàng
+bò đỏ
+ba que
+# Rà thêm cùng loại 25/12/2026, chờ chủ dự án xem (tài liệu 64 §5)
+ba sọc
+hoàng sa
+trường sa
+biển đông
+lưỡi bò
+bán nước
+đấu tố
+thuyền nhân
+vượt biên
+giải phóng
+đảo chính
+đấu tranh
+bí thư
+cộng hoà
+cộng nô
+cộng quân
+hồng quân
+tàu cộng
+trung cộng
+thái thú
+thiên an môn
+đình công
+bãi công
+bãi khoá
+tuần hành

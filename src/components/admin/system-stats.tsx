@@ -1,6 +1,9 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { useLanguage } from '@/src/context/languageContext';
+import { FiUsers, FiCheckCircle, FiFileText, FiStar, FiCalendar, FiUserPlus } from 'react-icons/fi';
+import { FaBan, FaGamepad } from 'react-icons/fa';
 
 /**
  * SystemStats interface - Represents platform statistics and metrics
@@ -26,6 +29,8 @@ interface SystemStats {
  * @returns JSX element representing the complete system statistics dashboard
  */
 export const SystemStats: React.FC = () => {
+  const { t } = useLanguage();
+
   // State management for statistics data
   const [stats, setStats] = useState<SystemStats | null>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -41,7 +46,7 @@ export const SystemStats: React.FC = () => {
    */
   const fetchStats = async () => {
     try {
-      const response = await fetch('/api/admin/getStats');
+      const response = await fetch('/api/admin/stats');
       if (response.ok) {
         const data = await response.json();
         setStats(data.stats);
@@ -74,7 +79,7 @@ export const SystemStats: React.FC = () => {
     return (
       <div className="p-6">
         <div className="text-center text-color_text_sec">
-          Failed to load statistics
+          {t('adm.statsFailed')}
         </div>
       </div>
     );
@@ -83,60 +88,60 @@ export const SystemStats: React.FC = () => {
   // Configuration for statistics cards
   const statCards = [
     {
-      title: 'Total Users',
+      title: t('adm.totalUsers'),
       value: stats.totalUsers,
-      icon: '👥',
+      icon: <FiUsers />,
       color: 'bg-blue-500',
-      description: 'Registered users'
+      description: t('adm.registeredUsers')
     },
     {
-      title: 'Active Users',
+      title: t('adm.activeUsers'),
       value: stats.activeUsers,
-      icon: '✅',
-      color: 'bg-green-500',
-      description: 'Non-banned users'
+      icon: <FiCheckCircle />,
+      color: 'bg-green-600',
+      description: t('adm.nonBanned')
     },
     {
-      title: 'Banned Users',
+      title: t('adm.bannedUsers'),
       value: stats.bannedUsers,
-      icon: '🚫',
+      icon: <FaBan />,
       color: 'bg-red-500',
-      description: 'Suspended accounts'
+      description: t('adm.suspendedAccounts')
     },
     {
-      title: 'Total Reviews',
+      title: t('adm.totalReviews'),
       value: stats.totalReviews,
-      icon: '📝',
+      icon: <FiFileText />,
       color: 'bg-purple-500',
-      description: 'All reviews'
+      description: t('adm.allReviewsLabel')
     },
     {
-      title: 'Games Tracked',
+      title: t('adm.gamesTracked'),
       value: stats.totalGames,
-      icon: '🎮',
-      color: 'bg-orange-500',
-      description: 'Games with status'
+      icon: <FaGamepad />,
+      color: 'bg-orange-600',
+      description: t('adm.gamesWithStatus')
     },
     {
-      title: 'Average Rating',
+      title: t('adm.averageRating'),
       value: stats.averageRating.toFixed(1),
-      icon: '⭐',
-      color: 'bg-yellow-500',
-      description: 'Overall rating'
+      icon: <FiStar />,
+      color: 'bg-yellow-700',
+      description: t('adm.overallRating')
     },
     {
-      title: 'Reviews This Month',
+      title: t('adm.reviewsThisMonth'),
       value: stats.reviewsThisMonth,
-      icon: '📅',
+      icon: <FiCalendar />,
       color: 'bg-indigo-500',
-      description: 'New reviews'
+      description: t('adm.newReviews')
     },
     {
-      title: 'New Users This Month',
+      title: t('adm.newUsersThisMonth'),
       value: stats.usersThisMonth,
-      icon: '🆕',
+      icon: <FiUserPlus />,
       color: 'bg-pink-500',
-      description: 'Recent registrations'
+      description: t('adm.recentRegistrations')
     }
   ];
 
@@ -144,9 +149,9 @@ export const SystemStats: React.FC = () => {
     <div className="p-6">
       {/* Header section */}
       <div className="mb-6">
-        <h2 className="text-2xl font-bold text-color_text mb-4">System Statistics</h2>
+        <h2 className="text-2xl font-bold text-color_text mb-4">{t('adm.statsTitle')}</h2>
         <p className="text-color_text_sec">
-          Overview of platform activity and user engagement
+          {t('adm.statsSubtitle')}
         </p>
       </div>
 
@@ -155,7 +160,7 @@ export const SystemStats: React.FC = () => {
         {statCards.map((card, index) => (
           <div
             key={index}
-            className="bg-color_main rounded-xl p-6 border border-border_detail hover:border-border_detail_sec transition-all duration-200"
+            className="bg-color_main rounded-xl p-6 border border-border_detail hover:border-border_detail_sec transition duration-200"
           >
             <div className="flex items-center justify-between mb-4">
               {/* Card icon */}
@@ -177,18 +182,18 @@ export const SystemStats: React.FC = () => {
       <div className="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* User activity insights */}
         <div className="bg-color_main rounded-xl p-6 border border-border_detail">
-          <h3 className="text-lg font-semibold text-color_text mb-4">User Activity</h3>
+          <h3 className="text-lg font-semibold text-color_text mb-4">{t('adm.userActivity')}</h3>
           <div className="space-y-3">
             <div className="flex justify-between items-center">
-              <span className="text-color_text_sec">Active vs Banned Users</span>
+              <span className="text-color_text_sec">{t('adm.activeVsBanned')}</span>
               <span className="text-color_text font-medium">
-                {((stats.activeUsers / stats.totalUsers) * 100).toFixed(1)}% active
+                {t('adm.percentActive', { value: ((stats.activeUsers / stats.totalUsers) * 100).toFixed(1) })}
               </span>
             </div>
             {/* Progress bar showing active user percentage */}
             <div className="w-full bg-color_sec rounded-full h-2">
               <div 
-                className="bg-green-500 h-2 rounded-full transition-all duration-300"
+                className="bg-green-500 h-2 rounded-full transition duration-300"
                 style={{ width: `${(stats.activeUsers / stats.totalUsers) * 100}%` }}
               ></div>
             </div>
@@ -197,18 +202,18 @@ export const SystemStats: React.FC = () => {
 
         {/* Review activity insights */}
         <div className="bg-color_main rounded-xl p-6 border border-border_detail">
-          <h3 className="text-lg font-semibold text-color_text mb-4">Review Activity</h3>
+          <h3 className="text-lg font-semibold text-color_text mb-4">{t('adm.reviewActivity')}</h3>
           <div className="space-y-3">
             <div className="flex justify-between items-center">
-              <span className="text-color_text_sec">Reviews per User</span>
+              <span className="text-color_text_sec">{t('adm.reviewsPerUser')}</span>
               <span className="text-color_text font-medium">
-                {(stats.totalReviews / stats.totalUsers).toFixed(1)} avg
+                {(stats.totalReviews / stats.totalUsers).toFixed(1)} {t('adm.avgSuffix')}
               </span>
             </div>
             <div className="flex justify-between items-center">
-              <span className="text-color_text_sec">Monthly Growth</span>
+              <span className="text-color_text_sec">{t('adm.monthlyGrowth')}</span>
               <span className="text-color_text font-medium">
-                +{stats.reviewsThisMonth} reviews
+                {t('adm.reviewsAdded', { count: stats.reviewsThisMonth })}
               </span>
             </div>
           </div>

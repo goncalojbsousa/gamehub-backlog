@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Game9K — Thiết kế màn hình Game Plan (S0–S9 đã code · S10 chờ chốt)</title>
+<style>
+  /* ===== Sheet tokens (mirror src/app/globals.css light theme) ===== */
+  :root {
+    --background: #fafafa;          /* zinc.50 */
+    --color_main: #ffffff;
+    --color_sec: #ffffff;
+    --color_hover: #f4f4f5;         /* zinc.100 */
+    --color_reverse: #1c1917;       /* stone.900 */
+    --color_reverse_sec: #292524;   /* stone.800 */
+    --color_text: #27272a;          /* zinc.800 */
+    --color_text_sec: #4b5563;      /* gray.600 */
+    --color_accent: #2563eb;        /* blue.600 */
+    --border_detail: #e4e4e7;       /* zinc.200 */
+    --color_success: #15803d;       /* green.700 */
+    --color_error: #dc2626;
+    --dark_bg: #1c1917;             /* stone.900 */
+    --dark_main: #292524;           /* stone.800 */
+    --dark_text: #ffffff;
+    --dark_text_sec: #d6d3d1;       /* stone.300 */
+    --dark_accent: #60a5fa;         /* blue.400 */
+    --dark_border: #44403c;         /* stone.700 */
+    --amber: #d97706;
+    --purple: #7c3aed;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--background); color: var(--color_text);
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.55; font-size: 15px;
+  }
+  a { color: var(--color_accent); }
+
+  /* ===== Sheet chrome ===== */
+  .sheet-head {
+    background: var(--color_reverse_sec); color: #fff; padding: 28px 20px 22px;
+  }
+  .sheet-head .wrap { max-width: 1180px; margin: 0 auto; }
+  .sheet-head h1 { margin: 0 0 6px; font-size: 26px; letter-spacing: -0.02em; }
+  .sheet-head p { margin: 4px 0; color: #d6d3d1; font-size: 14px; max-width: 900px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .tag { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+  .tag.mvp   { background: #dcfce7; color: #166534; }
+  .tag.prop  { background: #fef3c7; color: #92400e; }
+  .tag.scope { background: #ede9fe; color: #5b21b6; }
+  .tag.note  { background: #e0f2fe; color: #075985; }
+  .toc { max-width: 1180px; margin: 18px auto 0; padding: 0 20px; display: flex; flex-wrap: wrap; gap: 8px; position: sticky; top: 0; background: var(--background); z-index: 50; padding-top: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--border_detail); }
+  .toc a { font-size: 12.5px; font-weight: 600; text-decoration: none; color: var(--color_text_sec); background: var(--color_main); border: 1px solid var(--border_detail); padding: 5px 10px; border-radius: 999px; }
+  .toc a:hover { border-color: var(--color_accent); color: var(--color_accent); }
+
+  main { max-width: 1180px; margin: 0 auto; padding: 12px 20px 80px; }
+  section.screen { margin: 44px 0; }
+  .screen-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 4px; }
+  .screen-head h2 { margin: 0; font-size: 20px; letter-spacing: -0.01em; }
+  .screen-sub { color: var(--color_text_sec); font-size: 14px; margin: 2px 0 14px; max-width: 900px; }
+  .anno-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; margin-top: 14px; }
+  .anno { background: var(--color_main); border: 1px solid var(--border_detail); border-radius: 10px; padding: 10px 12px; font-size: 13.5px; }
+  .anno b.n { display: inline-flex; width: 20px; height: 20px; border-radius: 50%; background: var(--color_accent); color: #fff; font-size: 12px; align-items: center; justify-content: center; margin-right: 6px; font-style: normal; }
+  .frames { display: flex; flex-wrap: wrap; gap: 26px; align-items: flex-start; }
+  .frame-label { font-size: 13px; font-weight: 700; color: var(--color_text_sec); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 8px; }
+
+  /* ===== Phone frame ===== */
+  .phone { width: 372px; border-radius: 30px; border: 10px solid #18181b; background: var(--background); box-shadow: 0 18px 40px rgba(0,0,0,.18); overflow: hidden; position: relative; flex-shrink: 0; }
+  .phone .status { display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; padding: 8px 16px 2px; color: var(--color_text); background: var(--color_main); }
+  .phone .body { padding: 10px 12px 20px; }
+  .phone.dark { background: var(--dark_bg); border-color: #000; }
+  .phone.dark .status { background: var(--dark_main); color: var(--dark_text); }
+
+  /* ===== Browser frame ===== */
+  .browser { width: 100%; max-width: 980px; border-radius: 14px; border: 1px solid var(--border_detail); background: var(--color_main); box-shadow: 0 16px 36px rgba(0,0,0,.12); overflow: hidden; }
+  .browser .bar { display: flex; align-items: center; gap: 8px; background: #f4f4f5; border-bottom: 1px solid var(--border_detail); padding: 9px 12px; }
+  .browser .dots { display: flex; gap: 6px; }
+  .browser .dots i { width: 10px; height: 10px; border-radius: 50%; display: block; }
+  .browser .dots i:nth-child(1){ background:#f87171;} .browser .dots i:nth-child(2){ background:#fbbf24;} .browser .dots i:nth-child(3){ background:#34d399;}
+  .browser .url { flex: 1; background: #fff; border: 1px solid var(--border_detail); border-radius: 999px; font-size: 12px; color: var(--color_text_sec); padding: 4px 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .browser .page { padding: 18px; background: var(--background); }
+
+  /* ===== Mock UI atoms ===== */
+  .navbar { display: flex; align-items: center; gap: 14px; background: var(--color_sec); border: 1px solid var(--border_detail); border-radius: 12px; padding: 10px 14px; }
+  .brand { font-weight: 800; font-size: 16px; letter-spacing: -0.02em; }
+  .brand span { color: var(--color_accent); }
+  .searchbox { flex: 1; position: relative; }
+  .searchbox .field { display: flex; align-items: center; gap: 8px; background: var(--color_main); border: 1.5px solid var(--border_detail); border-radius: 12px; padding: 10px 12px; font-size: 14px; color: var(--color_text); }
+  .searchbox .field.active { border-color: var(--color_accent); box-shadow: 0 0 0 3px rgba(37,99,235,.15); }
+  .kbd { margin-left: auto; font-size: 11px; font-weight: 700; color: var(--color_text_sec); background: var(--color_hover); border: 1px solid var(--border_detail); border-radius: 6px; padding: 2px 7px; }
+  .dropdown { margin-top: 8px; background: var(--color_sec); border: 1px solid var(--border_detail); border-radius: 14px; box-shadow: 0 14px 30px rgba(0,0,0,.14); overflow: hidden; }
+  .dd-label { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .07em; color: var(--color_text_sec); padding: 12px 16px 4px; }
+  .dd-plan { margin: 10px; padding: 12px 14px; border-radius: 10px; background: var(--color_reverse_sec); color: #fff; font-weight: 700; font-size: 14px; display: flex; align-items: center; gap: 8px; }
+  .dd-plan .arrow { margin-left: auto; }
+  .dd-row { display: flex; gap: 10px; align-items: center; padding: 8px 16px; font-size: 14px; }
+  .dd-row:hover { background: var(--color_hover); }
+  .thumb { width: 44px; height: 34px; border-radius: 6px; background: linear-gradient(135deg, #93c5fd, #c4b5fd); flex-shrink: 0; display:flex; align-items:center; justify-content:center; }
+  .thumb.t2 { background: linear-gradient(135deg, #fca5a5, #fdba74); }
+  .thumb.t3 { background: linear-gradient(135deg, #86efac, #fde047); }
+  .thumb.t4 { background: linear-gradient(135deg, #f9a8d4, #a5b4fc); }
+
+  /* Plan panel (mirrors GamePlanPanel) */
+  .plan { background: var(--color_sec); border: 1px solid var(--border_detail); border-radius: 14px; box-shadow: 0 8px 22px rgba(0,0,0,.08); padding: 16px; }
+  .plan h3 { margin: 0; font-size: 17px; }
+  .plan .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .chip { font-size: 12px; font-weight: 700; border-radius: 999px; padding: 3px 10px; border: 1px solid var(--border_detail); background: var(--color_main); }
+  .chip.verse { color: var(--color_accent); border-color: var(--color_accent); }
+  .muted { color: var(--color_text_sec); font-size: 13px; }
+  .progress { display: flex; flex-direction: column; gap: 6px; margin: 12px 0; }
+  @media (min-width: 640px) { .progress { flex-direction: row; gap: 8px; } }
+  .pstep { flex: 1; display: flex; align-items: center; gap: 8px; background: var(--color_main); border: 1px solid var(--border_detail); border-radius: 10px; padding: 8px 10px; font-size: 12.5px; font-weight: 600; }
+  .pstep .num { width: 22px; height: 22px; border-radius: 50%; background: var(--color_reverse_sec); color: #fff; font-size: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .pstep.done .num { background: var(--color_success); }
+  .pstep.active { border-color: var(--color_accent); box-shadow: 0 0 0 2px rgba(37,99,235,.18); }
+  .pstep .min { margin-left: auto; color: var(--color_text_sec); font-weight: 500; }
+  .stage { background: var(--color_main); border: 1px solid var(--border_detail); border-radius: 12px; padding: 12px; margin-top: 10px; }
+  .stage h4 { margin: 0 0 2px; font-size: 14.5px; }
+  .game-row { display: flex; gap: 10px; align-items: center; background: var(--color_sec); border: 1px solid var(--border_detail); border-radius: 10px; padding: 8px; margin-top: 8px; }
+  .game-row .info { min-width: 0; flex: 1; }
+  .game-row .g-title { font-weight: 700; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .game-row .g-why { font-size: 12px; color: var(--color_text_sec); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; padding: 9px 16px; border-radius: 10px; font-weight: 700; font-size: 14px; border: none; cursor: pointer; text-decoration: none; }
+  .btn.primary { background: var(--color_reverse_sec); color: #fff; }
+  .btn.ghost { background: var(--color_sec); color: var(--color_text); border: 1.5px solid var(--border_detail); }
+  .btn.small { min-height: 34px; padding: 6px 12px; font-size: 12.5px; border-radius: 8px; }
+  .btn.accent { background: var(--color_accent); color: #fff; }
+  .tip { margin-top: 12px; background: var(--color_main); border: 1px solid var(--border_detail); border-radius: 10px; padding: 10px 12px; font-size: 13.5px; }
+  .tip b { color: var(--color_reverse); }
+  .actions { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+
+  /* callout numbers on frames */
+  .mk { position: absolute; width: 24px; height: 24px; border-radius: 50%; background: var(--color_accent); color: #fff; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(0,0,0,.35); z-index: 5; border: 2px solid #fff; }
+  .rel { position: relative; }
+
+  /* flow diagram */
+  .flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: var(--color_main); border: 1px solid var(--border_detail); border-radius: 14px; padding: 16px; }
+  .flow .fbox { background: var(--color_hover); border: 1.5px solid var(--border_detail); border-radius: 10px; padding: 10px 12px; font-size: 13.5px; font-weight: 600; min-width: 130px; text-align: center; }
+  .flow .fbox.hi { background: #eff6ff; border-color: var(--color_accent); color: #1e40af; }
+  .flow .fbox.end { background: #f0fdf4; border-color: var(--color_success); color: #166534; }
+  .flow .farr { color: var(--color_text_sec); font-weight: 800; }
+
+  /* dark phone plan */
+  .phone.dark .plan, .phone.dark .stage, .phone.dark .tip, .phone.dark .pstep, .phone.dark .game-row, .phone.dark .chip:not(.verse) {
+    background: var(--dark_main); border-color: var(--dark_border); color: var(--dark_text);
+  }
+  .phone.dark .muted, .phone.dark .g-why, .phone.dark .pstep .min { color: var(--dark_text_sec); }
+  .phone.dark .pstep .num { background: var(--dark_border); }
+  .phone.dark .pstep.done .num { background: var(--color_success); }
+  .phone.dark .btn.primary { background: #fff; color: #1c1917; }
+  .phone.dark .btn.ghost { background: var(--dark_main); color: var(--dark_text); border-color: var(--dark_border); }
+  .phone.dark h3, .phone.dark h4, .phone.dark .g-title { color: var(--dark_text); }
+  .phone.dark .tip b { color: #fff; }
+
+  /* highlight card */
+  .hcard { border-radius: 16px; padding: 20px 18px; background: linear-gradient(135deg, #1e3a8a, #2563eb 55%, #60a5fa); color: #fff; text-align: center; box-shadow: 0 14px 30px rgba(37,99,235,.35); }
+  .hcard .ref { font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; opacity: .85; }
+  .hcard .verse { font-size: 17px; font-weight: 700; margin: 8px 0 4px; line-height: 1.45; }
+  .hcard .sub { font-size: 12.5px; opacity: .85; }
+
+  /* passport */
+  .passport { background: linear-gradient(160deg, #1c1917, #292524 70%); color: #fafaf9; border-radius: 16px; padding: 18px; }
+  .passport h3 { margin: 0 0 4px; color: #fff; }
+  .badge-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+  .badge { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); border-radius: 12px; padding: 10px 8px; text-align: center; font-size: 12px; }
+  .badge .ico { font-size: 22px; display: block; margin-bottom: 4px; }
+  .badge.locked { opacity: .45; }
+  .shield { display: inline-flex; align-items: center; gap: 6px; background: rgba(34,197,94,.18); border: 1px solid rgba(34,197,94,.5); color: #86efac; font-size: 12px; font-weight: 700; border-radius: 999px; padding: 4px 10px; margin-top: 12px; }
+
+  /* question checklist */
+  .qcard { background: var(--color_main); border: 1px solid var(--border_detail); border-radius: 12px; padding: 14px 16px; display: flex; gap: 12px; align-items: flex-start; margin-top: 10px; }
+  .qcard input { width: 20px; height: 20px; margin-top: 3px; accent-color: var(--color_accent); flex-shrink: 0; }
+  .qcard label { font-size: 14.5px; cursor: pointer; }
+  .qcard .hint { display: block; color: var(--color_text_sec); font-size: 13px; margin-top: 3px; }
+  .progress-approve { position: sticky; bottom: 14px; margin-top: 18px; background: var(--color_reverse_sec); color: #fff; border-radius: 12px; padding: 12px 18px; font-weight: 700; display: flex; justify-content: space-between; gap: 10px; box-shadow: 0 10px 30px rgba(0,0,0,.3); z-index: 40; }
+
+  .state-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .state-tabs .tab { font-size: 12.5px; font-weight: 700; padding: 5px 12px; border-radius: 999px; border: 1.5px solid var(--border_detail); background: var(--color_main); color: var(--color_text_sec); }
+  .state-tabs .tab.on { background: var(--color_reverse_sec); color: #fff; border-color: var(--color_reverse_sec); }
+
+  .in-game-bar { display: flex; align-items: center; gap: 10px; background: var(--color_reverse_sec); color: #fff; border-radius: 12px; padding: 10px 14px; font-size: 13.5px; font-weight: 600; }
+  .in-game-bar .btn { margin-left: auto; }
+  .gamepad { flex: 1; height: 210px; border-radius: 12px; background: repeating-linear-gradient(45deg, #312e81, #312e81 14px, #3730a3 14px, #3730a3 28px); display: flex; align-items: center; justify-content: center; color: #c7d2fe; font-weight: 800; letter-spacing: .08em; font-size: 13px; margin-top: 10px; border: 1px solid var(--dark_border); }
+
+  .foot { color: var(--color_text_sec); font-size: 13px; border-top: 1px solid var(--border_detail); padding-top: 16px; margin-top: 40px; }
+  @media (max-width: 430px) { .phone { width: 100%; } }
+</style>
+</head>
+<body>
+
+<header class="sheet-head">
+  <div class="wrap">
+    <h1>🎮 Game9K — Màn hình tính năng <em>Game Plan</em> (Intent-to-Game-Plan)</h1>
+    <p><b>BẢN THIẾT KẾ — S0→S9 ĐÃ CODE &amp; LÊN PRODUCTION</b> (tick ✅ trong từng màn), <b>S10 còn chờ chốt phạm vi</b>. Đọc theo thứ tự S0→S10; mỗi màn hình có đánh số①②③… kèm chú thích ngay dưới. Cuối trang có <b>bảng câu hỏi duyệt</b> — tick để chốt.</p>
+    <p>Nguồn: North Star Charter §8.1 · Chiến lược Tái định vị Game9K (bản mới) · luồng 3 bước "Một ô nhập — ra ngay lộ trình chơi".</p>
+    <div class="legend">
+      <span class="tag mvp">✅ ĐÃ CODE (PR #63 + #64)</span>
+      <span class="tag prop">🟡 ĐỀ XẤT — CHƯA CODE (cần duyệt)</span>
+      <span class="tag scope">🟣 ĐỀ XẤT — CẦN CHỐT PHẠM VI</span>
+      <span class="tag note">ℹ️ Ghi chú kỹ thuật / i18n</span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc">
+  <a href="#s0">S0 · Luồng</a>
+  <a href="#s1">S1 · Ctrl+K</a>
+  <a href="#s2">S2 · Panel desktop</a>
+  <a href="#s3">S3 · Panel mobile</a>
+  <a href="#s4">S4 · Biến thể Kinh Thánh</a>
+  <a href="#s5">S5 · Không đủ tín hiệu</a>
+  <a href="#s6">S6 · Vòng chơi chặng</a>
+  <a href="#s7">S7 · Thẻ Highlight</a>
+  <a href="#s8">S8 · Hộ chiếu</a>
+  <a href="#s9">S9 · Link chia sẻ</a>
+  <a href="#s10">S10 · Góc phụ huynh</a>
+  <a href="#s11">S11 · Tìm 0 kết quả</a>
+  <a href="#s12">S12 · Playground</a>
+  <a href="#approve">✅ Duyệt</a>
+</nav>
+
+<main>
+
+<!-- ═══════════════ S0 ═══════════════ -->
+<section class="screen" id="s0">
+  <div class="screen-head"><h2>S0 · Luồng tổng — từ một ô nhập đến vòng lặp sống Lời Chúa</h2><span class="tag mvp">S1–S3</span><span class="tag prop">S4–S9</span></div>
+  <p class="screen-sub">Toàn bộ tính năng là 1 đường thẳng: dán ý định → plan 3 chặng → chơi từng chặng → Thẻ Highlight ở chặng cuối → chia sẻ/gắn kết gia đình. Không có màn hình chờ, không có đăng nhập bắt buộc.</p>
+  <div class="flow">
+    <div class="fbox hi">① Nhập ý định<br><small>mô tả · kinh thánh · bối cảnh</small></div><span class="farr">→</span>
+    <div class="fbox hi">② Sinh Game Plan<br><small>3 chặng · &lt;1 giây · tại thiết bị</small></div><span class="farr">→</span>
+    <div class="fbox">③ Chặng 1 · 5′<br><small>khởi động, dễ thắng</small></div><span class="farr">→</span>
+    <div class="fbox">④ Chặng 2 · 10′<br><small>kỹ năng cốt lõi</small></div><span class="farr">→</span>
+    <div class="fbox">⑤ Chặng 3 · 5′<br><small>thực hành & gắn kết</small></div><span class="farr">→</span>
+    <div class="fbox end">⑥ Thẻ 9K Highlight<br><small>Lời Chúa + hành động gia đình</small></div><span class="farr">↔</span>
+    <div class="fbox end">⑦ Hộ chiếu &amp; chia sẻ<br><small>huy hiệu · link 1 chạm</small></div>
+  </div>
+  <div class="anno-grid">
+    <div class="anno"><b class="n">a</b> Mọi bước chạy <b>client-side</b> trên kho 444 game tĩnh — không API, không PII (Cam kết #5).</div>
+    <div class="anno"><b class="n">b</b> Plan là hàm tất định của <code>?term=</code> — link chia sẻ = plan, không cần tài khoản, không lưu server.</div>
+    <div class="anno"><b class="n">c</b> Không chuỗi ngày, không phạt — hoàn thành plan là vui, bỏ dở giữa chừng không mất gì (ranh giới đạo đức §5).</div>
+  </div>
+</section>
+
+<!-- ═══════════════ S1 ═══════════════ -->
+<section class="screen" id="s1">
+  <div class="screen-head"><h2>S1 · Ô tìm kiếm navbar (Ctrl+K) — cửa Game Plan</h2><span class="tag mvp">✅ ĐÃ CODE</span></div>
+  <p class="screen-sub">Dropdown hiện tại giữ nguyên kết quả game; bổ sung 1 hàng đề xuất Plan khi input ≥12 ký tự (đã là mô tả, không phải tên game). Enter vẫn dẫn tới /search như cũ.</p>
+  <div class="frames">
+    <div style="flex:1; min-width:320px; max-width:640px;">
+      <div class="frame-label">Desktop · dropdown sau khi dán câu mô tả</div>
+      <div class="browser rel">
+        <div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="url">game9khub.vercel.app</div></div>
+        <div class="page">
+          <div class="navbar">
+            <div class="brand">Game<span>9K</span></div>
+            <div class="searchbox">
+              <div class="field active">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4b5563" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                bé lớp 3 hay sợ bảng cửu chương, muốn con tự tin tính nhẩm…
+                <span class="kbd">Ctrl K</span>
+              </div>
+              <div class="dropdown">
+                <div class="dd-plan">✨ Tạo Game Plan từ mô tả này →<span class="arrow">→</span></div>
+                <div class="dd-label">Game chơi ngay (2)</div>
+                <div class="dd-row"><div class="thumb">🎮</div><div><b>Math Quiz Challenge</b><br><span class="muted">Game chơi ngay</span></div></div>
+                <div class="dd-row"><div class="thumb t2">🧩</div><div><b>2048 Blocks</b><br><span class="muted">Game chơi ngay</span></div></div>
+              </div>
+            </div>
+          </div>
+          <span class="mk" style="top:96px; left:44px;">1</span>
+          <span class="mk" style="top:150px; left:44px;">2</span>
+        </div>
+      </div>
+      <div class="anno-grid">
+        <div class="anno"><b class="n">1</b> <b>Cửa Plan</b> — hiện khi input ≥12 ký tự. Bấm → <code>/search?term=…</code>. Đây là lối vào chính trên máy tính.</div>
+        <div class="anno"><b class="n">2</b> Kết quả game thường giữ nguyên phía dưới — không chặn lối tìm tên game quen thuộc.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ S2 ═══════════════ -->
+<section class="screen" id="s2">
+  <div class="screen-head"><h2>S2 · Trang /search — panel Game Plan (desktop, đầy đủ anatomy)</h2><span class="tag mvp">✅ ĐÃ CODE</span></div>
+  <p class="screen-sub">Panel nằm <b>trên cả hai kệ kết quả</b> (arcade + IGDB): với truy vấn là mục tiêu, plan mới là câu trả lời — kệ game phía dưới chỉ là phương án dự. Chỉ render khi <code>looksLikeIntent(term)</code> = true.</p>
+  <div class="frames">
+    <div class="rel" style="width:100%;">
+      <div class="browser">
+        <div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="url">game9khub.vercel.app/search?term=bé+lớp+3+sợ+bảng+cửu+chương…</div></div>
+        <div class="page">
+          <!-- search hero (condensed) -->
+          <div class="navbar" style="margin-bottom:14px;">
+            <div class="brand">Game<span>9K</span></div>
+            <div class="searchbox"><div class="field">🔍 bé lớp 3 hay sợ bảng cửu chương, dễ mất tập trung… <span class="kbd">Tìm</span></div></div>
+          </div>
+
+          <div class="plan rel">
+            <span class="mk" style="top:-12px; left:-12px;">1</span>
+            <div class="row"><h3>Lộ trình Chơi Cá nhân hóa</h3></div>
+            <p class="muted" style="margin:4px 0 2px;">Dành cho: bé lớp 3 hay sợ bảng cửu chương, dễ mất tập trung, muốn con tự tin tính nhẩm…</p>
+            <p class="muted" style="margin:0;">🛡 Gợi ý chạy ngay trên thiết bị của bạn — không có dữ liệu nào rời khỏi điện thoại.</p>
+
+            <div class="progress rel">
+              <span class="mk" style="top:-12px; left:170px;">2</span>
+              <div class="pstep active"><span class="num">1</span> Chặng 1 — Khởi động <span class="min">5′</span></div>
+              <div class="pstep"><span class="num">2</span> Chặng 2 — Rèn luyện <span class="min">10′</span></div>
+              <div class="pstep"><span class="num">3</span> Chặng 3 — Gắn kết <span class="min">5′</span></div>
+            </div>
+
+            <div class="stage rel">
+              <span class="mk" style="top:-12px; left:-12px;">3</span>
+              <h4>Chặng 1 — Khởi động &amp; Chạm Cảm hứng <span class="muted" style="font-weight:500;">· 5 phút · độ khó nhẹ, màn đầu dễ thắng để tự tin ngay</span></h4>
+              <div class="game-row">
+                <div class="thumb">🎮</div>
+                <div class="info"><div class="g-title">Math Sprint</div><div class="g-why">Vào chơi tức thì, màn đầu gần như luôn thắng</div></div>
+                <a class="btn primary small" href="#">Bắt đầu Chặng 1 ngay</a>
+              </div>
+            </div>
+
+            <div class="stage">
+              <h4>Chặng 2 — Rèn luyện Cốt lõi <span class="muted" style="font-weight:500;">· 10 phút · game lồng đúng kỹ năng bạn cần rèn</span></h4>
+              <div class="game-row">
+                <div class="thumb t3">🔢</div>
+                <div class="info"><div class="g-title">2048 — Blocks Destruction</div><div class="g-why">Khớp đúng kỹ năng trong mô tả của bạn</div></div>
+                <a class="btn ghost small" href="#">Chơi</a>
+              </div>
+              <div class="game-row">
+                <div class="thumb t2">🧠</div>
+                <div class="info"><div class="g-title">Block Puzzle</div><div class="g-why">Khớp đúng kỹ năng trong mô tả của bạn</div></div>
+                <a class="btn ghost small" href="#">Chơi</a>
+              </div>
+            </div>
+
+            <div class="stage">
+              <h4>Chặng 3 — Thực hành &amp; Gắn kết <span class="muted" style="font-weight:500;">· 5 phút · nhiệm vụ ấm áp, khép lại bằng Thẻ Highlight cho cả nhà</span></h4>
+              <div class="game-row">
+                <div class="thumb t4">🎨</div>
+                <div class="info"><div class="g-title">Color Workshop</div><div class="g-why">Ấm áp, sáng tạo — khép lại phiên chơi nhẹ nhàng</div></div>
+                <a class="btn ghost small" href="#">Chơi</a>
+              </div>
+            </div>
+
+            <div class="tip rel">
+              <span class="mk" style="top:-12px; left:-12px;">4</span>
+              <b>Gợi ý bàn ăn:</b> Hỏi con: hôm nay con đã kiên nhẫn với thử thách nào trong game?
+            </div>
+
+            <div class="actions rel">
+              <span class="mk" style="top:-14px; left:0;">5</span>
+              <a class="btn primary" href="#">▶ Bắt đầu Chặng 1 ngay</a>
+              <button class="btn ghost">🔗 Chia sẻ lộ trình</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="anno-grid">
+        <div class="anno"><b class="n">1</b> <b>Đầu panel:</b> tiêu đề + dòng "Dành cho: …" + khiên quyền riêng tư (Cam kết #5) — luôn hiển thị, không phải tooltip.</div>
+        <div class="anno"><b class="n">2</b> <b>Thanh tiến độ 3 chặng</b> — số phút thật; trên mobile xếp dọc. Sau này (S6) mỗi chặng có trạng thái ✓/đang chơi.</div>
+        <div class="anno"><b class="n">3</b> <b>Thẻ chặng:</b> ảnh game, lý do 1 dòng (nói đúng điều matcher làm), nút play. Chặng 1 có nút primary riêng.</div>
+        <div class="anno"><b class="n">4</b> <b>Gợi ý bàn ăn</b> — neo vào Cam kết #4 (Bản tin Đồng hành). Một câu, không dài.</div>
+        <div class="anno"><b class="n">5</b> <b>Hành động:</b> primary bắt đầu không cần đăng nhập; share copy URL hiện tại (plan tái lập từ URL).</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ S3 ═══════════════ -->
+<section class="screen" id="s3">
+  <div class="screen-head"><h2>S3 · Panel trên điện thoại — SÁNG &amp; TỐI (màn hình ưu tiên #1)</h2><span class="tag mvp">✅ ĐÃ CODE</span></div>
+  <p class="screen-sub">Mobile-first (Poki standard): 1 cột, nút ≥44px, ảnh lazy, không hover-only. Bản tối dùng đúng token <code>data-theme=dark</code> (stone.800 / blue.400).</p>
+  <div class="frames">
+    <div>
+      <div class="frame-label">Light · 375px</div>
+      <div class="phone rel">
+        <div class="status"><span>9:41</span><span>▮▮▮</span></div>
+        <div class="body">
+          <div class="plan">
+            <div class="row"><h3>Lộ trình Chơi Cá nhân hóa</h3></div>
+            <p class="muted" style="margin:4px 0 2px;">Dành cho: giúp con học cách tha thứ và biết chia sẻ với em</p>
+            <p class="muted" style="margin:0;">🛡 Chạy trên thiết bị — dữ liệu không rời khỏi điện thoại.</p>
+            <div class="progress">
+              <div class="pstep active"><span class="num">1</span> Chặng 1 — Khởi động <span class="min">5′</span></div>
+              <div class="pstep"><span class="num">2</span> Chặng 2 — Rèn luyện <span class="min">10′</span></div>
+              <div class="pstep"><span class="num">3</span> Chặng 3 — Gắn kết <span class="min">5′</span></div>
+            </div>
+            <div class="stage">
+              <h4>Chặng 1 — Khởi động &amp; Chạm Cảm hứng</h4>
+              <div class="game-row">
+                <div class="thumb">🎮</div>
+                <div class="info"><div class="g-title">Kind Words Studio</div><div class="g-why">Vào chơi tức thì, màn đầu gần như luôn thắng</div></div>
+              </div>
+              <a class="btn primary" style="width:100%; margin-top:8px; min-height:44px;" href="#">▶ Bắt đầu Chặng 1 ngay</a>
+            </div>
+            <div class="stage">
+              <h4>Chặng 2 — Rèn luyện Cốt lõi</h4>
+              <div class="game-row">
+                <div class="thumb t3">🤝</div>
+                <div class="info"><div class="g-title">Co-op Kitchen</div><div class="g-why">Khớp đúng kỹ năng trong mô tả của bạn</div></div>
+                <a class="btn ghost small" href="#">Chơi</a>
+              </div>
+            </div>
+            <div class="stage">
+              <h4>Chặng 3 — Thực hành &amp; Gắn kết</h4>
+              <div class="game-row">
+                <div class="thumb t4">💝</div>
+                <div class="info"><div class="g-title">Share &amp; Care</div><div class="g-why">Ấm áp, sáng tạo — khép lại nhẹ nhàng</div></div>
+                <a class="btn ghost small" href="#">Chơi</a>
+              </div>
+            </div>
+            <div class="tip"><b>Gợi ý bàn ăn:</b> Hỏi con: hôm nay con đã chia sẻ gì với em?</div>
+            <div class="actions">
+              <button class="btn ghost" style="flex:1;">🔗 Chia sẻ lộ trình</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="frame-label">Dark · 375px (data-theme=dark)</div>
+      <div class="phone dark rel">
+        <div class="status"><span>9:41</span><span>▮▮▮</span></div>
+        <div class="body">
+          <div class="plan">
+            <div class="row"><h3>Lộ trình Chơi Cá nhân hóa</h3></div>
+            <p class="muted" style="margin:4px 0 2px;">Dành cho: Pl 4,8 — những gì là chân thật, đáng mến</p>
+            <span class="chip verse">✨ Thẻ Ánh Sáng · Pl 4,8</span>
+            <div class="progress" style="margin-top:10px;">
+              <div class="pstep done"><span class="num">✓</span> Chặng 1 <span class="min">5′</span></div>
+              <div class="pstep active"><span class="num">2</span> Chặng 2 <span class="min">10′</span></div>
+              <div class="pstep"><span class="num">3</span> Chặng 3 <span class="min">5′</span></div>
+            </div>
+            <div class="stage">
+              <h4>Chặng 2 — Rèn luyện Cốt lõi</h4>
+              <div class="game-row">
+                <div class="thumb t3">🌿</div>
+                <div class="info"><div class="g-title">Zen Mahjong</div><div class="g-why">Khớp đúng kỹ năng trong mô tả của bạn</div></div>
+                <a class="btn ghost small" href="#">Chơi</a>
+              </div>
+            </div>
+            <div class="actions">
+              <a class="btn primary" style="flex:1;" href="#">▶ Tiếp Chặng 2</a>
+              <button class="btn ghost">🔗</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="anno-grid">
+    <div class="anno"><b class="n">i</b> Bản dark đây là <b>trạng thái sau khi chơi Chặng 1</b> (✓) — minh họa chung cho S6; nút đổi thành "Tiếp Chặng 2".</div>
+    <div class="anno"><b class="n">ii</b> Chip <b>Thẻ Ánh Sáng</b> xuất hiện khi term có câu Kinh Thánh (chi tiết S4).</div>
+    <div class="anno"><b class="n">iii</b> Không modal, không bottom-sheet che nội dung — plan cuộn trong trang.</div>
+  </div>
+</section>
+
+<!-- ═══════════════ S4 ═══════════════ -->
+<section class="screen" id="s4">
+  <div class="screen-head"><h2>S4 · Biến thể truy vấn Kinh Thánh — Thẻ Ánh Sáng</h2><span class="tag mvp">✅ ĐÃ CODE</span></div>
+  <p class="screen-sub">Khi term bắt khớp <code>St 1,27 · Lc 11,28 · Mt 22,37-39 · Pl 4,8</code> (4 cột trụ) — chip Thẻ Ánh Sáng hiện ngay đầu panel và ánh xạ trục kỹ năng/nhân đức tương ứng. Câu khác có tham chiếu vẫn hiện chip (không ép axes).</p>
+  <div class="frames">
+    <div>
+      <div class="frame-label">Truy vấn: "Lc 11,28 — Phúc thay kẻ lắng nghe"</div>
+      <div class="phone">
+        <div class="status"><span>9:41</span><span>▮▮▮</span></div>
+        <div class="body">
+          <div class="plan">
+            <div class="row"><h3>Lộ trình Chơi Cá nhân hóa</h3><span class="chip verse">✨ Thẻ Ánh Sáng · Lc 11,28</span></div>
+            <p class="muted" style="margin:6px 0 0;">Dành cho: Lc 11,28 — Phúc thay kẻ lắng nghe và tuân giữ lời Thiên Chúa</p>
+            <div class="hcard" style="margin-top:12px;">
+              <div class="ref">Thẻ Ánh Sáng · Lc 11,28</div>
+              <div class="verse">“Phúc thay kẻ lắng nghe và tuân giữ lời Thiên Chúa”</div>
+              <div class="sub">Chạm trong game → Lưu &amp; suy niệm 10 giây → Sống ngoài đời thực</div>
+            </div>
+            <div class="progress">
+              <div class="pstep active"><span class="num">1</span> Chặng 1 <span class="min">5′</span></div>
+              <div class="pstep"><span class="num">2</span> Chặng 2 <span class="min">10′</span></div>
+              <div class="pstep"><span class="num">3</span> Chặng 3 <span class="min">5′</span></div>
+            </div>
+            <div class="stage">
+              <h4>Chặng 2 — Rèn luyện Cốt lõi</h4>
+              <div class="game-row">
+                <div class="thumb t2">🎧</div>
+                <div class="info"><div class="g-title">Listen &amp; Order</div><div class="g-why">Khớp trục "lắng nghe" từ Lc 11,28</div></div>
+                <a class="btn ghost small" href="#">Chơi</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="flex:1; min-width:300px;">
+      <div class="frame-label">Quy tắc &amp; phạm vi</div>
+      <div class="anno-grid" style="grid-template-columns:1fr;">
+        <div class="anno"><b class="n">1</b> <b>Affinity map 4 cột:</b> St 1,27 → sáng tạo · Lc 11,28 → tập trung/lắng nghe · Mt 22,37-39 → chia sẻ/hợp tác · Pl 4,8 → bình an/lọc đức hạnh. Verse khác → hiện chip, không đoán trục.</div>
+        <div class="anno"><b class="n">2</b> <b>Trích dẫn hiển thị</b> lấy đúng văn bản người dùng dán (không bịa câu); thẻ minh họa Gradient — bản render thật sẽ có artwork.</div>
+        <div class="anno"><b class="n">3</b> <b>Câu hỏi mở:</b> có cho lưu thẻ vào Sổ tay Highlights ngay từ panel (chưa login) hay chỉ từ Chặng 3? → Câu hỏi #3 bảng duyệt.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ S5 ═══════════════ -->
+<section class="screen" id="s5">
+  <div class="screen-head"><h2>S5 · Trạng thái "chưa đủ tín hiệu" — trung thực thay vì plan giả</h2><span class="tag mvp">✅ ĐÃ CODE</span></div>
+  <p class="screen-sub">Term vào được panel nhưng không match tag nào (vd. có tham chiếu kinh thánh lạ "Tv 23,1" mà không có trục) → hiện ghi chú trung thực + vẫn gợi ý plan dự phòng tất định, không giả vờ khớp.</p>
+  <div class="frames">
+    <div>
+      <div class="frame-label">Ghi chú trung thực phía trên plan dự phòng</div>
+      <div class="phone">
+        <div class="status"><span>9:41</span><span>▮▮▮</span></div>
+        <div class="body">
+          <div class="plan">
+            <div class="row"><h3>Lộ trình Chơi Cá nhân hóa</h3><span class="chip">Tv 23,1</span></div>
+            <div class="tip" style="border-color:#f59e0b; background:#fffbeb; margin-top:10px;">
+              ⚠️ <b>Chưa đủ dữ liệu để dựng lộ trình</b> — thử mô tả mục tiêu cụ thể hơn (ví dụ: “con 7 tuổi cần rèn kiên nhẫn 2 tuần”).
+            </div>
+            <p class="muted" style="margin:10px 0 0;">Trong lúc chờ, đây là trò chơi nhẹ phù hợp giờ cuối ngày:</p>
+            <div class="stage">
+              <div class="game-row">
+                <div class="thumb t3">🃏</div>
+                <div class="info"><div class="g-title">Solitaire Quiet</div><div class="g-why">Gợi ý tất định — không phải kết quả khớp</div></div>
+                <a class="btn ghost small" href="#">Chơi</a>
+              </div>
+            </div>
+            <div class="actions"><button class="btn ghost" style="width:100%;">✍️ Thử mô tả lại</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="flex:1; min-width:300px;">
+      <div class="anno-grid" style="grid-template-columns:1fr;">
+        <div class="anno"><b class="n">1</b> Khung vàng = <code>plan.isEmpty</code> — copy đã có sẵn trong i18n (search.plan.empty), chỉ cần render đúng ngữ cảnh.</div>
+        <div class="anno"><b class="n">2</b> <b>Không bao giờ</b> hiện "0 kết quả" khi vẫn còn plan dự phòng — nhưng cũng không gọi plan dự phòng là "khớp".</div>
+        <div class="anno"><b class="n">3</b> Nút "Thử mô tả lại" focus lại ô search ở đầu trang (scroll + focus).</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ S6 ═══════════════ -->
+<section class="screen" id="s6">
+  <div class="screen-head"><h2>S6 · Vòng chơi từng chặng — ra vào game rồi quay về plan</h2><span class="tag mvp">✅ ĐÃ CODE (PR #64)</span></div>
+  <p class="screen-sub">Điểm yếu hiện tại của MVP: bấm "Chơi" ra trang game, quay lại không biết đang ở chặng nào. Giai đoạn chuyên sâu: đánh dấu hoàn thành theo phiên (localStorage, không PII) + dải "đang chơi" cố định.</p>
+  <div class="frames">
+    <div style="min-width:300px; flex:1;">
+      <div class="frame-label">6a · Trong lúc chơi (overlay nhẹ, góc dưới)</div>
+      <div class="phone">
+        <div class="status"><span>9:41</span><span>▮▮▮</span></div>
+        <div class="body">
+          <div class="in-game-bar">📍 Chặng 1/3 · Math Sprint <button class="btn accent small">Đã chơi xong ✓</button></div>
+          <div class="gamepad">KHUNG GAME (iframe play.gamepix.com — có sandbox CSP)</div>
+          <p class="muted" style="font-size:12px;">Không tự đánh dấu — trẻ bấm nút. Tránh gian lận &amp; không theo dõi (Zero-Tracking).</p>
+        </div>
+      </div>
+    </div>
+    <div style="min-width:300px; flex:1;">
+      <div class="frame-label">6b · Quay lại /search — tiến độ đã cập nhật</div>
+      <div class="phone">
+        <div class="status"><span>9:41</span><span>▮▮▮</span></div>
+        <div class="body">
+          <div class="plan">
+            <div class="row"><h3>Lộ trình Chơi Cá nhân hóa</h3><span class="chip" style="color:#15803d; border-color:#15803d;">✓ 1/3 chặng</span></div>
+            <div class="progress">
+              <div class="pstep done"><span class="num">✓</span> Chặng 1 <span class="min">5′</span></div>
+              <div class="pstep active"><span class="num">2</span> Chặng 2 <span class="min">10′</span></div>
+              <div class="pstep"><span class="num">3</span> Chặng 3 <span class="min">5′</span></div>
+            </div>
+            <div class="stage" style="opacity:.65;">
+              <h4>Chặng 1 ✓ — Math Sprint <span class="muted" style="font-weight:500;">· hoàn thành 9:52</span></h4>
+            </div>
+            <div class="stage" style="border-color:var(--color_accent); box-shadow:0 0 0 2px rgba(37,99,235,.15);">
+              <h4>Chặng 2 — Rèn luyện Cốt lõi</h4>
+              <div class="game-row">
+                <div class="thumb t3">🔢</div>
+                <div class="info"><div class="g-title">2048 — Blocks Destruction</div><div class="g-why">Khớp đúng kỹ năng trong mô tả của bạn</div></div>
+                <a class="btn primary small" href="#">Tiếp Chặng 2</a>
+              </div>
+            </div>
+            <div class="tip">🎉 <b>Huy hiệu đầu tiên:</b> “Khởi động viên” sẽ mở ở Hộ chiếu sau khi xong 3/3.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="min-width:280px; flex:1;">
+      <div class="frame-label">6c · Quy tắc trạng thái</div>
+      <div class="anno-grid" style="grid-template-columns:1fr;">
+        <div class="anno"><b class="n">1</b> Tiến độ lưu ở <b>localStorage theo hash của term</b> — cùng link thấy cùng tiến độ trên cùng máy; khác máy bắt đầu lại (không sao, không mất gì).</div>
+        <div class="anno"><b class="n">2</b> Không penalty, không chuỗi ngày — bỏ dở plan thì plan vẫn giữ nguyên trạng thái ✓.</div>
+        <div class="anno"><b class="n">3</b> Dải "đang chơi" chỉ hiện trên <code>/play/*</code> thuộc plan; ẩn nếu vào game trực tiếp.</div>
+        <div class="anno"><b class="n">4</b> <b>Câu hỏi #5:</b> có tự-chuyển sang chặng kế khi quay lại (mặc định) hay hỏi trước?</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ S7 ═══════════════ -->
+<section class="screen" id="s7">
+  <div class="screen-head"><h2>S7 · Kết thúc Chặng 3 — Thẻ 9K Highlight &amp; bước sang đời thực</h2><span class="tag mvp">✅ ĐÃ CODE (PR #64)</span></div>
+  <p class="screen-sub">Đúng vòng lặp charter <b>Chơi → Nhớ → Sống</b>: sau game cuối, thẻ Lời Chúa mở ra (Reflection 10 giây) kèm 1 hành động nhỏ cho gia đình (Application). Đây là "màn hình cảm xúc" của cả tính năng.</p>
+  <div class="frames">
+    <div>
+      <div class="frame-label">7a · Thẻ mở (full-screen nhẹ trên mobile)</div>
+      <div class="phone">
+        <div class="status"><span>9:41</span><span>▮▮▮</span></div>
+        <div class="body">
+          <p class="muted" style="text-align:center; margin:6px 0 10px;">✓ Hoàn thành 3/3 chặng — 20 phút</p>
+          <div class="hcard rel">
+            <span class="mk" style="top:-12px; right:-12px; left:auto;">1</span>
+            <div class="ref">Thẻ 9K Highlight · Pl 4,8</div>
+            <div class="verse">“Những gì là chân thật, cao quý, những gì là đáng mến… thì xin anh em hãy để ý.”</div>
+            <div class="sub">Lưu &amp; suy niệm 10 giây</div>
+          </div>
+          <div class="tip rel" style="margin-top:12px;">
+            <span class="mk" style="top:-12px; left:-12px;">2</span>
+            <b>Sống ngoài đời thực:</b> Hôm nay, con chọn 1 điều chân thật để nói với cả nhà khi ngồi vào bàn ăn.
+          </div>
+          <div class="actions rel">
+            <span class="mk" style="top:-14px; left:0;">3</span>
+            <button class="btn primary" style="flex:1;">💾 Lưu vào Sổ tay Highlights</button>
+          </div>
+          <div class="actions">
+            <button class="btn ghost" style="flex:1;">💌 Gửi cho bố mẹ</button>
+            <button class="btn ghost">🏠 Về plan</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="flex:1; min-width:300px;">
+      <div class="anno-grid" style="grid-template-columns:1fr;">
+        <div class="anno"><b class="n">1</b> <b>Nội dung thẻ:</b> câu trích dẫn lấy từ term người dùng dán (nếu có) hoặc map 4 cột trụ; KHÔNG bịa câu. Artwork = placeholder gradient giai đoạn đầu.</div>
+        <div class="anno"><b class="n">2</b> <b>Hành động Sống</b> — 1 câu duy nhất, làm được ngay, gắn với chủ đề. Đây là "Application" của vòng lặp.</div>
+        <div class="anno"><b class="n">3</b> <b>Lưu / Gửi:</b> Lưu cần đăng nhập (Sổ tay Highlights là profile feature) — chưa login thì mời nhẹ "Để giữ thẻ này, đăng nhập nhé", không chặn xem thẻ. Gửi = copy link thẻ (không PII).</div>
+        <div class="anno"><b class="n">4</b> <b>Câu hỏi #3 &amp; #6:</b> Sổ tay Highlights có là feature riêng (repo tham khảo 9K-Highlights) hay tích hợp trong profile hiện tại?</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ S8 ═══════════════ -->
+<section class="screen" id="s8">
+  <div class="screen-head"><h2>S8 · Hộ chiếu Nhà Thám Hiểm — tiến bộ dài hạn, không gây nghiện</h2><span class="tag mvp">✅ ĐÃ CODE (PR #65)</span></div>
+  <p class="screen-sub">Trang tổng hợp các plan đã đi qua: huy hiệu theo chặng (Trí tuệ · Bản lĩnh · Trái tim — neo Lc 2,52 trong nguyên lý game, không làm cột trụ), khiên nhịp tuần, XP Loyalty bình chọn Launchpad. <b>Không có số liệu đỏ, không chuỗi ngày.</b></p>
+  <div class="frames">
+    <div>
+      <div class="frame-label">Trang /passport (đề xuất)</div>
+      <div class="phone">
+        <div class="status"><span>9:41</span><span>▮▮▮</span></div>
+        <div class="body">
+          <div class="passport">
+            <h3>🛂 Hộ chiếu Nhà Thám Hiểm</h3>
+            <div class="muted" style="color:#d6d3d1;">Khanh · 4 lộ trình đã đi · 2 thẻ Highlight</div>
+            <div class="badge-grid">
+              <div class="badge"><span class="ico">🔥</span>Khởi động viên<br><small>3/3 chặng đầu</small></div>
+              <div class="badge"><span class="ico">🔢</span>Thần số học<br><small>5 plan có trục Toán</small></div>
+              <div class="badge locked"><span class="ico">🕊</span>Bạn hiền<br><small>Hoàn thành 5 plan chia sẻ</small></div>
+              <div class="badge locked"><span class="ico">📖</span>Người lắng nghe<br><small>3 thẻ Lc 11,28</small></div>
+              <div class="badge"><span class="ico">🎨</span>Người sáng tạo<br><small>St 1,27 × 3</small></div>
+              <div class="badge locked"><span class="ico">🏠</span>Truyền tin<br><small>Gửi 10 thẻ cho gia đình</small></div>
+            </div>
+            <div class="shield">🛡 Khiên Nhịp Tuần — nghỉ ốm không mất gì</div>
+            <div style="margin-top:12px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.14); border-radius:12px; padding:10px 12px; font-size:13px;">
+              ⭐ <b>XP Loyalty:</b> 120 XP — dùng bình chọn game nhân văn tiếp theo trên Launchpad →
+            </div>
+          </div>
+          <p class="muted" style="font-size:12px; margin-top:10px;">Không xếp hạng, không so sánh với bạn khác — chỉ "con đã đi được tới đâu".</p>
+        </div>
+      </div>
+    </div>
+    <div style="flex:1; min-width:300px;">
+      <div class="anno-grid" style="grid-template-columns:1fr;">
+        <div class="anno"><b class="n">a</b> <b>6 huy hiệu mẫu</b> — unlock theo hành vi thật, không mua, không timer hối thúc.</div>
+        <div class="anno"><b class="n">b</b> <b>Khiên Nhịp Tuần</b> thể hiện rõ "nghỉ không phạt" — anti streak-anxiety của §5.</div>
+        <div class="anno"><b class="n">c</b> <b>XP → Launchpad vote</b> nối tính năng với trụ cột tài chính (Luồng 1 phi tài chính).</div>
+        <div class="anno"><b class="n">d</b> <b>Phạm vi:</b> passport cần login? hiện history từ localStorage hay server? → Câu hỏi #7.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ S9 ═══════════════ -->
+<section class="screen" id="s9">
+  <div class="screen-head"><h2>S9 · Người nhận link chia sẻ — plan "tái sinh" từ URL</h2><span class="tag mvp">✅ ĐÃ CODE (PR #64)</span></div>
+  <p class="screen-sub">Phụ huynh/giáo viên gửi <code>/search?term=…</code> cho cả nhà/lớp. Người mở thấy đúng plan, thêm1 dòng nguồn, bắt đầu Chặng 1 không đăng nhập — y như người tạo.</p>
+  <div class="frames">
+    <div>
+      <div class="frame-label">Landing từ link Zalo/Messenger</div>
+      <div class="phone">
+        <div class="status"><span>9:41</span><span>▮▮▮</span></div>
+        <div class="body">
+          <div class="tip" style="background:#eff6ff; border-color:#93c5fd;">
+            👨‍👩‍👧 <b>Bố/Đã chia sẻ lộ trình này cho cả nhà</b> — 15 phút cuối tuần cùng con 7 tuổi sau giờ đi lễ.
+          </div>
+          <div class="plan" style="margin-top:10px;">
+            <div class="row"><h3>Lộ trình Chơi Cá nhân hóa</h3></div>
+            <p class="muted" style="margin:4px 0 2px;">Dành cho: 15 phút cuối tuần cùng con 7 tuổi sau giờ đi lễ</p>
+            <div class="progress">
+              <div class="pstep active"><span class="num">1</span> Chặng 1 <span class="min">5′</span></div>
+              <div class="pstep"><span class="num">2</span> Chặng 2 <span class="min">10′</span></div>
+              <div class="pstep"><span class="num">3</span> Chặng 3 <span class="min">5′</span></div>
+            </div>
+            <div class="stage">
+              <div class="game-row">
+                <div class="thumb t4">⛪</div>
+                <div class="info"><div class="g-title">Sunday Walk</div><div class="g-why">Vào chơi tức thì, màn đầu gần như luôn thắng</div></div>
+              </div>
+              <a class="btn primary" style="width:100%; margin-top:8px; min-height:44px;" href="#">▶ Bắt đầu Chặng 1 ngay</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="flex:1; min-width:300px;">
+      <div class="anno-grid" style="grid-template-columns:1fr;">
+        <div class="anno"><b class="n">1</b> Dòng nguồn do <b>người chia sẻ tự gõ</b> (optional, 1 câu) — append vào URL (<code>&note=</code>), không PII, không tên thật bắt buộc.</div>
+        <div class="anno"><b class="n">2</b> Nhận plan = tái lập từ term — không "plan server", không tài khoản người nhận.</div>
+        <div class="anno"><b class="n">3</b> <b>Câu hỏi #8:</b> có thêm nút "Lưu lộ trình này vào hộ chiếu của tôi" (cần login) khi người nhận bấm?</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ S10 ═══════════════ -->
+<section class="screen" id="s10">
+  <div class="screen-head"><h2>S10 · Góc phụ huynh — Cổng Phụ huynh &amp; Bản tin Đồng hành</h2><span class="tag scope">🟣 CẦN CHỐT PHẠM VI</span></div>
+  <p class="screen-sub">Cam kết #4: cuối tuần bố mẹ nhận bản tin — nay có thêm dòng "con đã đi được chặng nào". Đây là phần <b>tách dự án riêng</b> (email job + parent portal), cần chốt có làm trong đợt này không.</p>
+  <div class="frames">
+    <div>
+      <div class="frame-label">Dòng trong Bản tin Đồng hành (mẫu)</div>
+      <div class="phone">
+        <div class="status"><span>9:41</span><span>▮▮▮</span></div>
+        <div class="body">
+          <div class="plan">
+            <div class="row"><h3>📬 Bản tin Đồng hành · tuần 12/15</h3></div>
+            <p class="muted" style="margin:6px 0;">Khanh đã hoàn thành <b>2 lộ trình</b> tuần này (40 phút, trong giới hạn 180′/ngày):</p>
+            <div class="game-row">
+              <div class="thumb t3">🔢</div>
+              <div class="info"><div class="g-title">Plan: “Tự tin tính nhẩm” — 3/3 ✓</div><div class="g-why">Kỹ năng: Toán · Thẻ: St 1,27</div></div>
+            </div>
+            <div class="tip"><b>Câu hỏi cho bàn ăn:</b> Con đã kiên nhẫn với thử thách nào trong game hôm nay?</div>
+            <div class="actions"><a class="btn ghost" style="width:100%;" href="#">Xem Cổng Phụ huynh →</a></div>
+          </div>
+          <p class="muted" style="font-size:12px; margin-top:10px;">Gửi tối Chủ nhật · parent-opt-in · unsubscribe 1 chạm · không mở/chuông, chỉ tóm tắt.</p>
+        </div>
+      </div>
+    </div>
+    <div style="flex:1; min-width:300px;">
+      <div class="anno-grid" style="grid-template-columns:1fr;">
+        <div class="anno"><b class="n">a</b> Dữ liệu plan của trẻ gắn với <b>hồ sơ phụ huynh</b> (Parent-First, Cam kết #3) — chưa có dual-profile thì giai đoạn 1 chỉ aggregate trên cùng tài khoản.</div>
+        <div class="anno"><b class="n">b</b> <b>Không push notification hối thúc</b> — 1 email/tuân, đúng nhịp Parent Cue.</div>
+        <div class="anno"><b class="n">c</b> <b>Câu hỏi #9:</b> đợt này có làm email bundle không, hay để sang đợt sau và chỉ giữ nút "Gửi cho bố mẹ" (S7)?</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ S11 ═══════════════ -->
+<section class="screen" id="s11">
+  <div class="screen-head"><h2>S11 · Tìm 0 kết quả — cánh cửa Game Plan thay vì ngõ cụt</h2><span class="tag mvp">✅ ĐÃ CODE</span></div>
+  <p class="screen-sub">Trường hợp thật khi duyệt: <code>/search?term=học tiếng anh</code> → 0 game khớp tên, không có plan (gate cũ đòi ≥4 từ trong khi trục <code>language</code> đã bắt đúng “tiếng anh”), dòng phụ còn nói “vẫn đang tìm” dù tìm kiếm đã xong. Ba chỗ sửa gộp trong một màn.</p>
+  <div class="frames">
+    <div>
+      <div class="frame-label">game9khub.vercel.app/search?term=học+tiếng+anh</div>
+      <div class="phone">
+        <div class="status"><span>9:41</span><span>▮▮▮</span></div>
+        <div class="body">
+          <div class="muted" style="font-size:13px; margin-bottom:8px;">🔍 <b>học tiếng anh</b> — Đã tìm xong — chưa có game nào khớp “học tiếng anh”</div>
+          <div class="plan">
+            <div class="row"><h3>Lộ trình Chơi Cá nhân hóa</h3><span class="chip">Dành cho: học tiếng anh</span></div>
+            <div class="stage">
+              <div class="game-row">
+                <div class="thumb t1">🎮</div>
+                <div class="info"><div class="g-title">Chặng 1 — Khởi động · 5′</div><div class="g-why">Quiz vui, màn đầu dễ thắng để tự tin</div></div>
+              </div>
+            </div>
+            <div class="stage">
+              <div class="game-row">
+                <div class="thumb t2">🔢</div>
+                <div class="info"><div class="g-title">Chặng 2 — Rèn luyện · 10′</div><div class="g-why">Puzzle/luyện chữ theo trục language (quiz · puzzle)</div></div>
+              </div>
+            </div>
+            <div class="stage">
+              <div class="game-row">
+                <div class="thumb t3">💝</div>
+                <div class="info"><div class="g-title">Chặng 3 — Gắn kết · 5′</div><div class="g-why">Khép lại phiên chơi, chia sẻ với gia đình</div></div>
+              </div>
+            </div>
+          </div>
+          <div class="tip" style="border-color:#dc2626; background:#fef2f2; margin-top:12px;">
+            ⚠️ <b>Chưa thấy kết quả</b> — Không có game nào khớp “học tiếng anh”. Hãy thử từ khoá khác hoặc bỏ bớt bộ lọc.
+            <div style="margin-top:8px;"><span class="btn ghost small">Xoá tìm kiếm</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="flex:1; min-width:300px;">
+      <div class="anno-grid" style="grid-template-columns:1fr;">
+        <div class="anno"><b class="n">1</b> <b>Gate ý định hạ còn ≥3 từ</b> — <code>looksLikeIntent</code>: trục tag vẫn bắt buộc nên “game 2048” / “candy crush” (≤2 từ) vẫn là tìm game; “học tiếng anh” = tag ✓ + 3 từ → vào được plan.</div>
+        <div class="anno"><b class="n">2</b> <b>Plan render trên cùng kệ kết quả</b> — trục <code>language</code> khớp thật (keyword “tiếng anh / english / word”), chặng lấy game theo <code>CATEGORY_AFFINITY.language</code> = quiz · puzzle. Không match tag nào → đúng flow S5 (ghi chú trung thực + plan dự phòng).</div>
+        <div class="anno"><b class="n">3</b> <b>Copy trung thực khi 0 kết quả</b> — kết quả render server-side nên “đang tìm” không bao giờ đúng khi thẻ 0 hiện: <code>search.searchingFor</code> → key mới <code>search.noResultsLine</code> (“Đã tìm xong…”); <code>search.noGamesText</code> bỏ “Chúng tôi vẫn đang tìm” ×12 locale.</div>
+        <div class="anno"><b class="n">4</b> <b>Không plan giả</b> — không bao giờ gọi game dự phòng là “khớp”; honesty 20/20 giữ nguyên.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ S12 ═══════════════ -->
+<section class="screen" id="s12">
+  <div class="screen-head"><h2>S12 · Playground — Game9K Portal duyệt game như một nhà kiểm duyệt nghiêm túc</h2><span class="tag mvp">✅ ĐÃ CODE</span></div>
+  <p class="screen-sub">Màn hình mới theo đúng nguồn cảm hứng bạn duyệt: <b>well-kept-secrets</b> (rail “Lesson 1 of 4 · Step n/10” + bộ đếm trạng thái sống), <b>ai9k Từ điển AI</b> (khám phá + panel đọc chi tiết), <b>ai-browser-games</b> (run-card iframe sandbox + dữ liệu cam kết, không gọi model lúc runtime). Bar “chất lượng kiểu Netflix” ở đây là <b>5 tiêu chí Portal</b> chấm trên field thật của catalogue 444 game — không bịa điểm số.</p>
+  <div class="frames">
+    <div>
+      <div class="frame-label">game9khub.vercel.app/playground</div>
+      <div class="phone">
+        <div class="status"><span>9:41</span><span>▮▮▮</span></div>
+        <div class="body">
+          <div class="muted" style="font-size:13px;"><b>Sân chơi Duyệt Game</b> — Game9K Portal duyệt theo 5 tiêu chí, chạy trên thiết bị.</div>
+          <div style="display:grid; grid-template-columns:1fr; gap:8px; margin-top:8px;">
+            <div class="tip" style="border-color:#2563eb; background:#eff6ff;">
+              <b>Tiêu chí Portal · Bước 3/5</b>
+              <div style="margin-top:6px; font-size:13px;">✓ Hồ sơ đầy đủ — 34 từ mô tả<br>✓ Có trục kỹ năng (puzzle, logic)<br>✓ Ảnh an toàn (HTTPS)<br><span style="opacity:.55;">· Sẵn sàng sandbox</span><br><span style="opacity:.55;">· Mô tả đủ chi tiết</span></div>
+            </div>
+            <div class="stage">
+              <div class="game-row">
+                <div class="thumb t1">🕹</div>
+                <div class="info"><div class="g-title">2048 — Blocks Destruction</div><div class="g-why">2048 · 3/5 tiêu chí — đang duyệt</div></div>
+                <a class="btn ghost small" href="#">Vào chơi</a>
+              </div>
+            </div>
+            <div class="muted" style="font-size:12px;">iframe sandbox (chuẩn CSP như trang /play) — xem game chạy thật trước khi chấm.</div>
+            <div class="tip" style="border-color:#16a34a; background:#f0fdf4;">🏅 <b>Đạt chuẩn Game9K Portal</b> — 4/5 tiêu chí · Game tiếp theo →</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="flex:1; min-width:300px;">
+      <div class="anno-grid" style="grid-template-columns:1fr;">
+        <div class="anno"><b class="n">1</b> <b>5 tiêu chí trên field thật</b> — hồ sơ (tên + mô tả ≥12 từ) · trục kỹ năng/nhân đức (parseIntent) · ảnh HTTPS · embed HTTPS · mô tả ≥25 từ. Đạt ≥4/5 = “Đạt chuẩn Portal”. Không có rating bịa, không có “AI đã xem”.</div>
+        <div class="anno"><b class="n">2</b> <b>Bước n/5 reveal từng tiêu chí</b> — rhythm của well-kept-secrets: học viên/duyệt viên thấy bằng chứng từng bước (số từ, trục match), không nhồi một bảng điểm cuối cùng.</div>
+        <div class="anno"><b class="n">3</b> <b>Iframe sandbox giống /play</b> — run-card pattern từ ai-browser-games: game chạy thật trong sandbox trước khi vào kho. Dữ liệu cam kết trong repo (248 KB JSON), runtime không gọi API — cùng triết lý benchmark offline.</div>
+        <div class="anno"><b class="n">4</b> <b>Phân loại tất định, không ngẫu nhiên</b> — xếp hạng theo số tiêu chí đạt, tie-break theo id: cùng link thấy cùng thứ tự (không Math.random, không trạng thái ẩn).</div>
+        <div class="anno"><b class="n">5</b> <b>🟡 AI discovery giai đoạn sau</b> — “tìm thêm game mới chất lượng kiểu Netflix đặt hàng” = pipeline offline kiểu ai-browser-games (generate → validate → commit → browse); Portal là nơi chấm duyệt. Đề xuất riêng, chưa nằm trong v1 này.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ APPROVE ═══════════════ -->
+<section class="screen" id="approve">
+  <div class="screen-head"><h2>✅ Bảng câu hỏi duyệt design — tick để chốt trước khi code</h2></div>
+  <p class="screen-sub">Mỗi câu có gợi ý mặc định của team. Tick = đồng ý; bỏ tick + ghi chú = cần sửa. Tiến độ lưu ngay trên trang này.</p>
+
+  <div class="qcard"><input type="checkbox" id="q1"><label for="q1"><b>1. Luồng S1–S3 (MVP đã code) đúng hướng?</b> — Ctrl+K door + panel 3 chặng + mobile light/dark.<span class="hint">Mặc định: GIỮ NGUYÊN. Nếu duyệt, không cần sửa gì ở phần đã merge.</span></label></div>
+
+  <div class="qcard"><input type="checkbox" id="q2"><label for="q2"><b>2. Làm S6 (vòng chơi chặng: dải "đang chơi" + đánh dấu ✓ tự công nhận)?</b><span class="hint">Mặc định: CÓ — đây là lõi của "chuyên sâu", thiếu nó plan là dead-end. Lưu localStorage theo hash term.</span></label></div>
+
+  <div class="qcard"><input type="checkbox" id="q3"><label for="q3"><b>3. S7 — Lưu Thẻ Highlight vào đâu?</b> (a) Sổ tay Highlights mới trong profile · (b) tích hợp tab trong trang profile hiện tại · (c) để sau, giai đoạn này chỉ xem + copy link.<span class="hint">Mặc định: (c) trước — tránh mở front mới; nhưng S7 hiển thị thẻ thì làm đầy đủ.</span></label></div>
+
+  <div class="qcard"><input type="checkbox" id="q4"><label for="q4"><b>4. S4 — chip Thẻ Ánh Sáng cho 4 cột trụ + verse khác?</b><span class="hint">Mặc định: CÓ (đã mô tả trong S4) — verse lạ vẫn hiện chip, không đoán axes.</span></label></div>
+
+  <div class="qcard"><input type="checkbox" id="q5"><label for="q5"><b>5. S6 — quay lại trang plan sau khi chơi: tự chuyển sang chặng tiếp theo hay chờ bấm?</b><span class="hint">Mặc định: CHỜ BẤM ("Tiếp Chặng 2") — trẻ tự quyết định, khớp anti-addiction.</span></label></div>
+
+  <div class="qcard"><input type="checkbox" id="q6"><label for="q6"><b>6. S5 — giữ state "chưa đủ tín hiệu" + plan dự phòng trung thực?</b><span class="hint">Mặc định: CÓ — đúng tinh thần honesty scorecard.</span></label></div>
+
+  <div class="qcard"><input type="checkbox" id="q7"><label for="q7"><b>7. S8 Hộ chiếu: làm đợt này hay để sau? Phạm vi 6 huy hiệu + khiên + XP vote?</b><span class="hint">Mặc định: LÀM SAU S6+S7 (đợt 2) — nhưng duyệt concept ở đây.</span></label></div>
+
+  <div class="qcard"><input type="checkbox" id="q8"><label for="q8"><b>8. S9 — thêm 1 câu nguồn của người chia sẻ (append <code>&note=</code>)?</b><span class="hint">Mặc định: CÓ — optional, 1 câu, không PII.</span></label></div>
+
+  <div class="qcard"><input type="checkbox" id="q9"><label for="q9"><b>9. S10 Bản tin Đồng hành (email/tuần): đợt này hay đợt sau?</b><span class="hint">Mặc định: ĐỢT SAU — giữ nút "Gửi cho bố mẹ" (copy link) ở S7 đã đủ cầu nối gia đình giai đoạn này.</span></label></div>
+
+  <div class="qcard"><input type="checkbox" id="q10"><label for="q10"><b>10. Thứ tự code đợt chuyên sâu: S6 → S7 → S5polish → (S4 chip) → S9 → S8 → S10?</b><span class="hint">Mặc định: theo thứ tự này (chuỗi value nhanh nhất: chơi có tiến độ → có cầu kết → chia sẻ).</span></label></div>
+
+  <div class="progress-approve"><span id="approveText">0/10 câu đã tick</span><span>Tick xong → gửi lại mình để mình bắt đầu code theo đúng phạm vi duyệt.</span></div>
+</section>
+
+<div class="foot">
+  <b>Ghi chú kỹ thuật chung:</b> toàn bộ mockup dùng token thật của site (zinc.50 / white / stone.800 / blue.600 · dark: stone.900 / blue.400) — khi code sẽ tự khớp light/dark. Text hiển thị đều map key i18n <code>search.plan.*</code> (21 key × 12 locales đã merge trong PR #63) + key mới cho S6–S10 sẽ được thêm theo cùng hợp đồng (808+N)×12. A11y: mọi nút ≥44px, focus-visible ring, aria-label cho thanh tiến độ, ảnh lazy có width/height. Ranh giới đạo đức: không streak đỏ, không penalty, không push hối thúc, không PII — mọi trạng thái tiến độ lưu local theo hash term.<br><br>
+  File design này nằm trong <b>docs/design/</b> trên repo và tự deploy lên <b>GitHub Pages</b> sau mỗi push vào <code>main</code> — màn nào tick ✅ thì đã có PR code riêng; S10 sẽ code ngay sau khi chốt phạm vi.
+</div>
+
+</main>
+
+<script>
+  const boxes = Array.from(document.querySelectorAll('.qcard input'));
+  const out = document.getElementById('approveText');
+  const KEY = 'gameplan-design-approve-v1';
+  function render() {
+    const n = boxes.filter(b => b.checked).length;
+    out.textContent = n + '/' + boxes.length + ' câu đã tick' + (n === boxes.length ? ' — đủ để bắt đầu code! 🚀' : '');
+  }
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY) || '[]');
+    boxes.forEach((b, i) => { b.checked = !!saved[i]; });
+  } catch (e) {}
+  boxes.forEach((b, i) => b.addEventListener('change', () => {
+    try { localStorage.setItem(KEY, JSON.stringify(boxes.map(x => x.checked))); } catch (e) {}
+    render();
+  }));
+  render();
+</script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "games.sortBy": ["Sắp xếp", "Sort by", "排序", "Ordenar", "क्रमबद्ध करें", "ترتيب", "Trier", "Ordenar", "Сортировка", "並べ替え", "정렬", "Ordina"],
+  "games.sortQ": ["Chất lượng", "Quality", "质量", "Calidad", "गुणवत्ता", "الجودة", "Qualité", "Qualidade", "Качество", "品質", "품질", "Qualità"],
+  "games.sortNew": ["Mới nhất", "Newest", "最新", "Más nuevos", "नवीनतम", "الأحدث", "Nouveautés", "Mais novos", "Новые", "新着", "최신", "Più recenti"],
+  "games.sortPopular": ["Nhiều người chơi tuần này", "Most played this week", "本周最多人玩", "Más jugados esta semana", "इस हफ़्ते सबसे ज़्यादा खेले गए", "الأكثر لعبًا هذا الأسبوع", "Les plus joués cette semaine", "Mais jogados da semana", "Популярное за неделю", "今週の人気", "이번 주 인기", "I più giocati della settimana"]
+}

@@ -1,51 +1,155 @@
 {
-  "openapi": "3.0.0",
+  "openapi": "3.0.3",
   "info": {
-    "title": "GameHub Backlog API",
-    "description": "API for managing game backlog, reviews and user profiles",
+    "title": "Game9K API",
     "version": "1.0.0",
+    "description": "Endpoints behind the Game9K website: game backlog, reviews and user profiles.\n\n**Authentication.** The website API has no API keys and no bearer tokens. The only exception is the read-only connector for Claude at `/api/mcp`, which is not described here: see `/connect/claude`. The browser holds an Auth.js session cookie (`authjs.session-token`), which same-origin `fetch()` calls send automatically. Endpoints marked with the padlock require that session; the security scheme is called `sessionCookie` and describes the cookie, not a header you paste in. Endpoints without a padlock are public and can be called by anyone.\n\n**Games.** Every game is addressed by `playComboId`, its slug in the Game9K catalogue.",
     "contact": {
-      "name": "GameHub Backlog"
+      "name": "Game9K",
+      "email": "admin@game9k.com"
     }
   },
   "servers": [
     {
-      "url": "/api",
-      "description": "API Server"
+      "url": "/",
+      "description": "Current origin"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Authentication",
+      "description": "Sign-in session, CSRF token and Steam account linking."
+    },
+    {
+      "name": "User",
+      "description": "Profile data and the two privacy switches (profile visibility, review visibility)."
+    },
+    {
+      "name": "Games",
+      "description": "Backlog status and ratings, for the Game9K catalogue."
+    },
+    {
+      "name": "Reviews",
+      "description": "Writing, editing, deleting and reading reviews."
+    },
+    {
+      "name": "Profile",
+      "description": "The single-call payload behind `/user/<username>`."
+    },
+    {
+      "name": "Reports",
+      "description": "Reporting a review for moderation."
+    },
+    {
+      "name": "Admin",
+      "description": "Moderation and audit endpoints. Admin session required; regular users get 403."
+    },
+    {
+      "name": "Documentation",
+      "description": "This document."
     }
   ],
   "components": {
     "securitySchemes": {
-      "bearerAuth": {
-        "type": "http",
-        "scheme": "bearer",
-        "bearerFormat": "JWT"
+      "sessionCookie": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "authjs.session-token",
+        "description": "Auth.js session cookie, set by the sign-in flow. This is what the padlock in Swagger UI refers to: the endpoint needs a signed-in session. There is no bearer token and no API key to paste - sign in to the site in the same browser and same-origin calls carry the cookie automatically. Admin endpoints additionally need that user's role to be ADMIN (403 otherwise)."
       }
     },
     "schemas": {
+      "Session": {
+        "type": "object",
+        "properties": {
+          "user": {
+            "$ref": "#/components/schemas/User"
+          },
+          "expires": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
       "User": {
         "type": "object",
         "properties": {
           "id": {
-            "type": "string"
+            "type": "string",
+            "format": "uuid"
           },
           "name": {
-            "type": "string"
+            "type": "string",
+            "nullable": true
           },
           "username": {
-            "type": "string"
+            "type": "string",
+            "nullable": true
           },
           "bio": {
-            "type": "string"
-          },
-          "isProfilePublic": {
-            "type": "boolean"
+            "type": "string",
+            "nullable": true
           },
           "image": {
-            "type": "string"
+            "type": "string",
+            "nullable": true
           },
           "steamId": {
-            "type": "string"
+            "type": "string",
+            "nullable": true
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "USER",
+              "ADMIN"
+            ]
+          },
+          "isBanned": {
+            "type": "boolean"
+          },
+          "isProfilePublic": {
+            "type": "boolean",
+            "description": "Whether other people can open this user's profile page."
+          },
+          "areReviewsPublic": {
+            "type": "boolean",
+            "description": "Whether reviews this user wrote on game pages are visible to everyone. Off = only the author and administrators."
+          }
+        }
+      },
+      "UserPublic": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "username": {
+            "type": "string",
+            "nullable": true
+          },
+          "image": {
+            "type": "string",
+            "nullable": true
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "isBanned": {
+            "type": "boolean"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "USER",
+              "ADMIN"
+            ]
           }
         }
       },
@@ -55,11 +159,14 @@
           "id": {
             "type": "integer"
           },
-          "gameId": {
-            "type": "integer"
-          },
           "userId": {
-            "type": "string"
+            "type": "string",
+            "format": "uuid"
+          },
+          "playComboId": {
+            "type": "string",
+            "nullable": true,
+            "description": "Catalogue slug of the reviewed game."
           },
           "rating": {
             "type": "integer",
@@ -68,7 +175,11 @@
           },
           "content": {
             "type": "string",
+            "nullable": true,
             "maxLength": 2000
+          },
+          "isEdited": {
+            "type": "boolean"
           },
           "createdAt": {
             "type": "string",
@@ -77,6 +188,72 @@
           "updatedAt": {
             "type": "string",
             "format": "date-time"
+          },
+          "user": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "name": {
+                "type": "string",
+                "nullable": true
+              },
+              "username": {
+                "type": "string",
+                "nullable": true
+              },
+              "image": {
+                "type": "string",
+                "nullable": true
+              },
+              "isProfilePublic": {
+                "type": "boolean"
+              },
+              "areReviewsPublic": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      },
+      "GameStatus": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "Played",
+              "Playing",
+              "Dropped",
+              "Plan to play"
+            ]
+          },
+          "playComboId": {
+            "type": "string",
+            "nullable": true
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "GameWithStatus": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "playComboId": {
+            "type": "string",
+            "nullable": true
+          },
+          "playComboGame": {
+            "type": "object",
+            "nullable": true,
+            "description": "Card data; null when the game left the catalogue."
           }
         }
       },
@@ -88,7 +265,9 @@
           },
           "targetType": {
             "type": "string",
-            "enum": ["REVIEW"]
+            "enum": [
+              "REVIEW"
+            ]
           },
           "targetId": {
             "type": "integer"
@@ -100,7 +279,15 @@
           },
           "status": {
             "type": "string",
-            "enum": ["PENDING", "RESOLVED", "DISMISSED"]
+            "enum": [
+              "PENDING",
+              "RESOLVED",
+              "DISMISSED"
+            ]
+          },
+          "resolutionNotes": {
+            "type": "string",
+            "nullable": true
           },
           "createdAt": {
             "type": "string",
@@ -108,14 +295,26 @@
           }
         }
       },
-      "GameStatus": {
+      "Pagination": {
         "type": "object",
         "properties": {
-          "gameId": {
+          "currentPage": {
             "type": "integer"
           },
-          "status": {
-            "type": "string"
+          "totalPages": {
+            "type": "integer"
+          },
+          "totalReviews": {
+            "type": "integer"
+          },
+          "totalItems": {
+            "type": "integer"
+          },
+          "hasNextPage": {
+            "type": "boolean"
+          },
+          "hasPreviousPage": {
+            "type": "boolean"
           }
         }
       },
@@ -125,36 +324,393 @@
           "error": {
             "type": "string"
           },
+          "message": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string",
+            "description": "Translation key such as err.unauthorized; the UI resolves it per locale."
+          },
           "details": {
-             "type": "object"
-           }
-         }
-       }
-     }
-   },
+            "type": "object"
+          }
+        }
+      },
+      "GamificationEventInput": {
+        "type": "object",
+        "required": [
+          "playComboId",
+          "type"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "GAME_STARTED",
+              "GAME_COMPLETED",
+              "REVIEW_CREATED",
+              "THINKING_GAME_PLAYED",
+              "SESSION_ABANDONED"
+            ]
+          },
+          "playComboId": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string",
+            "description": "Optional client note; ignored by the award logic"
+          },
+          "dwellSeconds": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 86400,
+            "description": "Whole seconds spent on the game page; SESSION_ABANDONED requires >= 120 and a matching THINKING_GAME_PLAYED award from today"
+          }
+        }
+      },
+      "GamificationAward": {
+        "type": "object",
+        "properties": {
+          "awarded": {
+            "type": "boolean"
+          },
+          "xp": {
+            "type": "integer"
+          },
+          "reason": {
+            "type": "string",
+            "enum": [
+              "awarded",
+              "duplicate",
+              "daily-cap",
+              "invalid"
+            ]
+          },
+          "totalXp": {
+            "type": "integer"
+          },
+          "level": {
+            "type": "integer"
+          },
+          "hp": {
+            "type": "integer"
+          },
+          "currentStreak": {
+            "type": "integer"
+          }
+        }
+      },
+      "GamificationMe": {
+        "type": "object",
+        "properties": {
+          "totalXp": {
+            "type": "integer"
+          },
+          "level": {
+            "type": "integer"
+          },
+          "hp": {
+            "type": "integer"
+          },
+          "maxHp": {
+            "type": "integer"
+          },
+          "currentStreak": {
+            "type": "integer"
+          },
+          "longestStreak": {
+            "type": "integer"
+          },
+          "xpIntoLevel": {
+            "type": "integer"
+          },
+          "xpForNextLevel": {
+            "type": "integer"
+          },
+          "progress": {
+            "type": "number"
+          },
+          "ledger": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        }
+      },
+      "FamilyInviteInput": {
+        "type": "object",
+        "required": [
+          "role",
+          "nickname"
+        ],
+        "properties": {
+          "role": {
+            "type": "string",
+            "enum": [
+              "PLAYER",
+              "PARENT"
+            ]
+          },
+          "nickname": {
+            "type": "string",
+            "maxLength": 40
+          }
+        }
+      },
+      "FamilyAcceptInput": {
+        "type": "object",
+        "required": [
+          "code",
+          "nickname"
+        ],
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "nickname": {
+            "type": "string",
+            "maxLength": 40
+          }
+        }
+      },
+      "FamilyLinkPatchInput": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": [
+              "action",
+              "linkId",
+              "paused"
+            ],
+            "properties": {
+              "action": {
+                "type": "string",
+                "enum": [
+                  "pause"
+                ]
+              },
+              "linkId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "paused": {
+                "type": "boolean"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "action",
+              "linkId"
+            ],
+            "properties": {
+              "action": {
+                "type": "string",
+                "enum": [
+                  "unlink"
+                ]
+              },
+              "linkId": {
+                "type": "string",
+                "format": "uuid"
+              }
+            }
+          }
+        ]
+      },
+      "FamilyParticipationInput": {
+        "type": "object",
+        "required": [
+          "playComboId"
+        ],
+        "properties": {
+          "playComboId": {
+            "type": "string"
+          }
+        }
+      },
+      "FamilyLinks": {
+        "type": "object",
+        "properties": {
+          "optedIn": {
+            "type": "boolean"
+          },
+          "epoch": {
+            "type": "integer",
+            "nullable": true
+          },
+          "asPlayer": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "asParent": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "suggestions": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "dismissed": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        }
+      },
+      "FamilyOverview": {
+        "type": "object",
+        "properties": {
+          "linkId": {
+            "type": "string"
+          },
+          "playerNickname": {
+            "type": "string"
+          },
+          "sharePaused": {
+            "type": "boolean"
+          },
+          "level": {
+            "type": "integer"
+          },
+          "totalXp": {
+            "type": "integer"
+          },
+          "currentStreak": {
+            "type": "integer"
+          },
+          "participationPoints": {
+            "type": "integer"
+          },
+          "participationStarts": {
+            "type": "integer"
+          },
+          "pendingSuggestions": {
+            "type": "integer",
+            "description": "Suggestions on this link still PENDING"
+          },
+          "stateCounts": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "description": "Backlog counts per stored status; never the raw log"
+          },
+          "asOf": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "thinkingGamesPlayed": {
+            "type": "integer",
+            "description": "Distinct arcade thinking games opened (from THINKING_GAME_PLAYED ledger rows)"
+          },
+          "suggestionsDismissed": {
+            "type": "integer",
+            "description": "Suggestions on this link the player dismissed (count only; the suppression list is never exposed)"
+          },
+          "suggestionsPlayed": {
+            "type": "integer",
+            "description": "Suggestions whose game the player has since marked Playing/Played"
+          }
+        }
+      },
+      "FamilySuggestionInput": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": [
+              "playComboId",
+              "action",
+              "linkId"
+            ],
+            "properties": {
+              "action": {
+                "type": "string",
+                "enum": [
+                  "suggest"
+                ]
+              },
+              "linkId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "playComboId": {
+                "type": "string"
+              },
+              "tone": {
+                "type": "string",
+                "enum": [
+                  "gentle",
+                  "direct"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "action",
+              "suggestionId"
+            ],
+            "properties": {
+              "action": {
+                "type": "string",
+                "enum": [
+                  "dismiss"
+                ]
+              },
+              "suggestionId": {
+                "type": "string",
+                "format": "uuid"
+              }
+            }
+          }
+        ]
+      },
+      "FamilyDismissalDeleteInput": {
+        "type": "object",
+        "properties": {
+          "playComboId": {
+            "type": "string"
+          }
+        },
+        "description": "Exactly one of gameId or playComboId",
+        "required": [
+          "playComboId"
+        ]
+      }
+    }
+  },
   "paths": {
-    "/auth/link/steam": {
+    "/api/auth/session": {
       "get": {
-        "tags": ["Authentication"],
-        "summary": "Link Steam account",
-        "description": "Initiates Steam account linking process",
-        "security": [
-          {
-            "bearerAuth": []
-          }
+        "tags": [
+          "Authentication"
         ],
+        "summary": "Current session",
+        "description": "Auth.js session endpoint. Returns the signed-in user or `null` for an anonymous visitor. The browser sends the `authjs.session-token` cookie automatically; there is no separate token to attach.",
+        "security": [],
         "responses": {
           "200": {
-            "description": "Steam linking initiated",
+            "description": "Session or null",
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "url": {
-                      "type": "string"
+                  "nullable": true,
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Session"
                     }
-                  }
+                  ]
                 }
               }
             }
@@ -162,61 +718,14 @@
         }
       }
     },
-    "/auth/oauth-proxy/{provider}": {
+    "/api/auth/csrf": {
       "get": {
-        "tags": ["Authentication"],
-        "summary": "OAuth proxy",
-        "description": "Handles OAuth authentication for various providers",
-        "parameters": [
-          {
-            "name": "provider",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "enum": ["steam", "google", "discord"]
-            }
-          }
+        "tags": [
+          "Authentication"
         ],
-        "responses": {
-          "302": {
-            "description": "Redirect to OAuth provider"
-          }
-        }
-      }
-    },
-    "/auth/session": {
-      "get": {
-        "tags": ["Authentication"],
-        "summary": "Get session",
-        "description": "Returns current user session information",
-        "responses": {
-          "200": {
-            "description": "Session information",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "user": {
-                      "$ref": "#/components/schemas/User"
-                    },
-                    "expires": {
-                      "type": "string"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/csrf": {
-      "get": {
-        "tags": ["Security"],
-        "summary": "Get CSRF token",
-        "description": "Returns CSRF token for form protection",
+        "summary": "CSRF token",
+        "description": "Auth.js CSRF endpoint. Returns a token that must be sent as `csrfToken` when calling the Auth.js sign-in/sign-out endpoints from a non-browser client.",
+        "security": [],
         "responses": {
           "200": {
             "description": "CSRF token",
@@ -236,64 +745,36 @@
         }
       }
     },
-    "/user/checkBanStatus": {
-      "get": {
-        "tags": ["Users"],
-        "summary": "Check user ban status",
-        "description": "Checks if current user is banned",
+    "/api/auth/update-session": {
+      "post": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "Refresh session claims",
+        "description": "Re-reads name, username and image from the database for the signed-in user. The settings page calls this after a username change so the navbar and any cached session show the new value.",
         "security": [
           {
-            "bearerAuth": []
+            "sessionCookie": []
           }
         ],
         "responses": {
           "200": {
-            "description": "Ban status information",
+            "description": "Session updated",
             "content": {
               "application/json": {
                 "schema": {
                   "type": "object",
                   "properties": {
-                    "isBanned": {
-                      "type": "boolean"
-                    },
-                    "banReason": {
-                      "type": "string"
-                    },
-                    "banExpiresAt": {
+                    "message": {
                       "type": "string"
                     }
                   }
                 }
               }
             }
-          }
-        }
-      }
-    },
-    "/user/getCurrentUser": {
-      "get": {
-        "tags": ["User"],
-        "summary": "Get current user data",
-        "description": "Returns authenticated user data",
-        "security": [
-          {
-            "bearerAuth": []
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Dados do usuário",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/User"
-                }
-              }
-            }
           },
           "401": {
-            "description": "Não autorizado",
+            "description": "Not signed in",
             "content": {
               "application/json": {
                 "schema": {
@@ -305,14 +786,230 @@
         }
       }
     },
-    "/user/updateProfile": {
-      "post": {
-        "tags": ["User"],
-        "summary": "Update user profile",
-        "description": "Updates authenticated user profile data",
+    "/api/auth/link/steam": {
+      "get": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "Start Steam account linking",
+        "description": "Redirects the signed-in user to Steam OpenID. A `steam_link_user_id` cookie tells the OAuth callback which account to attach the Steam id to.",
         "security": [
           {
-            "bearerAuth": []
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "302": {
+            "description": "Redirect to Steam"
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/user/complete-steam-link": {
+      "post": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "Finish Steam account linking",
+        "description": "Called after the Steam callback with the link cookie present: copies the Steam id onto the signed-in user.",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Linked",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/user/unlink-steam": {
+      "post": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "Unlink Steam account",
+        "description": "Removes the Steam id from the signed-in user.",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Unlinked",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/oauth-proxy/{provider}": {
+      "get": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "OAuth proxy (redirect)",
+        "description": "Development shim used by the Steam/Discord flows to satisfy Auth.js' callback expectations. Not part of the public API surface.",
+        "security": [],
+        "parameters": [
+          {
+            "name": "provider",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "steam, google or discord"
+          }
+        ],
+        "responses": {
+          "302": {
+            "description": "Redirect to the provider's callback"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "OAuth proxy (token exchange shim)",
+        "description": "Development shim that answers Auth.js' token-exchange request with a fake token. Not part of the public API surface.",
+        "security": [],
+        "parameters": [
+          {
+            "name": "provider",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Fake token response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "access_token": {
+                      "type": "string"
+                    },
+                    "token_type": {
+                      "type": "string"
+                    },
+                    "provider": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/user/current": {
+      "get": {
+        "tags": [
+          "User"
+        ],
+        "summary": "Current user profile",
+        "description": "Returns the signed-in user's own profile: display name, username, bio, visibility switches and linked Steam id.",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The signed-in user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/User"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/user/update-profile": {
+      "post": {
+        "tags": [
+          "User"
+        ],
+        "summary": "Update profile and privacy switches",
+        "description": "Updates any subset of the signed-in user's profile. `isProfilePublic` and `areReviewsPublic` are independent switches: the first hides the profile page, the second hides the reviews the user wrote on game pages.",
+        "security": [
+          {
+            "sessionCookie": []
           }
         ],
         "requestBody": {
@@ -329,7 +1026,7 @@
                   },
                   "username": {
                     "type": "string",
-                    "minLength": 1,
+                    "minLength": 3,
                     "maxLength": 255,
                     "pattern": "^[a-zA-Z0-9_-]+$"
                   },
@@ -338,7 +1035,12 @@
                     "maxLength": 500
                   },
                   "isProfilePublic": {
-                    "type": "boolean"
+                    "type": "boolean",
+                    "description": "Whether other people can open this user's profile page."
+                  },
+                  "areReviewsPublic": {
+                    "type": "boolean",
+                    "description": "Whether reviews written by this user on game pages are visible to everyone. Off = only the author and administrators."
                   }
                 }
               }
@@ -347,17 +1049,25 @@
         },
         "responses": {
           "200": {
-            "description": "Perfil atualizado com sucesso",
+            "description": "Updated",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/User"
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "user": {
+                      "$ref": "#/components/schemas/User"
+                    }
+                  }
                 }
               }
             }
           },
           "400": {
-            "description": "Dados inválidos",
+            "description": "Validation error",
             "content": {
               "application/json": {
                 "schema": {
@@ -367,7 +1077,17 @@
             }
           },
           "401": {
-            "description": "Não autorizado",
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Username already taken",
             "content": {
               "application/json": {
                 "schema": {
@@ -379,14 +1099,16 @@
         }
       }
     },
-    "/user/checkUsername": {
+    "/api/user/check-username": {
       "post": {
-        "tags": ["User"],
+        "tags": [
+          "User"
+        ],
         "summary": "Check username availability",
-        "description": "Checks if a username is available",
+        "description": "Checks whether a username is free. Requires a signed-in session and is rate-limited.",
         "security": [
           {
-            "bearerAuth": []
+            "sessionCookie": []
           }
         ],
         "requestBody": {
@@ -398,19 +1120,21 @@
                 "properties": {
                   "username": {
                     "type": "string",
-                    "minLength": 1,
+                    "minLength": 3,
                     "maxLength": 255,
                     "pattern": "^[a-zA-Z0-9_-]+$"
                   }
                 },
-                "required": ["username"]
+                "required": [
+                  "username"
+                ]
               }
             }
           }
         },
         "responses": {
           "200": {
-            "description": "Username disponível",
+            "description": "Availability",
             "content": {
               "application/json": {
                 "schema": {
@@ -418,6 +1142,9 @@
                   "properties": {
                     "available": {
                       "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
                     }
                   }
                 }
@@ -425,7 +1152,17 @@
             }
           },
           "400": {
-            "description": "Username inválido",
+            "description": "Invalid username",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded",
             "content": {
               "application/json": {
                 "schema": {
@@ -437,123 +1174,37 @@
         }
       }
     },
-    "/review/createReview": {
-      "post": {
-        "tags": ["Reviews"],
-        "summary": "Create new review",
-        "description": "Creates a new review for a game",
-        "security": [
+    "/api/user/by-username": {
+      "get": {
+        "tags": [
+          "User"
+        ],
+        "summary": "Public user lookup by username",
+        "description": "Public lookup used by the profile route before rendering. Returns id, name, username, avatar, join date, ban flag and role - no email, no bio, no privacy switches.",
+        "security": [],
+        "parameters": [
           {
-            "bearerAuth": []
+            "name": "username",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
           }
         ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "gameId": {
-                    "type": "integer"
-                  },
-                  "rating": {
-                    "type": "integer",
-                    "minimum": 1,
-                    "maximum": 5
-                  },
-                  "content": {
-                    "type": "string",
-                    "maxLength": 2000
-                  }
-                },
-                "required": ["gameId", "rating"]
-              }
-            }
-          }
-        },
-        "responses": {
-          "201": {
-            "description": "Review criada com sucesso",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Review"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Dados inválidos",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "409": {
-            "description": "Usuário já possui review para este jogo",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/review/updateReview": {
-      "put": {
-        "tags": ["Reviews"],
-        "summary": "Update review",
-        "description": "Updates an existing review",
-        "security": [
-          {
-            "bearerAuth": []
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "gameId": {
-                    "type": "integer"
-                  },
-                  "rating": {
-                    "type": "integer",
-                    "minimum": 1,
-                    "maximum": 5
-                  },
-                  "content": {
-                    "type": "string",
-                    "maxLength": 2000
-                  }
-                },
-                "required": ["gameId", "rating"]
-              }
-            }
-          }
-        },
         "responses": {
           "200": {
-            "description": "Review atualizada com sucesso",
+            "description": "The user",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Review"
+                  "$ref": "#/components/schemas/UserPublic"
                 }
               }
             }
           },
           "400": {
-            "description": "Dados inválidos",
+            "description": "Username is required",
             "content": {
               "application/json": {
                 "schema": {
@@ -563,7 +1214,7 @@
             }
           },
           "404": {
-            "description": "Review não encontrada",
+            "description": "User not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -575,11 +1226,833 @@
         }
       }
     },
-    "/review/getUserReviews": {
+    "/api/user/data": {
       "get": {
-        "tags": ["Reviews"],
-        "summary": "Get user reviews",
-        "description": "Returns reviews from a specific user",
+        "tags": [
+          "User"
+        ],
+        "summary": "Public profile data by username",
+        "description": "Returns the profile header data used by `/user/<username>`: bio, avatar, join date, ban flag and the two privacy switches. The page itself enforces the private-profile rule; this endpoint does not require a session.",
+        "security": [],
+        "parameters": [
+          {
+            "name": "username",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Profile data, or null when no such username exists",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "nullable": true,
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/User"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Username is missing",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/user/role": {
+      "get": {
+        "tags": [
+          "User"
+        ],
+        "summary": "Role of the signed-in user",
+        "description": "Returns `ADMIN` or `USER` for the signed-in user. The UI uses it to decide whether to offer moderation controls; the server enforces the check on every admin route anyway.",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Role",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "role": {
+                      "type": "string",
+                      "enum": [
+                        "USER",
+                        "ADMIN"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/user/ban-status": {
+      "get": {
+        "tags": [
+          "User"
+        ],
+        "summary": "Is the signed-in user banned",
+        "description": "Returns whether the signed-in user is currently banned. An anonymous caller gets `isBanned: false` with a 401.",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Ban status",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "isBanned": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/user/ban": {
+      "post": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Ban a user (admin)",
+        "description": "Administrators only. Permanently bans the target user and deletes their reviews and statuses as part of the ban. Refuses to ban another administrator.",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "userId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "reason": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 500
+                  }
+                },
+                "required": [
+                  "userId",
+                  "reason"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Banned",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Already banned, or target is an admin",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Admin access required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "User not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/user/unban": {
+      "post": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Unban a user (admin)",
+        "description": "Administrators only. Clears the ban flag on a banned user.",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "userId": {
+                    "type": "string",
+                    "format": "uuid"
+                  }
+                },
+                "required": [
+                  "userId"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Unbanned",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "User is not banned",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Admin access required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "User not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/game/status": {
+      "get": {
+        "tags": [
+          "Games"
+        ],
+        "summary": "One user's status for one game",
+        "description": "Public. `playComboId` selects the game, `userId` selects whose status. Returns `{ status }` or `null` when the user has not tracked the game.",
+        "security": [],
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "UUID of the user"
+          },
+          {
+            "name": "playComboId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Arcade slug"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Status or null",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "nullable": true,
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/GameStatus"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Missing or invalid parameters",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/game/user-statuses": {
+      "get": {
+        "tags": [
+          "Games"
+        ],
+        "summary": "One page of a user's backlog",
+        "description": "Public. Paged list of the games a user tracks, with status and card data resolved server-side. Rate-limited per IP.",
+        "security": [],
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "UUID of the user"
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "One of Played / Playing / Dropped / Plan to play, or all"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "1-based page; 48 items per page"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A page of games",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "games": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/GameWithStatus"
+                      }
+                    },
+                    "totalPages": {
+                      "type": "integer"
+                    },
+                    "currentPage": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid parameters",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/game/user-has-games": {
+      "get": {
+        "tags": [
+          "Games"
+        ],
+        "summary": "Whether a user tracks any game",
+        "description": "Public. Cheap probe used to decide whether to show the backlog section at all: total count plus a per-status breakdown.",
+        "security": [],
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "UUID of the user"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Counts",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "hasGames": {
+                      "type": "boolean"
+                    },
+                    "totalGames": {
+                      "type": "integer"
+                    },
+                    "statusCounts": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "integer"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid parameters",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/game/statuses": {
+      "post": {
+        "tags": [
+          "Games"
+        ],
+        "summary": "Signed-in user's status for many games",
+        "description": "Returns the signed-in user's own status for up to 100 games per call. The map is keyed by target (`play:epicduck`).",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "playComboIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "maxItems": 100
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Statuses",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "statusMap": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/game/update-status": {
+      "post": {
+        "tags": [
+          "Games"
+        ],
+        "summary": "Set a game's status",
+        "description": "Adds or updates the signed-in user's status for one game. Rate-limited per IP.",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "playComboId": {
+                    "type": "string",
+                    "description": "Arcade slug from the Game9K catalogue."
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "Played",
+                      "Playing",
+                      "Dropped",
+                      "Plan to play"
+                    ]
+                  }
+                },
+                "required": [
+                  "playComboId",
+                  "status"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Saved",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GameStatus"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid body or unknown game",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/game/remove-status": {
+      "delete": {
+        "tags": [
+          "Games"
+        ],
+        "summary": "Remove a game's status",
+        "description": "Removes the signed-in user's status for one game. Same target rule as update: one of `gameId` / `playComboId`.",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "playComboId": {
+                    "type": "string",
+                    "description": "Arcade slug from the Game9K catalogue."
+                  }
+                },
+                "required": [
+                  "playComboId"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Removed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "deletedCount": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/game/rating": {
+      "get": {
+        "tags": [
+          "Games"
+        ],
+        "summary": "Average rating and review count for a game",
+        "description": "Public. Average rating (1 decimal) and review count for a game. Reviews their author kept private are excluded from the public average.",
+        "security": [],
+        "parameters": [
+          {
+            "name": "playComboId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Arcade slug"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Rating",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "averageRating": {
+                      "type": "number"
+                    },
+                    "reviewCount": {
+                      "type": "integer"
+                    },
+                    "hasReviews": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Missing gameId / playComboId",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/review/game-reviews": {
+      "get": {
+        "tags": [
+          "Reviews"
+        ],
+        "summary": "Reviews for one game",
+        "description": "Public. All reviews for a game, newest first, with the author's display fields. Reviews whose author turned off `areReviewsPublic` are omitted for everyone except the author and administrators.",
+        "security": [],
+        "parameters": [
+          {
+            "name": "playComboId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Arcade slug"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Reviews",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Review"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Missing or invalid game target",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/review/user-reviews": {
+      "get": {
+        "tags": [
+          "Reviews"
+        ],
+        "summary": "One page of a user's reviews",
+        "description": "Public. Paged, sortable list of the reviews a user wrote. Reviews the user kept private are only returned to the author and administrators; the total count follows the same rule.",
+        "security": [],
         "parameters": [
           {
             "name": "userId",
@@ -592,42 +2065,42 @@
           {
             "name": "page",
             "in": "query",
+            "required": false,
             "schema": {
-              "type": "integer",
-              "default": 1
+              "type": "integer"
             }
           },
           {
             "name": "limit",
             "in": "query",
+            "required": false,
             "schema": {
-              "type": "integer",
-              "default": 10,
-              "maximum": 50
-            }
+              "type": "integer"
+            },
+            "description": "1-50, default 10"
           },
           {
             "name": "sortBy",
             "in": "query",
+            "required": false,
             "schema": {
-              "type": "string",
-              "enum": ["createdAt", "updatedAt", "rating"],
-              "default": "createdAt"
-            }
+              "type": "string"
+            },
+            "description": "createdAt, updatedAt or rating"
           },
           {
             "name": "sortOrder",
             "in": "query",
+            "required": false,
             "schema": {
-              "type": "string",
-              "enum": ["asc", "desc"],
-              "default": "desc"
-            }
+              "type": "string"
+            },
+            "description": "asc or desc"
           }
         ],
         "responses": {
           "200": {
-            "description": "Lista de reviews do usuário",
+            "description": "Reviews and pagination",
             "content": {
               "application/json": {
                 "schema": {
@@ -640,18 +2113,7 @@
                       }
                     },
                     "pagination": {
-                      "type": "object",
-                      "properties": {
-                        "currentPage": {
-                          "type": "integer"
-                        },
-                        "totalPages": {
-                          "type": "integer"
-                        },
-                        "totalReviews": {
-                          "type": "integer"
-                        }
-                      }
+                      "$ref": "#/components/schemas/Pagination"
                     }
                   }
                 }
@@ -659,7 +2121,7 @@
             }
           },
           "400": {
-            "description": "Parâmetros inválidos",
+            "description": "Invalid parameters",
             "content": {
               "application/json": {
                 "schema": {
@@ -671,14 +2133,125 @@
         }
       }
     },
-    "/game/updateGameStatus": {
-      "post": {
-        "tags": ["Games"],
-        "summary": "Update game status",
-        "description": "Updates a game status in user's backlog",
+    "/api/review/user-review-count": {
+      "get": {
+        "tags": [
+          "Reviews"
+        ],
+        "summary": "How many reviews a user has",
+        "description": "Public. Count of the reviews a user has written, restricted to what the caller is allowed to see.",
+        "security": [],
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Count",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "count": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "userId is required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/review/user-review": {
+      "get": {
+        "tags": [
+          "Reviews"
+        ],
+        "summary": "The signed-in user's review for one game",
+        "description": "Returns the signed-in user's own review for a game, or `null` when they have not written one. Used by the game page to show 'your review' above the list.",
         "security": [
           {
-            "bearerAuth": []
+            "sessionCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "playComboId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Arcade slug"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Review or null",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "nullable": true,
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Review"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Missing game target",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/review/create": {
+      "post": {
+        "tags": [
+          "Reviews"
+        ],
+        "summary": "Create a review",
+        "description": "Creates the signed-in user's review for one game. Content is sanitized and validated; one review per user per game.",
+        "security": [
+          {
+            "sessionCookie": []
           }
         ],
         "requestBody": {
@@ -688,31 +2261,61 @@
               "schema": {
                 "type": "object",
                 "properties": {
-                  "gameId": {
-                    "type": "integer"
+                  "playComboId": {
+                    "type": "string",
+                    "description": "Arcade slug from the Game9K catalogue."
                   },
-                  "status": {
-                    "type": "string"
+                  "rating": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 5
+                  },
+                  "content": {
+                    "type": "string",
+                    "maxLength": 2000
                   }
                 },
-                "required": ["gameId", "status"]
+                "required": [
+                  "playComboId",
+                  "rating"
+                ]
               }
             }
           }
         },
         "responses": {
-          "200": {
-            "description": "Status atualizado com sucesso",
+          "201": {
+            "description": "Created",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/GameStatus"
+                  "$ref": "#/components/schemas/Review"
                 }
               }
             }
           },
           "400": {
-            "description": "Dados inválidos",
+            "description": "Invalid content or unknown game",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "A review for this game already exists",
             "content": {
               "application/json": {
                 "schema": {
@@ -724,14 +2327,330 @@
         }
       }
     },
-    "/report/create": {
-      "post": {
-        "tags": ["Reports"],
-        "summary": "Create report",
-        "description": "Creates a new report",
+    "/api/review/update": {
+      "put": {
+        "tags": [
+          "Reviews"
+        ],
+        "summary": "Edit a review",
+        "description": "Replaces the rating and content of the signed-in user's review for a game and marks it edited.",
         "security": [
           {
-            "bearerAuth": []
+            "sessionCookie": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "playComboId": {
+                    "type": "string",
+                    "description": "Arcade slug from the Game9K catalogue."
+                  },
+                  "rating": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 5
+                  },
+                  "content": {
+                    "type": "string",
+                    "maxLength": 2000
+                  }
+                },
+                "required": [
+                  "playComboId",
+                  "rating"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Updated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Review"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid content or unknown game",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Review not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/review/delete": {
+      "delete": {
+        "tags": [
+          "Reviews"
+        ],
+        "summary": "Delete a review",
+        "description": "Deletes the signed-in user's review for a game. An administrator may delete any review by sending `{ reviewId }` in the body instead of a game target.",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "playComboId": {
+                    "type": "string",
+                    "description": "Arcade slug from the Game9K catalogue."
+                  },
+                  "reviewId": {
+                    "type": "integer",
+                    "description": "Admin-only: delete this review id."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Deleted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid body",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Review not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/profile/initial-data": {
+      "get": {
+        "tags": [
+          "Profile"
+        ],
+        "summary": "Everything the profile page needs in one call",
+        "description": "Public. A single round-trip for `/user/<username>`: per-status counts, one page of games (card data resolved) and one page of reviews.",
+        "security": [],
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "UUID of the user"
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Status filter, or `all`"
+          },
+          {
+            "name": "gamePage",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "gameLimit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "reviewPage",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "reviewLimit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "sortBy",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sortOrder",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Profile data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "statusCounts": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "integer"
+                      }
+                    },
+                    "games": {
+                      "type": "object",
+                      "properties": {
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/GameWithStatus"
+                          }
+                        },
+                        "pagination": {
+                          "$ref": "#/components/schemas/Pagination"
+                        },
+                        "selectedStatus": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "reviews": {
+                      "type": "object",
+                      "properties": {
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/Review"
+                          }
+                        },
+                        "pagination": {
+                          "$ref": "#/components/schemas/Pagination"
+                        },
+                        "sortBy": {
+                          "type": "string"
+                        },
+                        "sortOrder": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "gameDetailsById": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "userId is required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/report/create": {
+      "post": {
+        "tags": [
+          "Reports"
+        ],
+        "summary": "Report a review",
+        "description": "Reports a review for moderation. One report per reporter per review; a duplicate answers 409. The review's text is snapshotted onto the report so moderators still see it if the review is later edited or deleted.",
+        "security": [
+          {
+            "sessionCookie": []
           }
         ],
         "requestBody": {
@@ -743,7 +2662,9 @@
                 "properties": {
                   "targetType": {
                     "type": "string",
-                    "enum": ["REVIEW"]
+                    "enum": [
+                      "REVIEW"
+                    ]
                   },
                   "targetId": {
                     "type": "integer"
@@ -754,14 +2675,18 @@
                     "maxLength": 500
                   }
                 },
-                "required": ["targetType", "targetId", "reason"]
+                "required": [
+                  "targetType",
+                  "targetId",
+                  "reason"
+                ]
               }
             }
           }
         },
         "responses": {
           "201": {
-            "description": "Denúncia criada com sucesso",
+            "description": "Created",
             "content": {
               "application/json": {
                 "schema": {
@@ -778,8 +2703,38 @@
               }
             }
           },
+          "400": {
+            "description": "Invalid body",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Reported review not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
           "409": {
-            "description": "Conteúdo já foi denunciado pelo usuário",
+            "description": "Already reported",
             "content": {
               "application/json": {
                 "schema": {
@@ -791,78 +2746,85 @@
         }
       }
     },
-    "/report/list": {
+    "/api/report/list": {
       "get": {
-        "tags": ["Reports"],
-        "summary": "List reports (Admin)",
-        "description": "Lists all reports - administrators only",
+        "tags": [
+          "Admin"
+        ],
+        "summary": "List reports (admin)",
+        "description": "Administrators only. Paged list of reports, optionally filtered by status.",
         "security": [
           {
-            "bearerAuth": []
+            "sessionCookie": []
           }
         ],
         "parameters": [
           {
             "name": "page",
             "in": "query",
+            "required": false,
             "schema": {
-              "type": "integer",
-              "default": 1
+              "type": "integer"
             }
           },
           {
             "name": "pageSize",
             "in": "query",
+            "required": false,
             "schema": {
-              "type": "integer",
-              "default": 20,
-              "maximum": 100
+              "type": "integer"
             }
           },
           {
             "name": "status",
             "in": "query",
+            "required": false,
             "schema": {
-              "type": "string",
-              "enum": ["PENDING", "RESOLVED", "DISMISSED"]
-            }
+              "type": "string"
+            },
+            "description": "PENDING, RESOLVED or DISMISSED"
           }
         ],
         "responses": {
           "200": {
-            "description": "Lista de denúncias",
+            "description": "Reports",
             "content": {
               "application/json": {
                 "schema": {
                   "type": "object",
                   "properties": {
-                    "reports": {
+                    "items": {
                       "type": "array",
                       "items": {
                         "$ref": "#/components/schemas/Report"
                       }
                     },
-                    "pagination": {
-                      "type": "object",
-                      "properties": {
-                        "currentPage": {
-                          "type": "integer"
-                        },
-                        "totalPages": {
-                          "type": "integer"
-                        },
-                        "total": {
-                          "type": "integer"
-                        }
-                      }
+                    "total": {
+                      "type": "integer"
+                    },
+                    "page": {
+                      "type": "integer"
+                    },
+                    "pageSize": {
+                      "type": "integer"
                     }
                   }
                 }
               }
             }
           },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
           "403": {
-            "description": "Acesso negado - apenas administradores",
+            "description": "Admin access required",
             "content": {
               "application/json": {
                 "schema": {
@@ -874,14 +2836,16 @@
         }
       }
     },
-    "/report/update": {
+    "/api/report/update": {
       "patch": {
-        "tags": ["Reports"],
-        "summary": "Update report (Admin)",
-        "description": "Updates report status - administrators only",
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Resolve or dismiss a report (admin)",
+        "description": "Administrators only. Sets the status of a report and records the moderator and resolution notes.",
         "security": [
           {
-            "bearerAuth": []
+            "sessionCookie": []
           }
         ],
         "requestBody": {
@@ -896,39 +2860,58 @@
                   },
                   "status": {
                     "type": "string",
-                    "enum": ["PENDING", "RESOLVED", "DISMISSED"]
+                    "enum": [
+                      "PENDING",
+                      "RESOLVED",
+                      "DISMISSED"
+                    ]
                   },
                   "resolutionNotes": {
                     "type": "string",
                     "maxLength": 2000
                   }
                 },
-                "required": ["id", "status"]
+                "required": [
+                  "id",
+                  "status"
+                ]
               }
             }
           }
         },
         "responses": {
           "200": {
-            "description": "Denúncia atualizada com sucesso",
+            "description": "Updated",
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "success": {
-                      "type": "boolean"
-                    },
-                    "report": {
-                      "$ref": "#/components/schemas/Report"
-                    }
-                  }
+                  "$ref": "#/components/schemas/Report"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid body",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
                 }
               }
             }
           },
           "403": {
-            "description": "Acesso negado - apenas administradores",
+            "description": "Admin access required",
             "content": {
               "application/json": {
                 "schema": {
@@ -940,44 +2923,49 @@
         }
       }
     },
-    "/review/deleteReview": {
-      "delete": {
-        "tags": ["Reviews"],
-        "summary": "Delete review",
-        "description": "Deletes an existing review",
+    "/api/admin/users": {
+      "get": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "All users (admin)",
+        "description": "Administrators only. User list with role, ban flag and activity counters for the admin dashboard.",
         "security": [
           {
-            "bearerAuth": []
-          }
-        ],
-        "parameters": [
-          {
-            "name": "gameId",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "type": "integer"
-            }
+            "sessionCookie": []
           }
         ],
         "responses": {
           "200": {
-            "description": "Review deletada com sucesso",
+            "description": "Users",
             "content": {
               "application/json": {
                 "schema": {
                   "type": "object",
                   "properties": {
-                    "success": {
-                      "type": "boolean"
+                    "users": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/User"
+                      }
                     }
                   }
                 }
               }
             }
           },
-          "404": {
-            "description": "Review não encontrada",
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Admin access required",
             "content": {
               "application/json": {
                 "schema": {
@@ -987,178 +2975,23 @@
             }
           }
         }
-       }
-     },
-     "/user/completeSteamLink": {
-       "post": {
-         "tags": ["User"],
-         "summary": "Complete Steam account linking",
-         "description": "Completes the Steam account linking process",
-         "security": [
-           {
-             "bearerAuth": []
-           }
-         ],
-         "responses": {
-           "200": {
-             "description": "Steam account linked successfully",
-             "content": {
-               "application/json": {
-                 "schema": {
-                   "type": "object",
-                   "properties": {
-                     "success": {
-                       "type": "boolean"
-                     }
-                   }
-                 }
-               }
-             }
-           },
-           "400": {
-             "description": "Missing link cookie",
-             "content": {
-               "application/json": {
-                 "schema": {
-                   "$ref": "#/components/schemas/Error"
-                 }
-               }
-             }
-           }
-         }
-       }
-     },
-     "/user/unlinkSteam": {
-       "post": {
-         "tags": ["User"],
-         "summary": "Unlink Steam account",
-         "description": "Removes Steam account link from user profile",
-         "security": [
-           {
-             "bearerAuth": []
-           }
-         ],
-         "responses": {
-           "200": {
-             "description": "Steam account unlinked successfully",
-             "content": {
-               "application/json": {
-                 "schema": {
-                   "type": "object",
-                   "properties": {
-                     "success": {
-                       "type": "boolean"
-                     }
-                   }
-                 }
-               }
-             }
-           }
-         }
-       }
-     },
-     "/user/getUserByUsername": {
-       "get": {
-         "tags": ["User"],
-         "summary": "Get user by username",
-         "description": "Returns user data by username",
-         "parameters": [
-           {
-             "name": "username",
-             "in": "query",
-             "required": true,
-             "schema": {
-               "type": "string"
-             }
-           }
-         ],
-         "responses": {
-           "200": {
-             "description": "User data",
-             "content": {
-               "application/json": {
-                 "schema": {
-                   "$ref": "#/components/schemas/User"
-                 }
-               }
-             }
-           },
-           "404": {
-             "description": "User not found",
-             "content": {
-               "application/json": {
-                 "schema": {
-                   "$ref": "#/components/schemas/Error"
-                 }
-               }
-             }
-           }
-         }
-       }
-     },
-     "/user/getUserData": {
-       "get": {
-         "tags": ["User"],
-         "summary": "Get user data",
-         "description": "Returns user data by user ID",
-         "parameters": [
-           {
-             "name": "userId",
-             "in": "query",
-             "required": true,
-             "schema": {
-               "type": "string"
-             }
-           }
-         ],
-         "responses": {
-           "200": {
-             "description": "User data",
-             "content": {
-               "application/json": {
-                 "schema": {
-                   "$ref": "#/components/schemas/User"
-                 }
-               }
-             }
-           }
-         }
-       }
-     },
-     "/review/getGameReviews": {
+      }
+    },
+    "/api/admin/reviews": {
       "get": {
-        "tags": ["Reviews"],
-        "summary": "Get game reviews",
-        "description": "Returns all reviews for a specific game",
-        "parameters": [
+        "tags": [
+          "Admin"
+        ],
+        "summary": "All reviews (admin)",
+        "description": "Administrators only. Every review with author and game context, for the moderation table.",
+        "security": [
           {
-            "name": "gameId",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "type": "integer"
-            }
-          },
-          {
-            "name": "page",
-            "in": "query",
-            "schema": {
-              "type": "integer",
-              "default": 1
-            }
-          },
-          {
-            "name": "limit",
-            "in": "query",
-            "schema": {
-              "type": "integer",
-              "default": 10
-            }
+            "sessionCookie": []
           }
         ],
         "responses": {
           "200": {
-            "description": "Lista de reviews do jogo",
+            "description": "Reviews",
             "content": {
               "application/json": {
                 "schema": {
@@ -1169,242 +3002,599 @@
                       "items": {
                         "$ref": "#/components/schemas/Review"
                       }
-                    },
-                    "pagination": {
-                      "type": "object"
                     }
                   }
                 }
               }
             }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Admin access required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
           }
-       }
-     },
-     "/game/getGameStatus": {
-       "get": {
-         "tags": ["Games"],
-         "summary": "Get game status",
-         "description": "Returns game status for a user",
-         "security": [
-           {
-             "bearerAuth": []
-           }
-         ],
-         "parameters": [
-           {
-             "name": "gameId",
-             "in": "query",
-             "required": true,
-             "schema": {
-               "type": "integer"
-             }
-           }
-         ],
-         "responses": {
-           "200": {
-             "description": "Game status",
-             "content": {
-               "application/json": {
-                 "schema": {
-                   "$ref": "#/components/schemas/GameStatus"
-                 }
-               }
-             }
-           }
-         }
-       }
-     },
-     "/game/getAllGameStatusByUserId": {
-       "get": {
-         "tags": ["Games"],
-         "summary": "Get all game statuses by user ID",
-         "description": "Returns all game statuses for a specific user",
-         "parameters": [
-           {
-             "name": "userId",
-             "in": "query",
-             "required": true,
-             "schema": {
-               "type": "string"
-             }
-           }
-         ],
-         "responses": {
-           "200": {
-             "description": "List of game statuses",
-             "content": {
-               "application/json": {
-                 "schema": {
-                   "type": "array",
-                   "items": {
-                     "$ref": "#/components/schemas/GameStatus"
-                   }
-                 }
-               }
-             }
-           }
-         }
-       }
-     },
-     "/game/getGameRating": {
-       "get": {
-         "tags": ["Games"],
-         "summary": "Get game rating",
-         "description": "Returns average rating for a game",
-         "parameters": [
-           {
-             "name": "gameId",
-             "in": "query",
-             "required": true,
-             "schema": {
-               "type": "integer"
-             }
-           }
-         ],
-         "responses": {
-           "200": {
-             "description": "Game rating information",
-             "content": {
-               "application/json": {
-                 "schema": {
-                   "type": "object",
-                   "properties": {
-                     "averageRating": {
-                       "type": "number"
-                     },
-                     "totalReviews": {
-                       "type": "integer"
-                     }
-                   }
-                 }
-               }
-             }
-           }
-         }
-       }
-     },
-     "/profile/getInitialData": {
-       "get": {
-         "tags": ["Profile"],
-         "summary": "Get initial profile data",
-         "description": "Returns initial data for user profile page",
-         "parameters": [
-           {
-             "name": "userId",
-             "in": "query",
-             "required": true,
-             "schema": {
-               "type": "string"
-             }
-           }
-         ],
-         "responses": {
-           "200": {
-             "description": "Profile initial data",
-             "content": {
-               "application/json": {
-                 "schema": {
-                   "type": "object",
-                   "properties": {
-                     "statusCounts": {
-                       "type": "object"
-                     },
-                     "games": {
-                       "type": "object"
-                     },
-                     "reviews": {
-                       "type": "object"
-                     }
-                   }
-                 }
-               }
-             }
-           }
-         }
-       }
-     },
-     "/admin/getUsers": {
-       "get": {
-         "tags": ["Admin"],
-         "summary": "Get all users (Admin)",
-         "description": "Returns list of all users - administrators only",
-         "security": [
-           {
-             "bearerAuth": []
-           }
-         ],
-         "responses": {
-           "200": {
-             "description": "List of users",
-             "content": {
-               "application/json": {
-                 "schema": {
-                   "type": "array",
-                   "items": {
-                     "$ref": "#/components/schemas/User"
-                   }
-                 }
-               }
-             }
-           },
-           "403": {
-             "description": "Access denied - administrators only",
-             "content": {
-               "application/json": {
-                 "schema": {
-                   "$ref": "#/components/schemas/Error"
-                 }
-               }
-             }
-           }
-         }
-       }
-     },
-     "/admin/getStats": {
-       "get": {
-         "tags": ["Admin"],
-         "summary": "Get admin statistics",
-         "description": "Returns platform statistics - administrators only",
-         "security": [
-           {
-             "bearerAuth": []
-           }
-         ],
-         "responses": {
-           "200": {
-             "description": "Platform statistics",
-             "content": {
-               "application/json": {
-                 "schema": {
-                   "type": "object",
-                   "properties": {
-                     "totalUsers": {
-                       "type": "integer"
-                     },
-                     "totalReviews": {
-                       "type": "integer"
-                     },
-                     "totalReports": {
-                       "type": "integer"
-                     }
-                   }
-                 }
-               }
-             }
-           },
-           "403": {
-             "description": "Access denied - administrators only",
-             "content": {
-               "application/json": {
-                 "schema": {
-                   "$ref": "#/components/schemas/Error"
-                 }
-               }
-             }
-           }
-         }
-       }
-     }
-   }
- }
+        }
+      }
+    },
+    "/api/admin/stats": {
+      "get": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Platform statistics (admin)",
+        "description": "Administrators only. Totals for the dashboard: users, active users, reviews, games and the average rating.",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Stats",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "stats": {
+                      "type": "object",
+                      "properties": {
+                        "totalUsers": {
+                          "type": "integer"
+                        },
+                        "activeUsers": {
+                          "type": "integer"
+                        },
+                        "totalReviews": {
+                          "type": "integer"
+                        },
+                        "totalGames": {
+                          "type": "integer"
+                        },
+                        "averageRating": {
+                          "type": "number"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Admin access required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/logs": {
+      "get": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Administrator audit log (admin)",
+        "description": "Administrators only. Paged administrator action log, filterable by action, admin, target type and date range.",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "action",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "adminId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "targetType",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "startDate",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "endDate",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Log entries",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "logs": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "total": {
+                      "type": "integer"
+                    },
+                    "page": {
+                      "type": "integer"
+                    },
+                    "limit": {
+                      "type": "integer"
+                    },
+                    "totalPages": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Admin access required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/user-logs": {
+      "get": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "User audit log (admin)",
+        "description": "Administrators only. Paged user action log - username changes, profile updates and so on - filterable by user, action and date range.",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "action",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "userId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "targetType",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "startDate",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "endDate",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Log entries",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "logs": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "total": {
+                      "type": "integer"
+                    },
+                    "page": {
+                      "type": "integer"
+                    },
+                    "limit": {
+                      "type": "integer"
+                    },
+                    "totalPages": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Admin access required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/security-test": {
+      "post": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Dry-run the review sanitizer (admin)",
+        "description": "Administrators only. Runs the review content sanitizer over a string and returns the cleaned version and validation result. Used by the admin security panel to check that a payload would be rejected; it writes nothing.",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "content": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "content"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Sanitizer result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "originalContent": {
+                      "type": "string"
+                    },
+                    "sanitizedContent": {
+                      "type": "string"
+                    },
+                    "isValid": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Content is required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Admin access required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/docs/openapi.json": {
+      "get": {
+        "tags": [
+          "Documentation"
+        ],
+        "summary": "This OpenAPI document",
+        "description": "Returns this document. Served with `Access-Control-Allow-Origin: *` so a tool can read it cross-origin.",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "OpenAPI 3.0 document",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/gamification/me": {
+      "get": {
+        "tags": [
+          "Gamification"
+        ],
+        "summary": "Read the signed-in player's XP/HP snapshot",
+        "responses": {
+          "200": {
+            "description": "XP/HP snapshot with level progress and the 20 most recent ledger entries",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GamificationMe"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/gamification/rules": {
+      "get": {
+        "tags": [
+          "Gamification"
+        ],
+        "summary": "Read the public XP/HP rule book",
+        "responses": {
+          "200": {
+            "description": "Event values, caps, HP constants, level curve",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "description": "Public read-only rule book. Since Round 38: includes HP decay constants (idleDecayPerDay, abandonMinDwellSeconds) and the SESSION_ABANDONED event (hpDelta -1, xp 0)."
+      }
+    },
+    "/api/gamification/events": {
+      "get": {
+        "tags": [
+          "Gamification"
+        ],
+        "summary": "List the XP event catalogue",
+        "responses": {
+          "200": {
+            "description": "Events and their values",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Gamification"
+        ],
+        "summary": "Record a verified event and award XP/HP",
+        "responses": {
+          "200": {
+            "description": "Award result (idempotent)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GamificationAward"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid or unverifiable event",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GamificationEventInput"
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    }
+  }
 }

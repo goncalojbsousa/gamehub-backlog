@@ -1,11 +1,11 @@
-import { PrismaClient } from '@prisma/client';
+import { prisma } from '@/src/lib/prisma';
 
-const prisma = new PrismaClient();
 
 export interface AdminAction {
   action: string;
   adminId: string;
   adminEmail: string;
+  /** A uuid. What goes by a slug (a jam, a game) names it in `details` instead. */
   targetId?: string;
   targetType?: string;
   details?: string;
@@ -44,14 +44,18 @@ export async function logAdminAction(actionData: AdminAction): Promise<void> {
       return;
     }
 
+    // The column only takes a uuid. Anything else would lose the whole row, so it goes into the details.
+    const { targetId } = actionData;
+    const isUuid = !targetId || uuidRegex.test(targetId);
+
     await prisma.adminLog.create({
       data: {
         action: actionData.action,
         adminId: actionData.adminId,
         adminEmail: actionData.adminEmail,
-        targetId: actionData.targetId,
+        targetId: isUuid ? targetId : undefined,
         targetType: actionData.targetType,
-        details: actionData.details,
+        details: isUuid ? actionData.details : [`target: ${targetId}`, actionData.details].filter(Boolean).join(' '),
         ipAddress: actionData.ipAddress,
         userAgent: actionData.userAgent,
         timestamp: new Date()

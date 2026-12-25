@@ -1,7 +1,21 @@
 @import "tailwindcss";
 
+/* dark: variants track the site's data-theme toggle (set on <html> by the
+   inline script in layout.tsx) — not OS preference, not a .dark class. */
+@custom-variant dark (&:where([data-theme='dark'] *));
+
+/* A phone turned sideways: as wide as a tablet (so `sm:` applies) but only
+   ~320-430px tall. Owner 18/12/2026: the two-row bar took 37% of the screen.
+   Keep in step with PHONE_LANDSCAPE in src/lib/mobile/phone-landscape.ts. */
+@custom-variant phone-land (@media (orientation: landscape) and (pointer: coarse) and (max-height: 500px));
+
+/* A real mouse or trackpad. Not `hover:` alone: some Android phones report hover with a finger,
+   and game tiles would then hide the name nobody can hover for. */
+@custom-variant mouse (@media (hover: hover) and (pointer: fine));
+
 /* Tailwind v4 tokens mapped to existing CSS variables */
 @theme {
+  --breakpoint-xs: 30rem; /* 480px — labels/chips use hidden xs:inline; must stay defined */
   --color-background: var(--background);
   --color-color_main: var(--color_main);
   --color-color_sec: var(--color_sec);
@@ -19,8 +33,117 @@
   --color-color_success: var(--color_success);
   --color-color_click: var(--color_click);
   --color-color_accent: var(--color_accent);
+
+  /* Terrarium palette of the 3D Pocket World (xuankhanh1612/3DPocketWorldTerrarium): warm paper
+     panels, walnut ink, moss green, a plum night behind the planet. Group pages and every planet
+     panel use it (see .terra-scope below); light and dark values live in :root and [data-theme]. */
+  --color-terra-page: var(--terra-page);
+  --color-terra-paper: var(--terra-paper);
+  --color-terra-raised: var(--terra-raised);
+  --color-terra-sunk: var(--terra-sunk);
+  --color-terra-line: var(--terra-line);
+  --color-terra-line-strong: var(--terra-line-strong);
+  --color-terra-ink: var(--terra-ink);
+  --color-terra-mute: var(--terra-mute);
+  --color-terra-moss: var(--terra-moss);
+  --color-terra-moss-soft: var(--terra-moss-soft);
+  --color-terra-moss-ink: var(--terra-moss-ink);
+  --color-terra-night: var(--terra-night);
+  --color-terra-tip: var(--terra-tip);
+  --color-terra-gold: var(--terra-gold);
+  /* Studio and Launchpad pages (src/components/studio-ui): one ink band, one paper band, one sharp accent. */
+  --color-sui-band: var(--sui-band);
+  --color-sui-raised: var(--sui-raised);
+  --color-sui-ink: var(--sui-ink);
+  --color-sui-mute: var(--sui-mute);
+  --color-sui-line: var(--sui-line);
+  --color-sui-accent: var(--sui-accent);
+  --color-sui-accent-ink: var(--sui-accent-ink);
+  --color-sui-paper: var(--sui-paper);
 }
 
+:root {
+  --terra-page: #f3ede2;
+  --terra-paper: #faf5ec;
+  --terra-raised: #fffdf8;
+  --terra-sunk: #efe7d8;
+  --terra-line: #e2d7c5;
+  --terra-line-strong: #cbbba3;
+  --terra-ink: #2b221b;
+  --terra-mute: #6a5c4d;
+  --terra-moss: #4c6b3c;
+  --terra-moss-soft: #dcecd0;
+  --terra-moss-ink: #23451e;
+  --terra-night: #221d2b;
+  --terra-tip: #2b231d;
+  --terra-gold: #f2d48a;
+  --terra-shadow: 0 1px 0 rgb(255 255 255 / 0.7) inset, 0 12px 28px -20px rgb(56 47 39 / 0.55);
+  --sui-band: #13254a;
+  --sui-raised: #1d3463;
+  --sui-ink: #f7f4ec;
+  --sui-mute: #c3cce0;
+  --sui-line: rgb(255 255 255 / 0.16);
+  --sui-accent: #f4b13e;
+  --sui-accent-ink: #13254a;
+  --sui-paper: #f1ece2;
+}
+
+[data-theme='dark'] {
+  --terra-page: #1b1721;
+  --terra-paper: #26202d;
+  --terra-raised: #2f2837;
+  --terra-sunk: #1f1a25;
+  --terra-line: #3b3245;
+  --terra-line-strong: #54495e;
+  --terra-ink: #f4ede1;
+  --terra-mute: #c3b6a6;
+  --terra-moss: #a9d394;
+  --terra-moss-soft: #2c3f27;
+  --terra-moss-ink: #d6ecc9;
+  --terra-night: #17131d;
+  --terra-tip: #0f0c13;
+  --terra-gold: #f2d48a;
+  --terra-shadow: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 14px 30px -18px rgb(0 0 0 / 0.7);
+  --sui-band: #0d1830;
+  --sui-raised: #172645;
+  --sui-ink: #f3efe6;
+  --sui-mute: #aeb8cf;
+  --sui-line: rgb(255 255 255 / 0.12);
+  --sui-accent: #f6b94b;
+  --sui-accent-ink: #0d1830;
+  --sui-paper: #12110f;
+}
+
+/* The 3D planet viewer and the workshop's full-screen stage: the site's own tokens remapped to the
+   terrarium palette, so the panels over the night sky read as warm paper. Group pages themselves
+   use the site's background and cards like every other page (owner, 18/12/2026). */
+.terra-scope {
+  --color_main: var(--terra-raised);
+  --color_sec: var(--terra-paper);
+  --color_hover: var(--terra-sunk);
+  --color_click: var(--terra-sunk);
+  --color_reverse: var(--terra-ink);
+  --color_text: var(--terra-ink);
+  --color_text_sec: var(--terra-mute);
+  --color_icons: var(--terra-ink);
+  --border_detail: var(--terra-line);
+  --color_accent: var(--terra-moss);
+  color: var(--terra-ink);
+}
+/* Unlayered, so it wins over the utilities: paper cards get the source's soft lift and rounder corners. */
+.terra-scope .bg-color_sec.border,
+.terra-panel {
+  box-shadow: var(--terra-shadow);
+}
+.terra-scope .rounded-lg.bg-color_sec.border {
+  border-radius: 1rem;
+}
+.font-display {
+  font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+  letter-spacing: -0.01em;
+}
+
+/* site tokens */
 :root {
   --background: theme('colors.zinc.50');
   --color_main: theme('colors.white');
@@ -38,11 +161,17 @@
   --border_detail: theme('colors.zinc.200');
   --border_detail_sec: theme('colors.blue.500');
 
-  --input_detail: theme('colors.zinc.400');
+  /* Round 48 contrast pass (WCAG AA): zinc-500/red-600/green-700/blue-600
+     clear their required ratios on the light page; the -400/-500 shades did not. */
+  --input_detail: theme('colors.zinc.500');
 
-  --color_error: theme('colors.red.500');
-  --color_success: theme('colors.green.500');
-  --color_accent: theme('colors.blue.500');
+  --color_error: theme('colors.red.600');
+  --color_success: theme('colors.green.700');
+  --color_accent: theme('colors.blue.600');
+
+  /* Ink of the Game9K logo (components/svg/logo): night on light pages, white
+     on dark ones. The star and the orbit stay gold in both. */
+  --logo-ink: #1E1B4B;
 
   --gradient-start: rgba(255, 255, 255, 0.6);
   --gradient-end: rgba(255, 255, 255, 1);
@@ -61,17 +190,23 @@
   --color_click: theme('colors.stone.700');
 
   --color_text: theme('colors.white');
-  --color_text_sec: theme('colors.gray.400');
+  /* gray-300 clears 4.5:1 on the hovered row (stone-700); gray-400 was 3.95. */
+  --color_text_sec: theme('colors.gray.300');
   --color_icons: theme('colors.white');
-  --btn_logout: theme('colors.red.500');
+  /* red-600 so white logout text on hover clears 4.5:1 (red-500 was 3.82). */
+  --btn_logout: theme('colors.red.600');
   --border_detail: theme('colors.neutral.700');
   --border_detail_sec: theme('colors.blue.500');
 
   --input_detail: theme('colors.stone.500');
 
-  --color_error: theme('colors.red.500');
+  /* red-400: as TEXT it clears 4.5:1 on the stone-800 card (red-500 was 3.98);
+     the four bg-color_error headings carry their own explicit text colors. */
+  --color_error: theme('colors.red.400');
   --color_success: theme('colors.green.500');
   --color_accent: theme('colors.blue.400');
+
+  --logo-ink: #FFFFFF;
 
   --gradient-start: rgba(28, 25, 23, 0.8);
   --gradient-end: rgba(28, 25, 23, 1);
@@ -120,6 +255,32 @@
 }
 
 ::-webkit-scrollbar-thumb:hover {
+  background: var(--color_text_sec);
+}
+
+/* Thin scrollbar for compact panels (navbar search results, language menu).
+   The global 8px thumb reads as a heavy bar inside a 300px dropdown, and on
+   touch it visually competes with the rows themselves. */
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border_detail) transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: var(--border_detail);
+  border-radius: 9999px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
   background: var(--color_text_sec);
 }
 
@@ -177,30 +338,16 @@ select:focus {
   animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
 
-/* Slide in up animation */
+/* Slide in up animation. Movement only: content that has arrived is readable
+   from the first frame, never faded in (docs/async-first-loading.md). */
 @keyframes slide-in-up {
-  0% {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
+  from {
+    transform: translateY(16px);
   }
 }
 
 .animate-slide-in-up {
-  opacity: 0;
-  animation: slide-in-up 0.6s ease-out forwards;
-}
-
-/* Initial visibility control for animated elements */
-.animate-on-load {
-  opacity: 0;
-}
-
-.animate-on-load.animate-slide-in-up {
-  animation: slide-in-up 0.6s ease-out forwards;
+  animation: slide-in-up 0.35s ease-out;
 }
 
 /* Filter animations */
@@ -291,3 +438,336 @@ select:focus {
 .floating-button-pulse {
   animation: pulse-glow 2s infinite;
 }
+
+/* Skill: mobile-first-poki — a phone must never scroll sideways.
+   clip (not hidden) creates no scroll container, so position: sticky/fixed
+   and the snap rails keep working. */
+html,
+body {
+  overflow-x: clip;
+}
+
+/* Skill: design-quality-scorecard — Floor: every animation needs a
+   reduced-motion path. One global guard covers all CSS keyframes and
+   transitions defined above (slide-in-up, pulse-glow, fadeIn, scaleIn, …). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+/* Skill: design-quality-scorecard — a11y Floor: keyboard focus is always
+   visible and themed. Component-level focus-visible styles win by
+   specificity; this covers everything else (UA default is unthemed). */
+:focus-visible {
+  outline: 2px solid var(--color_accent);
+  outline-offset: 2px;
+}
+
+/* Seasonal scenes (src/components/season): lights that twinkle and lanterns
+   that sway. The reduced-motion guard above stops both. */
+@keyframes season-twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.season-twinkle {
+  animation: season-twinkle 2.4s ease-in-out infinite;
+}
+@keyframes season-sway {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+.season-sway {
+  animation: season-sway 4s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+}
+@keyframes season-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.55); }
+  50% { box-shadow: 0 0 18px 4px rgba(250, 204, 21, 0.35); }
+}
+.season-glow {
+  animation: season-glow 2.8s ease-in-out infinite;
+}
+
+/* Chip, the game finder's face (components/chat/mascot.tsx). */
+@keyframes mascot-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(1.5px); } }
+@keyframes mascot-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+@keyframes mascot-talk { 0%, 100% { transform: scaleY(0.35); } 50% { transform: scaleY(1); } }
+@keyframes mascot-glow { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+.mascot .mascot-bob { animation: mascot-bob 3.2s ease-in-out infinite; }
+.mascot .mascot-eyes { transform-box: fill-box; transform-origin: center; animation: mascot-blink 4.6s infinite; }
+.mascot .mascot-talk { transform-box: fill-box; transform-origin: center; animation: mascot-talk 0.26s ease-in-out infinite; }
+.mascot .mascot-antenna { animation: mascot-glow 2.4s ease-in-out infinite; }
+/* Beside stories and stages Chip only blinks and twinkles, it does not bob. */
+.mascot.mascot-still .mascot-bob { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .mascot .mascot-bob, .mascot .mascot-eyes, .mascot .mascot-talk, .mascot .mascot-antenna { animation: none; }
+}
+
+/* Christmas chat boxes (Chip chat, the game finder, studio threads): add `frost-chat`
+   to the box. Only while <html data-season="christmas"> (SeasonFx). Static and CSS-only:
+   an icy glass tint with a few still snow dots, a snow cap on the top edge, and a tiny
+   snow plow with two flakes parked on the cap. No animation, nothing to download, and
+   nothing drawn over text. */
+html[data-season='christmas'] .frost-chat {
+  position: relative;
+  isolation: isolate;
+  border-color: #bfdbfe;
+  background-color: #eef6ff;
+  background-image:
+    radial-gradient(circle at 18% 30%, #fff 0 1.5px, transparent 2px),
+    radial-gradient(circle at 63% 72%, #fff 0 1.5px, transparent 2px),
+    radial-gradient(circle at 84% 22%, #fff 0 1px, transparent 1.5px),
+    linear-gradient(180deg, #f5f9ff 0%, #e3efff 100%);
+  box-shadow: inset 0 1px 0 #ffffff;
+}
+html[data-season='christmas'][data-theme='dark'] .frost-chat {
+  border-color: rgb(96 165 250 / 0.35);
+  background-color: #0d1a36;
+  background-image:
+    radial-gradient(circle at 18% 30%, rgb(255 255 255 / 0.45) 0 1.5px, transparent 2px),
+    radial-gradient(circle at 63% 72%, rgb(255 255 255 / 0.35) 0 1.5px, transparent 2px),
+    radial-gradient(circle at 84% 22%, rgb(255 255 255 / 0.35) 0 1px, transparent 1.5px),
+    linear-gradient(180deg, #11214a 0%, #0b1630 100%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08);
+}
+/* Snow cap along the top edge; the plow (facing left, blade down) and two flakes sit on it. */
+html[data-season='christmas'] .frost-chat::before,
+html[data-season='christmas'] .frost-chat::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+}
+html[data-season='christmas'] .frost-chat::before {
+  left: 0;
+  right: 0;
+  top: -1px;
+  height: 8px;
+  border-top-left-radius: inherit;
+  border-top-right-radius: inherit;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 8'%3E%3Cpath d='M0 0H40V3C36 3 35 7 30 7S25 3 20 4 14 8 9 7 3 3 0 4Z' fill='%23fff'/%3E%3C/svg%3E") repeat-x 0 0 / 40px 8px;
+  filter: drop-shadow(0 1px 0 rgb(147 197 253 / 0.6));
+}
+html[data-season='christmas'][data-theme='dark'] .frost-chat::before {
+  opacity: 0.55;
+  filter: none;
+}
+html[data-season='christmas'] .frost-chat::after {
+  right: 16px;
+  top: -17px;
+  width: 72px;
+  height: 20px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 18'%3E%3Cpath d='M0 17c1-5 4-7 7-7l1 7z' fill='%23fff'/%3E%3Cpath d='M6 8l3-1v9l-3 1z' fill='%2394A3B8'/%3E%3Crect x='9' y='8' width='18' height='6' rx='1.5' fill='%23F97316'/%3E%3Cpath d='M16 8V3.5c0-.8.6-1.5 1.5-1.5h5c.8 0 1.5.7 1.5 1.5V8z' fill='%23F97316'/%3E%3Crect x='18' y='3.5' width='4.5' height='3.2' rx='.6' fill='%23DBEAFE'/%3E%3Ccircle cx='13' cy='15' r='2.4' fill='%231E1B4B'/%3E%3Ccircle cx='23.5' cy='15' r='2.4' fill='%231E1B4B'/%3E%3Crect x='20.5' y='0' width='2' height='2' rx='.5' fill='%23FBBF24'/%3E%3C/svg%3E") no-repeat right 0 bottom 0 / 30px 18px,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2393C5FD' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M12 5l-2-2M12 5l2-2M12 19l-2 2M12 19l2 2'/%3E%3C/svg%3E") no-repeat 4px 2px / 12px 12px,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2393C5FD' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M12 5l-2-2M12 5l2-2M12 19l-2 2M12 19l2 2'/%3E%3C/svg%3E") no-repeat 24px 8px / 8px 8px;
+}
+/* Fields inside read as frosted glass; text keeps full contrast. */
+html[data-season='christmas'] .frost-chat :is(input:not([type='checkbox']):not([type='radio']), textarea) {
+  background-color: rgb(255 255 255 / 0.88);
+  border-color: #bfdbfe;
+}
+html[data-season='christmas'][data-theme='dark'] .frost-chat :is(input:not([type='checkbox']):not([type='radio']), textarea) {
+  background-color: rgb(2 6 23 / 0.55);
+  border-color: rgb(96 165 250 / 0.35);
+}
+@media (forced-colors: active) {
+  html[data-season='christmas'] .frost-chat::before,
+  html[data-season='christmas'] .frost-chat::after {
+    display: none;
+  }
+}
+
+/* Phone turned sideways: the bar is one row (as on an upright phone), so the
+   pages' `sm:pt-32`-style offsets for the tablet's two-row bar would leave a
+   blank band. Unlayered, so it wins over the utilities. Only the page-level
+   offsets use these classes (main, the not-found/error shells, studio band). */
+@media (orientation: landscape) and (pointer: coarse) and (max-height: 500px) {
+  .sm\:pt-32,
+  .sm\:pt-36,
+  .sm\:pt-40 {
+    padding-top: 5rem;
+  }
+}
+
+/* Home page: a tapped game tile wiggles while its game opens (src/components/home/snow-plow/tap-feel.tsx). */
+@keyframes g9k-wiggle {
+  0% { transform: rotate(0) scale(1); }
+  20% { transform: rotate(-3deg) scale(0.97); }
+  40% { transform: rotate(3deg) scale(0.97); }
+  60% { transform: rotate(-2deg) scale(0.98); }
+  80% { transform: rotate(1.5deg) scale(0.99); }
+  100% { transform: rotate(0) scale(1); }
+}
+.g9k-wiggle {
+  animation: g9k-wiggle 0.42s ease-in-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .g9k-wiggle { animation: none; }
+}
+
+/*
+ * EMB-1 (src/lib/catalog/minor-blocked.ts): for a player known to be under 18,
+ * cards of games whose player tracks before consent (data-tp) disappear from
+ * shelves, grids and search, with the list item that holds them.
+ */
+html[data-kid] [data-tp],
+html[data-kid] li:has(> [data-tp]),
+html[data-kid] li:has(> * > [data-tp]) {
+  display: none !important;
+}
+
+/*
+ * 9KShip ở góc (src/components/play/chip-ship, docs/nghiep-vu/58-9kship-goc-trai.md):
+ * Chip on the 9KShip in the bottom-left corner of the home page and /play, in
+ * reach of the left thumb, clear of the iPhone's safe areas. It steps aside
+ * while a bar or note holds that corner (daily reminder, language note, the
+ * consent prompt: they carry data-corner-busy).
+ */
+/* Plain classes rather than Tailwind in the component: the button is in the first load of /,
+   whose JS budget is nearly full, and CSS here costs it nothing. */
+/* Trượt ra khi chạm (owner 21/12/2026): the ship rests in the corner, over nothing (20px in from 12px,
+   which leaves room for a full pull once it is out; the tuck tab is gone since 21/12/2026). Touched, it
+   slides out by --ship-out-x/y (the same numbers as SHIP_OUT in gesture.ts) to its aiming spot, centre 108px from the left and the bottom on a
+   390×844 phone: more than PULL_MAX (96px, aim.ts) both ways, so a full pull stays on the screen. */
+:root {
+  --ship-left: calc(max(12px, env(safe-area-inset-left)) + 20px);
+  --ship-bottom: max(16px, env(safe-area-inset-bottom));
+  --ship-out-x: 48px;
+  --ship-out-y: 64px;
+}
+.chip-ship-dock {
+  position: fixed;
+  z-index: 30;
+  left: var(--ship-left);
+  bottom: var(--ship-bottom);
+  width: 56px;
+  height: 56px;
+  pointer-events: none;
+}
+/* A bar or note that reaches the ship (data-corner-busy) lifts the ship above it, never hides it
+   (owner 20/12/2026: the daily reminder hid the ship on every visit). chip-ship.tsx sets --ship-lift;
+   a low bar never pulls the ship down below its own spot. */
+html[data-ship-lifted] .chip-ship-dock {
+  bottom: max(var(--ship-bottom), var(--ship-lift));
+}
+/* The ship slides; the dock, and the canvas and note fixed inside it, never move. */
+.chip-ship-arm {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+.chip-ship-dock[data-out] .chip-ship-arm {
+  transform: translate(var(--ship-out-x), calc(-1 * var(--ship-out-y)));
+}
+@media (prefers-reduced-motion: reduce) {
+  .chip-ship-arm { transition: none; }
+}
+.chip-ship-btn {
+  pointer-events: auto;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 9999px;
+  border: 1px solid var(--border_detail);
+  background: var(--color_sec);
+  box-shadow: 0 10px 25px -5px rgb(0 0 0 / 0.25);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  transition: transform 0.2s;
+}
+.chip-ship-btn img {
+  pointer-events: none;
+  width: 42px;
+  height: 48px;
+}
+.chip-ship-btn:focus-visible {
+  outline: 2px solid var(--color_accent);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .chip-ship-btn { transition: none; }
+}
+/* Its note just above the ship (68px over its bottom), at rest or out; from the left edge so it keeps
+   its width; never under Chip's chat button on the right. */
+.chip-ship-bubble {
+  left: max(12px, env(safe-area-inset-left));
+  bottom: calc(var(--ship-bottom) + 68px);
+  width: min(20rem, calc(100vw - 6rem));
+}
+html[data-ship-lifted] .chip-ship-bubble {
+  bottom: calc(max(var(--ship-bottom), var(--ship-lift)) + 68px);
+}
+.chip-ship-dock[data-out] .chip-ship-bubble {
+  bottom: calc(var(--ship-bottom) + var(--ship-out-y) + 68px);
+}
+html[data-ship-lifted] .chip-ship-dock[data-out] .chip-ship-bubble {
+  bottom: calc(max(var(--ship-bottom), var(--ship-lift)) + var(--ship-out-y) + 68px);
+}
+@keyframes chip-ship-wave {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-10deg); }
+  75% { transform: rotate(8deg); }
+}
+.chip-ship-wave {
+  transform-origin: 50% 90%;
+  animation: chip-ship-wave 0.9s ease-in-out 2;
+}
+@media (prefers-reduced-motion: reduce) {
+  .chip-ship-wave { animation: none; }
+}
+
+/*
+ * A cover that did not load (marked by the inline script in app-shell.tsx) never shows the browser's
+ * broken-picture icon; GameCover (src/components/play/game-cover.tsx) puts the game's name there.
+ */
+img[alt=""][data-broken] {
+  visibility: hidden;
+}
+
+/* Doc 80 · /games on a light device: light games first from the first paint (LIGHT_SCRIPT marks
+   <html>); React then sorts the cards the same way, so the order here changes nothing any more. */
+html[data-fit='light'] .fit-grid > li:not([data-fit]) {
+    order: 1;
+}
+
+/* Wiki: the "Chip giải thích" sheet slides up on a phone (src/components/wiki/term-card.tsx). */
+@media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
+  .wiki-term-card { animation: wiki-sheet-up 180ms ease-out; }
+}
+@keyframes wiki-sheet-up { from { transform: translateY(100%); } }
+
+/* Hộ chiếu Game9K (src/components/year-passport/book.tsx): the leather, the paper and the turn of a page. */
+.year-passport-leather {
+  background:
+    radial-gradient(circle at 80% 12%, rgb(255 255 255 / 0.14), transparent 45%),
+    repeating-linear-gradient(35deg, rgb(255 255 255 / 0.025) 0 2px, transparent 2px 5px),
+    linear-gradient(120deg, #17296b 0%, #2447b8 45%, #1b358c 100%);
+  border-left: 4px solid #12205a;
+  box-shadow: 0 18px 40px -12px rgb(15 23 42 / 0.55);
+}
+.year-passport-paper {
+  background:
+    repeating-radial-gradient(circle at 100% 0%, rgb(37 71 184 / 0.055) 0 1px, transparent 1px 11px),
+    repeating-radial-gradient(circle at 0% 100%, rgb(249 115 22 / 0.06) 0 1px, transparent 1px 13px),
+    #fff7ed;
+  box-shadow: 0 18px 40px -14px rgb(15 23 42 / 0.45), inset 10px 0 18px -14px rgb(124 45 18 / 0.5), inset -10px 0 18px -16px rgb(124 45 18 / 0.35);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .year-passport-next { transform-origin: left center; animation: year-passport-next 420ms cubic-bezier(0.2, 0.7, 0.3, 1); }
+  .year-passport-prev { transform-origin: right center; animation: year-passport-prev 420ms cubic-bezier(0.2, 0.7, 0.3, 1); }
+}
+@keyframes year-passport-next { from { transform: rotateY(62deg); opacity: 0.35; } }
+@keyframes year-passport-prev { from { transform: rotateY(-62deg); opacity: 0.35; } }

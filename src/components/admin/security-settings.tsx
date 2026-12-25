@@ -1,6 +1,11 @@
 'use client';
 
 import { useState } from 'react';
+import { useLanguage } from '@/src/context/languageContext';
+import { Notification } from '@/src/components/notification';
+import { useToast } from '@/src/components/use-toast';
+import { FiShield, FiCheckCircle, FiKey, FiTrash2, FiAlertTriangle, FiBarChart2, FiRefreshCw, FiLock } from 'react-icons/fi';
+import { FaBan } from 'react-icons/fa';
 
 /**
  * SecuritySettings component - Administrative security management interface
@@ -11,80 +16,83 @@ import { useState } from 'react';
  * @returns JSX element representing the complete security settings interface
  */
 export const SecuritySettings: React.FC = () => {
+  const { t } = useLanguage();
+
   // State management for security test operations
   const [isLoading, setIsLoading] = useState(false);
+  const { toast, showError, showSuccess, clear } = useToast();
 
   // Configuration for active security features
   const securityFeatures = [
     {
-      title: 'XSS Protection',
-      description: 'DOMPurify sanitization for all user-generated content',
-      status: 'Active',
-      statusColor: 'text-green-600',
-      icon: '🛡️'
+      title: t('adm.f1Title'),
+      description: t('adm.f1Desc'),
+      status: t('adm.featureStatus'),
+      statusColor: 'text-color_success',
+      icon: <FiShield />
     },
     {
-      title: 'Input Validation',
-      description: 'Server-side validation with Zod schemas',
-      status: 'Active',
-      statusColor: 'text-green-600',
-      icon: '✅'
+      title: t('adm.f2Title'),
+      description: t('adm.f2Desc'),
+      status: t('adm.featureStatus'),
+      statusColor: 'text-color_success',
+      icon: <FiCheckCircle />
     },
     {
-      title: 'Role-Based Access Control',
-      description: 'Admin-only actions with server-side verification',
-      status: 'Active',
-      statusColor: 'text-green-600',
-      icon: '🔐'
+      title: t('adm.f3Title'),
+      description: t('adm.f3Desc'),
+      status: t('adm.featureStatus'),
+      statusColor: 'text-color_success',
+      icon: <FiKey />
     },
     {
-      title: 'User Banning System',
-      description: 'Complete account suspension with data cleanup',
-      status: 'Active',
-      statusColor: 'text-green-600',
-      icon: '🚫'
+      title: t('adm.f4Title'),
+      description: t('adm.f4Desc'),
+      status: t('adm.featureStatus'),
+      statusColor: 'text-color_success',
+      icon: <FaBan />
     },
     {
-      title: 'Content Sanitization',
-      description: 'Automatic removal of dangerous HTML/JavaScript',
-      status: 'Active',
-      statusColor: 'text-green-600',
-      icon: '🧹'
+      title: t('adm.f5Title'),
+      description: t('adm.f5Desc'),
+      status: t('adm.featureStatus'),
+      statusColor: 'text-color_success',
+      icon: <FiTrash2 />
     },
     {
-      title: 'Session Management',
-      description: 'Secure authentication with NextAuth.js',
-      status: 'Active',
-      statusColor: 'text-green-600',
-      icon: '🔑'
+      title: t('adm.f6Title'),
+      description: t('adm.f6Desc'),
+      status: t('adm.featureStatus'),
+      statusColor: 'text-color_success',
+      icon: <FiKey />
     }
   ];
 
   // Configuration for security test cases
   const securityTests = [
     {
-      name: 'XSS Script Injection',
-      description: 'Test for <script> tag injection',
+      name: t('adm.t1Name'),
+      description: t('adm.t1Desc'),
       testCode: '<script>alert("XSS")</script>',
-      expected: 'Blocked and sanitized'
+      expected: t('adm.t1Expected')
     },
     {
-      name: 'JavaScript Protocol',
-      description: 'Test for javascript: protocol in links',
+      name: t('adm.t2Name'),
+      description: t('adm.t2Desc'),
       testCode: '<a href="javascript:alert(\'XSS\')">Click</a>',
-      expected: 'Protocol removed'
+      expected: t('adm.t2Expected')
     },
     {
-      name: 'Event Handlers',
-      description: 'Test for onclick, onerror handlers',
+      name: t('adm.t3Name'),
+      description: t('adm.t3Desc'),
       testCode: '<img src="x" onerror="alert(\'XSS\')" />',
-      expected: 'Event handlers removed'
+      expected: t('adm.t3Expected')
     },
     {
-      name: 'Iframe Injection',
-      description: 'Test for iframe tag injection',
+      name: t('adm.t4Name'),
+      description: t('adm.t4Desc'),
       testCode: '<iframe src="http://malicious.com"></iframe>',
-      expected: 'Iframe tag removed'
+      expected: t('adm.t4Expected')
     }
   ];
 
@@ -97,7 +105,7 @@ export const SecuritySettings: React.FC = () => {
   const runSecurityTest = async (testCode: string) => {
     setIsLoading(true);
     try {
-      const response = await fetch('/api/admin/testSecurity', {
+      const response = await fetch('/api/admin/security-test', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -108,13 +116,13 @@ export const SecuritySettings: React.FC = () => {
       const result = await response.json();
       
       if (result.success) {
-        alert(`Test passed! Sanitized content: ${result.sanitizedContent}`);
+        showSuccess(t('adm.testPassed', { content: result.sanitizedContent }));
       } else {
-        alert(`Test failed: ${result.error}`);
+        showError(t('adm.testFailed', { error: result.error }));
       }
     } catch (error) {
       console.error('Error running security test:', error);
-      alert('Error running security test');
+      showError(t('adm.testError'));
     } finally {
       setIsLoading(false);
     }
@@ -124,15 +132,15 @@ export const SecuritySettings: React.FC = () => {
     <div className="p-6">
       {/* Header section */}
       <div className="mb-6">
-        <h2 className="text-2xl font-bold text-color_text mb-4">Security Settings</h2>
+        <h2 className="text-2xl font-bold text-color_text mb-4">{t('adm.securityTitle')}</h2>
         <p className="text-color_text_sec">
-          Monitor and manage security features and test protection mechanisms
+          {t('adm.securitySubtitle')}
         </p>
       </div>
 
       {/* Security features overview */}
       <div className="mb-8">
-        <h3 className="text-lg font-semibold text-color_text mb-4">Active Security Features</h3>
+        <h3 className="text-lg font-semibold text-color_text mb-4">{t('adm.activeFeatures')}</h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {securityFeatures.map((feature, index) => (
             <div
@@ -158,7 +166,7 @@ export const SecuritySettings: React.FC = () => {
 
       {/* Security testing section */}
       <div className="mb-8">
-        <h3 className="text-lg font-semibold text-color_text mb-4">Security Tests</h3>
+        <h3 className="text-lg font-semibold text-color_text mb-4">{t('adm.securityTests')}</h3>
         <div className="space-y-4">
           {securityTests.map((test, index) => (
             <div
@@ -174,7 +182,7 @@ export const SecuritySettings: React.FC = () => {
                     <code className="text-xs text-color_text_sec">{test.testCode}</code>
                   </div>
                   <p className="text-xs text-color_text_sec">
-                    Expected: <span className="font-medium text-green-600">{test.expected}</span>
+                    {t('adm.expected')} <span className="font-medium text-color_success">{test.expected}</span>
                   </p>
                 </div>
                 {/* Test execution button */}
@@ -183,7 +191,7 @@ export const SecuritySettings: React.FC = () => {
                   disabled={isLoading}
                   className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed text-sm"
                 >
-                  {isLoading ? 'Testing...' : 'Run Test'}
+                  {isLoading ? t('adm.testing') : t('adm.runTest')}
                 </button>
               </div>
             </div>
@@ -193,55 +201,64 @@ export const SecuritySettings: React.FC = () => {
 
       {/* Security recommendations section */}
       <div>
-        <h3 className="text-lg font-semibold text-color_text mb-4">Security Recommendations</h3>
+        <h3 className="text-lg font-semibold text-color_text mb-4">{t('adm.recommendations')}</h3>
         <div className="bg-color_main rounded-lg p-4 border border-border_detail">
           <div className="space-y-3">
             {/* Regular security audits recommendation */}
             <div className="flex items-start gap-3">
-              <span className="text-yellow-500 text-lg">⚠️</span>
+              <span className="text-yellow-700 text-lg"><FiAlertTriangle /></span>
               <div>
-                <h4 className="font-medium text-color_text">Regular Security Audits</h4>
+                <h4 className="font-medium text-color_text">{t('adm.r1Title')}</h4>
                 <p className="text-sm text-color_text_sec">
-                  Conduct periodic security reviews and penetration testing
+                  {t('adm.r1Desc')}
                 </p>
               </div>
             </div>
             
             {/* User activity monitoring recommendation */}
             <div className="flex items-start gap-3">
-              <span className="text-blue-500 text-lg">📊</span>
+              <span className="text-blue-500 text-lg"><FiBarChart2 /></span>
               <div>
-                <h4 className="font-medium text-color_text">Monitor User Activity</h4>
+                <h4 className="font-medium text-color_text">{t('adm.r2Title')}</h4>
                 <p className="text-sm text-color_text_sec">
-                  Track suspicious patterns and unusual user behavior
+                  {t('adm.r2Desc')}
                 </p>
               </div>
             </div>
             
             {/* Dependency updates recommendation */}
             <div className="flex items-start gap-3">
-              <span className="text-green-500 text-lg">🔄</span>
+              <span className="text-color_success text-lg"><FiRefreshCw /></span>
               <div>
-                <h4 className="font-medium text-color_text">Keep Dependencies Updated</h4>
+                <h4 className="font-medium text-color_text">{t('adm.r3Title')}</h4>
                 <p className="text-sm text-color_text_sec">
-                  Regularly update all packages and dependencies
+                  {t('adm.r3Desc')}
                 </p>
               </div>
             </div>
             
             {/* Backup strategy recommendation */}
             <div className="flex items-start gap-3">
-              <span className="text-purple-500 text-lg">🔒</span>
+              <span className="text-purple-500 text-lg"><FiLock /></span>
               <div>
-                <h4 className="font-medium text-color_text">Backup Strategy</h4>
+                <h4 className="font-medium text-color_text">{t('adm.r4Title')}</h4>
                 <p className="text-sm text-color_text_sec">
-                  Implement regular database backups and disaster recovery plans
+                  {t('adm.r4Desc')}
                 </p>
               </div>
             </div>
           </div>
         </div>
       </div>
+
+      {toast && (
+        <Notification
+          message={toast.message}
+          type={toast.type}
+          position="bottom-right"
+          onClose={clear}
+        />
+      )}
     </div>
   );
 }; 

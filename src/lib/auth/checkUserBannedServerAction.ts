@@ -1,20 +1,19 @@
 'use server';
 
 import { auth } from '@/src/lib/auth/authConfig';
-import { PrismaClient } from '@prisma/client';
+import { prisma } from '@/src/lib/prisma';
 
-const prisma = new PrismaClient();
 
 export async function checkUserBanned() {
   try {
     const session = await auth();
     
-    if (!session?.user?.email) {
+    if (!session?.user?.id) {
       return { isBanned: false, error: 'Not authenticated' };
     }
 
     const user = await prisma.user.findUnique({
-      where: { email: session.user.email },
+      where: { id: session.user.id },
       select: { isBanned: true }
     });
 
@@ -26,7 +25,5 @@ export async function checkUserBanned() {
   } catch (error) {
     console.error('Error checking user ban status:', error);
     return { isBanned: false, error: 'Internal server error' };
-  } finally {
-    await prisma.$disconnect();
   }
 } 

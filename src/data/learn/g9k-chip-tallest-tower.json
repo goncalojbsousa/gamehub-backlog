@@ -1,0 +1,101 @@
+{
+ "version": 1,
+ "notes": [
+  {
+   "id": "tower-friction-piles",
+   "kind": "found",
+   "title": {
+    "vi": "Cọc ma sát",
+    "en": "Friction piles"
+   },
+   "text": {
+    "vi": "Dưới Burj Khalifa là cát và đá yếu. Tháp đứng trên bè bê tông dày 3,7 m và các cọc đường kính 1,5 m. Các tài liệu ghi cọc dài khoảng 43 tới 50 m. Cọc giữ được tháp chủ yếu nhờ ma sát giữa thân cọc và đất đá xung quanh.",
+    "en": "Below Burj Khalifa lie sand and weak rock. The tower stands on a concrete raft 3.7 m thick and on piles 1.5 m across. Sources give a pile length of about 43 to 50 m. The piles hold the tower mostly by friction between their sides and the ground around them."
+   }
+  },
+  {
+   "id": "tower-rust-guard",
+   "kind": "found",
+   "title": {
+    "vi": "Dòng điện chống gỉ",
+    "en": "A current against rust"
+   },
+   "text": {
+    "vi": "Nước ngầm ở đây mặn hơn nước biển. Kỹ sư dùng bê tông đặc, ít thấm nước, và đặt thêm hệ bảo vệ catốt dưới bè móng: một dòng điện nhỏ làm thép khó bị gỉ. Nếu thiếu bảo vệ, cốt thép sẽ gỉ dần theo năm tháng.",
+    "en": "The groundwater here is saltier than the sea. Engineers used dense concrete that lets little water in, and added cathodic protection under the raft: a small electric current that makes it hard for steel to rust. Without protection, the steel would slowly rust over the years."
+   }
+  },
+  {
+   "id": "tower-three-wings",
+   "kind": "found",
+   "title": {
+    "vi": "Lõi có ba cánh đỡ",
+    "en": "A core with three buttresses"
+   },
+   "text": {
+    "vi": "Mặt bằng tháp có hình chữ Y. Lõi sáu cạnh ở giữa được ba cánh tựa vào, cánh này đỡ cho cánh kia. Nhờ vậy tháp khó bị xoắn và đứng vững trước gió.",
+    "en": "The floor plan is shaped like a Y. A six-sided core in the middle is propped by three wings, and each wing supports the others. This makes the tower hard to twist and steady in the wind."
+   }
+  },
+  {
+   "id": "tower-confuse-wind",
+   "kind": "found",
+   "title": {
+    "vi": "Làm rối gió",
+    "en": "Confusing the wind"
+   },
+   "text": {
+    "vi": "Các cánh lùi vào dần theo hình xoắn ốc, nên bề ngang tháp thay đổi theo độ cao và xoáy gió không kịp thành nhịp. Đội thiết kế đã thử hơn 40 lần trong hầm gió. Các nguồn ghi đỉnh tháp lắc khoảng 1 tới 1,5 m khi gió mạnh.",
+    "en": "The wings step back in a spiral, so the tower’s width keeps changing with height and swirling wind cannot settle into a rhythm. The design team ran more than 40 wind tunnel tests. Sources say the top sways about 1 to 1.5 m in strong wind."
+   }
+  },
+  {
+   "id": "tower-concrete-up",
+   "kind": "found",
+   "title": {
+    "vi": "Bê tông lên cao",
+    "en": "Concrete going up"
+   },
+   "text": {
+    "vi": "Tháng 11 năm 2007, bê tông của tháp được bơm lên cao 601 m, một kỷ lục thế giới lúc đó. Bê tông phải đủ lỏng để chảy trong ống dài, nhưng khi khô lại phải rất chắc.",
+    "en": "In November 2007, concrete for the tower was pumped 601 m high, a world record at the time. It has to be runny enough to flow through a long pipe, yet very strong once it hardens."
+   }
+  },
+  {
+   "id": "tower-ice-night",
+   "kind": "found",
+   "title": {
+    "vi": "Đá lạnh trong bê tông",
+    "en": "Ice in the concrete"
+   },
+   "text": {
+    "vi": "Mùa hè ở Dubai, nhiệt độ trong bóng râm có thể hơn 50 °C. Bê tông nóng quá sẽ đông nhanh và dễ nứt, nên người ta thay một phần nước bằng đá bào, và đổ vào ban đêm. Mức thường dùng là không quá 32 °C.",
+    "en": "In a Dubai summer, it can be over 50 °C in the shade. Concrete that is too hot sets fast and cracks easily, so part of the water was replaced with flakes of ice and the pouring was done at night. A common limit is 32 °C."
+   }
+  },
+  {
+   "id": "tower-spire",
+   "kind": "found",
+   "title": {
+    "vi": "Chóp tháp",
+    "en": "The spire"
+   },
+   "text": {
+    "vi": "Chóp có hơn 4.000 tấn thép. Nó được lắp trong lòng tháp rồi dùng kích thuỷ lực nâng dần lên, cao hơn 200 m.",
+    "en": "The spire holds more than 4,000 tonnes of steel. It was put together inside the tower, then hydraulic jacks lifted it step by step to a height of over 200 m."
+   }
+  },
+  {
+   "id": "tower-tallest",
+   "kind": "found",
+   "title": {
+    "vi": "Cao nhất thế giới, tính tới năm 2026",
+    "en": "Tallest in the world, as of 2026"
+   },
+   "text": {
+    "vi": "Burj Khalifa ở Dubai cao 828 m, có 163 tầng, mở cửa năm 2010. Tính tới năm 2026, đây là toà nhà cao nhất thế giới. Jeddah Tower ở Ả Rập Xê Út đang xây: tháng 12/2026 đã qua 500 m, dự kiến cao hơn 1.000 m và xong năm 2028.",
+    "en": "Burj Khalifa in Dubai is 828 m tall with 163 floors, and opened in 2010. As of 2026 it is the tallest building in the world. Jeddah Tower in Saudi Arabia is under construction: it passed 500 m in 12/2026, and is planned to top 1,000 m and be finished in 2028."
+   }
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+{
+  "source": "manual",
+  "model": null,
+  "generatedAt": "2026-12-15",
+  "note": "Seed file — empty on purpose. Add candidates as { id, title, description, category, image, url } entries; CI validates them against the Portal's 5 criteria before they can merge.",
+  "games": []
+}

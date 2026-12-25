@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Đập bong bóng</title>
+<!-- ① SDK Game9K: trong <head>, trước mọi mã game, để G9K có sẵn khi game chạy. -->
+<!--    Game đặt ở trang khác: src="https://game9k.com/g/g9k.js" -->
+<script src="/g/g9k.js"></script>
+<!-- ① hết -->
+<style>
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; font: 18px system-ui, sans-serif; color: #f5f3ff; background: #1e1b4b; user-select: none; }
+#hud { display: flex; justify-content: space-around; padding: 10px; font-size: 20px; }
+#field { position: absolute; inset: 48px 0 0; overflow: hidden; touch-action: manipulation; }
+.b { position: absolute; bottom: -90px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #fff8, #38bdf8 40%, #6366f1); animation: up linear forwards; }
+@keyframes up { to { transform: translateY(calc(-100vh - 120px)); } }
+#cover { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 20px; text-align: center; background: #1e1b4bf2; }
+#cover[hidden] { display: none; }
+h1 { margin: 0; }
+p { margin: 0; color: #c4b5fd; max-width: 30ch; }
+button { font: inherit; font-weight: 800; border: 0; border-radius: 99px; padding: 14px 36px; background: #fbbf24; color: #1e1b4b; cursor: pointer; }
+</style>
+</head>
+<body>
+<div id="hud"><span>⏱ <b id="time">30</b></span><span>⭐ <b id="score">0</b></span></div>
+<div id="field"></div>
+<div id="cover"><h1 id="title">Đập bong bóng</h1><p id="msg">Chạm vào bong bóng trước khi chúng bay mất. Bóng nhỏ được nhiều điểm hơn. Một lượt 30 giây.</p><button id="go">Bắt đầu</button></div>
+<script>
+var $ = function (id) { return document.getElementById(id); };
+var score = 0, left = 0, tick = null, spawn = null;
+
+function bubble() {
+    var size = 44 + Math.random() * 46, el = document.createElement('div');
+    el.className = 'b';
+    el.style.width = el.style.height = size + 'px';
+    el.style.left = Math.random() * (innerWidth - size) + 'px';
+    el.style.animationDuration = 2.5 + Math.random() * 2.5 + 's';
+    el.onpointerdown = function () {
+        score += size < 60 ? 3 : size < 75 ? 2 : 1;
+        $('score').textContent = score;
+        el.remove();
+    };
+    el.onanimationend = function () { el.remove(); };
+    $('field').appendChild(el);
+}
+
+function start() {
+    score = 0; left = 30;
+    $('score').textContent = 0; $('time').textContent = 30; $('cover').hidden = true;
+    // ② SDK: lượt chơi bắt đầu, ngay khi người chơi bấm "Bắt đầu" (một lần mỗi lượt).
+    G9K.roundStart();
+    // ② hết
+    spawn = setInterval(bubble, 450);
+    tick = setInterval(function () {
+        if (document.hidden) return; // thẻ bị ẩn: đồng hồ dừng
+        $('time').textContent = --left;
+        if (left <= 0) end();
+    }, 1000);
+}
+
+function end() {
+    clearInterval(tick); clearInterval(spawn);
+    $('field').innerHTML = '';
+    // ③ SDK: lượt chơi kết thúc, gửi điểm là một số nguyên, đúng một lần mỗi lượt.
+    G9K.roundEnd(score);
+    // ③ hết
+    $('title').textContent = 'Hết giờ! ' + score + ' điểm';
+    $('msg').textContent = 'Chơi lại để phá kỷ lục của bạn.';
+    $('go').textContent = 'Chơi lại';
+    $('cover').hidden = false;
+}
+
+$('go').onclick = start;
+</script>
+</body>
+</html>

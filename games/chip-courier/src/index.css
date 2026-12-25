@@ -1,0 +1,269 @@
+@import "tailwindcss";
+@import "./fonts.css";
+
+@layer base {
+  :root {
+    --font-display: 'Baloo 2', system-ui, -apple-system, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  /*
+   * Font đóng gói chỉ có chữ Latin và tiếng Việt (fonts.css). Chữ Hán, Nhật, Hàn, Devanagari,
+   * Ả Rập rơi về font hệ thống hợp với từng chữ viết; không tải font ngoài. Baloo 2 vẫn đứng
+   * đầu để số và chữ Latin (Chip, Shift, GPS) giữ dáng của game.
+   */
+  :root:lang(zh) {
+    --script-fonts: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'Source Han Sans SC', 'WenQuanYi Zen Hei';
+  }
+  :root:lang(ja) {
+    --script-fonts: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', 'Noto Sans CJK JP', 'Noto Sans JP', 'IPAGothic';
+  }
+  :root:lang(ko) {
+    --script-fonts: 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans CJK KR', 'Noto Sans KR', 'NanumGothic', 'WenQuanYi Zen Hei';
+  }
+  :root:lang(hi) {
+    --script-fonts: 'Kohinoor Devanagari', 'Nirmala UI', 'Mangal', 'Noto Sans Devanagari', 'Lohit Devanagari', 'FreeSans';
+  }
+  :root:lang(ar) {
+    --script-fonts: 'Geeza Pro', 'Segoe UI', 'Tahoma', 'Noto Sans Arabic', 'Noto Naskh Arabic', 'DejaVu Sans', 'FreeSans';
+  }
+  :root:is(:lang(zh), :lang(ja), :lang(ko), :lang(hi), :lang(ar)) {
+    --font-display: 'Baloo 2', var(--script-fonts), system-ui, -apple-system, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', var(--script-fonts), system-ui, -apple-system, sans-serif;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #69ccf7;
+    font-family: var(--font-sans);
+    user-select: none;
+    -webkit-user-select: none;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: 0.02em;
+}
+
+.font-num {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+/* Chunky cartoon black-outlined white/yellow display text matching reference UI */
+.arcade-stroke {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 3.8px #140c04;
+  text-shadow: 0 2.5px 0 #140c04;
+  letter-spacing: 0.025em;
+}
+
+.arcade-stroke-sm {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 2.8px #140c04;
+  text-shadow: 0 2px 0 #140c04;
+  letter-spacing: 0.025em;
+}
+
+.arcade-stroke-lg {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 4.6px #140c04;
+  text-shadow: 0 3px 0 #140c04;
+  letter-spacing: 0.025em;
+}
+
+/* Reference 1: Deep espresso-brown counter track with bold dark outline */
+.arcade-pill-brown {
+  background-color: #493214;
+  border: 3px solid #140c04;
+  box-shadow: inset 0 3px 0 rgba(0, 0, 0, 0.32), 0 3px 0 rgba(20, 12, 4, 0.38);
+}
+
+/* Reference 1: Two-tone cel-shaded golden progress bar fill */
+.arcade-bar-gold {
+  background: linear-gradient(180deg, #ffe629 0%, #ffe629 52%, #f59c0b 52%, #f59c0b 100%);
+}
+
+/* Reference 2: Golden-rimmed Boost capsule outer frame */
+.arcade-boost-rim {
+  background: linear-gradient(180deg, #ffee1f 0%, #ffee1f 58%, #df8b00 58%, #df8b00 100%);
+  border: 3px solid #140c04;
+  box-shadow: 0 4px 0 #140c04;
+  transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.arcade-boost-rim:hover:not(:disabled) {
+  transform: translateY(-1px) scale(1.02);
+}
+
+.arcade-boost-rim:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #140c04;
+}
+
+/* Reference 3: Two-tone cel-shaded golden-orange primary arcade button */
+.arcade-btn-gold {
+  background: linear-gradient(180deg, #ffdf24 0%, #ffdf24 52%, #f59b14 52%, #f59b14 100%);
+  color: #ffffff;
+  border: 3px solid #140c04;
+  box-shadow: inset 0 -5px 0 #c76705, 0 4px 0 rgba(20, 12, 4, 0.38);
+  transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1), filter 120ms ease;
+}
+
+.arcade-btn-gold:hover:not(:disabled) {
+  filter: brightness(1.04);
+  transform: translateY(-1px);
+}
+
+.arcade-btn-gold:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: inset 0 -2px 0 #c76705, 0 1px 0 rgba(20, 12, 4, 0.38);
+}
+
+/* Two-tone emerald variant for active curbside delivery ready state */
+.arcade-btn-green {
+  background: linear-gradient(180deg, #6bf25c 0%, #6bf25c 52%, #26c42f 52%, #26c42f 100%);
+  color: #ffffff;
+  border: 3px solid #140c04;
+  box-shadow: inset 0 -5px 0 #14801b, 0 4px 0 rgba(20, 12, 4, 0.38);
+  transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1), filter 120ms ease;
+}
+
+.arcade-btn-green:hover:not(:disabled) {
+  filter: brightness(1.04);
+  transform: translateY(-1px);
+}
+
+.arcade-btn-green:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: inset 0 -2px 0 #14801b, 0 1px 0 rgba(20, 12, 4, 0.38);
+}
+
+/* Two-tone sky-blue tactile secondary arcade button for high contrast */
+.arcade-btn-cream {
+  background: linear-gradient(180deg, #5cd6ff 0%, #5cd6ff 52%, #1ca3ec 52%, #1ca3ec 100%);
+  color: #ffffff;
+  border: 3px solid #140c04;
+  box-shadow: inset 0 -4px 0 #0d6fa8, 0 3px 0 rgba(20, 12, 4, 0.34);
+  transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1), filter 120ms ease;
+}
+
+.arcade-btn-cream:hover:not(:disabled) {
+  filter: brightness(1.04);
+  transform: translateY(-1px);
+}
+
+.arcade-btn-cream:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: inset 0 -2px 0 #0d6fa8, 0 1px 0 rgba(20, 12, 4, 0.34);
+}
+
+/* Reference 1 right square cap button */
+.arcade-cap-gold {
+  background: linear-gradient(180deg, #ffc312 0%, #ffc312 54%, #e57c04 54%, #e57c04 100%);
+  border: 3px solid #1d1205;
+  box-shadow: inset 0 -3px 0 #b85800, 0 3px 0 rgba(29, 18, 5, 0.35);
+  transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.arcade-cap-gold:hover:not(:disabled) {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+}
+
+.arcade-cap-gold:active:not(:disabled) {
+  transform: translateY(2px);
+}
+
+/* Reference 3: Circular dark-translucent utility button */
+.arcade-circle-btn {
+  background-color: rgba(34, 52, 20, 0.56);
+  border: 3px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 4px 0 rgba(20, 30, 10, 0.34);
+  transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1), background-color 120ms ease;
+}
+
+.arcade-circle-btn:hover:not(:disabled) {
+  background-color: rgba(34, 52, 20, 0.72);
+  transform: translateY(-1px);
+}
+
+.arcade-circle-btn:active:not(:disabled) {
+  transform: translateY(2px);
+}
+
+/* Reference 4: Left-edge docked semicircular tab pocket */
+.arcade-dock-tab {
+  background-color: rgba(28, 48, 16, 0.46);
+  border-top: 2px solid rgba(20, 32, 10, 0.28);
+  border-right: 2px solid rgba(20, 32, 10, 0.28);
+  border-bottom: 2px solid rgba(20, 32, 10, 0.28);
+  transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1), background-color 120ms ease;
+}
+
+.arcade-dock-tab:hover:not(:disabled) {
+  background-color: rgba(28, 48, 16, 0.64);
+  transform: translateX(2px);
+}
+
+.arcade-dock-tab:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+/* Warm arcade board for Welcome & Status Modals */
+.arcade-panel {
+  background-color: #fff6dc;
+  border: 3.5px solid #1d1205;
+  box-shadow: inset 0 -6px 0 #e3c686, 0 8px 0 rgba(29, 18, 5, 0.38);
+}
+
+/* Tên game ở màn chờ: chữ dày viền nâu kiểu đồ chơi. */
+.title-word {
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 0.95;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 10px #3d2212;
+  filter: drop-shadow(0 5px 0 #3d2212);
+  letter-spacing: 0.01em;
+}
+.title-gold { color: #ffc531; }
+.title-lime { color: #a6e04a; }
+@keyframes chip-bob {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-5px) rotate(2deg); }
+}
+.chip-bob { animation: chip-bob 2.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .chip-bob { animation: none; }
+}
+
+/* Màn chờ trong khung trang chơi trên điện thoại (thấp, hẹp): chỉ giữ tiêu đề ba thẻ để nút Bắt đầu
+   luôn nằm trong màn hình đầu, không phải cuộn. */
+@media (max-width: 639px), (max-height: 700px) {
+  .card-desc { display: none; }
+}
+
+/* Chữ Ả Rập nối liền nhau: giãn chữ làm đứt nét, nên bỏ letter-spacing. */
+:root:lang(ar) .font-display,
+:root:lang(ar) .font-num,
+:root:lang(ar) .arcade-stroke,
+:root:lang(ar) .arcade-stroke-sm,
+:root:lang(ar) .arcade-stroke-lg,
+:root:lang(ar) [class*='tracking-'] {
+  letter-spacing: normal;
+}
