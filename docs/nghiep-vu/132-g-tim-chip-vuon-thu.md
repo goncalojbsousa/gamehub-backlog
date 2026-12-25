@@ -1,6 +1,8 @@
-# 132. Chấm cổng 1: "Tìm Chip trong vườn thú"
+# 132. "Tìm Chip trong vườn thú": chấm cổng 1 và bản đầu
 
-Lập ngày 24/12/2026. Chỉ chấm điểm, **chưa viết mã game**. Theo skill `game9k-own-game-quality`, cổng 1.
+Lập ngày 24/12/2026, cập nhật 25/12/2026. Mục 0 đến 9 là bản chấm cổng 1, viết **trước** khi có game. Game đã làm xong bản đầu: xem [mục 10](#10-bản-đầu-của-game). Nguồn từng thẻ: [132b](132b-nguon-tim-chip-vuon-thu.md).
+
+> **Làm ngoài ngưỡng (25/12/2026):** chủ dự án quyết lúc 03:14 giờ Việt Nam: làm game này dù G = 61,5, dưới ngưỡng 70. Quyết định do phiên điều phối chuyển lời. Điểm giữ nguyên, không sửa cho đạt. Ngoại lệ chỉ cho game này và chỉ cho cổng 1; cổng 2, 3, 4, 5 vẫn áp dụng đủ.
 
 ## 0. Kết luận
 
@@ -233,3 +235,84 @@ Vườn thú thật có thể nuôi loài từ nhiều châu lục, nên bốn k
 - Chưa chơi trực tiếp Zoo Mysteries, Hunting Jack hay Find the Pets; phần so sánh dựa vào mô tả trong kho.
 - Chưa đo bản gốc trên điện thoại thật.
 - Chưa có người chuyên môn đọc bảng loài ở mục 6.
+
+## 10. Bản đầu của game
+
+Ngày 25/12/2026. **Trạng thái: xong bản đầu, chờ chủ dự án duyệt.** Có một migration, **chưa áp lên Supabase**.
+
+| | |
+| --- | --- |
+| Mã game | `g9k-chip-zoo`, chơi ở `/play/g9k-chip-zoo`, tệp ở `public/g/chip-zoo/` |
+| Môn, danh mục | Sinh học, `puzzle` |
+| Kỹ năng | REFLEX, phụ MEMORY |
+| Một lượt | 5 khu, mỗi khu một màn |
+| Mã và hình | **Viết mới, vẽ mới bằng code.** Không chép tệp, hình, màu hay chữ nào của repo gốc. Không thư viện. Font SIL OFL 1.1 |
+| Ngôn ngữ | Trong game: Việt và Anh. Tên game: đủ 12 ngôn ngữ, mười bản ngoài Việt và Anh chưa có người bản ngữ đọc lại |
+
+### 10.1 Cách chơi
+
+- Chip trốn ở lối đi giữa đám đông: sau biển báo, quầy kem, bụi cây, ghế, thùng rác hay lưng người. Thấy thì chạm. **Chip không bao giờ ở trong chuồng.**
+- Bạn nhỏ mặc áo mưa cam có tai, bóng bay cam, ô cam và gấu trúc đỏ dễ làm nhầm.
+- **Chạm nhầm:** cộng 3 giây, và game nói vừa chạm vào gì ("Đây là khóm tre"). Chạm mò không còn thắng được.
+- **Gợi ý:** cộng 10 giây, một vòng sáng khoanh vùng có Chip. Không giới hạn số lần.
+- Tìm quá 45 giây thì Chip nhún nhẹ, nên không ai bị kẹt.
+- Thấy Chip thì đồng hồ dừng và hiện một thẻ về một loài của khu đó. Đọc bao lâu cũng được.
+- Phóng to bằng hai ngón hoặc lăn chuột. Bàn phím: mũi tên dời vòng ngắm, Space để chọn.
+
+| Khu | Loài |
+| --- | --- |
+| Đồng cỏ Đông Phi | hươu cao cổ Masai, ngựa vằn đồng bằng, voi đồng cỏ châu Phi, sư tử, hà mã, hồng hạc lớn |
+| Rừng châu Á | gấu trúc lớn, hổ, khỉ vàng, gấu trúc đỏ |
+| Bắc Cực | gấu trắng, tuần lộc, hải cẩu đeo vòng, cáo Bắc Cực |
+| Nam Cực | chim cánh cụt hoàng đế, chim cánh cụt Adélie, hải cẩu Weddell |
+| Rừng Amazon | vẹt đỏ châu Mỹ, chuột lang nước, lười ba ngón, báo đốm châu Mỹ |
+
+Có 21 loài. Mỗi loài một ô rào riêng, không thú săn mồi nào chung chuồng với con mồi. So với bảng ở mục 6: bỏ rùa Aldabra, chuyển vẹt đỏ sang khu Amazon, thêm tám loài.
+
+### 10.2 Điểm và lượt chơi
+
+- **Điểm là số giây** của cả năm khu, cộng giờ phạt. Ít hơn là tốt hơn (`ASC`).
+- Màn sau đông hơn màn trước, và mọi lượt có cùng nhịp tăng, nên giờ của hai lượt so được với nhau.
+- **Đề của ngày:** cùng hạt giống cho mọi người, đổi lúc nửa đêm giờ Việt Nam.
+- **Thách bạn:** màn kết quả cho một mã 7 chữ và số. Bạn nhập mã thì gặp đúng năm khu đó và biết giờ cần vượt.
+- **Chơi lại đề đã biết chỗ nấp** thì vẫn tính lượt nhưng không gửi giờ, nên không thành kỷ lục giả. Máy nhớ 60 đề gần nhất.
+- Vào lượt là `round_start`. Xong khu cuối là `round_end` có giờ. Bỏ giữa chừng là `round_end` không điểm.
+- Thẻ ra theo thứ tự cố định, loài chưa gặp trước. Sáu lượt là gặp đủ 21 loài. Không quay ngẫu nhiên, không loài "hiếm".
+- Lưu bằng `G9K.save`: loài đã gặp, kỷ lục, đề đã chơi, lượt đang dở. "Chơi lại từ đầu" hỏi lại và giữ kỷ lục.
+
+### 10.3 Kỹ thuật
+
+| Tệp | Việc |
+| --- | --- |
+| `core.js` | loài, khu, tạo màn từ hạt giống, giờ, mã thách bạn, bản lưu |
+| `art.js` | 21 loài, người đi xem, cây, đồ vật, nền |
+| `view.js` | ghép cảnh, phóng to, vòng gợi ý |
+| `game.js`, `game.css`, `text.js` | màn hình và chữ |
+| `notes.js` | gom chữ cho sổ học tập, game không tải |
+
+- **Ba bố cục:** dọc, vuông, ngang. Cùng hạt giống thì cùng khu, cùng loài, cùng độ đông, nhưng **chỗ nấp trên điện thoại dọc và máy tính khác nhau**. Hai người dùng hai loại màn hình sẽ không gặp đúng cùng một chỗ nấp.
+- **Chip luôn thấy được:** đo điểm ảnh trên 1.800 màn, phần Chip lộ ra ít nhất là 25%. Test trên điện thoại giữ mức tối thiểu 20%.
+- Không gọi mạng ngoài. Link nguồn chỉ mở khi người chơi bấm. Không dùng đồ trang trí của người chơi ([tài liệu 44](44-he-vat-pham-chip.md), mục 2).
+
+| Đo ngày 25/12/2026 | Số |
+| --- | --- |
+| Tải khi vào chơi (nén) | **122 kB** (`tools/perf/own-game-weight.mjs`) |
+| Khung hình/giây | **49**, không khung nào chậm hơn 50 ms. Đo trên Chromium giả lập 390×844, CPU hãm 6 lần, không GPU |
+
+Bản đầu tiên vẽ lại cả cảnh mỗi nhịp nên chỉ được 12 khung hình/giây. Giờ mỗi lúc chỉ vài con vật nhún và chỉ khung quanh chúng được vẽ lại. Chưa đo trên máy thật.
+
+### 10.4 Tự chấm giao diện (cổng 2)
+
+Ảnh hai cỡ màn hình ở [anh/chip-zoo](anh/chip-zoo/), chụp bằng `node tools/games/chip-zoo-shots.mjs`.
+
+- **Được:** mọi hình cùng một nét với Chip, năm khu có năm bảng màu, con vật và người thỉnh thoảng nhún nhẹ. Thấy Chip thì máy quay lại gần, Chip nhảy ra ăn mừng. Màn chơi kín khung ở cả hai cỡ.
+- **Còn yếu:** (1) chưa có nhạc nền; (2) người và vật chưa đi lại; (3) trên điện thoại dọc Chip cao khoảng 39 px, nhỏ nhưng vùng chạm vẫn đủ 44 px; (4) chưa đặt ảnh cạnh game tìm đồ hàng đầu của Poki và CrazyGames như cổng 2 yêu cầu.
+
+### 10.5 Việc còn lại
+
+1. Chủ dự án duyệt ảnh và đồng ý gộp.
+2. Áp migration `20270202090000_own_game_chip_zoo` lên Supabase, sau khi được duyệt.
+3. Người có chuyên môn đọc [132b](132b-nguon-tim-chip-vuon-thu.md).
+4. Vài người chơi thử. Mốc ba sao (45 giây) và hai sao (100 giây) là phỏng đoán, chưa đo trên người thật.
+5. Thử trên iPhone và Android thật.
+6. Chấm cổng 5 sau 21 ngày. Vì game qua cổng 1 bằng ngoại lệ, nên xem kỹ số này.

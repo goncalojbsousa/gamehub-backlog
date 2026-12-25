@@ -138,6 +138,8 @@ const ko: PlaygroundCopy = {
         },
         readyTitle: '로딩과 오류 알리기 (권장)',
         readyText: '로딩 중에는 G9K.loading(percent)를, 첫 화면을 쓸 수 있게 되면 G9K.ready()를 호출하세요. 소프트 런칭은 G9K.ready()까지 걸린 시간을 로딩 시간으로 봐요(5초 미만이어야 해요). 처리되지 않은 JavaScript 오류는 g9k.js가 직접 알리는데, 오류 종류(TypeError…)만 보내고 오류 메시지나 플레이어 정보는 절대 보내지 않아요. 그래서 무오류 비율을 직접 입력하지 않고 측정해요. 자동 모드에서 Poki나 CrazyGames SDK를 쓰면 gameLoadingFinished()와 loadingStop()을 G9K.ready()로 처리해요.',
+        statsTitle: '라운드 추가 수치(선택)',
+        statsText: '라운드가 끝날 때 숫자를 최대 3개까지 보내면 결과 카드의 점수 아래에 표시됩니다. 목록에 있는 키만 사용하세요. 라벨은 Game9K가 플레이어의 언어로 표시하며, 게임이 보낸 글은 절대 표시하지 않습니다. 각 값은 0 이상의 숫자입니다. 점수, 기록, 순위는 주 점수만으로 정해지고 추가 수치는 저장되지 않습니다.',
         repairs: '시작을 두 번 연속 호출, 매 프레임마다 종료 호출, 글자나 소수인 점수: g9k.js가 고치거나 무시하고, 이유를 브라우저 콘솔에 적어요.',
         source: 'g9k.js 소스 보기',
         copy: '복사',

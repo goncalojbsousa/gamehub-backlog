@@ -2326,7 +2326,7 @@ const ja: Catalogue = {
     "about.reason9Title":
         "選び抜き、理由も見せる",
     "about.reason9Text":
-        "2万本以上から選んだ1,970本以上。棚に並ぶのは特に良い約300本。スコアをタップすると計算方法が見られます。偽の利用者数は載せません。",
+        "2万本以上から選んだ{games}本以上。棚に並ぶのは特に良い{shelf}本以上。スコアをタップすると計算方法が見られます。偽の利用者数は載せません。",
     "about.reason10Title":
         "どの国のスタジオも権利はそのまま",
     "about.reason10Text":
@@ -6786,6 +6786,8 @@ const ja: Catalogue = {
         "Chip の宇宙船うちあげ",
     "owngame.g9k-time-train.title":
         "時間列車",
+    "owngame.g9k-chip-garden-design.title":
+        "Chip の庭づくり",
     "owngame.g9k-chip-spot-the-mistake.title":
         "Chip のまちがいさがし",
     "nav.wiki":
@@ -6822,6 +6824,38 @@ const ja: Catalogue = {
         "Chip の稲の品種づくり",
     "recap.minorNote":
         "18 歳未満は、このまとめを見られるのは自分だけだよ。家族に見せたいときは、Game9K パスポートを家族グループにのせてね。",
+    "result.stat.time":
+        "タイム",
+    "result.stat.steps":
+        "歩数",
+    "result.stat.moves":
+        "手数",
+    "result.stat.cells":
+        "進んだマス",
+    "result.stat.distance":
+        "距離",
+    "result.stat.level":
+        "レベル",
+    "result.stat.combo":
+        "最長コンボ",
+    "result.stat.collected":
+        "集めた数",
+    "result.stat.placed":
+        "置いた数",
+    "result.stat.cleared":
+        "消した数",
+    "home.trust.label":
+        "Game9Kの約束",
+    "home.trust.picked":
+        "棚のゲームは一本ずつ厳選",
+    "home.trust.noGambling":
+        "ギャンブル・賭けなし",
+    "home.trust.noInstall":
+        "ブラウザで遊べる、インストール不要",
+    "home.trust.free":
+        "無料、アカウント不要",
+    "owngame.g9k-chip-zoo.title":
+        "動物園で Chip をさがせ",
 };
 
 export default ja;

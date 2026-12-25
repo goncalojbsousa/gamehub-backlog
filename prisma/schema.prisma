@@ -561,6 +561,9 @@ model Player {
   chipChoices       ChipChoice[]
   gameNotes         GameNote[]
   gameSaves         PlayerGameSave[]
+  connectorCodes    ConnectorCode[]
+  connectorGrants   ConnectorGrant[]
+  connectorReadDays ConnectorReadDay[]
   momentViews       GroupMomentView[]
   momentReportsMade GroupMomentReport[]   @relation("MomentReporter")
   momentReportsGot  GroupMomentReport[]   @relation("MomentReported")
@@ -2647,4 +2650,84 @@ model SearchConsoleDay {
 
   @@id([day, url, query])
   @@index([slug, day], name: "idx_search_console_day_slug")
+}
+
+// Connector MCP chỉ đọc cho Claude (docs/nghiep-vu/138). Đọc, đổi token và ngắt đi qua các hàm app_private.*connector*.
+// Chỉ có một dòng, "claude". active = false là tạm dừng; audience = ADMIN là chưa mở cho người chơi khác.
+model ConnectorClient {
+  id        String   @id @db.VarChar(20)
+  active    Boolean  @default(false)
+  audience  String   @default("ADMIN") @db.VarChar(5) // ADMIN | ALL
+  updatedAt DateTime @default(now()) @db.Timestamptz
+
+  codes  ConnectorCode[]
+  grants ConnectorGrant[]
+}
+
+// Mã OAuth sống 60 giây, dùng một lần. Chỉ giữ SHA-256.
+model ConnectorCode {
+  codeHash       String   @id @db.Char(64)
+  clientId       String   @db.VarChar(20)
+  playerId       String   @db.Uuid
+  redirectUri    String   @db.VarChar(300)
+  codeChallenge  String   @db.Char(43)
+  scopes         String[]
+  consentVersion String   @db.VarChar(20)
+  createdAt      DateTime @default(now()) @db.Timestamptz
+  expiresAt      DateTime @db.Timestamptz
+
+  client ConnectorClient @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  player Player          @relation(fields: [playerId], references: [id], onDelete: Cascade)
+
+  @@index([clientId], map: "idx_connector_code_client")
+  @@index([playerId], map: "idx_connector_code_player")
+}
+
+// Một kết nối, đồng thời là nhật ký đồng ý (giữ 24 tháng sau khi ngắt).
+model ConnectorGrant {
+  id             String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  clientId       String    @db.VarChar(20)
+  playerId       String    @db.Uuid
+  scopes         String[] // xp:read | chip:read
+  consentVersion String    @db.VarChar(20)
+  consentedAt    DateTime  @db.Timestamptz
+  renewedAt      DateTime? @db.Timestamptz
+  expiresAt      DateTime  @db.Timestamptz
+  lastReadAt     DateTime? @db.Timestamptz
+  revokedAt      DateTime? @db.Timestamptz
+  revokedBy      String?   @db.VarChar(8) // PLAYER | CLIENT | ADMIN | LIMIT | REUSE | EXPIRED
+
+  client ConnectorClient  @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  player Player           @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  tokens ConnectorToken[]
+
+  @@index([clientId], map: "idx_connector_grant_client")
+  @@index([playerId, consentedAt(sort: Desc)], map: "idx_connector_grant_player")
+}
+
+model ConnectorToken {
+  tokenHash String    @id @db.Char(64)
+  grantId   String    @db.Uuid
+  kind      String    @db.VarChar(7) // ACCESS | REFRESH
+  expiresAt DateTime  @db.Timestamptz
+  rotatedAt DateTime? @db.Timestamptz
+
+  grant ConnectorGrant @relation(fields: [grantId], references: [id], onDelete: Cascade)
+
+  @@index([grantId], map: "idx_connector_token_grant")
+  @@index([expiresAt], map: "idx_connector_token_expires")
+}
+
+// Số lần đọc mỗi ngày (giờ Việt Nam), kiêm bộ đếm giới hạn. Giữ 90 ngày.
+model ConnectorReadDay {
+  playerId    String   @db.Uuid
+  day         DateTime @db.Date
+  reads       Int      @default(1)
+  minuteStart DateTime @db.Timestamptz
+  minuteReads Int      @default(1) @db.SmallInt
+
+  player Player @relation(fields: [playerId], references: [id], onDelete: Cascade)
+
+  @@id([playerId, day])
+  @@index([day], map: "idx_connector_read_day")
 }

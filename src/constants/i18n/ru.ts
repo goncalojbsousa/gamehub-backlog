@@ -2326,7 +2326,7 @@ const ru: Catalogue = {
     "about.reason9Title":
         "Отобрано, и видно почему",
     "about.reason9Text":
-        "Более 1970 игр, отобранных из более чем 20 000; около 300 лучших стоят на полках. Нажмите на оценку, чтобы увидеть, как она считается. Никаких выдуманных чисел игроков.",
+        "Более {games} игр, отобранных из более чем 20 000; более {shelf} лучших стоят на полках. Нажмите на оценку, чтобы увидеть, как она считается. Никаких выдуманных чисел игроков.",
     "about.reason10Title":
         "Студии из любой страны сохраняют права",
     "about.reason10Text":
@@ -6786,6 +6786,8 @@ const ru: Catalogue = {
         "Chip: космический старт",
     "owngame.g9k-time-train.title":
         "Поезд времени",
+    "owngame.g9k-chip-garden-design.title":
+        "Chip создаёт сад",
     "owngame.g9k-chip-spot-the-mistake.title":
         "Chip ищет ошибку",
     "nav.wiki":
@@ -6822,6 +6824,38 @@ const ru: Catalogue = {
         "Chip выводит сорта риса",
     "recap.minorNote":
         "До 18 лет эти итоги видишь только ты. Чтобы показать семье, размести Паспорт Game9K в семейной группе.",
+    "result.stat.time":
+        "Время",
+    "result.stat.steps":
+        "Шаги",
+    "result.stat.moves":
+        "Ходы",
+    "result.stat.cells":
+        "Пройдено клеток",
+    "result.stat.distance":
+        "Расстояние",
+    "result.stat.level":
+        "Уровень",
+    "result.stat.combo":
+        "Самая длинная серия",
+    "result.stat.collected":
+        "Собрано",
+    "result.stat.placed":
+        "Поставлено",
+    "result.stat.cleared":
+        "Убрано",
+    "home.trust.label":
+        "Обещания Game9K",
+    "home.trust.picked":
+        "Каждая игра на полке отобрана",
+    "home.trust.noGambling":
+        "Без азартных игр и ставок",
+    "home.trust.noInstall":
+        "Играйте в браузере без установки",
+    "home.trust.free":
+        "Бесплатно, без аккаунта",
+    "owngame.g9k-chip-zoo.title":
+        "Найди Chip в зоопарке",
 };
 
 export default ru;

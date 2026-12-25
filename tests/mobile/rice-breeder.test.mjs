@@ -83,3 +83,16 @@ for (const engine of ENGINES) for (const size of [SIZES[0], SIZES[1], SIZES[5]])
         assert.deepEqual(errors, []); await ctx.close();
     } finally { await browser.close(); }
 });
+
+// Fifteen seasons with three-digit harvests, the widest the end page can get: the bars stay inside the page.
+for (const engine of ENGINES) test(`${engine}: a long run fits its bars on narrow phones`, async () => {
+    const browser = await launch(engine);
+    try {
+        await Promise.all([320, 357, 390].map(async (width) => {
+            const ctx = await browser.newContext({ viewport: { width, height: 640 }, hasTouch: true, locale: 'vi-VN', reducedMotion: 'reduce' }), page = await ctx.newPage(); page.setDefaultTimeout(15_000);
+            await page.goto(BASE + '/g/rice-breeder/index.html', { waitUntil: 'load' }); await page.waitForFunction(() => window.BreederNow); await page.locator('#bLong').click();
+            await page.evaluate(() => { const g = BreederNow.state(); g.got = Array(14).fill(248); g.s = 14; g.total = 14 * 248; g.store = -9999; }); await sow(page); assert.equal(await page.evaluate(() => BreederNow.state().got.length), 15); await page.locator('#bGo').click(); await page.waitForSelector('.veil.end .sheet'); await layoutOk(page, `15 seasons at ${width}`);
+            assert.deepEqual(await page.evaluate(() => { const s = document.querySelector('.sheet'), y = s.querySelector('.years'); return [s.scrollWidth - s.clientWidth, y.scrollWidth - y.clientWidth]; }), [0, 0], `${width}: page and bars`); await ctx.close();
+        }));
+    } finally { await browser.close(); }
+});

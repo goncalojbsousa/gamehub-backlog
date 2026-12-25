@@ -1,0 +1,12 @@
+{
+  "result.stat.time": ["Thời gian", "Time", "用时", "Tiempo", "समय", "الوقت", "Temps", "Tempo", "Время", "タイム", "시간", "Tempo"],
+  "result.stat.steps": ["Số bước", "Steps", "步数", "Pasos", "कदम", "الخطوات", "Pas", "Passos", "Шаги", "歩数", "걸음 수", "Passi"],
+  "result.stat.moves": ["Số nước đi", "Moves", "走法数", "Movimientos", "चालें", "الحركات", "Coups", "Jogadas", "Ходы", "手数", "이동 횟수", "Mosse"],
+  "result.stat.cells": ["Số ô đã đi", "Squares walked", "走过的格子", "Casillas recorridas", "चले हुए खाने", "المربعات المقطوعة", "Cases parcourues", "Casas percorridas", "Пройдено клеток", "進んだマス", "지나온 칸", "Caselle percorse"],
+  "result.stat.distance": ["Quãng đường", "Distance", "路程", "Distancia", "दूरी", "المسافة", "Distance", "Distância", "Расстояние", "距離", "거리", "Distanza"],
+  "result.stat.level": ["Màn", "Level", "关卡", "Nivel", "लेवल", "المستوى", "Niveau", "Nível", "Уровень", "レベル", "레벨", "Livello"],
+  "result.stat.combo": ["Chuỗi dài nhất", "Longest chain", "最长连击", "Cadena más larga", "सबसे लंबी कड़ी", "أطول سلسلة", "Plus longue série", "Maior sequência", "Самая длинная серия", "最長コンボ", "최장 콤보", "Serie più lunga"],
+  "result.stat.collected": ["Đã nhặt", "Collected", "已收集", "Recogidos", "इकट्ठा किए", "تم جمعه", "Ramassés", "Coletados", "Собрано", "集めた数", "모은 개수", "Raccolti"],
+  "result.stat.placed": ["Đã xếp", "Placed", "已放置", "Colocados", "रखे गए", "تم وضعه", "Placés", "Colocados", "Поставлено", "置いた数", "놓은 개수", "Posizionati"],
+  "result.stat.cleared": ["Đã dọn", "Cleared", "已清除", "Despejados", "साफ़ किए", "تمت إزالته", "Dégagés", "Limpos", "Убрано", "消した数", "없앤 개수", "Eliminati"]
+}

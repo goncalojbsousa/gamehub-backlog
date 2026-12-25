@@ -138,6 +138,8 @@ const pt: PlaygroundCopy = {
         },
         readyTitle: 'Informe o carregamento e os erros (recomendado)',
         readyText: 'Chame G9K.loading(percent) durante o carregamento e G9K.ready() quando a primeira tela já puder ser usada. O lançamento de teste considera o tempo até G9K.ready() como tempo de carregamento (precisa ser menor que 5 segundos). Erros de JavaScript não tratados são informados pelo próprio g9k.js, só com o tipo de erro (TypeError…), nunca a mensagem nem nada sobre o jogador, então a taxa sem falhas é medida em vez de digitada. Com o SDK da Poki ou da CrazyGames no modo automático, gameLoadingFinished() e loadingStop() contam como G9K.ready().',
+        statsTitle: 'Números extras da rodada (opcional)',
+        statsText: 'Envie até 3 números ao fim da rodada e o cartão de resultado os mostra abaixo da pontuação. Use apenas as chaves da lista: o Game9K escreve os rótulos no idioma do jogador e nunca mostra texto enviado pelo jogo. Cada valor é um número a partir de 0. Pontuação, recordes e ranking usam só a pontuação principal; os números extras não são guardados.',
         repairs: 'Dois inícios seguidos, um fim enviado a cada quadro, uma pontuação em texto ou com decimais: o g9k.js corrige ou ignora e escreve o motivo no console do navegador.',
         source: 'Ler o código-fonte do g9k.js',
         copy: 'Copiar',

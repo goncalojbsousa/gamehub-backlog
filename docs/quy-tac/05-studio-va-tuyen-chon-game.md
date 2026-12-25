@@ -35,6 +35,7 @@ Ví dụ đã chấm (17/12/2026, `docs/danh-gia-quinta-cabacos-va-pelican.md`):
   - `G9K.ready()`: game đã chơi được;
   - `G9K.loading(pct)`: phần trăm đang tải;
   - sự kiện `round_start` / `round_end`;
+  - `G9K.roundEnd(điểm, { stats: { time: 83, moves: 41 } })` (không bắt buộc, 24/12/2026): tối đa 3 số liệu phụ hiện dưới điểm. Game chỉ gửi khoá trong danh sách, trang tự dịch nhãn. Không lưu, không tính vào điểm, kỷ lục hay hạng; không chấm hạng chữ (P8) ([tài liệu 134](../nghiep-vu/134-so-lieu-phu-va-chip-trong-game.md));
   - `G9K.save(state)` / `G9K.load()` (23/12/2026): bản lưu theo tài khoản, người chơi đổi máy vẫn vào đúng màn. Khối dữ liệu kín tối đa 32 KB, trang chỉ trả lại cho đúng game đó, **không dùng để tính hạng**; chỉ hiện màn và điểm mà game khai bằng `show`; ván Thách bạn và thử thách ngày bắt đầu ván mới nếu game khai `round` ([tài liệu 100](../nghiep-vu/100-ban-luu-toan-cuc.md));
   - `G9K.learn(id)` (không bắt buộc, 23/12/2026): gửi **mã** một mục kiến thức vào Sổ tay học tập của người chơi. Chữ nằm trong `g9k-notes.json` và chỉ hiện sau khi người của Game9K đọc và duyệt; trang không bao giờ hiện chữ do khung game gửi lên ([tài liệu 101](../nghiep-vu/101-chip-goi-y-va-so-tay-hoc-tap.md) §4);
   - có lớp tương thích với PokiSDK và CrazyGames.SDK;
