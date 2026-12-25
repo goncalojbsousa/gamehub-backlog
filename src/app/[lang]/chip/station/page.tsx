@@ -1,6 +1,7 @@
 import { Navbar } from '@/src/components/navbar/navbar';
 import { Footer } from '@/src/components/footer';
 import { ChipTabs } from '@/src/components/chip/chip-tabs';
+import { View3D } from '@/src/components/chip-3d/view-3d';
 import { publicEvents } from '@/src/lib/astro/challenge';
 import { eventsAround } from '@/src/lib/astro/events';
 import { metadataFor, seoMetadata } from '@/src/lib/seo/meta';
@@ -22,7 +23,9 @@ export default function StationPage() {
         <main className="relative min-h-screen bg-background pt-20 sm:pt-32 lg:pt-24">
             <Navbar />
             <ChipTabs current="/chip/station" />
-            <StationView sky={sky} />
+            <View3D layout="station" width="max-w-[1680px] px-4 lg:px-6 2xl:px-8">
+                <StationView sky={sky} />
+            </View3D>
             <Footer />
         </main>
     );
