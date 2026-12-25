@@ -6862,6 +6862,24 @@ const ar: Catalogue = {
         "مختبر الألوان مع Chip",
     "owngame.g9k-green-village.title":
         "Chip يبني قرية خضراء",
+    "today.title":
+        "أهداف اليوم",
+    "today.streakDays":
+        "أيام متتالية",
+    "today.round":
+        "أكمل جولة",
+    "today.newGame":
+        "جرّب لعبة جديدة",
+    "today.daily":
+        "العب لعبة اليوم",
+    "today.allDone":
+        "أنجزت أهداف اليوم الثلاثة!",
+    "today.play":
+        "العب الآن",
+    "today.month":
+        "شارة {month}",
+    "today.monthCount":
+        "{n}/{target} أهداف هذا الشهر",
     "played.tab":
         "ما لعبته",
     "played.title":

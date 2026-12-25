@@ -6862,6 +6862,24 @@ const ru: Catalogue = {
         "Цветная лаборатория Chip",
     "owngame.g9k-green-village.title":
         "Chip строит зелёную деревню",
+    "today.title":
+        "Задания на сегодня",
+    "today.streakDays":
+        "дней подряд",
+    "today.round":
+        "Завершите раунд",
+    "today.newGame":
+        "Попробуйте новую игру",
+    "today.daily":
+        "Сыграйте в игру дня",
+    "today.allDone":
+        "Все три задания выполнены!",
+    "today.play":
+        "Играть",
+    "today.month":
+        "Значок: {month}",
+    "today.monthCount":
+        "{n}/{target} заданий за месяц",
     "played.tab":
         "Сыгранные",
     "played.title":

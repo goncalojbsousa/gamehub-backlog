@@ -100,8 +100,8 @@ export function ProgressPanel() {
                 </div>
             </div>
 
-            <div className="mt-8 border-t border-border_detail pt-6">
-                <h3 className="text-lg font-semibold text-color_text">{t('gamif.rules.title')}</h3>
+            <details className="mt-6 border-t border-border_detail pt-2">
+                <summary className="flex min-h-11 cursor-pointer items-center text-lg font-semibold text-color_text">{t('gamif.rules.title')}</summary>
                 <ul className="mt-3 space-y-1.5 pr-10 sm:pr-0">
                     {RULE_BOOK.map((rule) => (
                         // The XP first, in its own column: easier to scan, and nothing sits on the right edge where Chip's button floats on a phone.
@@ -119,7 +119,7 @@ export function ProgressPanel() {
                     ))}
                 </ul>
                 <p className="mt-3 text-xs text-color_text_sec">{t('gamif.rules.note')}</p>
-            </div>
+            </details>
         </section>
     );
 }

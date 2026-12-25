@@ -6862,6 +6862,24 @@ const pt: Catalogue = {
         "O laboratório de cores do Chip",
     "owngame.g9k-green-village.title":
         "Chip constrói uma vila verde",
+    "today.title":
+        "Metas de hoje",
+    "today.streakDays":
+        "dias seguidos",
+    "today.round":
+        "Termine uma partida",
+    "today.newGame":
+        "Experimente um jogo novo",
+    "today.daily":
+        "Jogue o jogo do dia",
+    "today.allDone":
+        "As três metas de hoje concluídas!",
+    "today.play":
+        "Jogar agora",
+    "today.month":
+        "Emblema de {month}",
+    "today.monthCount":
+        "{n}/{target} metas neste mês",
     "played.tab":
         "Jogados",
     "played.title":

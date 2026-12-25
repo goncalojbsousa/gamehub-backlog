@@ -6864,6 +6864,24 @@ const vi = {
         "Phòng màu của Chip",
     "owngame.g9k-green-village.title":
         "Chip Xây Làng Xanh",
+    "today.title":
+        "Nhiệm vụ hôm nay",
+    "today.streakDays":
+        "ngày liên tiếp",
+    "today.round":
+        "Chơi xong một lượt",
+    "today.newGame":
+        "Thử một game mới",
+    "today.daily":
+        "Chơi game của ngày",
+    "today.allDone":
+        "Xong cả ba nhiệm vụ hôm nay!",
+    "today.play":
+        "Chơi ngay",
+    "today.month":
+        "Huy hiệu {month}",
+    "today.monthCount":
+        "{n}/{target} nhiệm vụ trong tháng",
     "played.tab":
         "Đã chơi",
     "played.title":
