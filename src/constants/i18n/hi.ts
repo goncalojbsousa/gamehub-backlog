@@ -2326,7 +2326,7 @@ const hi: Catalogue = {
     "about.reason9Title":
         "चुने हुए गेम, वजह के साथ",
     "about.reason9Text":
-        "20,000 से ज़्यादा में से चुने गए 1,970 से ज़्यादा गेम; करीब 300 सबसे अच्छे शेल्फ़ पर हैं। स्कोर पर टैप करके देखें कि वह कैसे निकला। यूज़र की नकली संख्या नहीं।",
+        "20,000 से ज़्यादा में से चुने गए {games} से ज़्यादा गेम; {shelf} से ज़्यादा सबसे अच्छे शेल्फ़ पर हैं। स्कोर पर टैप करके देखें कि वह कैसे निकला। यूज़र की नकली संख्या नहीं।",
     "about.reason10Title":
         "हर देश के स्टूडियो, अधिकार उन्हीं के",
     "about.reason10Text":
@@ -6786,6 +6786,8 @@ const hi: Catalogue = {
         "Chip का रॉकेट सफ़र",
     "owngame.g9k-time-train.title":
         "समय की रेलगाड़ी",
+    "owngame.g9k-chip-garden-design.title":
+        "Chip का बगीचा डिज़ाइन",
     "owngame.g9k-chip-spot-the-mistake.title":
         "Chip ढूँढे गलती",
     "nav.wiki":
@@ -6830,6 +6832,8 @@ const hi: Catalogue = {
         "वेब पर खेलें, इंस्टॉल नहीं",
     "home.trust.free":
         "मुफ़्त, खाता ज़रूरी नहीं",
+    "owngame.g9k-chip-zoo.title":
+        "चिड़ियाघर में Chip को ढूँढो",
 };
 
 export default hi;

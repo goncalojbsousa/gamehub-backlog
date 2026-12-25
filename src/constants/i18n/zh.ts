@@ -2326,7 +2326,7 @@ const zh: Catalogue = {
     "about.reason9Title":
         "精选，并说明原因",
     "about.reason9Text":
-        "从两万多款游戏中选出 1970 多款，其中最好的约 300 款上架。点一下分数就能看到评分方法。没有虚假的用户数。",
+        "从两万多款游戏中选出 {games} 多款，其中最好的 {shelf} 多款上架。点一下分数就能看到评分方法。没有虚假的用户数。",
     "about.reason10Title":
         "各国工作室都保留版权",
     "about.reason10Text":
@@ -6786,6 +6786,8 @@ const zh: Catalogue = {
         "Chip 引力飞船",
     "owngame.g9k-time-train.title":
         "时光列车",
+    "owngame.g9k-chip-garden-design.title":
+        "Chip 设计花园",
     "owngame.g9k-chip-spot-the-mistake.title":
         "Chip 找错误",
     "nav.wiki":
@@ -6830,6 +6832,8 @@ const zh: Catalogue = {
         "网页即玩，无需安装",
     "home.trust.free":
         "免费，无需账号",
+    "owngame.g9k-chip-zoo.title":
+        "在动物园找 Chip",
 };
 
 export default zh;

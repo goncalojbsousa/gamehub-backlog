@@ -2326,7 +2326,7 @@ const ru: Catalogue = {
     "about.reason9Title":
         "Отобрано, и видно почему",
     "about.reason9Text":
-        "Более 1970 игр, отобранных из более чем 20 000; около 300 лучших стоят на полках. Нажмите на оценку, чтобы увидеть, как она считается. Никаких выдуманных чисел игроков.",
+        "Более {games} игр, отобранных из более чем 20 000; более {shelf} лучших стоят на полках. Нажмите на оценку, чтобы увидеть, как она считается. Никаких выдуманных чисел игроков.",
     "about.reason10Title":
         "Студии из любой страны сохраняют права",
     "about.reason10Text":
@@ -6786,6 +6786,8 @@ const ru: Catalogue = {
         "Chip: космический старт",
     "owngame.g9k-time-train.title":
         "Поезд времени",
+    "owngame.g9k-chip-garden-design.title":
+        "Chip создаёт сад",
     "owngame.g9k-chip-spot-the-mistake.title":
         "Chip ищет ошибку",
     "nav.wiki":
@@ -6830,6 +6832,8 @@ const ru: Catalogue = {
         "Играйте в браузере без установки",
     "home.trust.free":
         "Бесплатно, без аккаунта",
+    "owngame.g9k-chip-zoo.title":
+        "Найди Chip в зоопарке",
 };
 
 export default ru;

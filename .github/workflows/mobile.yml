@@ -8,29 +8,10 @@
 # placeholders that only let the build start.
 name: Mobile
 
-# Kept cheap (24/12/2026), so the repository can go private without paying for thousands of minutes a day:
-# - a change that only touches writing (docs, reports, Markdown, the 9kholdings page) does not start the phones;
-# - a draft PR waits until it is marked ready;
-# - on a PR, a new push stops the run of the push before it;
-# - on main, a run is never stopped half way (a stopped run is minutes spent for nothing and main was rarely
-#   green): it finishes, and of the merges that land meanwhile only the newest is queued and tested next.
+# Manual only (25/12/2026): these jobs no longer start on a push or a PR. Run them from
+# Actions > Mobile > Run workflow, choosing the branch, at least before each release.
 on:
-  push:
-    branches: [main]
-    paths-ignore:
-      - 'docs/**'
-      - 'reports/**'
-      - '**/*.md'
-      - 'sites/9kholdings/**'
-      - '.claude/**'
-  pull_request:
-    types: [opened, synchronize, reopened, ready_for_review]
-    paths-ignore:
-      - 'docs/**'
-      - 'reports/**'
-      - '**/*.md'
-      - 'sites/9kholdings/**'
-      - '.claude/**'
+  workflow_dispatch:
 
 permissions:
   contents: read

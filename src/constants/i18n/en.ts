@@ -2326,7 +2326,7 @@ const en: Catalogue = {
     "about.reason9Title":
         "Curated, with the reasons shown",
     "about.reason9Text":
-        "Over 1,970 games picked from over 20,000; about 300 of the best are on the shelves. Tap a score to see how it is worked out. No fake user numbers.",
+        "Over {games} games picked from over 20,000; over {shelf} of the best are on the shelves. Tap a score to see how it is worked out. No fake user numbers.",
     "about.reason10Title":
         "Studios from any country keep their rights",
     "about.reason10Text":
@@ -6786,6 +6786,8 @@ const en: Catalogue = {
         "Chip’s Orbit Launch",
     "owngame.g9k-time-train.title":
         "Time Train",
+    "owngame.g9k-chip-garden-design.title":
+        "Chip Designs a Garden",
     "owngame.g9k-chip-spot-the-mistake.title":
         "Chip Spots the Mistake",
     "nav.wiki":
@@ -6830,6 +6832,8 @@ const en: Catalogue = {
         "Plays on the web, no install",
     "home.trust.free":
         "Free, no account needed",
+    "owngame.g9k-chip-zoo.title":
+        "Find Chip at the Zoo",
 };
 
 export default en;

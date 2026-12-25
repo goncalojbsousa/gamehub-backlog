@@ -62,6 +62,6 @@ Chủ dự án, 19/12/2026: "Tên chip thống nhất chung toàn thế giới, 
 
 ## Kho game hiện có (17/12/2026)
 
-- Hơn 1.970 game (đếm 1.975 ngày 20/12/2026: `openPlayComboGames`, khớp `GameCuration` SHELF + TRIAL) từ `src/data/playcombo-games.json` và game tự làm; khoảng 300 game được bày lên kệ. Mọi nơi ghi "hơn 1.970 game" (chủ dự án chốt 20/12/2026, giữ nguyên khi kho vượt 1.980 theo lời chốt 22/12/2026; con số nằm ở `PUBLISHED_GAMES` trong `src/lib/press/game-count.ts`). Cùng với đó là game studio nộp qua `/studio/submit`.
+- Hơn 1.970 game (đếm 1.975 ngày 20/12/2026: `openPlayComboGames`, khớp `GameCuration` SHELF + TRIAL) từ `src/data/playcombo-games.json` và game tự làm; số game trên kệ do trang tự đếm (`playableGames`) và ghi "hơn N", làm tròn xuống hàng chục, không viết tay (chủ dự án 25/12/2026). Mọi nơi ghi "hơn 1.970 game" (chủ dự án chốt 20/12/2026, giữ nguyên khi kho vượt 1.980 theo lời chốt 22/12/2026; con số nằm ở `PUBLISHED_GAMES` trong `src/lib/press/game-count.ts`). Cùng với đó là game studio nộp qua `/studio/submit`.
 - Khoảng 16 game tự làm trong `public/g/` (Lật thẻ trí nhớ, Tính nhẩm 60 giây, Ghép số 2048, Ô ăn quan, Cờ caro, Rắn săn mồi, Dò mìn, Xe ủi tuyết, Đấu pháo tuyết…).
 - Không còn game PC/console lấy từ IGDB: danh sách bỏ 17/12/2026, khối "Game đáng chờ" bỏ 18/12/2026, trang `/game/[slug]` và toàn bộ mã IGDB bỏ 23/12/2026. `/game/...` chuyển về `/games`. Dòng cũ trong database giữ nguyên, không hiện ra giao diện.

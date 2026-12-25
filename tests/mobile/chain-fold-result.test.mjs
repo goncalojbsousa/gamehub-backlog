@@ -2,7 +2,7 @@
 // The winning drag used to leave the press behind, so letting go swung the chain and the result showed the wrong energy and moves.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { BASE, ENGINES, launch } from './helpers.mjs';
+import { BASE, ENGINES, launch, settle } from './helpers.mjs';
 
 /** "Zích zắc": one drag of bead 4, one cell right and down, takes this fold from −1 to its goal, −3. */
 const LEVEL = 1, FOLD = 'RRDRRUL', BEAD = 4, WON = 'Năng lượng −3 / −3 · 2 nước';
@@ -19,10 +19,33 @@ async function open(browser) {
     }));
     await page.goto(BASE + '/g/chain-fold.html?test', { waitUntil: 'load' });
     await page.evaluate(([k, fold]) => { GapChuoi.loadLevel(k); GapChuoi.setFold(fold); }, [LEVEL, FOLD]);
-    await page.waitForTimeout(1800); // beads and camera come to rest
+    await atRest(page);
     return { page, errors, rounds };
 }
 const state = (page) => page.evaluate(() => ({ E: GapChuoi.E, pos: JSON.stringify(GapChuoi.pos) }));
+
+/**
+ * Waits until the board has slid in and every bead is drawn on its cell, with the camera still. The game moves
+ * beads and camera a step each animation frame, so a fixed wait is not enough: a busy WebKit can draw a single
+ * frame in 1.8 s, and the finger then lands where bead 4 was still flying in from the straight chain, so the
+ * drag folds nothing and the energy stays −1 (CI, PR 393, 24/12/2026). Each reading spans two frames.
+ */
+async function atRest(page) {
+    const r = await settle(page, async () => {
+        const frame = () => new Promise((done) => requestAnimationFrame(() => done()));
+        const read = () => GapChuoi.pos.map((_, i) => GapChuoi.screenOf(i));
+        const a = read();
+        await frame();
+        await frame();
+        const b = read(), p = GapChuoi.pos, cell = GapChuoi.cell;
+        return {
+            still: Math.max(...a.map((q, i) => Math.hypot(q[0] - b[i][0], q[1] - b[i][1]))),
+            offGrid: Math.max(...b.map((q, i) => Math.hypot(q[0] - b[0][0] - (p[i][0] - p[0][0]) * cell, q[1] - b[0][1] - (p[i][1] - p[0][1]) * cell))),
+            sliding: document.getElementById('board').getAnimations().some((x) => x.playState !== 'finished'),
+        };
+    }, (x) => x.still < 0.1 && x.offGrid < 0.5 && !x.sliding, { timeout: 10_000 });
+    assert.ok(r.still < 0.1 && r.offGrid < 0.5 && !r.sliding, 'the board comes to rest: ' + JSON.stringify(r));
+}
 
 /** Drags the bead to the winning cell and stops there, still pressed. */
 async function dragToWin(page) {
@@ -31,7 +54,8 @@ async function dragToWin(page) {
     await page.mouse.move(at.p[0], at.p[1]);
     await page.mouse.down();
     await page.mouse.move(to[0], to[1]);
-    const won = await state(page);
+    // The fold lands in the move handler or, with the finger held, on the next frames.
+    const won = await settle(page, () => ({ E: GapChuoi.E, pos: JSON.stringify(GapChuoi.pos) }), (x) => x.E === -3);
     assert.equal(won.E, -3, 'the drag wins the level');
     return { won, to, cell: at.cell };
 }
@@ -71,7 +95,7 @@ for (const engine of ENGINES) {
             assert.match(rounds[1], /^end:\d+$/);
             // The next round is a normal one: a tap folds the chain again.
             await page.click('.cover .link');
-            await page.waitForTimeout(1200);
+            await atRest(page);
             const before = await state(page), [x, y] = await page.evaluate(() => GapChuoi.screenOf(3));
             await page.mouse.click(x, y);
             assert.notEqual((await state(page)).pos, before.pos);

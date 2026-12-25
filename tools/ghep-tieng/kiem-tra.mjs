@@ -46,6 +46,18 @@ export const TOPICS = {
     'do-choi': 'Đồ chơi và trò chơi dân gian',
 };
 export const TOPIC_ORDER = Object.keys(TOPICS);
+
+/**
+ * Chủ đề của bàn (gợi ý "Hôm nay: …"): mã bàn → tên và các mã `chu_de` lấy từ. Giống TOPICS, trừ
+ * "Tính cách tốt" gộp chung với "Cảm xúc tốt" vì riêng nó không đủ từ đan nhau (tài liệu 64 §6).
+ * @type {Record<string, { name: string, topics: string[] }>}
+ */
+export const BOARD_TOPICS = Object.fromEntries(
+    TOPIC_ORDER.filter((t) => t !== 'tinh-cach').map((t) => [
+        t,
+        t === 'cam-xuc' ? { name: 'Cảm xúc và tính cách tốt', topics: ['cam-xuc', 'tinh-cach'] } : { name: TOPICS[t], topics: [t] },
+    ]),
+);
 export const MIN_WORDS_PER_BOARD = 12;
 
 const collator = new Intl.Collator('vi', { sensitivity: 'variant' });
@@ -359,15 +371,15 @@ function place(cells, tieng, r, share) {
 
 /**
  * Tối ưu cục bộ: đổi một ô sang một tiếng ghép được với tiếng ở ô kề, giữ nếu số từ không giảm và
- * không sinh mục chặn. Có chủ đề thì chỉ lấy tiếng từ các từ của chủ đề đó.
+ * không sinh mục chặn. Có chủ đề bàn (`topics`, các mã chu_de) thì chỉ lấy tiếng từ các từ của chủ đề đó.
  */
-function improve(cells, r, dict, bySyllable, block, topic, steps = 250) {
+function improve(cells, r, dict, bySyllable, block, topics, steps = 250) {
     let best = findWords(cells, dict).length;
     for (let k = 0; k < steps; k++) {
         const i = Math.floor(r() * 16);
         const n = pick(r, NEIGHBORS[i]);
         let cands = bySyllable.get(cells[n]) ?? [];
-        if (topic) cands = cands.filter((x) => x.chu_de === topic);
+        if (topics) cands = cands.filter((x) => topics.includes(x.chu_de));
         const w = pick(r, cands);
         if (!w) continue;
         const s = pick(r, syllablesOf(w.tu).filter((x) => x !== cells[n]));
@@ -381,12 +393,15 @@ function improve(cells, r, dict, bySyllable, block, topic, steps = 250) {
 }
 
 /**
- * Tạo một bàn 4×4 từ hạt giống. `topic` (tuỳ chọn) ưu tiên từ của một chủ đề cho gợi ý "Hôm nay: ...".
+ * Tạo một bàn 4×4 từ hạt giống. `topic` (tuỳ chọn) là một mã trong BOARD_TOPICS, ưu tiên từ của
+ * chủ đề bàn đó cho gợi ý "Hôm nay: ...". Mã khác, kể cả `tinh-cach`, báo lỗi.
  * Trả về { cells, words, blocked, tries }. Bàn có mục chặn thì thử lại với hạt giống kế tiếp.
  * @param {BoardOptions} [options]
  */
 export function makeBoard(rows, seed, options = {}) {
     const { topic = null, block = null, maxTries = 20 } = options;
+    if (topic && !Object.hasOwn(BOARD_TOPICS, topic)) throw new Error(`"${topic}" không phải chủ đề bàn (xem BOARD_TOPICS)`);
+    const topics = topic ? BOARD_TOPICS[topic].topics : null;
     const dict = new Set(rows.map((x) => x.tu));
     const bySyllable = new Map();
     for (const row of rows)
@@ -394,7 +409,7 @@ export function makeBoard(rows, seed, options = {}) {
             if (!bySyllable.has(s)) bySyllable.set(s, []);
             bySyllable.get(s).push(row);
         }
-    const pool = topic ? rows.filter((x) => x.chu_de === topic) : rows;
+    const pool = topics ? rows.filter((x) => topics.includes(x.chu_de)) : rows;
     let best = null;
     for (let t = 0; t < maxTries; t++) {
         const r = rng(`${seed}#${t}`);
@@ -404,8 +419,8 @@ export function makeBoard(rows, seed, options = {}) {
             const filled = cells.map((c, i) => (c === null ? -1 : i)).filter((i) => i >= 0);
             const s = cells[pick(r, filled)];
             let cands = bySyllable.get(s) ?? [];
-            if (topic && r() < 0.6) {
-                const onTopic = cands.filter((x) => x.chu_de === topic);
+            if (topics && r() < 0.6) {
+                const onTopic = cands.filter((x) => topics.includes(x.chu_de));
                 if (onTopic.length) cands = onTopic;
             }
             const w = pick(r, cands);
@@ -413,7 +428,7 @@ export function makeBoard(rows, seed, options = {}) {
             if (step > 300) place(cells, syllablesOf(pick(r, pool).tu), r, 0);
         }
         for (let i = 0; i < 16; i++) if (cells[i] === null) cells[i] = pick(r, [...bySyllable.keys()]);
-        improve(cells, r, dict, bySyllable, block, topic);
+        improve(cells, r, dict, bySyllable, block, topics);
         const words = findWords(cells, dict);
         const blocked = block ? findBlocked(cells, block) : [];
         const board = { cells, words, blocked, tries: t + 1 };
@@ -474,7 +489,7 @@ function main() {
     console.log(`  Đạt ngay ở lần đặt đầu tiên: ${(100 * t.firstTryRate).toFixed(1)}%; còn lại đạt sau khi thử lại với hạt giống phụ "<hạt giống>#1", "#2"… (tối đa 20 lần, vẫn tất định).`);
     const i = process.argv.indexOf('--chu-de');
     if (i > 0) {
-        for (const topic of TOPIC_ORDER) {
+        for (const topic of Object.keys(BOARD_TOPICS)) {
             const tt = trialBoards(data.rows, block, { n: 200, topic });
             console.log(`  bàn theo chủ đề ${topic.padEnd(12)}: ${(100 * tt.rate).toFixed(1)}% đạt, trung bình ${tt.avgWords.toFixed(1)} từ`);
         }
