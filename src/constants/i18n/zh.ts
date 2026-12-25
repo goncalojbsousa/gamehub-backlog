@@ -6862,6 +6862,28 @@ const zh: Catalogue = {
         "Chip 的色彩实验室",
     "owngame.g9k-green-village.title":
         "Chip 建绿色村庄",
+    "played.tab":
+        "玩过的",
+    "played.title":
+        "玩过的游戏",
+    "played.private":
+        "私密列表：只有本人和管理员能看到。",
+    "played.privateSetting":
+        "玩过的游戏列表：私密",
+    "played.privateHelp":
+        "始终开启。只有你和管理员能看到，其他人永远看不到。",
+    "played.rounds":
+        "{n} 局",
+    "played.last":
+        "上次游玩 {date}",
+    "played.empty":
+        "还没有游戏。玩一局就会显示在这里。",
+    "played.error":
+        "列表加载失败。",
+    "played.retry":
+        "重试",
+    "passport.menuSoon":
+        "{date} 开放",
 };
 
 export default zh;

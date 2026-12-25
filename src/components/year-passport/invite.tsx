@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * The way in from /gamification and /me/recap: a card from 26/12 to 20/2, a plain link the rest of the
+ * The way in from /gamification and /me/recap: a card from 25/12 to 20/2, a plain link the rest of the
  * year. Nothing before the first passport opens, nothing counting down.
  */
 

@@ -6862,6 +6862,28 @@ const ar: Catalogue = {
         "مختبر الألوان مع Chip",
     "owngame.g9k-green-village.title":
         "Chip يبني قرية خضراء",
+    "played.tab":
+        "ما لعبته",
+    "played.title":
+        "الألعاب التي لعبتها",
+    "played.private":
+        "قائمة خاصة: لا يراها إلا صاحبها والمشرفون.",
+    "played.privateSetting":
+        "قائمة الألعاب التي لعبتها: خاصة",
+    "played.privateHelp":
+        "مفعّل دائمًا. لا يراها إلا أنت والمشرفون، ولا يراها الغرباء أبدًا.",
+    "played.rounds":
+        "الجولات: {n}",
+    "played.last":
+        "آخر لعب {date}",
+    "played.empty":
+        "لا ألعاب بعد. العب جولة لتظهر هنا.",
+    "played.error":
+        "تعذّر تحميل القائمة.",
+    "played.retry":
+        "أعد المحاولة",
+    "passport.menuSoon":
+        "يُفتح في {date}",
 };
 
 export default ar;

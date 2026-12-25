@@ -25,6 +25,8 @@ import type { PlayComboCategoryId } from '@/src/data/playcombo';
 import { GameControlerIcon } from '@/src/components/svg/game-controler';
 import { FiAlertTriangle } from 'react-icons/fi';
 import { ProfileHighlights } from './profile-highlights';
+import { PlayedGames } from '@/src/components/played/played-games';
+import { usePlayedGames } from '@/src/components/played/use-played';
 import dynamic from 'next/dynamic';
 import { useOptionalPlayer } from '@/src/context/playerContext';
 
@@ -78,7 +80,10 @@ export const ProfilePage: React.FC<UserProps> = ({ userImage, name, userName, jo
     const isOwner = viewer?.kind === 'account' && viewer.userId === userId;
     const { t, locale } = useLanguage();
     const [imageError, setImageError] = useState(false);
-    const [activeTab, setActiveTab] = useState<'games' | 'reviews'>('games');
+    const [activeTab, setActiveTab] = useState<'games' | 'reviews' | 'played'>('games');
+    // The owner and admins only: nobody else is even asked for it.
+    const seesPlayed = isOwner || userRole === 'ADMIN';
+    const played = usePlayedGames(seesPlayed, isOwner ? undefined : userId);
     
     const validUserImage = !imageError ? (userImage || "/placeholder-user.webp") : "/placeholder-user.webp";
     
@@ -414,7 +419,7 @@ export const ProfilePage: React.FC<UserProps> = ({ userImage, name, userName, jo
                     <div className="mb-8">
                         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
                             {/* Tabs */}
-                            <div className="bg-color_sec rounded-xl p-2 shadow-lg border border-border_detail inline-flex">
+                            <div className="bg-color_sec rounded-xl p-2 shadow-lg border border-border_detail inline-flex flex-wrap">
                                 <button
                                     onClick={() => setActiveTab('games')}
                                     className={`px-6 py-3 rounded-lg font-medium transition duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent ${
@@ -435,6 +440,18 @@ export const ProfilePage: React.FC<UserProps> = ({ userImage, name, userName, jo
                                 >
                                     {t('profile.reviews')} ({reviewCount})
                                 </button>
+                                {seesPlayed ? (
+                                    <button
+                                        onClick={() => setActiveTab('played')}
+                                        className={`px-6 py-3 rounded-lg font-medium transition duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent ${
+                                            activeTab === 'played'
+                                                ? 'bg-color_reverse_sec text-color_main shadow-md'
+                                                : 'text-color_text hover:text-color_reverse_sec'
+                                        }`}
+                                    >
+                                        {t('played.tab')}{played.games ? ` (${played.games.length})` : ''}
+                                    </button>
+                                ) : null}
                             </div>
 
                             {/* Inline Filters - Only show for games tab */}
@@ -633,6 +650,8 @@ export const ProfilePage: React.FC<UserProps> = ({ userImage, name, userName, jo
                         ) : null}
                         </div>
                     )}
+
+                    {seesPlayed && activeTab === 'played' && <PlayedGames {...played} />}
 
                     {activeTab === 'reviews' && (
                         <div className="animate-slide-in-up">

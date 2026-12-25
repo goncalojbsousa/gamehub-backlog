@@ -71,10 +71,10 @@ const xp = (p: Person, at: string, n: number, type = 'ROUND') =>
     db.query(`insert into "XpLedgerEntry"("playerId", "eventType", xp, "utcDay", "idempotencyKey", "createdAt") values ($1, $2, $3, $4::timestamptz::date, $5, $4::timestamptz)`, [p.playerId, type, n, at, randomUUID()]);
 const code = async (run: Promise<unknown>) => run.then(() => 'ok', (e: { code?: string; message: string }) => e.code ?? e.message);
 
-test('opens on 26/12 Vietnam time, is celebrated to 20/2 and never closes again', () => {
+test('opens on 25/12 Vietnam time, is celebrated to 20/2 and never closes again', () => {
     const at = (iso: string) => new Date(iso);
-    assert.equal(latestPassportYear(at('2026-12-25T16:59:00Z')), null);
-    assert.equal(latestPassportYear(at('2026-12-25T17:00:00Z')), 2026);
+    assert.equal(latestPassportYear(at('2026-12-24T16:59:00Z')), null);
+    assert.equal(latestPassportYear(at('2026-12-24T17:00:00Z')), 2026);
     assert.equal(passportSeason(at('2027-02-20T12:00:00Z')), 2026);
     assert.equal(passportSeason(at('2027-02-21T12:00:00Z')), null);
     assert.equal(passportOpen(2026, at('2029-07-01T00:00:00Z')), true, 'an old passport still opens');

@@ -6862,6 +6862,28 @@ const hi: Catalogue = {
         "Chip की रंग प्रयोगशाला",
     "owngame.g9k-green-village.title":
         "Chip का हरा गाँव",
+    "played.tab":
+        "खेले गए",
+    "played.title":
+        "आपके खेले गए गेम",
+    "played.private":
+        "निजी सूची: इसे सिर्फ़ इसका मालिक और एडमिन देख सकते हैं।",
+    "played.privateSetting":
+        "खेले गए गेम की सूची: निजी",
+    "played.privateHelp":
+        "हमेशा चालू। इसे सिर्फ़ आप और एडमिन देख सकते हैं, बाहरी लोग कभी नहीं।",
+    "played.rounds":
+        "{n} राउंड",
+    "played.last":
+        "आख़िरी बार {date} को खेला",
+    "played.empty":
+        "अभी कोई गेम नहीं। एक राउंड खेलें, वह यहाँ दिखेगा।",
+    "played.error":
+        "सूची लोड नहीं हुई।",
+    "played.retry":
+        "फिर कोशिश करें",
+    "passport.menuSoon":
+        "{date} को खुलेगा",
 };
 
 export default hi;

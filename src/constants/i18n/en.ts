@@ -6862,6 +6862,28 @@ const en: Catalogue = {
         "Chip's Color Lab",
     "owngame.g9k-green-village.title":
         "Chip Builds a Green Village",
+    "played.tab":
+        "Played",
+    "played.title":
+        "Games you played",
+    "played.private":
+        "Private list: only its owner and admins can see it.",
+    "played.privateSetting":
+        "Played games list: Private",
+    "played.privateHelp":
+        "Always on. Only you and admins can see it, outsiders never can.",
+    "played.rounds":
+        "Rounds: {n}",
+    "played.last":
+        "Last played {date}",
+    "played.empty":
+        "No games yet. Play a round and it shows up here.",
+    "played.error":
+        "The list did not load.",
+    "played.retry":
+        "Try again",
+    "passport.menuSoon":
+        "Opens {date}",
 };
 
 export default en;

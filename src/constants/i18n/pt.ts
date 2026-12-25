@@ -6862,6 +6862,28 @@ const pt: Catalogue = {
         "O laboratório de cores do Chip",
     "owngame.g9k-green-village.title":
         "Chip constrói uma vila verde",
+    "played.tab":
+        "Jogados",
+    "played.title":
+        "Jogos que você jogou",
+    "played.private":
+        "Lista privada: só o dono e os administradores veem.",
+    "played.privateSetting":
+        "Lista de jogos jogados: Privada",
+    "played.privateHelp":
+        "Sempre ativado. Só você e os administradores veem, ninguém de fora.",
+    "played.rounds":
+        "Partidas: {n}",
+    "played.last":
+        "Jogado pela última vez em {date}",
+    "played.empty":
+        "Nenhum jogo ainda. Jogue uma partida e ele aparece aqui.",
+    "played.error":
+        "A lista não carregou.",
+    "played.retry":
+        "Tentar de novo",
+    "passport.menuSoon":
+        "Abre em {date}",
 };
 
 export default pt;
