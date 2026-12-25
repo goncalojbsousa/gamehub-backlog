@@ -2326,7 +2326,7 @@ const en: Catalogue = {
     "about.reason9Title":
         "Curated, with the reasons shown",
     "about.reason9Text":
-        "Over 1,970 games picked from over 20,000; about 300 of the best are on the shelves. Tap a score to see how it is worked out. No fake user numbers.",
+        "Over {games} games picked from over 20,000; over {shelf} of the best are on the shelves. Tap a score to see how it is worked out. No fake user numbers.",
     "about.reason10Title":
         "Studios from any country keep their rights",
     "about.reason10Text":
@@ -6822,6 +6822,26 @@ const en: Catalogue = {
         "Never look straight at the Sun. Use ISO 12312-2 glasses or a pinhole image on paper. Sunglasses are not safe.",
     "owngame.g9k-rice-breeder.title":
         "Chip's Rice Breeders",
+    "result.stat.time":
+        "Time",
+    "result.stat.steps":
+        "Steps",
+    "result.stat.moves":
+        "Moves",
+    "result.stat.cells":
+        "Squares walked",
+    "result.stat.distance":
+        "Distance",
+    "result.stat.level":
+        "Level",
+    "result.stat.combo":
+        "Longest chain",
+    "result.stat.collected":
+        "Collected",
+    "result.stat.placed":
+        "Placed",
+    "result.stat.cleared":
+        "Cleared",
     "home.trust.label":
         "What Game9K promises",
     "home.trust.picked":
@@ -6832,6 +6852,8 @@ const en: Catalogue = {
         "Plays on the web, no install",
     "home.trust.free":
         "Free, no account needed",
+    "owngame.g9k-chip-zoo.title":
+        "Find Chip at the Zoo",
 };
 
 export default en;

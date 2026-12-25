@@ -68,7 +68,7 @@ test('scoreOrder agrees between the migration, own-games.ts and the games', () =
         assert.match(sql, row, `${id} row`);
         assert.equal(OWN_GAMES_LOWER_IS_BETTER.has(id), order === 'ASC', id);
     }
-    assert.equal(OWN_GAMES_LOWER_IS_BETTER.size, 3);
+    assert.deepEqual([...OWN_GAMES_LOWER_IS_BETTER].filter((id) => !GAMES[id]), ['g9k-chip-zoo'], 'a new timed game has its own test');
 });
 
 test('every game reports its rounds through g9k.js', () => {
@@ -89,11 +89,11 @@ test('every game reports its rounds through g9k.js', () => {
     assert.deepEqual([...read('public/g/bubble-pop.html').matchAll(/<script src="([^"]+)"/g)].map((m) => m[1]), ['/g/g9k.js']);
     const shell = read('public/g/shell.js');
     assert.match(shell, /G9K\.roundStart\(\);/);
-    assert.match(shell, /G9K\.roundEnd\(has \? score : undefined\);/);
+    assert.match(shell, /G9K\.roundEnd\(has \? score : undefined, o\.stats && \{ stats: o\.stats \}\);/);
 });
 
 test('games scored by time send no score for a lost round', () => {
-    for (const id of OWN_GAMES_LOWER_IS_BETTER) {
+    for (const id of [...OWN_GAMES_LOWER_IS_BETTER].filter((x) => GAMES[x])) {
         const js = read(`public/g/${GAMES[id][1]}`);
         assert.match(js, /round\.end\(sec, \{\s*shown: clockText\(sec\)/, id);
         assert.match(js, /round\.end\(undefined,/, id);

@@ -1,13 +1,16 @@
 # 138 · Connector Game9K cho Claude: chỉ đọc XP và Chip của người chơi
 
-Ngày: 24/12/2026. Chỉ là thiết kế: **chưa có mã, chưa có migration, chưa đụng Supabase**. Tên tệp giữ từ bản đầu, khi việc này còn là một API REST.
+Ngày: 24/12/2026. **Đã có mã và migration `20270225090000_mcp_connector`; migration chưa áp lên Supabase.** Tên tệp giữ từ bản đầu, khi việc này còn là một API REST. Các mục 1 tới 14 là bản thiết kế; chỗ nào bản làm thật khác thì [mục 16](#16-bản-đã-làm-và-chỗ-khác-thiết-kế) thắng.
 
 **Đã quyết (chủ dự án, 24/12/2026, phiên điều phối chuyển lời)**
 
 - Làm đường **chỉ đọc**, người chơi tự đồng ý, không có đường ghi XP từ ngoài.
 - Nguyên văn: "mở connector Game9K cho mọi người chơi từ 18 tuổi". Tức là mọi tài khoản Game9K từ 18 tuổi, không chỉ chủ dự án.
 
-**Chờ duyệt:** cách làm ở dưới, SQL nháp, và các câu ở mục 14.
+- Nguyên văn, cùng ngày: "Duyệt làm connector". Địa chỉ `/api/mcp`, kết nối sống 180 ngày, 200 lần đọc mỗi ngày, chưa làm ảnh PNG của Chip.
+- **Chưa mở cho người chơi khác** khi luật sư chưa đọc điều khoản và quyền riêng tư (mục 11). Trong lúc chờ, chỉ tài khoản admin nối được; người khác thấy "Sắp mở".
+
+**Chờ duyệt:** migration ở `prisma/migrations/20270225090000_mcp_connector/migration.sql`.
 
 **Ý chính:** app ngoài là một widget màn hình chính của Claude trên Android, tên "Gom XP Game9K". Widget của Claude đọc dữ liệu riêng của người dùng qua **connector**, nên Game9K cần một **máy chủ MCP từ xa, chỉ đọc**. Người chơi thêm connector vào Claude, đăng nhập Game9K, bấm đồng ý. Từ đó Claude và widget đọc được XP hôm nay, cấp bậc và đồ Chip đang mặc. Ngắt lúc nào cũng được, một chạm.
 
@@ -721,3 +724,60 @@ Khi có nhiều người dùng từ danh bạ, Claude khuyên dùng CIMD thay v�
 7. [Anthropic: Consumer Terms](https://www.anthropic.com/legal/consumer-terms)
 8. [Claude: Submission](https://claude.com/docs/connectors/building/submission)
 9. Chưa mở được bản gốc, chỉ thấy qua kết quả tìm kiếm: [MCP Authorization 2025-11-25](https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization), [MCP 2026-07-28 release candidate](https://blog.modelcontextprotocol.io/posts/2026-07-28-release-candidate/), [MCP Security best practices](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices)
+
+## 16. Bản đã làm, và chỗ khác thiết kế
+
+### 16.1 Khác thiết kế
+
+| Thiết kế | Bản làm thật | Vì sao |
+| --- | --- | --- |
+| Dùng CIMD, không mở DCR (mục 6.3) | **Dùng DCR, không quảng bá CIMD.** `POST /api/oauth/register` không lưu gì: hỏi với đúng địa chỉ quay về của Claude thì luôn nhận một client cố định `claude`, hỏi khác thì bị từ chối | Tài liệu của Claude không công bố địa chỉ CIMD của claude.ai. Khi máy chủ không quảng bá CIMD, Claude tự chuyển sang DCR. Cách này không tạo rác và không ai tạo được client lạ. Client id `claude` cũng nhập tay được ở "Your own OAuth client", không cần secret |
+| Trang `/oauth/authorize` nhận yêu cầu | `GET /api/oauth/authorize` kiểm yêu cầu, cất vào cookie có chữ ký 10 phút, rồi mở `/oauth/authorize` | Trang không đặt được cookie. Nhờ vậy đường quay về sau đăng nhập chỉ là `/oauth/authorize`, không đụng giới hạn 512 ký tự của `safeReturnPath()`, và `state` không lọt vào sự kiện đo |
+| Bảng client có `redirectUris` | Địa chỉ quay về ghi cứng trong `src/lib/connector/config.ts` | Chỉ có một client, một địa chỉ |
+| Cờ mở | Thêm cột `audience`: `ADMIN` hoặc `ALL`. Kiểm trong hàm SQL ở lúc đổi mã, làm mới và mỗi lần đọc | Quyết định 24/12/2026 |
+| Chỉ mục mới trên `TrackEvent` | Bỏ | Đã có chỉ mục theo người chơi và thời gian. Tạo thêm sẽ khoá việc ghi sự kiện trong lúc áp |
+| Token và luồng mã | Thêm `iss` ở địa chỉ quay về (RFC 9207) | Chống lẫn máy chủ OAuth; tài liệu của Claude không nhắc tới |
+
+### 16.2 Màn hình khoá
+
+Ô **cài đặt nhanh** (Quick Settings) của Android ai cầm máy cũng xem được, kể cả khi máy đang khoá. Vì vậy:
+
+- Dữ liệu trả cho connector **không có tên người chơi**, tên người dùng hay mã người chơi. Có test dò cả câu trả lời.
+- Ô cài đặt nhanh chỉ nên hiện chữ chung, ví dụ "Mở widget". Không hiện số XP. Với widget có connector, ứng dụng Claude mặc định chỉ hiện "Open widget"; đừng bật "Show while locked".
+- Trang `/connect/claude` nói rõ điều này ở phần widget.
+
+### 16.3 Đường dẫn
+
+| Đường dẫn | Mã |
+| --- | --- |
+| `/api/mcp` | `src/lib/connector/mcp.ts`, `read.ts` |
+| `/.well-known/oauth-authorization-server`, `/.well-known/oauth-protected-resource[/api/mcp]` | `src/lib/connector/config.ts` |
+| `/api/oauth/authorize`, `cancel`, `token`, `revoke`, `register` | `src/lib/connector/oauth.ts`, `pending.ts` |
+| `/oauth/authorize`, `/me/connections`, `/connect/claude` | `src/components/connector/`, chữ đủ 12 ngôn ngữ |
+| `/admin/connector` | Tạm dừng, ngắt tất cả, mở, đóng, số gộp |
+
+`/connect/claude` đang `noindex` và chưa nằm trong sitemap hay chân trang. Khi mở cho người chơi thì bỏ `noindex`, thêm vào sitemap và chân trang, và đăng phần chữ ở mục 11 sau khi luật sư đọc.
+
+### 16.4 Tắt khẩn cấp, không cần deploy
+
+1. `/admin/connector` → "Nấc 1: tạm dừng". Kết nối vẫn giữ; bật lại là dùng tiếp.
+2. `/admin/connector` → "Nấc 2: ngắt tất cả". Mọi token mất, connector tạm dừng.
+3. Vercel → Firewall: luật Deny cho đường dẫn bắt đầu bằng `/api/mcp`, `/api/oauth` và `/oauth`.
+
+Khi trang admin không vào được nhưng database thì được: `UPDATE "ConnectorClient" SET "active" = false;`
+
+### 16.5 Nối thử và đặt widget
+
+Chỉ làm được sau khi migration đã áp và mã đã lên trang thật. Tài khoản Game9K phải là admin và đã khai năm sinh từ 18 tuổi.
+
+1. Ở claude.ai, thêm custom connector: tên **Game9K**, địa chỉ `https://game9k.com/api/mcp`, phần nâng cao để trống.
+2. Bấm kết nối, đăng nhập Game9K, tích các mục, bấm "Đồng ý".
+3. Trong cuộc trò chuyện có widget, dán:
+
+> Sửa widget "Gom XP Game9K" để đọc XP thật từ connector Game9K. Mình cho phép bạn đọc connector Game9K một lần bây giờ để dựng widget. Trong widget.json đặt connector: name "Game9K", tools ["get_xp_today"]. Trong load() gọi `connector.call("get_xp_today", {})`. Bốn ô: Thử thách ngày = dailyChallenge.done (+20), Game mới = newGame.earned / newGame.cap (+5), Kỷ lục = personalBest.earned / personalBest.cap (+5), Lượt chơi = roundFinished.earned / roundFinished.cap (+2). Tổng = xpFromThese. refreshMinutes 30. Bấm widget vẫn mở https://game9k.com/daily. Số lấy từ connector nên bỏ nút "Xong". Không hiện tên người chơi. Nếu có ô cài đặt nhanh thì chỉ hiện chữ chung "Mở widget", không hiện số.
+
+### 16.6 Chưa kiểm chứng được
+
+- Nối thật từ claude.ai: Claude có chọn DCR như tài liệu nói không, và có chấp nhận client id cố định không.
+- Connector tự thêm có chạy trong ứng dụng Claude trên Android và trong widget không. Bài trợ giúp của Claude tự mâu thuẫn về điện thoại, và không nhắc tới Android.
+- Nhiều yêu cầu cùng lúc trên Postgres thật. PGlite chỉ có một kết nối.

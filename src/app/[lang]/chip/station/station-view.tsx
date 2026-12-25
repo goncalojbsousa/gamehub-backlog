@@ -7,7 +7,8 @@
  * Data: GET /api/player/me (already loaded by PlayerProvider) and GET /api/journey (the player's own
  * ship). What is mended is worked out on every render (src/lib/chip/station.ts); this device only
  * remembers which pieces it has shown, to mark new ones and to keep the room when offline.
- * The ship and Chip are drawn as the player has them in the Garage. No other request.
+ * The ship, the rover and Chip are drawn as the player has them in the Garage, in the player's own
+ * colours (doc 139): an account's come with one GET /api/player/saves. No other request.
  */
 
 import dynamic from 'next/dynamic';
@@ -18,6 +19,8 @@ import { useLanguage } from '@/src/context/languageContext';
 import { useOptionalPlayer } from '@/src/context/playerContext';
 import { useJourney } from '@/src/components/journey/hub/use-journey';
 import { Vehicle } from '@/src/components/chip/vehicle';
+import { ItemArt } from '@/src/components/chip-paint/item-art';
+import { useChipPaint } from '@/src/components/chip-paint/use-chip-paint';
 import { eventTitle } from '@/src/components/astro/labels';
 import { vnDayText, weekText } from '@/src/components/astro/countdown';
 import { getMeta, readGameStat, setMeta } from '@/src/lib/player/record';
@@ -26,6 +29,7 @@ import { levelForXp, levelTitleKey } from '@/src/lib/gamification/rules';
 import { ITEMS, SNOW_PLOW_GAME } from '@/src/lib/chip-items/catalog';
 import { chipLayers, cleanLoadout, DEFAULT_LOADOUT, fittedParts, loadoutKey, ownedIds } from '@/src/lib/chip-items/unlock';
 import { factsFrom } from '@/src/lib/chip-items/facts';
+import type { PaintBook } from '@/src/lib/chip-items/paint';
 import { cleanSeen, leftOf, mendedIds, nextPiece, pinKey, PIECE_IDS, PIECES, ROOM, shareOf, stationKey, type PieceDef, type PieceId, type StationFacts } from '@/src/lib/chip/station';
 import { cleanMemo, followShip, NO_MEMO, sceneArt, sceneShown, windowKey, type WindowMemo } from '@/src/lib/chip/window';
 import type { StageId } from '@/src/lib/journey/stages';
@@ -71,6 +75,7 @@ export function StationView({ sky }: { sky: SkyEvent[] }) {
     const progress = player?.progress ?? null;
     const playerId = identity && !identity.ephemeral ? identity.playerId : null;
     const { data: journey, state: journeyState, reload } = useJourney({ kind: 'me' });
+    const { paint: book } = useChipPaint(identity);
 
     const [today] = useState(() => vnDay());
     const [plowRounds, setPlowRounds] = useState(0);
@@ -232,7 +237,7 @@ export function StationView({ sky }: { sky: SkyEvent[] }) {
             <AskCards where="station" journey={journey} />
             <StarterKit done={facts.asksDone} />
             {/* The kit brings the book. */}
-            {owned.has('shelf-logbook') ? <Logbook journey={journey} /> : null}
+            {owned.has('shelf-logbook') ? <Logbook journey={journey} paint={book} /> : null}
             {/* Sổ tay học tập (doc 101) lies beside it, open to everyone from the start. */}
             <Link
                 href="/me/notebook"
@@ -269,22 +274,21 @@ export function StationView({ sky }: { sky: SkyEvent[] }) {
                         {count < 4 ? <Full file="clutter-1" /> : null}
                         {count < 7 ? <Full file="clutter-2" /> : null}
                         {PIECES.filter((p) => !mended.has(p.id)).map((p) => (
-                            <Piece key={p.id} p={p} file={artOf(p)} />
+                            <Piece key={p.id} p={p} file={artOf(p)} book={book} />
                         ))}
                         {/* The dark lifts with every piece. */}
                         <span aria-hidden className="absolute inset-0 bg-[#0b1030] motion-safe:transition-opacity motion-safe:duration-700" style={{ opacity: lit ? 0.42 * (1 - count / PIECES.length) : 0.55 }} />
                         {lit ? <Full file="beam" /> : null}
                         {finished ? <Full file="pennants" /> : null}
                         {PIECES.filter((p) => mended.has(p.id)).map((p) => (
-                            <Piece key={p.id} p={p} file={artOf(p)} />
+                            <Piece key={p.id} p={p} file={artOf(p)} book={book} />
                         ))}
                         <span aria-hidden className="absolute" style={place(SHIP_BOX)}>
-                            <Vehicle id="9kship" paint={loadout.paint} parts={parts} decal={loadout.decal} hullBuilt={hull} />
+                            <Vehicle id="9kship" paint={loadout.paint} parts={parts} decal={loadout.decal} hullBuilt={hull} book={book} />
                         </span>
                         <span aria-hidden className="absolute" style={place(CHIP_BOX)}>
                             {chipLayers(loadout).map((f) => (
-                                // eslint-disable-next-line @next/next/no-img-element -- small stacked SVG layers, as in the Garage
-                                <img key={f} src={`/brand/chip-items/${f}`} alt="" width={196} height={206} decoding="async" className="absolute inset-0 h-full w-full" />
+                                <ItemArt key={f} src={`/brand/chip-items/${f}`} book={book} width={196} height={206} decoding="async" className="absolute inset-0 h-full w-full" />
                             ))}
                         </span>
                         {PIECES.map((p) => (
@@ -326,6 +330,7 @@ export function StationView({ sky }: { sky: SkyEvent[] }) {
                                         name={c.pieces[shown.id].name}
                                         say={c.pieces[shown.id].say}
                                         art={`${ART}/${artOf(shown)}.svg`}
+                                        book={book}
                                     >
                                         {mended.has(shown.id) ? null : (
                                             <div className="mt-3">
@@ -366,8 +371,8 @@ export function StationView({ sky }: { sky: SkyEvent[] }) {
                                             <BeforeAfter
                                                 key={shown.id}
                                                 label={`${c.pieces[shown.id].name}: ${c.compare}`}
-                                                before={<Compared p={shown} file={`${shown.id}-broken`} broken />}
-                                                after={<Compared p={shown} file={artOf(shown)} />}
+                                                before={<Compared p={shown} file={`${shown.id}-broken`} book={book} broken />}
+                                                after={<Compared p={shown} file={artOf(shown)} book={book} />}
                                                 beforeLabel={c.wasBroken}
                                                 afterLabel={c.mended}
                                                 ratio={16 / 10}
@@ -418,8 +423,7 @@ export function StationView({ sky }: { sky: SkyEvent[] }) {
                                             className={`flex min-h-14 w-full items-center gap-3 rounded-xl px-2 py-1.5 text-start hover:bg-color_hover ${FOCUS} ${shown?.id === p.id ? 'bg-background' : ''}`}
                                         >
                                             <span aria-hidden className="flex h-11 w-14 shrink-0 items-center justify-center rounded-lg bg-slate-200 p-1 dark:bg-slate-400/80">
-                                                {/* eslint-disable-next-line @next/next/no-img-element -- small SVG */}
-                                                <img src={`${ART}/${artOf(p)}.svg`} alt="" width={p.box[2]} height={p.box[3]} decoding="async" className="h-full w-full object-contain" />
+                                                <ItemArt src={`${ART}/${artOf(p)}.svg`} book={book} width={p.box[2]} height={p.box[3]} decoding="async" className="h-full w-full object-contain" />
                                             </span>
                                             <span className="min-w-0 flex-1">
                                                 <span className="flex items-baseline justify-between gap-2">
@@ -453,17 +457,15 @@ function Full({ file }: { file: string }) {
     return <img src={`${ART}/${file}.svg`} alt="" width={ROOM.w} height={ROOM.h} decoding="async" className="absolute inset-0 h-full w-full" />;
 }
 
-function Piece({ p, file }: { p: PieceDef; file: string }) {
-    // eslint-disable-next-line @next/next/no-img-element -- small SVG, nothing to optimise
-    return <img src={`${ART}/${file}.svg`} alt="" width={p.box[2]} height={p.box[3]} decoding="async" className="absolute" style={place(p.box)} />;
+function Piece({ p, file, book }: { p: PieceDef; file: string; book: PaintBook }) {
+    return <ItemArt src={`${ART}/${file}.svg`} book={book} width={p.box[2]} height={p.box[3]} decoding="async" className="absolute" style={place(p.box)} />;
 }
 
 /** One side of the comparison: the same size on both, dark for the broken one, as in the room. */
-function Compared({ p, file, broken = false }: { p: PieceDef; file: string; broken?: boolean }) {
+function Compared({ p, file, book, broken = false }: { p: PieceDef; file: string; book: PaintBook; broken?: boolean }) {
     return (
         <span className={`flex h-full w-full items-center justify-center p-5 pb-10 ${broken ? 'bg-[#5b678f]' : 'bg-[#C4D1E8]'}`}>
-            {/* eslint-disable-next-line @next/next/no-img-element -- small SVG, nothing to optimise */}
-            <img src={`${ART}/${file}.svg`} alt="" width={p.box[2]} height={p.box[3]} draggable={false} className="h-full w-full object-contain" />
+            <ItemArt src={`${ART}/${file}.svg`} book={book} width={p.box[2]} height={p.box[3]} draggable={false} className="h-full w-full object-contain" />
         </span>
     );
 }
@@ -476,7 +478,7 @@ function Bar({ share, className }: { share: number; className: string }) {
     );
 }
 
-function PieceCard({ kicker, name, say, art, children }: { kicker: string; name: string; say: string; art: string; children: React.ReactNode }) {
+function PieceCard({ kicker, name, say, art, book, children }: { kicker: string; name: string; say: string; art: string; book: PaintBook; children: React.ReactNode }) {
     return (
         <>
             <div className="flex items-start justify-between gap-3">
@@ -486,8 +488,7 @@ function PieceCard({ kicker, name, say, art, children }: { kicker: string; name:
                     <p className="text-sm text-color_text_sec">{say}</p>
                 </div>
                 <span aria-hidden className="flex h-16 w-20 shrink-0 items-center justify-center rounded-xl bg-slate-200 p-1.5 dark:bg-slate-400/80">
-                    {/* eslint-disable-next-line @next/next/no-img-element -- small SVG */}
-                    <img src={art} alt="" width={80} height={64} decoding="async" className="h-full w-full object-contain" />
+                    <ItemArt src={art} book={book} width={80} height={64} decoding="async" className="h-full w-full object-contain" />
                 </span>
             </div>
             {children}

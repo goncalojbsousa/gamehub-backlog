@@ -7,6 +7,7 @@ import { syncSearchConsole, type GscSync } from '@/src/lib/admin/share-seo/gsc-s
 import { GscError } from '@/src/lib/admin/share-seo/gsc';
 import { purgeOldNotes } from '@/src/lib/game-voice/notes';
 import { purgeDroppedComments } from '@/src/lib/news-comments/db';
+import { purgeConnectors } from '@/src/lib/connector/store';
 import { CURATION_TAG } from '@/src/lib/shelves/tags';
 
 export const dynamic = 'force-dynamic';
@@ -54,6 +55,13 @@ export async function GET(request: Request) {
         console.info('[cron/nightly] dropped news comments deleted', comments);
     } catch (error) {
         console.error('[cron/nightly] news comments purge failed', error);
+    }
+
+    // Doc 138: used-up codes and tokens, idle connections and old logs of the Claude connector.
+    try {
+        await purgeConnectors();
+    } catch (error) {
+        console.error('[cron/nightly] connector purge failed', error);
     }
 
     // Doc 96: Google Search Console numbers of the articles; skipped without a key. At most 15 seconds.

@@ -80,6 +80,91 @@ tình một đêm
 gái nhảy
 trai bao
 phi công trẻ
+# Theo góp ý phiên duyệt, chủ dự án đồng ý 25/12/2026
+mê gái
+tán gái
+cua gái
+cặp bồ
+tiểu tam
+ngoại tình
+sinh dục
+# Rà thêm cùng loại 25/12/2026, chờ chủ dự án xem (tài liệu 64 §5)
+bắt bồ
+bồ nhà
+cặp kè
+cắm sừng
+người tình
+tình nhân
+tình địch
+tình tay ba
+vợ bé
+vợ nhỏ
+ly hôn
+ly dị
+ly thân
+thả thính
+trăng hoa
+nguyệt hoa
+động phòng
+hôn môi
+hôn lưỡi
+mê trai
+tán trai
+cua trai
+dại trai
+ham trai
+dại gái
+ham gái
+gái tơ
+trai tơ
+gái ôm
+làm gái
+gái bán hoa
+làng chơi
+nhà thổ
+vũ trường
+hộp đêm
+chăn dắt
+chăn rau
+hàng ngon
+mát xa
+phim nóng
+phim đen
+phim heo
+phim con heo
+cảnh nóng
+ảnh nóng
+vòng một
+vòng ba
+dạng chân
+háo sắc
+sắc dục
+sắc tình
+xuân tình
+xuân dược
+hứng tình
+kích dục
+dục vọng
+tính dục
+động dục
+thú tính
+giao hợp
+giao hoan
+hành lạc
+hoan lạc
+lạc thú
+sinh lý
+thụ tinh
+tinh trùng
+tinh hoàn
+dương vật
+quy đầu
+cậu nhỏ
+âm đạo
+âm hộ
+âm vật
+đầu ti
+hậu môn
 
 # --- Nhóm 2. Chửi, xúc phạm, kỳ thị
 ngu
@@ -118,6 +203,8 @@ mất dạy
 tây đen
 bê đê
 pê đê
+mày  # bỏ "lông mày" (25/12/2026) để tiếng này không đứng lẻ trên bàn
+cút  # bỏ "chim cút", "trứng cút" (25/12/2026)
 
 # --- Nhóm 3. Bạo lực, vũ khí, chiến tranh, chết chóc, bệnh nặng
 chết
@@ -166,6 +253,28 @@ quân đội
 bộ đội
 lính thuỷ
 pháo đài
+đâm  # bỏ "đâm chồi" (25/12/2026)
+lính  # bỏ "lính cứu hoả" (25/12/2026)
+# Theo góp ý phiên duyệt, chủ dự án đồng ý 25/12/2026
+đại pháo
+pháo kích
+tử hình
+tử thi
+tử trận
+tử sĩ
+thắt cổ
+# Rà thêm cùng loại 25/12/2026, chờ chủ dự án xem (tài liệu 64 §5)
+tự sát
+tự rạch
+rạch tay
+rạch mặt
+nhảy sông
+buộc cổ
+nhịn ăn
+sinh tử
+cảm tử
+quyết tử
+tử thương
 
 # --- Nhóm 4. Rượu, bia, thuốc lá, chất cấm
 rượu
@@ -210,6 +319,47 @@ nhà cái
 quay thưởng
 trúng thưởng
 trúng số
+# Theo góp ý phiên duyệt, chủ dự án đồng ý 25/12/2026
+tổ tôm
+tam cúc
+xì tố
+# Rà thêm cùng loại 25/12/2026, chờ chủ dự án xem (tài liệu 64 §5)
+ba cây
+bài cào
+bài tây
+bài ba lá
+bài bạc
+cát tê
+bộ bài
+quân bài
+con bài
+ván bài
+bốc bài
+chia bài
+cắt bài
+lật bài
+con bạc
+chơi bạc
+thắng bạc
+nhà bạc
+chiếu bạc
+canh bạc
+ván bạc
+cờ gian
+lắc bầu
+đá gà
+bán độ
+bắt độ
+vé số
+dò số
+quay số
+chơi số
+số đỏ
+soi cầu
+đánh lô
+chơi lô
+con lô
+quay hũ
 
 # --- Nhóm 6. Tôn giáo, mê tín, ma quỷ, chuyện kỳ bí chưa kiểm chứng
 chùa
@@ -252,6 +402,72 @@ thiên đường
 phù thuỷ
 ngoài hành
 đĩa bay
+cúng  # bỏ "ấm cúng" (25/12/2026)
+bói  # bỏ "chim bói cá" (25/12/2026)
+# Theo góp ý phiên duyệt, chủ dự án đồng ý 25/12/2026
+ông tiên
+cô hồn
+cầu hồn
+# Rà thêm cùng loại 25/12/2026, chờ chủ dự án xem (tài liệu 64 §5)
+âm hồn
+hương hồn
+bắt hồn
+âm ti
+âm gian
+dương gian
+người âm
+suối vàng
+chín suối
+về trời
+hồi dương
+áo quan
+đầu lâu
+xương người
+nhà hoang
+hồ ly
+thành tinh
+người sói
+siêu nhiên
+đồng cô
+bà đồng
+thầy đồng
+bà cốt
+thầy bà
+thầy tướng
+tướng số
+tử vi
+lá số
+hoàng đạo
+phong thuỷ
+cầu cơ
+giải hạn
+vận hạn
+sao quả tạ
+vàng mã
+hàng mã
+hoá vàng
+cầu an
+cầu siêu
+cầu tự
+cầu tài
+cầu may
+cầu phúc
+tế lễ
+tế trời
+thổ địa
+thổ công
+ông địa
+tiên cá
+tiên đồng
+tiên nhân
+thành tiên
+tam bảo
+đạo sĩ
+đạo giáo
+đạo hồi
+giáo hội
+giáo sĩ
+hành hương
 
 # --- Nhóm 7. Chính trị
 đảng
@@ -262,3 +478,33 @@ phản động
 lãnh tụ
 bác hồ
 cờ đỏ
+# Theo góp ý phiên duyệt, chủ dự án đồng ý 25/12/2026
+cờ vàng
+bò đỏ
+ba que
+# Rà thêm cùng loại 25/12/2026, chờ chủ dự án xem (tài liệu 64 §5)
+ba sọc
+hoàng sa
+trường sa
+biển đông
+lưỡi bò
+bán nước
+đấu tố
+thuyền nhân
+vượt biên
+giải phóng
+đảo chính
+đấu tranh
+bí thư
+cộng hoà
+cộng nô
+cộng quân
+hồng quân
+tàu cộng
+trung cộng
+thái thú
+thiên an môn
+đình công
+bãi công
+bãi khoá
+tuần hành

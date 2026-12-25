@@ -2326,7 +2326,7 @@ const es: Catalogue = {
     "about.reason9Title":
         "Seleccionados, y con el porqué a la vista",
     "about.reason9Text":
-        "Más de 1970 juegos elegidos entre más de 20 000; unos 300 de los mejores están en los estantes. Toca una puntuación para ver cómo se calcula. Sin cifras falsas de usuarios.",
+        "Más de {games} juegos elegidos entre más de 20 000; más de {shelf} de los mejores están en los estantes. Toca una puntuación para ver cómo se calcula. Sin cifras falsas de usuarios.",
     "about.reason10Title":
         "Estudios de cualquier país conservan sus derechos",
     "about.reason10Text":
@@ -6822,6 +6822,26 @@ const es: Catalogue = {
         "No mires directamente al Sol. Usa gafas ISO 12312-2 o su imagen proyectada en papel por un agujerito. Las gafas de sol no son seguras.",
     "owngame.g9k-rice-breeder.title":
         "Chip cruza variedades de arroz",
+    "result.stat.time":
+        "Tiempo",
+    "result.stat.steps":
+        "Pasos",
+    "result.stat.moves":
+        "Movimientos",
+    "result.stat.cells":
+        "Casillas recorridas",
+    "result.stat.distance":
+        "Distancia",
+    "result.stat.level":
+        "Nivel",
+    "result.stat.combo":
+        "Cadena más larga",
+    "result.stat.collected":
+        "Recogidos",
+    "result.stat.placed":
+        "Colocados",
+    "result.stat.cleared":
+        "Despejados",
     "home.trust.label":
         "Lo que promete Game9K",
     "home.trust.picked":
@@ -6832,6 +6852,8 @@ const es: Catalogue = {
         "Se juega en la web, sin instalar",
     "home.trust.free":
         "Gratis, sin necesidad de cuenta",
+    "owngame.g9k-chip-zoo.title":
+        "Encuentra a Chip en el zoo",
 };
 
 export default es;

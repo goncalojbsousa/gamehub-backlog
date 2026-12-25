@@ -2326,7 +2326,7 @@ const zh: Catalogue = {
     "about.reason9Title":
         "精选，并说明原因",
     "about.reason9Text":
-        "从两万多款游戏中选出 1970 多款，其中最好的约 300 款上架。点一下分数就能看到评分方法。没有虚假的用户数。",
+        "从两万多款游戏中选出 {games} 多款，其中最好的 {shelf} 多款上架。点一下分数就能看到评分方法。没有虚假的用户数。",
     "about.reason10Title":
         "各国工作室都保留版权",
     "about.reason10Text":
@@ -6822,6 +6822,26 @@ const zh: Catalogue = {
         "不要直视太阳。请用 ISO 12312-2 日食眼镜，或看小孔投在纸上的影像。墨镜不安全。",
     "owngame.g9k-rice-breeder.title":
         "Chip 水稻育种记",
+    "result.stat.time":
+        "用时",
+    "result.stat.steps":
+        "步数",
+    "result.stat.moves":
+        "走法数",
+    "result.stat.cells":
+        "走过的格子",
+    "result.stat.distance":
+        "路程",
+    "result.stat.level":
+        "关卡",
+    "result.stat.combo":
+        "最长连击",
+    "result.stat.collected":
+        "已收集",
+    "result.stat.placed":
+        "已放置",
+    "result.stat.cleared":
+        "已清除",
     "home.trust.label":
         "Game9K 的承诺",
     "home.trust.picked":
@@ -6832,6 +6852,8 @@ const zh: Catalogue = {
         "网页即玩，无需安装",
     "home.trust.free":
         "免费，无需账号",
+    "owngame.g9k-chip-zoo.title":
+        "在动物园找 Chip",
 };
 
 export default zh;

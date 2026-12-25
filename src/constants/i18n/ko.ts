@@ -2326,7 +2326,7 @@ const ko: Catalogue = {
     "about.reason9Title":
         "엄선하고, 이유도 보여 줘요",
     "about.reason9Text":
-        "2만여 개가 넘는 게임에서 고른 1,970개 이상. 그중 가장 좋은 약 300개를 진열해요. 점수를 누르면 계산 방법을 볼 수 있어요. 가짜 이용자 수는 없어요.",
+        "2만여 개가 넘는 게임에서 고른 {games}개 이상. 그중 가장 좋은 {shelf}개 이상을 진열해요. 점수를 누르면 계산 방법을 볼 수 있어요. 가짜 이용자 수는 없어요.",
     "about.reason10Title":
         "어느 나라 스튜디오든 권리는 그대로",
     "about.reason10Text":
@@ -6822,6 +6822,26 @@ const ko: Catalogue = {
         "태양을 직접 보지 마세요. ISO 12312-2 안경을 쓰거나 작은 구멍으로 종이에 비친 모습을 보세요. 선글라스는 안전하지 않아요.",
     "owngame.g9k-rice-breeder.title":
         "Chip의 벼 품종 만들기",
+    "result.stat.time":
+        "시간",
+    "result.stat.steps":
+        "걸음 수",
+    "result.stat.moves":
+        "이동 횟수",
+    "result.stat.cells":
+        "지나온 칸",
+    "result.stat.distance":
+        "거리",
+    "result.stat.level":
+        "레벨",
+    "result.stat.combo":
+        "최장 콤보",
+    "result.stat.collected":
+        "모은 개수",
+    "result.stat.placed":
+        "놓은 개수",
+    "result.stat.cleared":
+        "없앤 개수",
     "home.trust.label":
         "Game9K의 약속",
     "home.trust.picked":
@@ -6832,6 +6852,8 @@ const ko: Catalogue = {
         "웹에서 바로, 설치 불필요",
     "home.trust.free":
         "무료, 계정 불필요",
+    "owngame.g9k-chip-zoo.title":
+        "동물원에서 Chip 찾기",
 };
 
 export default ko;

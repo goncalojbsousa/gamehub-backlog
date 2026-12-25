@@ -44,6 +44,8 @@ const KITS = {
 type KitId = keyof typeof KITS;
 const READY_CODE = `// while assets load (0–100)\nif (window.G9K) G9K.loading(40);\n\n// the first screen can be used\nif (window.G9K) G9K.ready();`;
 
+const STATS_CODE = `// up to 3 numbers of the round, by key\nif (window.G9K) G9K.roundEnd(score, { stats: { time: 83, moves: 41 } });\n\n// keys: time (seconds), steps, moves, cells, distance (metres),\n//       level, combo, collected, placed, cleared`;
+
 /** `site` comes from the server, which knows the address the site runs on. */
 export function SdkKit({ portal, site }: { portal: boolean; site: string }) {
     const c = usePlaygroundCopy().kit;
@@ -88,6 +90,9 @@ export function SdkKit({ portal, site }: { portal: boolean; site: string }) {
             <h3 className="mt-5 font-semibold text-color_text">{c.readyTitle}</h3>
             <p className="mt-1 max-w-3xl text-sm text-color_text">{c.readyText}</p>
             <pre className="mt-2 overflow-x-auto rounded-lg border border-border_detail bg-color_main p-3 text-xs leading-relaxed text-color_text"><code>{READY_CODE}</code></pre>
+            <h3 id="round-stats" className="mt-5 scroll-mt-28 font-semibold text-color_text">{c.statsTitle}</h3>
+            <p className="mt-1 max-w-3xl text-sm text-color_text">{c.statsText}</p>
+            <pre className="mt-2 overflow-x-auto rounded-lg border border-border_detail bg-color_main p-3 text-xs leading-relaxed text-color_text"><code>{STATS_CODE}</code></pre>
             <p className="mt-3 text-xs text-color_text_sec">
                 {c.repairs} <a href="/g/g9k.js" target="_blank" rel="noopener noreferrer" className="text-color_accent underline">{c.source}</a>
             </p>

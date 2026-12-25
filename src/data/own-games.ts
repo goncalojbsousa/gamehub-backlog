@@ -70,7 +70,8 @@ export interface OwnGame extends PlayComboGame {
  * 'g9k-chip-spot-the-mistake' in 20270130090000_own_game_chip_spot_the_mistake (docs/nghiep-vu/121-chip-soi-cho-sai.md),
  * 'g9k-chip-spine-disc' in 20270128100000_own_game_chip_spine_disc (docs/nghiep-vu/120-chip-tim-hieu-thoat-vi.md),
  * 'g9k-chip-tallest-tower' in 20270129100000_own_game_chip_tallest_tower (docs/nghiep-vu/122-chip-chinh-phuc-thap-cao-nhat.md),
- * 'g9k-chip-garden-design' in 20270201090000_own_game_chip_garden_design (docs/nghiep-vu/125-chip-thiet-ke-vuon.md).
+ * 'g9k-chip-garden-design' in 20270201090000_own_game_chip_garden_design (docs/nghiep-vu/125-chip-thiet-ke-vuon.md),
+ * 'g9k-chip-zoo' in 20270202090000_own_game_chip_zoo (docs/nghiep-vu/132-g-tim-chip-vuon-thu.md).
  */
 export const ownGames: OwnGame[] = [
     {
@@ -561,6 +562,15 @@ export const ownGames: OwnGame[] = [
         searchEn: 'Garden design sandbox building game, 3D, plants, simulation.',
         category: 'puzzle',
     },
+    {
+        id: 'g9k-chip-zoo',
+        title: 'Tìm Chip trong vườn thú',
+        url: '/g/chip-zoo/index.html',
+        image: '/g/covers/chip-zoo.png',
+        description: 'Chip trốn giữa đám đông trong năm khu vườn thú, từ đồng cỏ Đông Phi tới Nam Cực. Tìm càng nhanh càng tốt; mỗi lần thấy Chip là mở một thẻ về loài có thật, có nguồn. Mỗi ngày một đề chung, có mã để thách bạn đúng màn vừa chơi.',
+        searchEn: 'Hidden object, find the character in the crowd, zoo animals.',
+        category: 'puzzle',
+    },
 ];
 
 const OWN_IDS: ReadonlySet<string> = new Set(ownGames.map((g) => g.id));
@@ -625,4 +635,5 @@ export const OWN_GAME_SKILLS: Readonly<Record<string, readonly [string, string?]
     'g9k-chip-spine-disc': ['LOGIC', 'MEMORY'],
     'g9k-chip-tallest-tower': ['LOGIC', 'REFLEX'],
     'g9k-chip-garden-design': ['LOGIC', 'CREATIVITY'],
+    'g9k-chip-zoo': ['REFLEX', 'MEMORY'],
 };

@@ -7,9 +7,11 @@
  * Data: GET /api/player/me (already loaded by PlayerProvider) and GET /api/journey (useJourney),
  * plus this device's rounds of Xe ủi tuyết. Ownership is worked out on every render
  * (src/lib/chip-items/unlock.ts); only the loadout is kept, in IndexedDB `meta`, and sent
- * through the outbox as a `chip_loadout` event. No other request, nothing outside Game9K.
+ * through the outbox as a `chip_loadout` event. The player's own colours ("Tô màu", docs/nghiep-vu/139)
+ * are a save of doc 100: an account's come with one GET /api/player/saves. Nothing outside Game9K.
  */
 
+import dynamic from 'next/dynamic';
 import Link from '@/src/components/locale-link';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useOptionalPlayer } from '@/src/context/playerContext';
@@ -32,8 +34,14 @@ import {
 } from '@/src/lib/chip-items/unlock';
 import { factsFrom } from '@/src/lib/chip-items/facts';
 import { Vehicle, type VehicleId } from '@/src/components/chip/vehicle';
+import { canPaint, NO_PAINT } from '@/src/lib/chip-items/paint';
+import { ItemArt } from '@/src/components/chip-paint/item-art';
+import { useChipPaint } from '@/src/components/chip-paint/use-chip-paint';
 import { conditionText } from './condition';
 import { fill, useGarageCopy, type GarageCopy } from './copy';
+
+// The paint table loads when it is opened.
+const Painter = dynamic(() => import('@/src/components/chip-paint/painter').then((m) => m.Painter), { ssr: false });
 
 const ART = '/brand/chip-items';
 const card = 'rounded-lg border border-border_detail bg-color_sec';
@@ -57,6 +65,10 @@ export function GarageView() {
     const [trying, setTrying] = useState<string | null>(null);
     const [today] = useState(() => vnDay());
     const stageRef = useRef<HTMLElement>(null);
+    const { paint: book, ready: canChange, change } = useChipPaint(player?.identity ?? null);
+    /** The item on the paint table. */
+    const [painting, setPainting] = useState<string | null>(null);
+    const opener = useRef<HTMLElement | null>(null);
 
     // This device's rounds of Xe ủi tuyết, and the saved loadout.
     useEffect(() => {
@@ -91,6 +103,22 @@ export function GarageView() {
         [loadout, owned, playerId, player]
     );
 
+    const startPainting = (id: string, from: HTMLElement) => {
+        opener.current = from;
+        setTrying(null);
+        setPainting(id);
+        // Phones: the stage on top, the paint table right under it, both in one screen.
+        if (window.matchMedia('(max-width: 1023px)').matches) requestAnimationFrame(() => stageRef.current?.scrollIntoView({ block: 'start' }));
+    };
+    const stopPainting = () => {
+        setPainting(null);
+        // Back to the button it was opened from. A tile is still there; the stage's own is drawn again.
+        requestAnimationFrame(() => {
+            const back = opener.current?.isConnected ? opener.current : document.querySelector<HTMLElement>('[data-paint-stage]');
+            back?.focus();
+        });
+    };
+
     const onTile = (item: ItemDef) => {
         if (owned.has(item.id) && item.slot) {
             setTrying(null);
@@ -106,15 +134,20 @@ export function GarageView() {
         }
     };
 
-    // What the stage shows: the loadout, with the item being tried on put in its place.
+    // What the stage shows: the loadout, with the item being tried on, or painted, put in its place.
     const tried = trying ? ITEM_BY_ID.get(trying) : undefined;
-    const view: Loadout = tried?.slot ? { ...loadout, [tried.slot]: tried.id } : loadout;
+    const shown = tried ?? (painting ? ITEM_BY_ID.get(painting) : undefined);
+    const view: Loadout = shown?.slot ? { ...loadout, [shown.slot]: shown.id } : { ...loadout };
+    if (painting && shown?.kind === 'shipPart') view.vehicle = '9kship';
     const vehicle = (view.vehicle ?? '9kship') as VehicleId;
     const parts = ITEMS.filter((i) => i.kind === 'shipPart' && (i.stage ?? 1) >= 2 && (owned.has(i.id) || i.id === trying));
     const hullBuilt = ITEMS.filter((i) => i.kind === 'shipPart' && i.stage === 1 && owned.has(i.id)).length;
     const shelf = ITEMS.filter((i) => i.kind === 'display' && (owned.has(i.id) || i.id === trying));
     const list = ITEMS.filter((i) => tabOf(i) === tab);
     const ownedCount = ITEMS.filter((i) => owned.has(i.id)).length;
+    // A locked paint is tried on without the player's own colours over it.
+    const stageBook = tried?.kind === 'paint' ? NO_PAINT : book;
+    const paintable = (id: string) => canChange && owned.has(id) && canPaint(id);
     const loading = !player?.identity || state === 'loading';
     const guest = player?.identity?.kind !== 'account';
 
@@ -137,32 +170,41 @@ export function GarageView() {
                         <figure className="relative m-0 p-2">
                             <div className="relative mx-auto aspect-[196/206] w-full max-w-[15rem]">
                                 {chipLayers(view).map((f) => (
-                                    // eslint-disable-next-line @next/next/no-img-element
-                                    <img key={f} src={`${ART}/${f}`} alt="" width={196} height={206} decoding="async" className="absolute inset-0 h-full w-full" />
+                                    <ItemArt key={f} src={`${ART}/${f}`} book={stageBook} width={196} height={206} decoding="async" className="absolute inset-0 h-full w-full" />
                                 ))}
                             </div>
                             <figcaption className="sr-only">{c.stage.chip}</figcaption>
                         </figure>
                         <figure className="relative m-0 p-2">
                             <div className="flex min-h-[10rem] items-center">
-                                <Vehicle id={vehicle} paint={view.paint} parts={parts} decal={view.decal} hullBuilt={hullBuilt} />
+                                <Vehicle id={vehicle} paint={view.paint} parts={parts} decal={view.decal} hullBuilt={hullBuilt} book={stageBook} />
                             </div>
                             <figcaption className="text-center text-xs text-color_text_sec">
                                 <span className="font-semibold text-color_text">{c.items[vehicle]?.name}</span>
                                 {vehicle === '9kship' && <span className="block">{fill(c.hullBuilt, { n: hullBuilt })}</span>}
                             </figcaption>
+                            {!painting && !tried && paintable(vehicle) && (
+                                <button
+                                    type="button"
+                                    data-paint-stage
+                                    onClick={(e) => startPainting(vehicle, e.currentTarget)}
+                                    className="mx-auto mt-2 flex min-h-11 items-center justify-center rounded-lg border border-border_detail bg-color_sec px-4 text-sm font-semibold text-color_text focus-visible:outline focus-visible:outline-2 focus-visible:outline-color_accent"
+                                >
+                                    <span aria-hidden>🎨&nbsp;</span>
+                                    {fill(c.paintItem, { name: c.items[vehicle]?.name ?? '' })}
+                                </button>
+                            )}
                         </figure>
                     </div>
 
-                    {/* Shelf */}
-                    <div className="border-t border-border_detail px-3 py-2">
+                    {/* Shelf; on phones it makes room for the paint table, unless it holds what is being painted. */}
+                    <div className={`${painting && shown?.kind !== 'display' ? 'max-lg:hidden ' : ''}border-t border-border_detail px-3 py-2`}>
                         <p className="text-xs font-semibold uppercase tracking-wide text-color_text_sec">{c.stage.shelf}</p>
                         {shelf.length ? (
                             <ul className="mt-1 flex gap-2">
                                 {shelf.map((s) => (
                                     <li key={s.id} className={s.id === trying && !owned.has(s.id) ? 'opacity-50' : ''}>
-                                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                                        <img src={`${ART}/${s.id}-icon.svg`} alt={c.items[s.id]?.name ?? ''} width={48} height={48} className="h-12 w-12" />
+                                        <ItemArt src={`${ART}/${s.id}-icon.svg`} book={stageBook} alt={c.items[s.id]?.name ?? ''} width={48} height={48} className="h-12 w-12" />
                                     </li>
                                 ))}
                             </ul>
@@ -172,7 +214,7 @@ export function GarageView() {
                     </div>
 
                     {/* What is being tried on, or how to use the garage */}
-                    <div className="border-t border-border_detail px-3 py-2 text-sm" aria-live="polite">
+                    <div className={`${painting ? 'hidden ' : ''}border-t border-border_detail px-3 py-2 text-sm`} aria-live="polite">
                         {tried ? (
                             <div className="flex flex-wrap items-center justify-between gap-2">
                                 <p className="min-w-0">
@@ -192,91 +234,115 @@ export function GarageView() {
                                 </button>
                             </div>
                         ) : (
-                            <p className="text-xs text-color_text_sec">{c.tryHint}</p>
+                            <p className="text-xs text-color_text_sec">{tab === 'ship' && book[vehicle] ? fill(c.paintOver, { name: c.items[vehicle]?.name ?? '' }) : c.tryHint}</p>
                         )}
                     </div>
                 </section>
 
                 {/* Items */}
                 <section className="min-w-0">
-                    <div role="tablist" aria-label={c.title} className="flex gap-2 overflow-x-auto pb-1">
-                        {TABS.map((t) => (
-                            <button
-                                key={t}
-                                type="button"
-                                role="tab"
-                                aria-selected={tab === t}
-                                onClick={() => setTab(t)}
-                                className={`min-h-11 shrink-0 rounded-full border px-4 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-color_accent ${
-                                    tab === t ? 'border-transparent bg-color_reverse text-color_main' : 'border-border_detail bg-color_sec text-color_text'
-                                }`}
-                            >
-                                {c.tabs[t]}
-                            </button>
-                        ))}
-                    </div>
-
-                    {loading ? (
-                        <p className="mt-4 text-sm text-color_text_sec">{c.loading}</p>
-                    ) : (
-                        <ul role="tabpanel" className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-5 2xl:grid-cols-6">
-                            {list.map((item) => {
-                                const has = owned.has(item.id);
-                                const on = item.slot ? loadout[item.slot] === item.id : false;
-                                const p = progressOf(item, facts);
-                                const label = has ? (on ? c.equipped : item.kind === 'shipPart' ? c.fitted : c.owned) : c.locked;
-                                const later = has ? null : laterText(c, item, facts);
-                                return (
-                                    <li key={item.id} className="min-w-0">
-                                        <button
-                                            type="button"
-                                            onClick={() => onTile(item)}
-                                            aria-pressed={item.slot && has ? on : undefined}
-                                            className={`flex h-full min-h-11 w-full flex-col rounded-lg border p-2 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-color_accent ${
-                                                on ? 'border-color_accent bg-color_sec ring-2 ring-color_accent' : trying === item.id ? 'border-amber-400 bg-color_sec' : 'border-border_detail bg-color_sec'
-                                            }`}
-                                        >
-                                            <span className="relative block aspect-[4/3] w-full rounded-md bg-slate-100 dark:bg-slate-400/80">
-                                                {/* eslint-disable-next-line @next/next/no-img-element */}
-                                                <img
-                                                    src={`${ART}/${item.id}-icon.svg`}
-                                                    alt=""
-                                                    width={96}
-                                                    height={96}
-                                                    loading="lazy"
-                                                    decoding="async"
-                                                    className={`absolute inset-[10%] h-[80%] w-[80%] object-contain ${has ? '' : 'opacity-55 grayscale'}`}
-                                                />
-                                                <span
-                                                    className={`absolute left-1 top-1 rounded-full px-2 py-0.5 text-[11px] font-semibold ${
-                                                        on ? 'bg-color_accent text-white dark:text-background' : has ? 'bg-emerald-100 text-emerald-900 dark:bg-emerald-900 dark:text-emerald-100' : 'bg-color_sec text-color_text_sec'
-                                                    }`}
-                                                >
-                                                    {has ? '' : '🔒 '}
-                                                    {label}
-                                                </span>
-                                            </span>
-                                            <span className="mt-2 block truncate text-sm font-semibold text-color_text">{c.items[item.id]?.name}</span>
-                                            {has ? (
-                                                <span className="mt-0.5 line-clamp-2 text-xs text-color_text_sec">{c.items[item.id]?.desc}</span>
-                                            ) : (
-                                                <>
-                                                    <span className="mt-0.5 text-xs text-color_text">{conditionText(c, item, facts)}</span>
-                                                    <span className="mt-1 flex items-center gap-2" aria-hidden>
-                                                        <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-background">
-                                                            <span className="block h-full rounded-full bg-color_accent" style={{ width: `${Math.round((p.have / p.need) * 100)}%` }} />
-                                                        </span>
-                                                        <span className="text-[11px] tabular-nums text-color_text_sec">{fill(c.progress, { have: p.have, need: p.need })}</span>
-                                                    </span>
-                                                    {later && <span className="mt-1 text-[11px] text-color_text_sec">{later}</span>}
-                                                </>
-                                            )}
-                                        </button>
-                                    </li>
-                                );
-                            })}
-                        </ul>
+                    {painting && (
+                        <Painter
+                            key={painting}
+                            item={painting}
+                            name={c.items[painting]?.name ?? ''}
+                            book={book}
+                            paintId={loadout.paint}
+                            onChange={change}
+                            onClose={stopPainting}
+                        />
                     )}
+                    <div hidden={Boolean(painting)}>
+                        <div role="tablist" aria-label={c.title} className="flex gap-2 overflow-x-auto pb-1">
+                            {TABS.map((t) => (
+                                <button
+                                    key={t}
+                                    type="button"
+                                    role="tab"
+                                    aria-selected={tab === t}
+                                    onClick={() => setTab(t)}
+                                    className={`min-h-11 shrink-0 rounded-full border px-4 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-color_accent ${
+                                        tab === t ? 'border-transparent bg-color_reverse text-color_main' : 'border-border_detail bg-color_sec text-color_text'
+                                    }`}
+                                >
+                                    {c.tabs[t]}
+                                </button>
+                            ))}
+                        </div>
+
+                        {loading ? (
+                            <p className="mt-4 text-sm text-color_text_sec">{c.loading}</p>
+                        ) : (
+                            <ul role="tabpanel" className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-5 2xl:grid-cols-6">
+                                {list.map((item) => {
+                                    const has = owned.has(item.id);
+                                    const on = item.slot ? loadout[item.slot] === item.id : false;
+                                    const p = progressOf(item, facts);
+                                    const label = has ? (on ? c.equipped : item.kind === 'shipPart' ? c.fitted : c.owned) : c.locked;
+                                    const later = has ? null : laterText(c, item, facts);
+                                    return (
+                                        <li key={item.id} className="flex min-w-0 flex-col gap-1.5">
+                                            <button
+                                                type="button"
+                                                onClick={() => onTile(item)}
+                                                aria-pressed={item.slot && has ? on : undefined}
+                                                className={`flex min-h-11 w-full flex-1 flex-col rounded-lg border p-2 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-color_accent ${
+                                                    on ? 'border-color_accent bg-color_sec ring-2 ring-color_accent' : trying === item.id ? 'border-amber-400 bg-color_sec' : 'border-border_detail bg-color_sec'
+                                                }`}
+                                            >
+                                                <span className="relative block aspect-[4/3] w-full rounded-md bg-slate-100 dark:bg-slate-400/80">
+                                                    <ItemArt
+                                                        src={`${ART}/${item.id}-icon.svg`}
+                                                        book={has ? book : NO_PAINT}
+                                                        width={96}
+                                                        height={96}
+                                                        loading="lazy"
+                                                        decoding="async"
+                                                        className={`absolute inset-[10%] h-[80%] w-[80%] object-contain ${has ? '' : 'opacity-55 grayscale'}`}
+                                                    />
+                                                    <span
+                                                        className={`absolute left-1 top-1 rounded-full px-2 py-0.5 text-[11px] font-semibold ${
+                                                            on ? 'bg-color_accent text-white dark:text-background' : has ? 'bg-emerald-100 text-emerald-900 dark:bg-emerald-900 dark:text-emerald-100' : 'bg-color_sec text-color_text_sec'
+                                                        }`}
+                                                    >
+                                                        {has ? '' : '🔒 '}
+                                                        {label}
+                                                    </span>
+                                                </span>
+                                                <span className="mt-2 block truncate text-sm font-semibold text-color_text">{c.items[item.id]?.name}</span>
+                                                {has ? (
+                                                    <span className="mt-0.5 line-clamp-2 text-xs text-color_text_sec">{c.items[item.id]?.desc}</span>
+                                                ) : (
+                                                    <>
+                                                        <span className="mt-0.5 text-xs text-color_text">{conditionText(c, item, facts)}</span>
+                                                        <span className="mt-1 flex items-center gap-2" aria-hidden>
+                                                            <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-background">
+                                                                <span className="block h-full rounded-full bg-color_accent" style={{ width: `${Math.round((p.have / p.need) * 100)}%` }} />
+                                                            </span>
+                                                            <span className="text-[11px] tabular-nums text-color_text_sec">{fill(c.progress, { have: p.have, need: p.need })}</span>
+                                                        </span>
+                                                        {later && <span className="mt-1 text-[11px] text-color_text_sec">{later}</span>}
+                                                    </>
+                                                )}
+                                            </button>
+                                            {paintable(item.id) && (
+                                                <button
+                                                    type="button"
+                                                    data-paint={item.id}
+                                                    aria-label={fill(c.paintItem, { name: c.items[item.id]?.name ?? '' })}
+                                                    onClick={(e) => startPainting(item.id, e.currentTarget)}
+                                                    className="flex min-h-11 w-full items-center justify-center rounded-lg border border-border_detail bg-color_sec px-2 text-sm font-semibold text-color_text focus-visible:outline focus-visible:outline-2 focus-visible:outline-color_accent"
+                                                >
+                                                    <span aria-hidden>🎨&nbsp;</span>
+                                                    {c.paint}
+                                                </button>
+                                            )}
+                                        </li>
+                                    );
+                                })}
+                            </ul>
+                        )}
+                    </div>
 
                     <div className={`${card} mt-4 flex flex-col gap-3 p-4 sm:flex-row sm:items-center`}>
                         <p className="min-w-0 text-sm text-color_text_sec sm:flex-1">

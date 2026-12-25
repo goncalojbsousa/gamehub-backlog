@@ -2326,7 +2326,7 @@ const ar: Catalogue = {
     "about.reason9Title":
         "ألعاب مختارة مع بيان السبب",
     "about.reason9Text":
-        "أكثر من 1970 لعبة مختارة من أكثر من 20,000؛ ونحو 300 من أفضلها على الرفوف. اضغط على الدرجة لترى كيف تُحسب. لا أعداد مستخدمين وهمية.",
+        "أكثر من {games} لعبة مختارة من أكثر من 20,000؛ وأكثر من {shelf} من أفضلها على الرفوف. اضغط على الدرجة لترى كيف تُحسب. لا أعداد مستخدمين وهمية.",
     "about.reason10Title":
         "استوديوهات من كل بلد تحتفظ بحقوقها",
     "about.reason10Text":
@@ -6822,6 +6822,26 @@ const ar: Catalogue = {
         "لا تنظر إلى الشمس مباشرة. استخدم نظارات ISO 12312-2 أو شاهد صورتها على ورقة عبر ثقب صغير. النظارات الشمسية ليست آمنة.",
     "owngame.g9k-rice-breeder.title":
         "Chip يهجّن أصناف الأرز",
+    "result.stat.time":
+        "الوقت",
+    "result.stat.steps":
+        "الخطوات",
+    "result.stat.moves":
+        "الحركات",
+    "result.stat.cells":
+        "المربعات المقطوعة",
+    "result.stat.distance":
+        "المسافة",
+    "result.stat.level":
+        "المستوى",
+    "result.stat.combo":
+        "أطول سلسلة",
+    "result.stat.collected":
+        "تم جمعه",
+    "result.stat.placed":
+        "تم وضعه",
+    "result.stat.cleared":
+        "تمت إزالته",
     "home.trust.label":
         "وعود Game9K",
     "home.trust.picked":
@@ -6832,6 +6852,8 @@ const ar: Catalogue = {
         "العب على الويب دون تثبيت",
     "home.trust.free":
         "مجاني ودون حساب",
+    "owngame.g9k-chip-zoo.title":
+        "ابحث عن Chip في حديقة الحيوان",
 };
 
 export default ar;

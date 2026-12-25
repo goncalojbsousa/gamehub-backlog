@@ -2326,7 +2326,7 @@ const hi: Catalogue = {
     "about.reason9Title":
         "चुने हुए गेम, वजह के साथ",
     "about.reason9Text":
-        "20,000 से ज़्यादा में से चुने गए 1,970 से ज़्यादा गेम; करीब 300 सबसे अच्छे शेल्फ़ पर हैं। स्कोर पर टैप करके देखें कि वह कैसे निकला। यूज़र की नकली संख्या नहीं।",
+        "20,000 से ज़्यादा में से चुने गए {games} से ज़्यादा गेम; {shelf} से ज़्यादा सबसे अच्छे शेल्फ़ पर हैं। स्कोर पर टैप करके देखें कि वह कैसे निकला। यूज़र की नकली संख्या नहीं।",
     "about.reason10Title":
         "हर देश के स्टूडियो, अधिकार उन्हीं के",
     "about.reason10Text":
@@ -6822,6 +6822,26 @@ const hi: Catalogue = {
         "सूर्य को सीधे न देखें। ISO 12312-2 चश्मा पहनें या बारीक छेद से कागज़ पर पड़ी छवि देखें। धूप का चश्मा सुरक्षित नहीं है।",
     "owngame.g9k-rice-breeder.title":
         "Chip और धान की नई किस्में",
+    "result.stat.time":
+        "समय",
+    "result.stat.steps":
+        "कदम",
+    "result.stat.moves":
+        "चालें",
+    "result.stat.cells":
+        "चले हुए खाने",
+    "result.stat.distance":
+        "दूरी",
+    "result.stat.level":
+        "लेवल",
+    "result.stat.combo":
+        "सबसे लंबी कड़ी",
+    "result.stat.collected":
+        "इकट्ठा किए",
+    "result.stat.placed":
+        "रखे गए",
+    "result.stat.cleared":
+        "साफ़ किए",
     "home.trust.label":
         "Game9K के वादे",
     "home.trust.picked":
@@ -6832,6 +6852,8 @@ const hi: Catalogue = {
         "वेब पर खेलें, इंस्टॉल नहीं",
     "home.trust.free":
         "मुफ़्त, खाता ज़रूरी नहीं",
+    "owngame.g9k-chip-zoo.title":
+        "चिड़ियाघर में Chip को ढूँढो",
 };
 
 export default hi;

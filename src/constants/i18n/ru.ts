@@ -2326,7 +2326,7 @@ const ru: Catalogue = {
     "about.reason9Title":
         "Отобрано, и видно почему",
     "about.reason9Text":
-        "Более 1970 игр, отобранных из более чем 20 000; около 300 лучших стоят на полках. Нажмите на оценку, чтобы увидеть, как она считается. Никаких выдуманных чисел игроков.",
+        "Более {games} игр, отобранных из более чем 20 000; более {shelf} лучших стоят на полках. Нажмите на оценку, чтобы увидеть, как она считается. Никаких выдуманных чисел игроков.",
     "about.reason10Title":
         "Студии из любой страны сохраняют права",
     "about.reason10Text":
@@ -6822,6 +6822,26 @@ const ru: Catalogue = {
         "Не смотри прямо на Солнце. Нужны очки ISO 12312-2 или изображение на бумаге через маленькое отверстие. Солнечные очки небезопасны.",
     "owngame.g9k-rice-breeder.title":
         "Chip выводит сорта риса",
+    "result.stat.time":
+        "Время",
+    "result.stat.steps":
+        "Шаги",
+    "result.stat.moves":
+        "Ходы",
+    "result.stat.cells":
+        "Пройдено клеток",
+    "result.stat.distance":
+        "Расстояние",
+    "result.stat.level":
+        "Уровень",
+    "result.stat.combo":
+        "Самая длинная серия",
+    "result.stat.collected":
+        "Собрано",
+    "result.stat.placed":
+        "Поставлено",
+    "result.stat.cleared":
+        "Убрано",
     "home.trust.label":
         "Обещания Game9K",
     "home.trust.picked":
@@ -6832,6 +6852,8 @@ const ru: Catalogue = {
         "Играйте в браузере без установки",
     "home.trust.free":
         "Бесплатно, без аккаунта",
+    "owngame.g9k-chip-zoo.title":
+        "Найди Chip в зоопарке",
 };
 
 export default ru;
