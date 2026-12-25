@@ -6858,6 +6858,8 @@ const ar: Catalogue = {
         "مجاني ودون حساب",
     "owngame.g9k-chip-zoo.title":
         "ابحث عن Chip في حديقة الحيوان",
+    "owngame.g9k-color-lab.title":
+        "مختبر الألوان مع Chip",
 };
 
 export default ar;

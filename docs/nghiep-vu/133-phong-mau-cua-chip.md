@@ -1,10 +1,10 @@
-# 133 · Phòng màu của Chip: chấm cổng 1
+# 133 · Phòng màu của Chip
 
-Ngày 24/12/2026. Chủ dự án yêu cầu: "Chấm G game pha màu". **Đây là tài liệu thiết kế và chấm điểm, chưa có mã game.** Nguồn từng dữ kiện khoa học ở [133b](133b-nguon-phong-mau.md).
+Ngày 24/12/2026. Chủ dự án yêu cầu: "Chấm G game pha màu". **Chủ dự án duyệt làm cùng ngày ("Duyệt làm game"). Trạng thái: xong bản đầu, migration chưa áp lên Supabase.** Mục 1 tới 10 là thiết kế đã duyệt, mục 11 là bản đã làm. Nguồn từng dữ kiện khoa học ở [133b](133b-nguon-phong-mau.md).
 
 ## 1. Kết luận
 
-**G = 75,8. Đạt ngưỡng 70. Đề xuất: làm, trong một đợt, bản nhỏ.** Chờ chủ dự án duyệt trước khi viết mã.
+**G = 75,8. Đạt ngưỡng 70. Đề xuất: làm, trong một đợt, bản nhỏ.** 
 
 | Mục | Điểm | Nhân hệ số | Lý do ngắn |
 | --- | ---: | ---: | --- |
@@ -127,7 +127,7 @@ Giả lập điểm cả lượt: bật chữ được trung bình 684, người
 | | 390×844 | 1440×900 |
 | --- | --- | --- |
 | Bố cục | Trên: hai ô đích và vừa pha sát nhau. Giữa: cảnh đèn hoặc ống nghiệm. Dưới: ba hàng chỉnh mức và nút **Pha** trong tầm ngón cái | Trái: cảnh lớn. Phải: hai ô màu, ba hàng chỉnh mức, lịch sử các lần pha |
-| Điều khiển | Chạm nút − và +, hoặc chạm thẳng vào 1 trong 6 nấc | Chuột, hoặc phím: ↑↓ chọn hàng, ←→ đổi mức, Enter pha |
+| Điều khiển | Chạm thẳng vào 1 trong 6 nấc (bỏ nút − và + khi làm, vì sáu nấc 44 px đã kín hàng) | Chuột, hoặc phím: ↑↓ chọn hàng, ←→ đổi mức, Enter pha |
 
 - Vùng chạm từ 44 px, chữ từ 14 px, không cuộn ngang, không thao tác kéo bắt buộc.
 - Nền quanh hai ô màu là xám trung tính, giống nhau ở cả hai cỡ, để nền không làm lệch cảm nhận.
@@ -160,3 +160,48 @@ Giả lập điểm cả lượt: bật chữ được trung bình 684, người
 - Chưa có số tìm kiếm trên Game9K và số lượt cài của các app pha màu.
 - Màn hình mỗi máy hiện màu khác nhau, nên người chơi có thể thấy hơi khác. Đề và cách chấm thì vẫn như nhau vì tính bằng số.
 - Chưa có giáo viên vật lý hay người chuyên về màu đọc lại.
+
+## 11. Bản đã làm (24/12/2026)
+
+| | |
+| --- | --- |
+| Mã game | `g9k-color-lab`, chơi ở `/play/g9k-color-lab`, tệp ở `public/g/color-lab/` |
+| Môn, danh mục, kỹ năng | Vật lý, `puzzle`, LOGIC và phụ CREATIVITY |
+| Ngôn ngữ | Đủ 12, mỗi máy chỉ tải một tệp. 10 bản ngoài Việt và Anh chưa có người bản ngữ đọc lại |
+| Migration | `20270203090000_own_game_color_lab`, một hàng `GameCuration`. **Chưa áp lên Supabase** |
+| Mã và hình | Game9K viết mới. Mặt Chip là hình có sẵn. Font SIL OFL 1.1 |
+
+| Tệp | Việc |
+| --- | --- |
+| `core.js` | màu, đề, điểm, mã thách, bản lưu; chạy được trong Node |
+| `art.js` | phòng đèn, ống mực, hai màu chồng nhau, lăng kính |
+| `game.js`, `game.css`, `locales/` | màn hình và chữ |
+| `notes.js` | gom chữ cho sổ học tập, game không tải |
+
+**Những chỗ quyết thêm khi làm:**
+
+- **Đề đã gặp thì không tính điểm lần hai.** Màu của ngày và mã của bạn là đề cố định, chơi lại là đã biết đáp án. Game nhớ 40 đề gần nhất; gặp lại thì vẫn chơi được, gửi `round_end` không điểm.
+- **Mã thách 8 ký tự** gồm đề, điểm của người gửi và ký tự kiểm. Không có tên người chơi.
+- **Nút Pha nghỉ** khi công thức đã pha rồi, để không phí lượt.
+- **Cầu nối** chỉ tự hiện tới khi người chơi đã xem hết một lần. Sau đó xem lại trong sổ.
+- **Mỗi lượt xong mở thêm một trang sổ**, đủ sáu trang sau bốn lượt.
+- **Bản lưu được chơi lại từng lần pha khi mở**, nên không sửa điểm bằng tay được.
+- Màu quá tối không ra làm đề, vì màn hình rẻ khó hiện khác nhau.
+
+**Kiểm tra:** `tests/player/color-lab.test.ts` (luật, đề, điểm, mã, bản lưu, chữ, nguồn) và `tests/mobile/color-lab.test.mjs` (sáu cỡ màn, đủ 12 ngôn ngữ, bàn phím, Chip gợi ý, đọc màu bằng chữ). Một test cho "người chơi" chỉ đọc chữ: 1.600 màu đều xong trong tối đa 3 lần pha.
+
+**Đo ngày 24/12/2026** (`tools/perf/own-game-weight.mjs`): tải **97 kB** nén, đúng khoảng đã ước; **57 khung hình/giây** trên Chromium giả lập 390×844, CPU hãm 6 lần, không GPU. Chưa đo trên máy thật.
+
+**Trên kệ:** đây là game tự làm thứ 49 còn trên kệ, còn mỗi kệ gửi tối đa 48 game (chủ dự án giữ mức này ngày 25/12/2026). Khi trang dựng từ danh mục có sẵn, không có database, game chưa hiện ở kệ "Chơi cùng bạn"; vẫn mở được bằng link, trang Game giáo dục và tìm kiếm.
+
+### Tự chấm giao diện
+
+Ảnh hai cỡ màn hình ở [anh/color-lab](anh/color-lab/), chụp bằng `node tools/games/color-lab-shots.mjs`.
+
+- **Được:** nhìn là hiểu đèn cộng, mực trừ; chỗ ba vệt chồng nhau đúng bằng màu vừa pha; ba đèn và ba lọ có ký hiệu tròn, tam giác, vuông.
+- **Chưa bằng Color Match trên CrazyGames:** game kia có vật 3D và cảm giác quệt sơn. Ở đây cảnh đơn giản hơn, ít chuyển động khi chưa pha. Nếu số liệu sau ra mắt tốt thì đây là chỗ nên làm tiếp. So sánh này dựa vào phần mô tả trên trang của game kia, **chưa đặt ảnh cạnh nhau** như cổng 2 yêu cầu.
+
+### Chưa kiểm được
+
+- Máy thật, và người mù màu chơi thử. Đây vẫn là điều kiện trước khi quảng bá game.
+- Ý "lơ và vàng ra lục" ngoài đời: trang gốc bị mạng của phiên chặn, nên sổ không nói câu đó. Màn cầu nối chỉ cho xem mô hình của game.

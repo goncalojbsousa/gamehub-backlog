@@ -55,7 +55,7 @@ const APPROVED = new Set(
     winter bells river detective father mother sister brother immune team organ tank friend art life pond drop meal rice field lens leaf cell patrol mitosis molecule duo forest reveal grid animal shapes word words news page comments
     pin coast ground fine places gloss
     pea garden scene design plan models sprites
-    breeder
+    breeder color lab
     tide
     jam jams entries compute publish votes judges judging preview pairs
     starter kits html5 downloads host style

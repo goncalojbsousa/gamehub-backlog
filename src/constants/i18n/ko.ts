@@ -6858,6 +6858,8 @@ const ko: Catalogue = {
         "무료, 계정 불필요",
     "owngame.g9k-chip-zoo.title":
         "동물원에서 Chip 찾기",
+    "owngame.g9k-color-lab.title":
+        "Chip의 색깔 실험실",
 };
 
 export default ko;

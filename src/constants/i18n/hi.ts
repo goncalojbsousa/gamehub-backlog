@@ -6858,6 +6858,8 @@ const hi: Catalogue = {
         "मुफ़्त, खाता ज़रूरी नहीं",
     "owngame.g9k-chip-zoo.title":
         "चिड़ियाघर में Chip को ढूँढो",
+    "owngame.g9k-color-lab.title":
+        "Chip की रंग प्रयोगशाला",
 };
 
 export default hi;

@@ -6858,6 +6858,8 @@ const ja: Catalogue = {
         "無料、アカウント不要",
     "owngame.g9k-chip-zoo.title":
         "動物園で Chip をさがせ",
+    "owngame.g9k-color-lab.title":
+        "Chip の色の実験室",
 };
 
 export default ja;

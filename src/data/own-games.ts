@@ -72,7 +72,8 @@ export interface OwnGame extends PlayComboGame {
  * 'g9k-chip-tallest-tower' in 20270129100000_own_game_chip_tallest_tower (docs/nghiep-vu/122-chip-chinh-phuc-thap-cao-nhat.md),
  * 'g9k-chip-garden-design' in 20270201090000_own_game_chip_garden_design (docs/nghiep-vu/125-chip-thiet-ke-vuon.md),
  * 'g9k-chip-zoo' in 20270202090000_own_game_chip_zoo (docs/nghiep-vu/132-g-tim-chip-vuon-thu.md).
- * 'g9k-tide-maze' in 20270202090000_own_game_tide_maze (docs/nghiep-vu/130-g-chip-me-cung.md).
+ * 'g9k-tide-maze' in 20270202090000_own_game_tide_maze (docs/nghiep-vu/130-g-chip-me-cung.md),
+ * 'g9k-color-lab' in 20270203090000_own_game_color_lab (docs/nghiep-vu/133-phong-mau-cua-chip.md).
  */
 export const ownGames: OwnGame[] = [
     {
@@ -581,6 +582,15 @@ export const ownGames: OwnGame[] = [
         searchEn: 'Hidden object, find the character in the crowd, zoo animals.',
         category: 'puzzle',
     },
+    {
+        id: 'g9k-color-lab',
+        title: 'Phòng màu của Chip',
+        url: '/g/color-lab/index.html',
+        image: '/g/covers/color-lab.png',
+        description: 'Pha ba ngọn đèn rồi pha ba lọ mực cho khớp màu đích, càng ít lần pha càng nhiều điểm. Thấy vì sao thêm đèn thì sáng lên, thêm mực lại tối đi. Có màu của ngày, mã thách bạn và chế độ đọc màu bằng chữ cho người khó phân biệt màu.',
+        searchEn: 'Color mixing match science puzzle.',
+        category: 'puzzle',
+    },
 ];
 
 const OWN_IDS: ReadonlySet<string> = new Set(ownGames.map((g) => g.id));
@@ -647,4 +657,5 @@ export const OWN_GAME_SKILLS: Readonly<Record<string, readonly [string, string?]
     'g9k-chip-garden-design': ['LOGIC', 'CREATIVITY'],
     'g9k-chip-zoo': ['REFLEX', 'MEMORY'],
     'g9k-tide-maze': ['LOGIC', 'REFLEX'],
+    'g9k-color-lab': ['LOGIC', 'CREATIVITY'],
 };

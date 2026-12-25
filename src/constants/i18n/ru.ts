@@ -6858,6 +6858,8 @@ const ru: Catalogue = {
         "Бесплатно, без аккаунта",
     "owngame.g9k-chip-zoo.title":
         "Найди Chip в зоопарке",
+    "owngame.g9k-color-lab.title":
+        "Цветная лаборатория Chip",
 };
 
 export default ru;

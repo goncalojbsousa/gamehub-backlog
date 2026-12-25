@@ -6858,6 +6858,8 @@ const zh: Catalogue = {
         "免费，无需账号",
     "owngame.g9k-chip-zoo.title":
         "在动物园找 Chip",
+    "owngame.g9k-color-lab.title":
+        "Chip 的色彩实验室",
 };
 
 export default zh;

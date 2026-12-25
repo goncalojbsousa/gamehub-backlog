@@ -6858,6 +6858,8 @@ const en: Catalogue = {
         "Free, no account needed",
     "owngame.g9k-chip-zoo.title":
         "Find Chip at the Zoo",
+    "owngame.g9k-color-lab.title":
+        "Chip's Color Lab",
 };
 
 export default en;

@@ -6860,6 +6860,8 @@ const vi = {
         "Miễn phí, không cần tài khoản",
     "owngame.g9k-chip-zoo.title":
         "Tìm Chip trong vườn thú",
+    "owngame.g9k-color-lab.title":
+        "Phòng màu của Chip",
 };
 
 export type TranslationKey = keyof typeof vi;

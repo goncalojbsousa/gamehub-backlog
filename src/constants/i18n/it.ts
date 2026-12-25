@@ -6858,6 +6858,8 @@ const it: Catalogue = {
         "Gratis, senza account",
     "owngame.g9k-chip-zoo.title":
         "Trova Chip allo zoo",
+    "owngame.g9k-color-lab.title":
+        "Il laboratorio dei colori di Chip",
 };
 
 export default it;
