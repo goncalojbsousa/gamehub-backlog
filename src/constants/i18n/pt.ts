@@ -6218,6 +6218,8 @@ const pt: Catalogue = {
         "Garagem",
     "nav.chip.family":
         "A família Cún",
+    "nav.chip.card":
+        "Cartão de Natal",
     "nav.chip.ask":
         "Pergunte ao Chip",
     "nav.chip.ship":

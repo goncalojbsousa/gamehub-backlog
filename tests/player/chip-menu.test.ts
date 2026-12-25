@@ -7,7 +7,7 @@
  *    9KShip in the corner), no new page;
  *  - the words in all 12 languages, "Chip" in Latin letters;
  *  - light: the dropdown and the menu panel are import()ed, never in a page's first load;
- *  - the tab bar sits on the five Chip pages.
+ *  - the tab bar sits on the six Chip pages.
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -22,7 +22,7 @@ const LOCALES = ['vi', 'en', 'zh', 'es', 'hi', 'ar', 'fr', 'pt', 'ru', 'ja', 'ko
 
 test('Chip is a main menu entry, current on every page under /chip and nowhere else', () => {
     assert.ok(NAV_ITEMS.some((i) => i.href === '/chip'));
-    for (const p of ['/chip', '/chip/home', '/chip/garage', '/chip/station', '/chip/family']) assert.equal(activeNav(p), '/chip', p);
+    for (const p of ['/chip', '/chip/home', '/chip/garage', '/chip/station', '/chip/family', '/chip/holiday-card']) assert.equal(activeNav(p), '/chip', p);
     assert.equal(activeNav('/family'), '/family', '/family is the family hub, not Họ nhà Cún');
     assert.equal(activeNav('/chipper'), null);
     assert.equal(chipPageOf('/chip'), '/chip');
@@ -34,7 +34,7 @@ test('Chip is a main menu entry, current on every page under /chip and nowhere e
 test('the entries: five Chip pages with English paths, then the two features', () => {
     assert.deepEqual(
         CHIP_PAGES.map((p) => p.href),
-        ['/chip', '/chip/home', '/chip/garage', '/chip/station', '/chip/family'],
+        ['/chip', '/chip/home', '/chip/garage', '/chip/station', '/chip/family', '/chip/holiday-card'],
     );
     for (const p of CHIP_PAGES) assert.match(p.href, /^\/chip(\/[a-z-]+)?$/);
     assert.deepEqual(

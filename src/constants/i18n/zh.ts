@@ -6218,6 +6218,8 @@ const zh: Catalogue = {
         "车库",
     "nav.chip.family":
         "Cún 一家",
+    "nav.chip.card":
+        "圣诞贺卡",
     "nav.chip.ask":
         "问问 Chip",
     "nav.chip.ship":

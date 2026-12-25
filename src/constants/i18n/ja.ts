@@ -6218,6 +6218,8 @@ const ja: Catalogue = {
         "ガレージ",
     "nav.chip.family":
         "クン一家",
+    "nav.chip.card":
+        "クリスマスカード",
     "nav.chip.ask":
         "Chipに聞く",
     "nav.chip.ship":

@@ -6218,6 +6218,8 @@ const hi: Catalogue = {
         "गैराज",
     "nav.chip.family":
         "कुन परिवार",
+    "nav.chip.card":
+        "क्रिसमस कार्ड",
     "nav.chip.ask":
         "Chip से पूछें",
     "nav.chip.ship":

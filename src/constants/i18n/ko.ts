@@ -6218,6 +6218,8 @@ const ko: Catalogue = {
         "차고",
     "nav.chip.family":
         "쿤네 가족",
+    "nav.chip.card":
+        "크리스마스 카드",
     "nav.chip.ask":
         "Chip에게 묻기",
     "nav.chip.ship":

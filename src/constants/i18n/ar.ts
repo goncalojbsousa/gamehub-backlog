@@ -6218,6 +6218,8 @@ const ar: Catalogue = {
         "المرآب",
     "nav.chip.family":
         "عائلة كون",
+    "nav.chip.card":
+        "بطاقة العيد",
     "nav.chip.ask":
         "اسأل Chip",
     "nav.chip.ship":

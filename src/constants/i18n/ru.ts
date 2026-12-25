@@ -6218,6 +6218,8 @@ const ru: Catalogue = {
         "Гараж",
     "nav.chip.family":
         "Семья Кун",
+    "nav.chip.card":
+        "Открытка",
     "nav.chip.ask":
         "Спросить Chip",
     "nav.chip.ship":

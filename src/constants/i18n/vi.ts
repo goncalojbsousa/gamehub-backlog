@@ -6220,6 +6220,8 @@ const vi = {
         "Garage",
     "nav.chip.family":
         "Họ nhà Cún",
+    "nav.chip.card":
+        "Thiệp Giáng Sinh",
     "nav.chip.ask":
         "Hỏi Chip",
     "nav.chip.ship":
