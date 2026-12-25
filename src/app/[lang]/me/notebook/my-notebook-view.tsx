@@ -12,6 +12,7 @@ import { useEffect, useState } from 'react';
 import Link from '@/src/components/locale-link';
 import { EmptyNext } from '@/src/components/ui/empty-next';
 import { GameCover } from '@/src/components/play/game-cover';
+import RecentlyPlayed from '@/src/components/play/recently-played';
 import { PlayedGames } from '@/src/components/played/played-games';
 import { usePlayedGames } from '@/src/components/played/use-played';
 import { useLanguage } from '@/src/context/languageContext';
@@ -102,6 +103,7 @@ export function MyNotebookView({ games, subjects }: Shelf) {
 
     return (
         <div className="mx-auto w-full max-w-[1680px] px-4 py-6 lg:px-6 2xl:px-8" data-testid="study-notebook">
+            <RecentlyPlayed />
             <h1 className="text-2xl font-bold text-color_text sm:text-3xl">{t('learn.title')}</h1>
             <p className="mt-2 max-w-3xl text-sm text-color_text_sec">{c.intro}</p>
             {identity && identity.kind !== 'account' ? <p className="mt-1 text-sm text-color_text_sec">{c.guest}</p> : null}
