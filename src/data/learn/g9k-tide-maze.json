@@ -1,0 +1,65 @@
+{
+ "version": 1,
+ "notes": [
+  {
+   "id": "two-tides",
+   "kind": "tip",
+   "title": {
+    "vi": "Nước lên xuống hai lần",
+    "en": "The sea rises twice"
+   },
+   "text": {
+    "vi": "Phần lớn bờ biển có hai lần nước lớn và hai lần nước ròng mỗi ngày. Nhờ có quy luật, người ta tính trước được giờ nước lên.",
+    "en": "Most coasts have two high tides and two low tides each day. Because tides follow a pattern, people can work out in advance when the water will rise."
+   }
+  },
+  {
+   "id": "can-gio",
+   "kind": "found",
+   "title": {
+    "vi": "Rừng ngập mặn Cần Giờ",
+    "en": "Can Gio mangrove forest"
+   },
+   "text": {
+    "vi": "Rừng nằm ở phía đông nam Thành phố Hồ Chí Minh, trên đất do sông Sài Gòn và sông Đồng Nai bồi đắp. UNESCO ghi nhận đây là khu dự trữ sinh quyển từ năm 2000, rộng 75.740 ha.",
+    "en": "The forest lies south-east of Ho Chi Minh City, on soil laid down by the Saigon and Dong Nai rivers. UNESCO has listed it as a biosphere reserve since 2000, with 75,740 hectares."
+   }
+  },
+  {
+   "id": "seed-on-tree",
+   "kind": "found",
+   "title": {
+    "vi": "Hạt nảy mầm ngay trên cây",
+    "en": "Seeds that sprout on the tree"
+   },
+   "text": {
+    "vi": "Hạt đước mọc mầm khi còn ở trên cây mẹ. Khi rụng, cây con trôi theo nước cho tới lúc gặp chỗ hợp để bám rễ.",
+    "en": "The seeds of this mangrove sprout while still on the parent tree. When a seedling drops, it drifts with the water until it finds a good place to take root."
+   }
+  },
+  {
+   "id": "stilt-roots",
+   "kind": "found",
+   "title": {
+    "vi": "Đôi chân của cây",
+    "en": "Trees on stilts"
+   },
+   "text": {
+    "vi": "Rễ chống mọc chằng chịt làm cây như đứng trên cà kheo. Rễ làm dòng nước chậm lại, nên bùn cát lắng xuống và bồi thành đất.",
+    "en": "Tangled prop roots make the trees look as if they stand on stilts. The roots slow the water, so mud and sand settle and build up the ground."
+   }
+  },
+  {
+   "id": "fish-on-land",
+   "kind": "found",
+   "title": {
+    "vi": "Con cá biết đi trên bùn",
+    "en": "A fish that walks on mud"
+   },
+   "text": {
+    "vi": "Cá thòi lòi lên bờ được nhờ giữ nước trong mang và thở qua da ướt. Nó dùng vây ngực để nhảy trên bùn, có khi leo cả cành cây thấp.",
+    "en": "Mudskippers can leave the water because they keep some in their gills and breathe through wet skin. They skip over mud on their front fins and even climb low branches."
+   }
+  }
+ ]
+}

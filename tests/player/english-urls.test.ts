@@ -56,6 +56,7 @@ const APPROVED = new Set(
     pin coast ground fine places gloss
     pea garden scene design plan models sprites
     breeder
+    tide
     jam jams entries compute publish votes judges judging preview pairs
     starter kits html5 downloads host style
     nerve path levels

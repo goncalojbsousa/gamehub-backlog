@@ -6822,6 +6822,8 @@ const es: Catalogue = {
         "No mires directamente al Sol. Usa gafas ISO 12312-2 o su imagen proyectada en papel por un agujerito. Las gafas de sol no son seguras.",
     "owngame.g9k-rice-breeder.title":
         "Chip cruza variedades de arroz",
+    "owngame.g9k-tide-maze.title":
+        "Chip y la marea",
     "recap.minorNote":
         "Con menos de 18 años, este resumen solo lo ves tú. Para enseñárselo a tu familia, publica tu Pasaporte Game9K en un grupo familiar.",
     "result.stat.time":

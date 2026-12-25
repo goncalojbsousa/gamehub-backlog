@@ -1,6 +1,14 @@
 # 130. Chấm cổng 1: "Chip Và Con Nước", game mê cung đuổi bắt
 
-Lập ngày 24/12/2026. Chỉ thiết kế và chấm điểm, **chưa viết mã game**. Theo skill `game9k-own-game-quality`, cổng 1.
+Lập ngày 24/12/2026. Trạng thái: **đã làm xong bản đầu, chờ chủ dự án duyệt hình và tên**. Chưa gộp, migration **chưa áp lên Supabase**, kiến thức **chưa có tiến sĩ ký**.
+
+| | |
+| --- | --- |
+| Mã game | `g9k-tide-maze`, chơi ở `/play/g9k-tide-maze`, tệp ở `public/g/tide-maze/` |
+| Kỹ năng | LOGIC, phụ REFLEX |
+| Mã và hình | Viết mới, vẽ mới bằng code. Mặt Chip là hình có sẵn. Không thư viện. Font SIL OFL 1.1. Tiếng tự tạo bằng WebAudio |
+
+Mục 1 và 2 là phần chấm điểm trước khi làm. Nguồn kiến thức: [130b](130b-nguon-chip-va-con-nuoc.md).
 
 ## 0. Kết luận
 
@@ -92,12 +100,12 @@ Chọn thuỷ triều hằng ngày thay cho lũ, để không biến thiên tai 
 
 ### 3.2 Luật chơi
 
-1. Một lượt có **3 con nước, mỗi con 60 giây**. Con nước sau dâng cao hơn con trước.
-2. Mỗi ô đất có một độ cao từ 1 đến 4. Ô chìm thì không đi được. Mép ô sắp chìm sủi bọt trước 3 giây.
+1. Một lượt có **3 con nước, mỗi con 50 giây**. Con nước sau dâng cao hơn con trước.
+2. Mỗi ô đất có một độ cao từ 1 đến 4. Ô chìm thì không đi được. Ô sắp chìm sủi bọt trước 3 giây.
 3. Đi ngang qua rác hoặc trụ mầm là nhặt. Giỏ chứa 6 món.
 4. Về **chòi** trên gò để đổ rác. Có hai chòi ở hai đầu bản đồ.
-5. Trụ mầm trồng vào ô bùn **đúng độ cao**. Hình cây mờ trên ô bùn cho biết chỗ hợp.
-6. Rác chưa nhặt **trôi theo nước** tới chỗ khác, theo hướng mũi tên trên lạch. Nước rút thì mê cung mở lại với rác ở chỗ mới.
+5. Trụ mầm trồng vào vòng tròn có hình cây mờ. Cả bản đồ có 6 chỗ. Game không nói độ cao nào hợp với cây, vì chưa có nguồn.
+6. Món chưa nhặt **trôi theo nước** tới chỗ khác cách tối đa bốn bước. Nước rút thì mê cung mở lại với rác ở chỗ mới.
 7. **Bị nước đuổi kịp:** Chip ngồi lên phao, trôi về gò gần nhất, mất 5 giây. Đồ trong giỏ rơi lại xuống lạch. Không máu me, không chết, không mất điểm đã có.
 8. Nút **"Nước tới đâu?"** tô vùng sẽ chìm trong 10 giây tới. Dùng thoải mái, không trừ điểm.
 
@@ -108,7 +116,7 @@ Hướng dẫn nằm trong con nước đầu: một món rác gần chòi, mộ
 | | Pac-Man | Game này |
 | --- | --- | --- |
 | Mê cung | Tường cố định, đối xứng, đường hầm hai bên | Bãi bồi tự nhiên, **đổi theo mực nước**, không đường hầm |
-| Nhặt gì | Rải kín đường, ăn hết là qua màn | 9 đến 11 món mỗi con nước, phải **mang về** |
+| Nhặt gì | Rải kín đường, ăn hết là qua màn | 14 món mỗi con nước (12 rác, 2 trụ mầm), phải **mang về** |
 | Ai đuổi | Bốn nhân vật | Nước. Không có kẻ đuổi |
 | Lật thế | Viên năng lượng, ăn ngược kẻ đuổi | Không có |
 
@@ -120,7 +128,7 @@ Không lấy mã, bố cục, ảnh hay tính năng nào từ `One-shot-arcade`.
 
 ### 3.4 Chip và đồ trang trí của người chơi
 
-- Nhân vật luôn là **Chip**. Chip mặc 11 phụ kiện đã có trong Garage (khăn, mũ, kính, ba lô, áo phao…) mà người chơi đang chọn. Danh mục ở `src/lib/chip-items/catalog.ts`.
+- Nhân vật luôn là **Chip**. Bản đầu Chip chỉ đeo khăn xanh. Khi luật cho phép, Chip mặc được 11 phụ kiện trong Garage mà người chơi đang chọn. Danh mục ở `src/lib/chip-items/catalog.ts`.
 - Đồ chỉ để ngắm, không đổi tốc độ, giỏ hay điểm.
 - Cách truyền đề xuất: trang Game9K ghi **mã món đồ** (ví dụ `beanie`) vào localStorage, như cầu `g9kc_mood` đang có. Game chỉ nhận mã nằm trong danh sách. Không có tên, ảnh hay mã người chơi. Không có dữ liệu thì Chip đeo khăn xanh.
 
@@ -135,7 +143,7 @@ Một số duy nhất, **cao hơn là tốt hơn (`DESC`)**, gửi bằng `G9K.r
 | Việc | Điểm |
 | --- | --- |
 | Đổ một món rác ở chòi | 100 |
-| Trồng trụ mầm đúng độ cao | 150 |
+| Trồng một trụ mầm | 150 |
 | Đổ nhiều món trong một chuyến | món thứ hai +20, thứ ba +40… thứ sáu +100 |
 | Đang ở trên gò lúc nước cao nhất | 200 mỗi con nước |
 
@@ -145,11 +153,11 @@ Số món mỗi lượt cố định, nên đứng lâu không cày được đi
 | --- | --- | --- |
 | **Chuyến chung** | Một hạt cố định, ai cũng cùng bản đồ | Có. Đây là bản đồ cho Thách bạn |
 | **Chuyến hôm nay** | Tính từ ngày Việt Nam, cả nước chung một bản đồ | Có |
-| **Chơi theo mã** | Mã 7 ký tự, bạn bè gõ vào là cùng bản đồ | Không |
+| **Chơi theo mã** | Mã 7 ký tự ở màn kết quả, bạn bè gõ vào là cùng bản đồ | Không, và không gửi điểm |
 
 - **Giới hạn của Thách bạn:** link `?c=` hiện chỉ mang game và điểm, không mang hạt giống. Vì vậy mở link thách sẽ vào Chuyến chung. Muốn thách trên bản đồ bất kỳ thì phải thêm hạt giống vào `ShareLink`, tức là cần migration riêng. Bản đầu không cần.
-- **Hai bản đồ, một kỷ lục:** Chuyến hôm nay có thể dễ hơn. Trước khi ra mắt phải cho người chơi máy chạy 1.000 hạt giống; điểm trung vị lệch quá 10% so với Chuyến chung thì hạt đó bị loại. Không đạt thì Chuyến hôm nay không tính kỷ lục.
-- Bộ sinh phải chứng minh mọi món đều lấy được và về kịp.
+- **Hai bản đồ, một kỷ lục:** hai người chơi máy (một cẩn thận, một chậm) chạy thử từng bản đồ. Bản đồ nằm ngoài khoảng điểm quen thuộc thì bị bỏ, sinh cái khác. Đo 40 ngày liên tiếp: điểm trung vị lệch không quá 10% so với Chuyến chung.
+- Test chứng minh mọi lối đi nối liền nhau, mọi món của con nước đầu đều tới được, và người chơi máy giỏi nhất vẫn không dọn hết (dưới 6.900 điểm).
 
 **Vì sao 84:** điểm rõ, lượt 3 phút, dễ so. Trừ điểm vì link thách chưa mang hạt giống.
 
@@ -157,49 +165,51 @@ Số món mỗi lượt cố định, nên đứng lâu không cày được đi
 
 | | 390×844 | 1440×900 |
 | --- | --- | --- |
-| Sân | 8 cột × 12 hàng, ô khoảng 48 px, thấy trọn sân, không cuộn | Cùng bản đồ xoay ngang, 12 × 8, ô khoảng 88 px |
+| Sân | 9 cột × 13 hàng, ô khoảng 42 px, thấy trọn sân, không cuộn | Cùng bản đồ xoay ngang, 13 × 9, ô khoảng 85 px |
 | Trên cùng | Điểm, giỏ, đồng hồ nước | Như bên |
-| Phần còn lại | Nút "Nước tới đâu?" ở tầm ngón cái | Cột phụ khoảng 300 px: đồ thị con nước, giỏ, nút |
+| Dưới cùng | Giỏ và nút "Nước tới đâu?" ở tầm ngón cái | Giỏ và nút bên trái, lời nhắc bên phải, không che sân |
 | Điều khiển | Chạm một ô để Chip tự đi, hoặc kéo để lái | Mũi tên hoặc WASD; Space xem nước; chuột bấm ô |
 
 - Xoay bản đồ giữ nguyên số bước giữa mọi điểm, nên điểm trên điện thoại và máy tính so được với nhau.
 - Bờ đất vẽ cong nối liền, không lộ ô vuông. Độ cao phân biệt bằng **cả màu lẫn hoa văn**, để người khó phân biệt màu vẫn chơi được.
 - Nút từ 44 px, chữ từ 14 px. Tôn trọng "giảm chuyển động". Rời tab thì nước dừng.
 
-**Dung lượng ước tính** (đã nén gzip):
-
-| Phần | Cỡ | Căn cứ |
-| --- | --- | --- |
-| Mã, hình vẽ bằng code và tiếng | 45–60 kB | Chip Khám Phá Cơ Thể 56 kB, Chip Phóng Tàu 53 kB |
-| Bộ dùng chung | 24 kB | Đo `g9k`, `shell`, `fx`, `chip-kit`, `chip-coach` |
-| Font đã có | tối đa 56 kB | Sáu file trong `chip-courier/fonts` |
-| Phụ kiện đang mặc | dưới 5 kB | Mỗi SVG khoảng 1 kB |
-| **Tổng** | **khoảng 130–145 kB** | Mục tiêu của skill là dưới 1 MB |
+**Đo thật** bằng `tools/perf/own-game-weight.mjs`: tải **102 kB**, 38 khung hình/giây trên máy bị làm chậm 6 lần và không có GPU. Chip Phóng Tàu trên cùng máy đo được 41.
 
 ## 6. Làm đẹp trong một đợt: 78
 
 - **Thuận:** 2D canvas, một cảnh, có sẵn hình Chip và phụ kiện, không cần thư viện.
-- **Khó:** nước dâng phải mượt và đọc được ngay; bờ đất tự nhiên phải đẹp mà vẫn rõ đường; Chip nhìn từ trên xuống phải vẽ mới, còn phụ kiện hiện được vẽ khớp với hình Chip trong Garage nên phải canh lại.
+- **Khó:** nước dâng phải mượt và đọc được ngay; bờ đất tự nhiên phải đẹp mà vẫn rõ đường.
 - Bảng màu: nước `#1F7A8C`, lạch sâu `#0F4C5C`, bùn `#A47551`, gò `#D9B26F`, lá đước `#3A7D44`, Chip và nút `#F97316`, nền `#FFF7ED`.
 
-### Kiến thức có thật
+Sổ tay có năm mục kiến thức, mở dần khi chơi. Nguồn từng mục và chỗ game đơn giản hoá: [130b](130b-nguon-chip-va-con-nuoc.md). Màn kết quả luôn có câu "Ngoài đời, đừng tự ra bãi bồi khi nước đang lên."
 
-| Ý | Nguồn | Mức chắc chắn |
+### Ảnh
+
+| Điện thoại 390×844 | Máy tính 1440×900 |
+| --- | --- |
+| ![Phút đầu trên điện thoại](anh/tide-maze/2-first-minute-390x844.webp) | ![Phút đầu trên máy tính](anh/tide-maze/2-first-minute-1440x900.webp) |
+| ![Xem nước sẽ tới đâu](anh/tide-maze/3-where-will-it-flood-390x844.webp) | ![Nước lên cao nhất](anh/tide-maze/4-high-tide-1440x900.webp) |
+
+Chụp lại: `node tools/games/tide-maze-shots.mjs`. Trang chơi ở nền sáng và nền tối: `8-play-page-light-*`, `8-play-page-dark-*`. Màu trong khung game giống nhau ở cả hai nền.
+
+**So với game top (24/12/2026), mới so được ảnh bìa.** Game của hai cổng không chạy được từ môi trường làm việc vì mạng chặn máy chủ game, nên **chưa so được cảnh chơi**. Ảnh của game khác không đưa vào repo.
+
+| Game | Bìa của họ | So với bìa của mình |
 | --- | --- | --- |
-| Rừng ngập mặn Cần Giờ: khu dự trữ sinh quyển, đề cử năm 2000, 75.740 ha | [UNESCO](https://www.unesco.org/en/mab/can-gio-mangrove) | Đã đọc trang |
-| Hạt đước nảy mầm ngay trên cây mẹ rồi mới rụng | [Wikipedia, *Rhizophora apiculata*](https://en.wikipedia.org/wiki/Rhizophora_apiculata) | Đã đọc; cần thay bằng nguồn chuyên ngành |
-| Cần Giờ có bán nhật triều; một nghiên cứu năm 2018 đo biên độ 2,1 m ở một con lạch | [David và cộng sự](https://borea.mnhn.fr/sites/default/files/pdfs/David_ECSS2018%20.pdf) | Chỉ đọc qua kết quả tìm kiếm |
-| Trên bãi cát Cần Giờ, dây thừng chiếm 20,18% và túi nhựa 14,46% số nhựa thu mẫu | [Nghiên cứu rác biển Cần Giờ](https://katalog.lib.cas.cz/KNAV/EdsRecord/edsair,edsair.doi...........572f284d456fad454e19e6648b1e5376) | Chỉ đọc qua kết quả tìm kiếm |
+| [Maze: Path of Light](https://poki.com/en/g/maze-path-of-light) | Mê cung 3D một màu xanh ngọc, có vệt sáng | Họ nhận ra "mê cung" ngay ở cỡ nhỏ. Mình có nhân vật và câu chuyện, họ không có |
+| [Labyrinth Puzzles](https://www.crazygames.com/game/labyrinth-puzzles) | Tường gạch 3D, quả bóng xanh | Họ có khối và ánh sáng thật hơn. Mình nhiều màu và ấm hơn |
+| [Strange Mazes](https://www.crazygames.com/game/strange-mazes) | Đường neon, chữ lớn | Mình chi tiết hơn |
 
-- Độ cao hợp với cây đước **chưa có nguồn**. Phải tìm và để tiến sĩ kiểm trước khi viết luật trồng cây.
-- Trong game có một câu an toàn: "Ngoài đời, đừng tự ra bãi bồi khi nước đang lên."
-- Nói rõ game là mô hình đơn giản, không góp cây hay dọn rác thật (luật "Không nói quá").
+- **Mình hơn:** nhân vật rõ, một bảng màu, cảnh có thật.
+- **Họ hơn:** nhìn thẻ nhỏ là biết ngay game mê cung. Bìa của mình giống game phiêu lưu hơn, và ý "nước đang lên" chưa bật ra.
+- **Cổng 2 chưa coi là đạt** cho tới khi có người so cảnh chơi và chơi thử.
 
 ## 7. Điều gì làm điểm đổi, và nên làm gì thay
 
 Giữ nguyên các mục khác, G đạt 70 khi **Nhu cầu từ 73** hoặc **Khoảng trống từ 67**. Số liệu hiện có không đỡ được mức nào trong hai mức đó.
 
-Đề nghị, theo thứ tự:
+Đề nghị trước khi có quyết định ở mục 8 (giữ lại để đối chiếu):
 
 1. **Chờ số liệu của Mê cung Giáng Sinh.** Game ra ngày 19/12, nên mốc 21 ngày của cổng 5 là 09/01/2027. Hiện 5 lượt bắt đầu và 0 lượt xong: nên xem người chơi dừng ở màn nào trước khi làm game mê cung thứ hai.
 2. **Thử đưa 2 đến 3 game mê cung sẵn có lên kệ.** Ứng viên: Dash Heroes: Labyrinth, Burrow Blitz, Maze Madness Adventure. Phải chơi thử trên điện thoại trước. Rẻ hơn làm game mới, và đúng việc chính của cổng là tuyển chọn (luật P1).
@@ -209,3 +219,8 @@ Giữ nguyên các mục khác, G đạt 70 khi **Nhu cầu từ 73** hoặc **K
 
 1. **Làm hay chờ:** vẫn làm, ghi ngoại lệ (24/12/2026).
 2. **Phụ kiện của Chip trong game:** chưa quyết. Luật ở tài liệu 44 còn hiệu lực, nên bản đầu Chip chỉ đeo khăn xanh.
+3. **Còn chờ:** duyệt hình và tên; cho áp migration `20270202090000_own_game_tide_maze` (một dòng `GameCuration`); tiến sĩ đọc phần kiến thức.
+
+## 9. Cổng 5
+
+Đúng 21 ngày sau khi ra mắt, chấm theo phân vị trong kho. Vì game được làm theo ngoại lệ, dưới phân vị 40 sau một lần sửa thì gỡ như mọi game khác, không có ngoại lệ thứ hai.

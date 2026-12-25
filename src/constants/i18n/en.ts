@@ -6822,6 +6822,8 @@ const en: Catalogue = {
         "Never look straight at the Sun. Use ISO 12312-2 glasses or a pinhole image on paper. Sunglasses are not safe.",
     "owngame.g9k-rice-breeder.title":
         "Chip's Rice Breeders",
+    "owngame.g9k-tide-maze.title":
+        "Chip and the Tide",
     "recap.minorNote":
         "Under 18, only you can see this recap. To show your family, post your Game9K Passport in a family group.",
     "result.stat.time":

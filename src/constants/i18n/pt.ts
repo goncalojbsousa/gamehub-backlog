@@ -6822,6 +6822,8 @@ const pt: Catalogue = {
         "Não olhe direto para o Sol. Use óculos ISO 12312-2 ou a imagem projetada no papel por um furinho. Óculos de sol não são seguros.",
     "owngame.g9k-rice-breeder.title":
         "Chip cruza variedades de arroz",
+    "owngame.g9k-tide-maze.title":
+        "Chip e a maré",
     "recap.minorNote":
         "Com menos de 18 anos, só você vê este resumo. Para mostrar à família, publique o seu Passaporte Game9K num grupo de família.",
     "result.stat.time":

@@ -72,6 +72,7 @@ export interface OwnGame extends PlayComboGame {
  * 'g9k-chip-tallest-tower' in 20270129100000_own_game_chip_tallest_tower (docs/nghiep-vu/122-chip-chinh-phuc-thap-cao-nhat.md),
  * 'g9k-chip-garden-design' in 20270201090000_own_game_chip_garden_design (docs/nghiep-vu/125-chip-thiet-ke-vuon.md),
  * 'g9k-chip-zoo' in 20270202090000_own_game_chip_zoo (docs/nghiep-vu/132-g-tim-chip-vuon-thu.md).
+ * 'g9k-tide-maze' in 20270202090000_own_game_tide_maze (docs/nghiep-vu/130-g-chip-me-cung.md).
  */
 export const ownGames: OwnGame[] = [
     {
@@ -554,6 +555,15 @@ export const ownGames: OwnGame[] = [
         category: 'puzzle',
     },
     {
+        id: 'g9k-tide-maze',
+        title: 'Chip Và Con Nước',
+        url: '/g/tide-maze/index.html',
+        image: '/g/covers/tide-maze.png',
+        description: 'Dẫn Chip qua rừng ngập mặn, nhặt rác nhựa và trồng cây rồi về chòi trước khi nước lên. Nước lên thì đường chìm, nước rút thì mê cung mở lại. Ba con nước mỗi lượt, mỗi ngày một bản đồ chung, đố bạn bằng mã.',
+        searchEn: 'Maze game, mangrove forest, rising tide, clean up litter, plant trees.',
+        category: 'arcade',
+    },
+    {
         id: 'g9k-chip-garden-design',
         title: 'Chip thiết kế vườn',
         url: '/g/chip-garden-design/index.html',
@@ -636,4 +646,5 @@ export const OWN_GAME_SKILLS: Readonly<Record<string, readonly [string, string?]
     'g9k-chip-tallest-tower': ['LOGIC', 'REFLEX'],
     'g9k-chip-garden-design': ['LOGIC', 'CREATIVITY'],
     'g9k-chip-zoo': ['REFLEX', 'MEMORY'],
+    'g9k-tide-maze': ['LOGIC', 'REFLEX'],
 };

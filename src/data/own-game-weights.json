@@ -317,6 +317,12 @@
         "fps": 43,
         "slow": 0
     },
+    "g9k-tide-maze": {
+        "kb": 102,
+        "webgl": false,
+        "fps": 39,
+        "slow": 1
+    },
     "g9k-chip-garden-design": {
         "kb": 450,
         "webgl": true,

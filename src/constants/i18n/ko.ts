@@ -6822,6 +6822,8 @@ const ko: Catalogue = {
         "태양을 직접 보지 마세요. ISO 12312-2 안경을 쓰거나 작은 구멍으로 종이에 비친 모습을 보세요. 선글라스는 안전하지 않아요.",
     "owngame.g9k-rice-breeder.title":
         "Chip의 벼 품종 만들기",
+    "owngame.g9k-tide-maze.title":
+        "Chip과 밀물 썰물",
     "recap.minorNote":
         "18세 미만은 이 정리를 본인만 볼 수 있어. 가족에게 보여 주려면 Game9K 여권을 가족 그룹에 올려 줘.",
     "result.stat.time":
