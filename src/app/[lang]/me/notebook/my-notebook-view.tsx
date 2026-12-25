@@ -12,6 +12,8 @@ import { useEffect, useState } from 'react';
 import Link from '@/src/components/locale-link';
 import { EmptyNext } from '@/src/components/ui/empty-next';
 import { GameCover } from '@/src/components/play/game-cover';
+import { PlayedGames } from '@/src/components/played/played-games';
+import { usePlayedGames } from '@/src/components/played/use-played';
 import { useLanguage } from '@/src/context/languageContext';
 import { useOptionalPlayer } from '@/src/context/playerContext';
 import { cardImageUrl, gameTitle } from '@/src/data/playcombo';
@@ -75,6 +77,7 @@ export function MyNotebookView({ games, subjects }: Shelf) {
     const identity = useOptionalPlayer()?.identity ?? null;
     const [chapters, setChapters] = useState<Chapter[] | null>(null);
     const [offline, setOffline] = useState(false);
+    const played = usePlayedGames();
 
     useEffect(() => {
         if (!identity) return;
@@ -131,6 +134,13 @@ export function MyNotebookView({ games, subjects }: Shelf) {
                     </Link>
                 </>
             )}
+
+            <section aria-labelledby="notebook-played" className="mt-8">
+                <h2 id="notebook-played" className="mb-2 text-lg font-semibold text-color_text">
+                    {t('played.title')}{played.games ? ` (${played.games.length})` : ''}
+                </h2>
+                <PlayedGames {...played} />
+            </section>
         </div>
     );
 }

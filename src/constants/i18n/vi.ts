@@ -6864,6 +6864,28 @@ const vi = {
         "Phòng màu của Chip",
     "owngame.g9k-green-village.title":
         "Chip Xây Làng Xanh",
+    "played.tab":
+        "Đã chơi",
+    "played.title":
+        "Game đã chơi",
+    "played.private":
+        "Chỉ mình bạn thấy danh sách này.",
+    "played.privateSetting":
+        "Danh sách game đã chơi: Riêng tư",
+    "played.privateHelp":
+        "Luôn bật, không tắt được. Chỉ bạn thấy, người khác không bao giờ xem được.",
+    "played.rounds":
+        "{n} lượt",
+    "played.last":
+        "Chơi lần cuối {date}",
+    "played.empty":
+        "Bạn chưa chơi game nào. Chơi một lượt là game hiện ở đây.",
+    "played.error":
+        "Chưa tải được danh sách.",
+    "played.retry":
+        "Thử lại",
+    "passport.menuSoon":
+        "Mở ngày {date}",
 };
 
 export type TranslationKey = keyof typeof vi;

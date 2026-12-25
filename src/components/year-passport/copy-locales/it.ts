@@ -79,7 +79,7 @@ const it: PassportCopy = {
         play: 'Gioca ora',
         gone: 'Questo link del passaporto non si apre più.',
     },
-    soon: 'Il passaporto {year} si apre il 26 dicembre {year}. Gioca come sempre, tutto viene annotato.',
+    soon: 'Il passaporto {year} si apre il 25 dicembre {year}. Gioca come sempre, tutto viene annotato.',
     none: 'Finisci una partita e avrai un passaporto.',
     error: 'Il passaporto non si è caricato.',
     retry: 'Riprova',

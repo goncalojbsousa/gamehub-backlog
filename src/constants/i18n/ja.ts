@@ -6862,6 +6862,28 @@ const ja: Catalogue = {
         "Chip の色の実験室",
     "owngame.g9k-green-village.title":
         "Chip の緑の村づくり",
+    "played.tab":
+        "プレイ済み",
+    "played.title":
+        "遊んだゲーム",
+    "played.private":
+        "このリストは自分だけが見られます。",
+    "played.privateSetting":
+        "遊んだゲームの一覧：非公開",
+    "played.privateHelp":
+        "常にオン。自分だけが見られ、他の人は見られません。",
+    "played.rounds":
+        "{n} 回",
+    "played.last":
+        "最後に遊んだ日 {date}",
+    "played.empty":
+        "まだありません。1回遊ぶとここに表示されます。",
+    "played.error":
+        "一覧を読み込めませんでした。",
+    "played.retry":
+        "もう一度",
+    "passport.menuSoon":
+        "{date} に公開",
 };
 
 export default ja;

@@ -6862,6 +6862,28 @@ const ru: Catalogue = {
         "Цветная лаборатория Chip",
     "owngame.g9k-green-village.title":
         "Chip строит зелёную деревню",
+    "played.tab":
+        "Сыгранные",
+    "played.title":
+        "Игры, в которые вы играли",
+    "played.private":
+        "Этот список видите только вы.",
+    "played.privateSetting":
+        "Список сыгранных игр: закрытый",
+    "played.privateHelp":
+        "Всегда включено. Его видите только вы, и никто другой.",
+    "played.rounds":
+        "Партий: {n}",
+    "played.last":
+        "Последний раз {date}",
+    "played.empty":
+        "Пока нет игр. Сыграйте партию, и игра появится здесь.",
+    "played.error":
+        "Список не загрузился.",
+    "played.retry":
+        "Повторить",
+    "passport.menuSoon":
+        "Откроется {date}",
 };
 
 export default ru;
