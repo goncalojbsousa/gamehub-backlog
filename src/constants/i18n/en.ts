@@ -2326,7 +2326,7 @@ const en: Catalogue = {
     "about.reason9Title":
         "Curated, with the reasons shown",
     "about.reason9Text":
-        "Over 1,970 games picked from over 20,000; about 300 of the best are on the shelves. Tap a score to see how it is worked out. No fake user numbers.",
+        "Over {games} games picked from over 20,000; over {shelf} of the best are on the shelves. Tap a score to see how it is worked out. No fake user numbers.",
     "about.reason10Title":
         "Studios from any country keep their rights",
     "about.reason10Text":

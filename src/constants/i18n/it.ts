@@ -2326,7 +2326,7 @@ const it: Catalogue = {
     "about.reason9Title":
         "Selezionati, spiegando il perché",
     "about.reason9Text":
-        "Oltre 1.970 giochi scelti tra oltre 20.000; circa 300 dei migliori sono sugli scaffali. Tocca un punteggio per vedere come è calcolato. Nessun numero di utenti finto.",
+        "Oltre {games} giochi scelti tra oltre 20.000; oltre {shelf} dei migliori sono sugli scaffali. Tocca un punteggio per vedere come è calcolato. Nessun numero di utenti finto.",
     "about.reason10Title":
         "Studi di ogni Paese, diritti loro",
     "about.reason10Text":

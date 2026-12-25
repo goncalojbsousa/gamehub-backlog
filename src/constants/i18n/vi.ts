@@ -2328,7 +2328,7 @@ const vi = {
     "about.reason9Title":
         "Chọn lọc và nói rõ vì sao",
     "about.reason9Text":
-        "Hơn 1.970 game chọn từ hơn 20.000; khoảng 300 game hay nhất được bày lên kệ. Bấm vào điểm để xem cách chấm. Không số người dùng ảo.",
+        "Hơn {games} game chọn từ hơn 20.000; hơn {shelf} game hay nhất được bày lên kệ. Bấm vào điểm để xem cách chấm. Không số người dùng ảo.",
     "about.reason10Title":
         "Studio mọi nước, giữ bản quyền",
     "about.reason10Text":

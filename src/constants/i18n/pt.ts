@@ -2326,7 +2326,7 @@ const pt: Catalogue = {
     "about.reason9Title":
         "Selecionados, com o motivo à vista",
     "about.reason9Text":
-        "Mais de 1.970 jogos escolhidos entre mais de 20 mil; cerca de 300 dos melhores estão nas prateleiras. Toque numa nota para ver como ela é calculada. Sem números falsos de usuários.",
+        "Mais de {games} jogos escolhidos entre mais de 20 mil; mais de {shelf} dos melhores estão nas prateleiras. Toque numa nota para ver como ela é calculada. Sem números falsos de usuários.",
     "about.reason10Title":
         "Estúdios de qualquer país mantêm seus direitos",
     "about.reason10Text":
