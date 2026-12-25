@@ -6822,6 +6822,26 @@ const pt: Catalogue = {
         "Não olhe direto para o Sol. Use óculos ISO 12312-2 ou a imagem projetada no papel por um furinho. Óculos de sol não são seguros.",
     "owngame.g9k-rice-breeder.title":
         "Chip cruza variedades de arroz",
+    "result.stat.time":
+        "Tempo",
+    "result.stat.steps":
+        "Passos",
+    "result.stat.moves":
+        "Jogadas",
+    "result.stat.cells":
+        "Casas percorridas",
+    "result.stat.distance":
+        "Distância",
+    "result.stat.level":
+        "Nível",
+    "result.stat.combo":
+        "Maior sequência",
+    "result.stat.collected":
+        "Coletados",
+    "result.stat.placed":
+        "Colocados",
+    "result.stat.cleared":
+        "Limpos",
     "home.trust.label":
         "Os compromissos do Game9K",
     "home.trust.picked":

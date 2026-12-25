@@ -6824,6 +6824,26 @@ const vi = {
         "Đừng nhìn thẳng vào Mặt Trời. Dùng kính ISO 12312-2 hoặc xem bóng chiếu qua lỗ kim lên giấy. Kính râm không an toàn.",
     "owngame.g9k-rice-breeder.title":
         "Chip Lai Giống Lúa",
+    "result.stat.time":
+        "Thời gian",
+    "result.stat.steps":
+        "Số bước",
+    "result.stat.moves":
+        "Số nước đi",
+    "result.stat.cells":
+        "Số ô đã đi",
+    "result.stat.distance":
+        "Quãng đường",
+    "result.stat.level":
+        "Màn",
+    "result.stat.combo":
+        "Chuỗi dài nhất",
+    "result.stat.collected":
+        "Đã nhặt",
+    "result.stat.placed":
+        "Đã xếp",
+    "result.stat.cleared":
+        "Đã dọn",
     "home.trust.label":
         "Cam kết của Game9K",
     "home.trust.picked":

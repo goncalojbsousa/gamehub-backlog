@@ -13,6 +13,7 @@ import { MAX_PLAY_TIME_CHUNK_MS } from './limits';
 import { CONTINUOUS_RESET_MS } from './age';
 import { NOTE_ID_RE } from '@/src/lib/learn/standard';
 import { goodProgress, goodState } from '@/src/lib/saves/rules';
+import { readStats, type ResultStat } from './result-stats';
 
 // ─── Play time ───────────────────────────────────────────────────────────────
 
@@ -98,7 +99,8 @@ export class PlayClock {
 
 export type SdkMessage =
     | { type: 'round_start' }
-    | { type: 'round_end'; score: number | null }
+    /** `stats`: up to three numbers for the result card only (docs/nghiep-vu/134); absent when the game sends none. */
+    | { type: 'round_end'; score: number | null; stats?: ResultStat[] }
     /** S11 · A co-op room was joined (Xe ủi tuyết): which network path it took, to measure P2P vs Supabase. */
     | { type: 'coop'; via: CoopVia; players: number }
     /** P0 · SDK 3: loading progress, ready to play, and the class name of an uncaught error. */
@@ -148,7 +150,8 @@ export function parseSdkMessage(data: unknown, origin: string, allowedOrigins: r
         const raw = (data as { score?: unknown }).score;
         const score =
             typeof raw === 'number' && Number.isSafeInteger(raw) && Math.abs(raw) <= MAX_SCORE ? raw : null;
-        return { type: 'round_end', score };
+        const stats = readStats((data as { stats?: unknown }).stats);
+        return stats.length ? { type: 'round_end', score, stats } : { type: 'round_end', score };
     }
     if (type === 'g9k:ready') return { type: 'ready' };
     if (type === 'g9k:loading') {

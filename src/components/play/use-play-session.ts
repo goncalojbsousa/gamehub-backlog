@@ -31,6 +31,7 @@ import {
 import { NOTE_LIMITS } from '@/src/lib/learn/standard';
 import type { SaveLink, SaveMessage, SaveSide } from '@/src/lib/saves/link';
 import type { ActiveIdentity } from '@/src/lib/player/types';
+import type { ResultStat } from '@/src/lib/player/result-stats';
 import type { RoundResult } from './result-card';
 
 const SAVE_PROMPT_META = 'savePrompt';
@@ -71,7 +72,7 @@ export interface PlaySession {
     loadingPct: number | null;
     /** P0: the game called G9K.ready() in the current frame. */
     gameReady: boolean;
-    finishRound: (score: number | null) => Promise<void>;
+    finishRound: (score: number | null, stats?: ResultStat[]) => Promise<void>;
     closeResult: () => void;
     dismissSavePrompt: () => Promise<void>;
     acceptSavePrompt: () => void;
@@ -213,7 +214,7 @@ export function usePlaySession(gameSlug: string, gameUrl: string, frameRef: RefO
     }, [gameSlug, record, writePlayTime, frameRef]);
 
     const finishRound = useCallback<PlaySession['finishRound']>(
-        async (score) => {
+        async (score, stats) => {
             if (!record || resultOpen.current) return;
             resultOpen.current = true;
             setManual(false);
@@ -264,6 +265,8 @@ export function usePlaySession(gameSlug: string, gameUrl: string, frameRef: RefO
                 // A first round of 0 points is no record to cheer (tester report 2026-12).
                 personalBest: score !== null && r.personalBest && !(scoreOrder === 'DESC' && score === 0 && r.previousBest === null),
                 xp,
+                // Shown on this card and nowhere else: `record` above never sees them (doc 134).
+                ...(stats?.length ? { stats } : {}),
             });
             track('result_card_view', { gameSlug, isBest: beatPreviousBest });
 
@@ -397,7 +400,7 @@ export function usePlaySession(gameSlug: string, gameUrl: string, frameRef: RefO
                 resultOpen.current = false;
                 void record?.({ kind: 'play', type: 'ROUND_START', gameSlug });
             } else {
-                void finishRound(msg.score);
+                void finishRound(msg.score, msg.stats);
             }
         };
         window.addEventListener('message', onMessage);

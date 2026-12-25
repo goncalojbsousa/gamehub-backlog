@@ -6822,6 +6822,26 @@ const zh: Catalogue = {
         "不要直视太阳。请用 ISO 12312-2 日食眼镜，或看小孔投在纸上的影像。墨镜不安全。",
     "owngame.g9k-rice-breeder.title":
         "Chip 水稻育种记",
+    "result.stat.time":
+        "用时",
+    "result.stat.steps":
+        "步数",
+    "result.stat.moves":
+        "走法数",
+    "result.stat.cells":
+        "走过的格子",
+    "result.stat.distance":
+        "路程",
+    "result.stat.level":
+        "关卡",
+    "result.stat.combo":
+        "最长连击",
+    "result.stat.collected":
+        "已收集",
+    "result.stat.placed":
+        "已放置",
+    "result.stat.cleared":
+        "已清除",
     "home.trust.label":
         "Game9K 的承诺",
     "home.trust.picked":

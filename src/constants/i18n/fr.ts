@@ -6822,6 +6822,26 @@ const fr: Catalogue = {
         "Ne regarde pas le Soleil en face. Lunettes ISO 12312-2 ou image projetée sur papier par un petit trou. Les lunettes de soleil ne protègent pas.",
     "owngame.g9k-rice-breeder.title":
         "Chip croise les riz",
+    "result.stat.time":
+        "Temps",
+    "result.stat.steps":
+        "Pas",
+    "result.stat.moves":
+        "Coups",
+    "result.stat.cells":
+        "Cases parcourues",
+    "result.stat.distance":
+        "Distance",
+    "result.stat.level":
+        "Niveau",
+    "result.stat.combo":
+        "Plus longue série",
+    "result.stat.collected":
+        "Ramassés",
+    "result.stat.placed":
+        "Placés",
+    "result.stat.cleared":
+        "Dégagés",
     "home.trust.label":
         "Les engagements de Game9K",
     "home.trust.picked":

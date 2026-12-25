@@ -138,6 +138,8 @@ const zh: PlaygroundCopy = {
         },
         readyTitle: '上报加载和错误（推荐）',
         readyText: '加载时调用 G9K.loading(percent)，第一个画面可以操作时调用 G9K.ready()。试运营把到 G9K.ready() 为止的时间当作加载时间（必须少于 5 秒）。未捕获的 JavaScript 错误由 g9k.js 自动上报，只报错误类型（TypeError…），绝不包含错误信息或任何玩家信息，所以无崩溃率是实测的，而不是填写的。在自动模式下使用 Poki 或 CrazyGames SDK 时，gameLoadingFinished() 和 loadingStop() 等同于 G9K.ready()。',
+        statsTitle: '一局的附加数据（可选）',
+        statsText: '一局结束时最多可附带 3 个数字，结果卡会显示在得分下方。只能使用列表中的键：标签由 Game9K 按玩家的语言显示，绝不显示游戏发来的文字。每个值都是不小于 0 的数字。得分、纪录和排名只看主得分；附加数据不会保存。',
         repairs: '连续两次开始、每一帧都发送结束、分数是文字或带小数：g9k.js 会修正或忽略它们，并在浏览器控制台写明原因。',
         source: '阅读 g9k.js 源代码',
         copy: '复制',
