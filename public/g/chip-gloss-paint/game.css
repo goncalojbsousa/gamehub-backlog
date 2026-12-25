@@ -1,0 +1,68 @@
+/* Chip Tô Màu Giữ Bóng (docs/nghiep-vu/137-g-chip-to-mau-giu-bong.md). Fonts: SIL OFL 1.1, ../chip-courier/licenses.txt */
+@font-face { font-family: 'Baloo 2'; font-display: swap; font-weight: 800; src: url(../chip-courier/fonts/display-vietnamese.woff2) format('woff2'); unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: 'Baloo 2'; font-display: swap; font-weight: 800; src: url(../chip-courier/fonts/display-latin.woff2) format('woff2'); unicode-range: U+0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2000-206F, U+20AC, U+2122, U+2212; }
+@font-face { font-family: 'Jakarta'; font-display: swap; font-weight: 600; src: url(../chip-courier/fonts/text-vietnamese-600.woff2) format('woff2'); unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: 'Jakarta'; font-display: swap; font-weight: 600; src: url(../chip-courier/fonts/text-latin-600.woff2) format('woff2'); unicode-range: U+0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2000-206F, U+20AC, U+2122, U+2212; }
+@font-face { font-family: 'Jakarta'; font-display: swap; font-weight: 800; src: url(../chip-courier/fonts/text-vietnamese-800.woff2) format('woff2'); unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: 'Jakarta'; font-display: swap; font-weight: 800; src: url(../chip-courier/fonts/text-latin-800.woff2) format('woff2'); unicode-range: U+0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2000-206F, U+20AC, U+2122, U+2212; }
+/* Mực tím, giấy kem, vàng nắng (nút chính), cam (chỗ lệch), xanh lá (đúng). Màu tô do người chơi chọn. */
+:root { --ink: #2b2350; --paper: #fffaf0; --line: #e8d9bd; --sun: #fbbf24; --off: #c2410c; --good: #15803d; --quiet: #6b5f80; }
+body { font-family: 'Jakarta', system-ui, sans-serif; font-weight: 600; color: var(--ink); background: #f1dfc0; }
+[hidden] { display: none !important; }
+.game { position: absolute; inset: 0; display: flex; flex-direction: column; }
+.scene { position: relative; flex: 1; min-height: 0; }
+#view { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; display: block; outline-offset: -4px; }
+.top { position: absolute; inset: max(8px, env(safe-area-inset-top)) 8px auto; display: flex; gap: 8px; align-items: center; pointer-events: none; }
+.top > * { pointer-events: auto; }
+.round { flex: none; width: 44px; height: 44px; padding: 0; border-radius: 50%; background: var(--paper); box-shadow: 0 2px 0 rgba(43, 35, 80, .18); display: grid; place-items: center; color: var(--ink); }
+.round svg { width: 22px; height: 22px; }
+.round:disabled { opacity: .45; }
+.gap { flex: 1; }
+.top .fx-sound { position: static; background: var(--paper); box-shadow: 0 2px 0 rgba(43, 35, 80, .18); }
+.say { position: absolute; left: 10px; right: 110px; bottom: 10px; min-height: 44px; display: flex; gap: 8px; align-items: center; pointer-events: none; }
+.say > p { margin: 0; padding: 9px 13px; border-radius: 16px; background: var(--paper); font-size: 15px; line-height: 1.35; box-shadow: 0 3px 0 rgba(43, 35, 80, .14); text-wrap: pretty; max-width: 34ch; }
+.say.chip:empty { display: none; }
+.say.chip { z-index: 1; }
+.dock { background: var(--paper); border-radius: 22px 22px 0 0; padding: 12px 10px max(12px, env(safe-area-inset-bottom)); display: grid; gap: 10px; box-shadow: 0 -3px 0 rgba(43, 35, 80, .08); z-index: 2; }
+.hues { display: flex; justify-content: space-between; }
+.hue { width: 44px; height: 44px; padding: 0; border-radius: 50%; background: none; display: grid; place-items: center; }
+.hue i { width: 32px; height: 32px; border-radius: 50%; border: 2px solid rgba(43, 35, 80, .25); }
+.hue[aria-pressed=true] i { width: 38px; height: 38px; border: 3px solid var(--ink); box-shadow: inset 0 0 0 3px var(--paper); }
+.tones { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.tone { min-width: 44px; height: 58px; padding: 0; border-radius: 14px; border: 2px solid rgba(43, 35, 80, .3); font: 800 18px 'Baloo 2', system-ui, sans-serif; transition: transform .15s; }
+.tone[aria-pressed=true] { border: 4px solid var(--ink); transform: translateY(-4px); box-shadow: 0 4px 0 rgba(43, 35, 80, .25); }
+.ends { display: flex; justify-content: space-between; margin: -4px 4px 0; font-size: 14px; color: var(--quiet); }
+.row { display: flex; gap: 8px; align-items: center; }
+.dock .round { background: #f3e7cf; width: 52px; height: 52px; }
+.cta { flex: 1; min-height: 52px; padding: 6px 18px; border-radius: 999px; background: var(--sun); color: var(--ink); font: 800 19px/1.2 'Baloo 2', system-ui, sans-serif; box-shadow: 0 4px 0 #d18f0a; }
+.cta:active { transform: translateY(3px); box-shadow: 0 1px 0 #d18f0a; }
+.cta:disabled { background: #efe3cb; color: var(--quiet); box-shadow: none; cursor: default; }
+.plain { min-height: 48px; padding: 6px 16px; border-radius: 999px; background: #f3e7cf; font: 800 17px/1.2 'Baloo 2', system-ui, sans-serif; }
+.home, .result { position: absolute; z-index: 4; left: 0; right: 0; bottom: 0; background: var(--paper); border-radius: 26px 26px 0 0; padding: 20px 20px max(20px, env(safe-area-inset-bottom)); display: grid; gap: 12px; text-align: center; box-shadow: 0 -8px 30px rgba(43, 35, 80, .2); animation: rise .35s cubic-bezier(.2, 1.2, .4, 1); }
+@keyframes rise { from { transform: translateY(40px); opacity: 0; } }
+.home h1 { margin: 0; font: 800 32px/1.1 'Baloo 2', system-ui, sans-serif; text-wrap: balance; }
+.home p, .result p { margin: 0; font-size: 16px; line-height: 1.45; text-wrap: pretty; }
+.home small, .result small { font-size: 14px; color: var(--quiet); }
+.result h2 { margin: 0; font: 800 24px/1.15 'Baloo 2', system-ui, sans-serif; }
+.points { font: 800 58px/1 'Baloo 2', system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+.points small { font: 800 18px 'Baloo 2', system-ui, sans-serif; }
+.result .row { flex-wrap: wrap; }
+.result .plain { flex: 1; }
+.game.over .dock, .game.idle .dock { visibility: hidden; }
+@media (max-width: 340px) { .say { right: 86px; } .g9kh-pic { display: none; } .g9kh { padding-inline-start: 12px; } .hues { flex-wrap: wrap; justify-content: center; } .cta { font-size: 17px; } .home h1 { font-size: 28px; } }
+/* Màn ngang: tranh bên trái, bảng màu bên phải. */
+@media (min-width: 760px) and (orientation: landscape), (max-height: 480px) and (orientation: landscape) {
+    .game { flex-direction: row; }
+    .scene { min-width: 0; }
+    .dock { flex: none; box-sizing: content-box; width: 312px; border-radius: 0; align-content: center; padding: 16px max(12px, env(safe-area-inset-right)) 16px 12px; overflow-y: auto; }
+    .home, .result { left: auto; box-sizing: content-box; width: 312px; padding: 16px max(12px, env(safe-area-inset-right)) 16px 12px; top: 0; border-radius: 0; align-content: center; box-shadow: none; overflow-y: auto; animation: none; }
+    .say { right: 190px; bottom: 16px; }
+}
+@media (min-width: 1100px) and (min-height: 600px) {
+    .dock, .home, .result { width: 336px; }
+    .dock { gap: 18px; padding: 28px; }
+    .home, .result { padding: 28px; gap: 18px; }
+    .home h1 { font-size: 42px; } .home p, .result p { font-size: 18px; } .points { font-size: 84px; } .result h2 { font-size: 30px; }
+    .tone { height: 84px; font-size: 24px; } .say > p { font-size: 17px; } .cta { min-height: 60px; font-size: 22px; } .result .row { gap: 14px; } .result .row .cta { flex-basis: 100%; }
+}
+@media (max-height: 480px) and (orientation: landscape) { .dock { gap: 6px; padding-top: 8px; padding-bottom: 8px; } .tone { height: 46px; } .home h1 { font-size: 25px; } .home, .result { gap: 8px; } .points { font-size: 44px; } .say { right: 130px; } .say > p { font-size: 14px; } }

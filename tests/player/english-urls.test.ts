@@ -53,7 +53,7 @@ const APPROVED = new Set(
     spot the mistake models view
     zoo
     winter bells river detective father mother sister brother immune team organ tank friend art life pond drop meal rice field lens leaf cell patrol mitosis molecule duo forest reveal grid animal shapes word words news page
-    pin coast ground fine places
+    pin coast ground fine places gloss
     pea garden scene design plan models sprites
     breeder
     jam jams entries compute publish votes judges judging preview pairs
