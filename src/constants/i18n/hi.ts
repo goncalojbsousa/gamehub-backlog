@@ -6862,6 +6862,24 @@ const hi: Catalogue = {
         "Chip की रंग प्रयोगशाला",
     "owngame.g9k-green-village.title":
         "Chip का हरा गाँव",
+    "today.title":
+        "आज के लक्ष्य",
+    "today.streakDays":
+        "दिन लगातार",
+    "today.round":
+        "एक राउंड पूरा करें",
+    "today.newGame":
+        "एक नया गेम आज़माएँ",
+    "today.daily":
+        "आज का गेम खेलें",
+    "today.allDone":
+        "आज के तीनों लक्ष्य पूरे!",
+    "today.play":
+        "अभी खेलें",
+    "today.month":
+        "{month} का बैज",
+    "today.monthCount":
+        "इस महीने {n}/{target} लक्ष्य",
     "played.tab":
         "खेले गए",
     "played.title":

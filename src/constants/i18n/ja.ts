@@ -6862,6 +6862,24 @@ const ja: Catalogue = {
         "Chip の色の実験室",
     "owngame.g9k-green-village.title":
         "Chip の緑の村づくり",
+    "today.title":
+        "今日のミッション",
+    "today.streakDays":
+        "日連続",
+    "today.round":
+        "1回プレイする",
+    "today.newGame":
+        "新しいゲームを試す",
+    "today.daily":
+        "今日のゲームで遊ぶ",
+    "today.allDone":
+        "今日の3つを達成！",
+    "today.play":
+        "今すぐ遊ぶ",
+    "today.month":
+        "{month}のバッジ",
+    "today.monthCount":
+        "今月のミッション {n}/{target}",
     "played.tab":
         "プレイ済み",
     "played.title":

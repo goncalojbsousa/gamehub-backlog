@@ -9,6 +9,7 @@ import { useLanguage } from '@/src/context/languageContext';
 import { useUser } from '@/src/context/userContext';
 import { useArcadeGames } from '@/src/lib/arcadeClient';
 import { ProgressPanel } from '@/src/components/progress/progress-panel';
+import { TodayPanel } from '@/src/components/progress/today-panel';
 import { BadgesPanel } from '@/src/components/progress/badges-panel';
 import { MyGroupBadges } from './group-badges/badges-view';
 
@@ -118,13 +119,14 @@ export default function GamificationView() {
                 </Link>
               ))}
             </nav>
-            <PassportInvite className="mt-4" />
           </header>
 
           <div className="space-y-8">
             {/* Level, XP, streak and badges: guests too (spec B4). */}
-            <ProgressPanel />
+            <TodayPanel />
+            <PassportInvite />
             <BadgesPanel />
+            <ProgressPanel />
 
           {isLoading && !me ? null : !isAuthenticated && !isLoading ? (
             <div className="rounded-lg border border-border_detail bg-color_sec p-8 text-center">

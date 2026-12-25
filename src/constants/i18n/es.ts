@@ -6862,6 +6862,24 @@ const es: Catalogue = {
         "El laboratorio de color de Chip",
     "owngame.g9k-green-village.title":
         "Chip construye un pueblo verde",
+    "today.title":
+        "Metas de hoy",
+    "today.streakDays":
+        "días seguidos",
+    "today.round":
+        "Termina una partida",
+    "today.newGame":
+        "Prueba un juego nuevo",
+    "today.daily":
+        "Juega el juego del día",
+    "today.allDone":
+        "¡Las tres metas de hoy, hechas!",
+    "today.play":
+        "Jugar ya",
+    "today.month":
+        "Insignia de {month}",
+    "today.monthCount":
+        "{n}/{target} metas este mes",
     "played.tab":
         "Jugados",
     "played.title":

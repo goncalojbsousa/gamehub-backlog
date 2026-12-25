@@ -6862,6 +6862,24 @@ const zh: Catalogue = {
         "Chip 的色彩实验室",
     "owngame.g9k-green-village.title":
         "Chip 建绿色村庄",
+    "today.title":
+        "今日任务",
+    "today.streakDays":
+        "天连续",
+    "today.round":
+        "完成一局",
+    "today.newGame":
+        "尝试一款新游戏",
+    "today.daily":
+        "玩每日游戏",
+    "today.allDone":
+        "今天三个任务全部完成！",
+    "today.play":
+        "立即开玩",
+    "today.month":
+        "{month}徽章",
+    "today.monthCount":
+        "本月任务 {n}/{target}",
     "played.tab":
         "玩过的",
     "played.title":

@@ -8,9 +8,14 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
 import { useOptionalPlayer } from '@/src/context/playerContext';
-import { computeDataBadges } from '@/src/lib/player/badges';
+import { computeDataBadges, type DataBadgeId } from '@/src/lib/player/badges';
 import { computePassport, type PassportData } from '@/src/lib/passport';
 import { PLAN_EVENT } from '@/src/lib/gamePlanProgress';
+
+const ICONS: Partial<Record<DataBadgeId, string>> = {
+    explorer: '🧭', persistent: '🔥', recorder: '🏆', guide: '🤝', christmas2026: '🎄', tet2027: '🧧', astroThere: '🔭',
+    orbitKeeper: '🛰️', loveSeason: '💝', chipFriend: '🐣', jamMarketXmas: '🛍️', jamMarket: '🛍️',
+};
 
 export function BadgesPanel() {
     const { t } = useLanguage();
@@ -49,34 +54,30 @@ export function BadgesPanel() {
             <h2 id="badges-title" className="text-xl font-bold text-color_text">
                 {t('badges.title')}
             </h2>
-            <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
                 {badges.map((badge) => {
                     const target = badge.next ?? badge.tiers[badge.tiers.length - 1];
                     const pct = Math.min(1, badge.value / target);
+                    const earned = badge.tier > 0;
                     return (
-                        <li
-                            key={badge.id}
-                            className={`rounded-xl border p-4 ${badge.tier > 0 ? 'border-color_accent bg-color_main' : 'border-border_detail bg-color_main opacity-80'}`}
-                        >
-                            <div className="flex items-center justify-between">
-                                <span className="text-2xl" aria-hidden="true">
-                                    {badge.tier > 0 ? '🏅' : '🔒'}
-                                </span>
-                                <span className="text-sm tracking-widest text-color_accent" aria-label={`${badge.tier}/${badge.tiers.length}`}>
-                                    {'★'.repeat(badge.tier)}
-                                    <span className="text-color_text_sec">{'☆'.repeat(badge.tiers.length - badge.tier)}</span>
-                                </span>
-                            </div>
-                            <h3 className="mt-2 font-bold text-color_text">{t(badge.nameKey)}</h3>
+                        <li key={badge.id} className={`flex flex-col items-center rounded-2xl border-2 p-3 text-center ${earned ? 'border-amber-500/70 bg-amber-500/10' : 'border-border_detail bg-color_main'}`}>
+                            <span className={`text-5xl ${earned ? '' : 'opacity-40 grayscale'}`} aria-hidden="true">
+                                {ICONS[badge.id] ?? '🏅'}
+                            </span>
+                            <span className="mt-1 text-sm tracking-widest text-amber-600 dark:text-amber-400" aria-label={`${badge.tier}/${badge.tiers.length}`}>
+                                {'★'.repeat(badge.tier)}
+                                <span className="text-color_text_sec">{'☆'.repeat(badge.tiers.length - badge.tier)}</span>
+                            </span>
+                            <h3 className="mt-1 text-sm font-bold text-color_text">{t(badge.nameKey)}</h3>
                             <p className="mt-1 text-xs text-color_text_sec">{t(badge.descKey, { target })}</p>
-                            <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-700">
-                                <div className="h-full rounded-full bg-color_accent" style={{ width: `${Math.round(pct * 100)}%` }} />
+                            <div className="mt-auto w-full pt-3">
+                                <div className="h-2.5 w-full overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-700">
+                                    <div className="h-full rounded-full bg-amber-500" style={{ width: `${Math.round(pct * 100)}%` }} />
+                                </div>
+                                <p className="mt-1 text-xs text-color_text_sec">
+                                    {badge.next !== null ? `${Math.min(badge.value, target)}/${target}` : t('badges.maxed')}
+                                </p>
                             </div>
-                            <p className="mt-1 text-xs text-color_text_sec">
-                                {badge.next !== null
-                                    ? `${Math.min(badge.value, target)}/${target} · ${t('badges.next', { target: badge.next })}`
-                                    : t('badges.maxed')}
-                            </p>
                         </li>
                     );
                 })}

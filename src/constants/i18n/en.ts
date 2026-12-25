@@ -6862,6 +6862,24 @@ const en: Catalogue = {
         "Chip's Color Lab",
     "owngame.g9k-green-village.title":
         "Chip Builds a Green Village",
+    "today.title":
+        "Today's goals",
+    "today.streakDays":
+        "day streak",
+    "today.round":
+        "Finish a round",
+    "today.newGame":
+        "Try a new game",
+    "today.daily":
+        "Play the game of the day",
+    "today.allDone":
+        "All three done today!",
+    "today.play":
+        "Play now",
+    "today.month":
+        "{month} badge",
+    "today.monthCount":
+        "{n}/{target} goals this month",
     "played.tab":
         "Played",
     "played.title":

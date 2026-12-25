@@ -6862,6 +6862,24 @@ const ko: Catalogue = {
         "Chip의 색깔 실험실",
     "owngame.g9k-green-village.title":
         "Chip의 초록 마을 만들기",
+    "today.title":
+        "오늘의 목표",
+    "today.streakDays":
+        "일 연속",
+    "today.round":
+        "한 판 끝내기",
+    "today.newGame":
+        "새 게임 해보기",
+    "today.daily":
+        "오늘의 게임 하기",
+    "today.allDone":
+        "오늘 목표 세 개 완료!",
+    "today.play":
+        "지금 하기",
+    "today.month":
+        "{month} 배지",
+    "today.monthCount":
+        "이번 달 목표 {n}/{target}",
     "played.tab":
         "플레이함",
     "played.title":
