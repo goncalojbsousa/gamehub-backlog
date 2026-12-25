@@ -70,6 +70,8 @@ const APPROVED = new Set(
     hall songs synth
     english hunt speech voice kitchen classroom market bedroom beach park scenes lines
     idea ideas tag tags tap taps note notes
+    webhooks
+    passport passports groups
     webhooks contact holdings
     notebook coach saves
     mcp token revoke cancel authorize connect connections connector claude authorization server protected resource

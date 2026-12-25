@@ -6822,6 +6822,8 @@ const zh: Catalogue = {
         "不要直视太阳。请用 ISO 12312-2 日食眼镜，或看小孔投在纸上的影像。墨镜不安全。",
     "owngame.g9k-rice-breeder.title":
         "Chip 水稻育种记",
+    "recap.minorNote":
+        "未满 18 岁，这份总结只有你自己能看到。想给家人看，可以把 Game9K 护照发到家庭群组。",
     "result.stat.time":
         "用时",
     "result.stat.steps":

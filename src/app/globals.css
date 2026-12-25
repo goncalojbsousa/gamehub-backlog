@@ -748,3 +748,26 @@ html[data-fit='light'] .fit-grid > li:not([data-fit]) {
   .wiki-term-card { animation: wiki-sheet-up 180ms ease-out; }
 }
 @keyframes wiki-sheet-up { from { transform: translateY(100%); } }
+
+/* Hộ chiếu Game9K (src/components/year-passport/book.tsx): the leather, the paper and the turn of a page. */
+.year-passport-leather {
+  background:
+    radial-gradient(circle at 80% 12%, rgb(255 255 255 / 0.14), transparent 45%),
+    repeating-linear-gradient(35deg, rgb(255 255 255 / 0.025) 0 2px, transparent 2px 5px),
+    linear-gradient(120deg, #17296b 0%, #2447b8 45%, #1b358c 100%);
+  border-left: 4px solid #12205a;
+  box-shadow: 0 18px 40px -12px rgb(15 23 42 / 0.55);
+}
+.year-passport-paper {
+  background:
+    repeating-radial-gradient(circle at 100% 0%, rgb(37 71 184 / 0.055) 0 1px, transparent 1px 11px),
+    repeating-radial-gradient(circle at 0% 100%, rgb(249 115 22 / 0.06) 0 1px, transparent 1px 13px),
+    #fff7ed;
+  box-shadow: 0 18px 40px -14px rgb(15 23 42 / 0.45), inset 10px 0 18px -14px rgb(124 45 18 / 0.5), inset -10px 0 18px -16px rgb(124 45 18 / 0.35);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .year-passport-next { transform-origin: left center; animation: year-passport-next 420ms cubic-bezier(0.2, 0.7, 0.3, 1); }
+  .year-passport-prev { transform-origin: right center; animation: year-passport-prev 420ms cubic-bezier(0.2, 0.7, 0.3, 1); }
+}
+@keyframes year-passport-next { from { transform: rotateY(62deg); opacity: 0.35; } }
+@keyframes year-passport-prev { from { transform: rotateY(-62deg); opacity: 0.35; } }

@@ -790,7 +790,7 @@ model DailyChallenge {
 
 model ShareLink {
   code            String    @id @db.VarChar(12)
-  kind            String    @db.VarChar(10) // GAME | RESULT | CHALLENGE | RECAP | PLAN | JOURNEY | ASTRO | ORBIT | SEASON | IDEA
+  kind            String    @db.VarChar(10) // GAME | RESULT | CHALLENGE | RECAP | PLAN | JOURNEY | ASTRO | ORBIT | SEASON | IDEA | PASSPORT
   creatorPlayerId String    @db.Uuid
   channel         String    @db.VarChar(10) // zalo | messenger | facebook | tiktok | copy | native | qr
   gameSlug        String?   @db.VarChar(64)
@@ -904,6 +904,7 @@ model FriendGroupMember {
   momentsSent   GroupMoment[]
   momentMutes   GroupMomentMute[] @relation("MomentMuter")
   momentMutedBy GroupMomentMute[] @relation("MomentMuted")
+  passports     GroupPassport[]
 
   // Quan hệ ngược của khoá ngoại có trong migration (DB-4).
   storyChapterReads StoryChapterRead[] @relation("StoryChapterRead_member")
@@ -2355,6 +2356,21 @@ model GroupMoment {
   @@index([groupId, expiresAt(sort: Desc)], name: "idx_group_moment_group_live")
   @@index([senderPlayerId, createdAt(sort: Desc)], name: "idx_group_moment_sender")
   @@index([expiresAt], name: "idx_group_moment_expires")
+}
+
+// Hộ chiếu Game9K (docs/nghiep-vu/136-ho-chieu-game9k.md, migration 20270215090000_player_passport): a member
+// posted the passport of a year into a group. Who, where and which year only: the numbers are worked
+// out again on every read, and the row goes when the member leaves.
+model GroupPassport {
+  id        String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  groupId   String   @db.Uuid
+  playerId  String   @db.Uuid
+  year      Int      @db.SmallInt
+  createdAt DateTime @default(now()) @db.Timestamptz
+
+  member FriendGroupMember @relation(fields: [groupId, playerId], references: [groupId, playerId], onDelete: Cascade, map: "GroupPassport_member_fkey")
+
+  @@unique([groupId, playerId, year])
 }
 
 model GroupMomentView {
