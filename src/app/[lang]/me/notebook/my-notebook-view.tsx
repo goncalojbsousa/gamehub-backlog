@@ -137,7 +137,7 @@ export function MyNotebookView({ games, subjects }: Shelf) {
 
             <section aria-labelledby="notebook-played" className="mt-8">
                 <h2 id="notebook-played" className="mb-2 text-lg font-semibold text-color_text">
-                    {t('played.title')}{played.games ? ` (${played.games.length})` : ''}
+                    {t('played.title')}
                 </h2>
                 <PlayedGames {...played} />
             </section>

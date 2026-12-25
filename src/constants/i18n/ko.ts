@@ -6867,11 +6867,11 @@ const ko: Catalogue = {
     "played.title":
         "플레이한 게임",
     "played.private":
-        "이 목록은 나만 볼 수 있어요.",
+        "비공개 목록: 본인과 관리자만 볼 수 있어요.",
     "played.privateSetting":
         "플레이한 게임 목록: 비공개",
     "played.privateHelp":
-        "항상 켜짐. 나만 볼 수 있고 다른 사람은 볼 수 없어요.",
+        "항상 켜짐. 나와 관리자만 볼 수 있고 다른 사람은 볼 수 없어요.",
     "played.rounds":
         "{n}판",
     "played.last":

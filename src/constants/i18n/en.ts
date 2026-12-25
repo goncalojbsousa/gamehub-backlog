@@ -6867,11 +6867,11 @@ const en: Catalogue = {
     "played.title":
         "Games you played",
     "played.private":
-        "Only you can see this list.",
+        "Private list: only its owner and admins can see it.",
     "played.privateSetting":
         "Played games list: Private",
     "played.privateHelp":
-        "Always on. Only you can see it, nobody else ever can.",
+        "Always on. Only you and admins can see it, outsiders never can.",
     "played.rounds":
         "Rounds: {n}",
     "played.last":

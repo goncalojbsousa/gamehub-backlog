@@ -81,8 +81,9 @@ export const ProfilePage: React.FC<UserProps> = ({ userImage, name, userName, jo
     const { t, locale } = useLanguage();
     const [imageError, setImageError] = useState(false);
     const [activeTab, setActiveTab] = useState<'games' | 'reviews' | 'played'>('games');
-    // The owner's alone: nobody else is even asked for it.
-    const played = usePlayedGames(isOwner);
+    // The owner and admins only: nobody else is even asked for it.
+    const seesPlayed = isOwner || userRole === 'ADMIN';
+    const played = usePlayedGames(seesPlayed, isOwner ? undefined : userId);
     
     const validUserImage = !imageError ? (userImage || "/placeholder-user.webp") : "/placeholder-user.webp";
     
@@ -439,7 +440,7 @@ export const ProfilePage: React.FC<UserProps> = ({ userImage, name, userName, jo
                                 >
                                     {t('profile.reviews')} ({reviewCount})
                                 </button>
-                                {isOwner ? (
+                                {seesPlayed ? (
                                     <button
                                         onClick={() => setActiveTab('played')}
                                         className={`px-6 py-3 rounded-lg font-medium transition duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent ${
@@ -650,7 +651,7 @@ export const ProfilePage: React.FC<UserProps> = ({ userImage, name, userName, jo
                         </div>
                     )}
 
-                    {isOwner && activeTab === 'played' && <PlayedGames {...played} />}
+                    {seesPlayed && activeTab === 'played' && <PlayedGames {...played} />}
 
                     {activeTab === 'reviews' && (
                         <div className="animate-slide-in-up">

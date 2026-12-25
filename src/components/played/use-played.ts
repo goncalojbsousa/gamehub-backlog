@@ -5,8 +5,8 @@ import { useOptionalPlayer } from '@/src/context/playerContext';
 import { authHeaders } from '@/src/lib/player/sync';
 import type { PlayedGame } from '@/src/lib/player/played';
 
-/** The player's own list. `games` is null while loading. `enabled` false asks nothing. */
-export function usePlayedGames(enabled = true) {
+/** The player's own list, or (`userId`, admins only) another account's. `games` is null while loading. `enabled` false asks nothing. */
+export function usePlayedGames(enabled = true, userId?: string) {
     const identity = useOptionalPlayer()?.identity ?? null;
     const [games, setGames] = useState<PlayedGame[] | null>(null);
     const [error, setError] = useState<string | null>(null);
@@ -19,7 +19,7 @@ export function usePlayedGames(enabled = true) {
             setGames([]);
             return;
         }
-        fetch('/api/player/played', { headers: authHeaders(identity), credentials: 'same-origin', cache: 'no-store' })
+        fetch(userId ? `/api/player/played?user=${encodeURIComponent(userId)}` : '/api/player/played', { headers: authHeaders(identity), credentials: 'same-origin', cache: 'no-store' })
             .then(async (res) => {
                 const body = await res.json().catch(() => null);
                 if (!res.ok) throw new Error(`${res.status} ${body?.error ?? res.statusText}`);
@@ -29,6 +29,6 @@ export function usePlayedGames(enabled = true) {
         return () => {
             live = false;
         };
-    }, [enabled, identity, attempt]);
+    }, [enabled, userId, identity, attempt]);
     return { games, error, retry: useCallback(() => setAttempt((n) => n + 1), []) };
 }

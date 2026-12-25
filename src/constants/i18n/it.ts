@@ -6867,11 +6867,11 @@ const it: Catalogue = {
     "played.title":
         "Giochi a cui hai giocato",
     "played.private":
-        "Solo tu vedi questo elenco.",
+        "Elenco privato: lo vedono solo il proprietario e gli amministratori.",
     "played.privateSetting":
         "Elenco dei giochi giocati: Privato",
     "played.privateHelp":
-        "Sempre attivo. Lo vedi solo tu, nessun altro.",
+        "Sempre attivo. Lo vedete solo tu e gli amministratori, nessun altro.",
     "played.rounds":
         "Partite: {n}",
     "played.last":

@@ -6867,11 +6867,11 @@ const ja: Catalogue = {
     "played.title":
         "遊んだゲーム",
     "played.private":
-        "このリストは自分だけが見られます。",
+        "非公開の一覧：本人と管理者だけが見られます。",
     "played.privateSetting":
         "遊んだゲームの一覧：非公開",
     "played.privateHelp":
-        "常にオン。自分だけが見られ、他の人は見られません。",
+        "常にオン。自分と管理者だけが見られ、外部の人は見られません。",
     "played.rounds":
         "{n} 回",
     "played.last":

@@ -6869,11 +6869,11 @@ const vi = {
     "played.title":
         "Game đã chơi",
     "played.private":
-        "Chỉ mình bạn thấy danh sách này.",
+        "Danh sách riêng tư: chỉ chủ hồ sơ và quản trị viên thấy.",
     "played.privateSetting":
         "Danh sách game đã chơi: Riêng tư",
     "played.privateHelp":
-        "Luôn bật, không tắt được. Chỉ bạn thấy, người khác không bao giờ xem được.",
+        "Luôn bật, không tắt được. Chỉ bạn và quản trị viên thấy, người ngoài không bao giờ xem được.",
     "played.rounds":
         "{n} lượt",
     "played.last":

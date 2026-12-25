@@ -14,7 +14,16 @@ export interface PlayedGame {
 
 /** Newest first. A game taken off the site is left out: there is nothing to open. */
 export async function playedGames(writer: Writer): Promise<PlayedGame[]> {
-    const ids = await playerIds(writer);
+    return gamesOfPlayers(await playerIds(writer));
+}
+
+/** The same list for an account, for an admin only (the route checks). */
+export async function playedGamesOfUser(userId: string): Promise<PlayedGame[]> {
+    const players = await prisma.player.findMany({ where: { userId }, select: { id: true } });
+    return gamesOfPlayers(players.map((p) => p.id));
+}
+
+async function gamesOfPlayers(ids: string[]): Promise<PlayedGame[]> {
     const rows: PlayedRow[] = await prisma.playerGameStat.findMany({
         where: { playerId: { in: ids } },
         select: { gameSlug: true, rounds: true, lastPlayedAt: true },

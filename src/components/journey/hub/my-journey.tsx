@@ -7,6 +7,7 @@
  */
 
 import Link from '@/src/components/locale-link';
+import dynamic from 'next/dynamic';
 import { useEffect, useState } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
 import { useUser } from '@/src/context/userContext';
@@ -19,6 +20,8 @@ import { JourneyShare } from './journey-share';
 import { useJourney } from './use-journey';
 import { ExoSkyJourneyCard } from '@/src/components/exo-sky/journey-card';
 import type { StampOut } from './model';
+
+const PassportInvite = dynamic(() => import('@/src/components/year-passport/invite'), { ssr: false });
 
 interface ApiGroup {
     id: string;
@@ -33,6 +36,12 @@ export function MyJourney() {
     const { data, state, reload, markSeen } = useJourney({ kind: 'me' });
     const [sharing, setSharing] = useState<StampOut | null>(null);
     const [groups, setGroups] = useState<ApiGroup[] | null>(null);
+
+    // The passport is drawn after the data arrives, so the browser's own jump to #passport finds nothing.
+    const ready = data !== null;
+    useEffect(() => {
+        if (ready && window.location.hash === '#passport') document.getElementById('passport')?.scrollIntoView();
+    }, [ready]);
 
     useEffect(() => {
         if (!isAuthenticated) return setGroups(null);
@@ -50,6 +59,7 @@ export function MyJourney() {
         <div className="mx-auto w-full max-w-[1440px] px-4 py-4 sm:py-6 lg:px-6">
             <h1 className="text-2xl font-bold text-color_text sm:text-3xl">{t('j3.me.title')}</h1>
             <p className="mt-1 text-sm italic text-color_text_sec">“{t(JOURNEY_MOTTO_KEY)}”</p>
+            <PassportInvite className="mt-3" />
 
             {state === 'error' ? (
                 <div className="mt-4 rounded-lg border border-border_detail bg-color_sec p-4">
