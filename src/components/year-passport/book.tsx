@@ -16,6 +16,7 @@ import { useLanguage } from '@/src/context/languageContext';
 import type { TranslationKey } from '@/src/constants/translations';
 import { playPath } from '@/src/data/play-path';
 import { ITEM_BY_ID } from '@/src/lib/chip-items/catalog';
+import { NO_PAINT } from '@/src/lib/chip-items/paint';
 import { levelTitleKey, MAX_LEVEL } from '@/src/lib/gamification/rules';
 import { STAGES } from '@/src/lib/journey/stages';
 import { OgLogo } from '@/src/lib/og/logo';
@@ -227,7 +228,7 @@ function Garage({ p, c }: PageProps) {
         <>
             <div className="grid flex-1 grid-cols-2 items-end gap-[2cqw] rounded-xl bg-gradient-to-b from-sky-100 to-sky-50 p-[3cqw]">
                 <Chip layers={g.chip} className="w-full" />
-                <Vehicle id={g.vehicle as VehicleId} paint={g.paint} parts={parts} decal={g.decal} hullBuilt={g.hullBuilt} />
+                <Vehicle id={g.vehicle as VehicleId} paint={g.paint} parts={parts} decal={g.decal} hullBuilt={g.hullBuilt} book={NO_PAINT} />
             </div>
             {g.shelf.length ? (
                 <ul className="flex justify-center gap-[4cqw] rounded-b border-b-[6px] border-[#B45309] pt-[4cqw]">
