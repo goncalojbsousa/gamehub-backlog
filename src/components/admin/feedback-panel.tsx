@@ -5,8 +5,10 @@ import Link from '@/src/components/locale-link';
 import { useLanguage } from '@/src/context/languageContext';
 import { useFeedbackCopy, type FeedbackCopy } from '@/src/app/[lang]/feedback/copy';
 import { GameVoiceAdmin, type PickedGame } from './game-voice-admin';
+import { NewsCommentsAdmin } from './news-comments-admin';
+import { ReplyBox } from './reply-box';
 import {
-    FEEDBACK_STATUSES, REPLY_MAX, SITE_UPDATE_KINDS, UPDATE_BODY_MAX, UPDATE_TITLE_MAX, parseSiteUpdate,
+    FEEDBACK_STATUSES, SITE_UPDATE_KINDS, UPDATE_BODY_MAX, UPDATE_TITLE_MAX, parseSiteUpdate,
     type FeedbackAdminChange, type FeedbackStatus, type SiteUpdateKind,
 } from '@/src/lib/feedback/rules';
 
@@ -88,6 +90,9 @@ export function FeedbackPanel() {
         <div className="p-4 sm:p-6">
             <UpdateBoard c={c} locale={locale} updates={updates} picked={picked} onPublished={() => { setPicked([]); void load(); }} onChanged={load} />
 
+            {/* Doc 140: comments under the articles, waiting for a yes or a no. */}
+            <NewsCommentsAdmin />
+
             {/* Doc 95: choose a game to see its tags and ideas; the list below then keeps only its Góp ý. */}
             <GameVoiceAdmin game={game} onPick={setGame} updates={updates} />
 
@@ -148,43 +153,6 @@ export function FeedbackPanel() {
                     </li>
                 ))}
             </ul>
-        </div>
-    );
-}
-
-function ReplyBox({ c, item, save }: { c: FeedbackCopy; item: Item; save: (reply: string | null) => Promise<boolean> }) {
-    const [text, setText] = useState(item.reply ?? '');
-    const [state, setState] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle');
-    useEffect(() => setText(item.reply ?? ''), [item.reply]);
-    const dirty = text.trim() !== (item.reply ?? '');
-    return (
-        <div className="mt-3">
-            <label htmlFor={`reply-${item.id}`} className="block text-sm font-semibold text-color_text">{c.adm_reply}</label>
-            <textarea
-                id={`reply-${item.id}`}
-                value={text}
-                maxLength={REPLY_MAX}
-                rows={3}
-                onChange={(e) => { setText(e.target.value); setState('idle'); }}
-                className={`mt-1 ${field}`}
-            />
-            <p className="mt-1 text-xs text-color_text_sec">{c.adm_replyHint}</p>
-            <div className="mt-2 flex flex-wrap items-center gap-3">
-                <button
-                    type="button"
-                    disabled={!dirty || state === 'saving' || text.trim().length === 1}
-                    onClick={async () => {
-                        setState('saving');
-                        setState((await save(text.trim() || null)) ? 'saved' : 'error');
-                    }}
-                    className={primary}
-                >
-                    {c.adm_replySave}
-                </button>
-                {state === 'saved' ? <span className="text-sm text-color_text_sec" role="status">{c.adm_saved}</span> : null}
-                {state === 'error' ? <span className="text-sm text-red-600 dark:text-red-400" role="alert">{c.tooShort}</span> : null}
-                {item.reply && item.replySeen ? <span className="text-sm text-emerald-700 dark:text-emerald-300">✓ {c.adm_replySeen}</span> : null}
-            </div>
         </div>
     );
 }

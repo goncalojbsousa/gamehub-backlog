@@ -6,6 +6,7 @@ import { runNightlyLinkCheck, type LinkRunSummary } from '@/src/lib/link-health/
 import { syncSearchConsole, type GscSync } from '@/src/lib/admin/share-seo/gsc-store';
 import { GscError } from '@/src/lib/admin/share-seo/gsc';
 import { purgeOldNotes } from '@/src/lib/game-voice/notes';
+import { purgeDroppedComments } from '@/src/lib/news-comments/db';
 import { purgeConnectors } from '@/src/lib/connector/store';
 import { CURATION_TAG } from '@/src/lib/shelves/tags';
 
@@ -47,6 +48,15 @@ export async function GET(request: Request) {
         console.error('[cron/nightly] game notes purge failed', error);
     }
 
+    // Doc 140: comments under an article that were refused or taken back are deleted after 90 days.
+    let comments: number | null = null;
+    try {
+        comments = await purgeDroppedComments();
+        console.info('[cron/nightly] dropped news comments deleted', comments);
+    } catch (error) {
+        console.error('[cron/nightly] news comments purge failed', error);
+    }
+
     // Doc 138: used-up codes and tokens, idle connections and old logs of the Claude connector.
     try {
         await purgeConnectors();
@@ -77,7 +87,7 @@ export async function GET(request: Request) {
     }
 
     if (!result) return NextResponse.json({ ok: false, error: 'nightly_failed', search, links }, { status: 500 });
-    return NextResponse.json({ ok: true, ...result, notes, search, links, ms: Date.now() - started });
+    return NextResponse.json({ ok: true, ...result, notes, comments, search, links, ms: Date.now() - started });
 }
 
 /** Seconds kept free at the end for recording the results and answering. */
