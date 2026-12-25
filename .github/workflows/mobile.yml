@@ -8,29 +8,10 @@
 # placeholders that only let the build start.
 name: Mobile
 
-# Kept cheap (24/12/2026), so the repository can go private without paying for thousands of minutes a day:
-# - a change that only touches writing (docs, reports, Markdown, the 9kholdings page) does not start the phones;
-# - a draft PR waits until it is marked ready;
-# - on a PR, a new push stops the run of the push before it;
-# - on main, a run is never stopped half way (a stopped run is minutes spent for nothing and main was rarely
-#   green): it finishes, and of the merges that land meanwhile only the newest is queued and tested next.
+# Manual only (25/12/2026): these jobs no longer start on a push or a PR. Run them from
+# Actions > Mobile > Run workflow, choosing the branch, at least before each release.
 on:
-  push:
-    branches: [main]
-    paths-ignore:
-      - 'docs/**'
-      - 'reports/**'
-      - '**/*.md'
-      - 'sites/9kholdings/**'
-      - '.claude/**'
-  pull_request:
-    types: [opened, synchronize, reopened, ready_for_review]
-    paths-ignore:
-      - 'docs/**'
-      - 'reports/**'
-      - '**/*.md'
-      - 'sites/9kholdings/**'
-      - '.claude/**'
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -49,10 +30,11 @@ jobs:
       fail-fast: false
       matrix:
         engine: [chromium, webkit]
-        # The test files are split in three parts that run side by side, so each job stays well under the limit
+        # The test files are split in four parts that run side by side, so each job stays well under the limit
         # as more games add their own phone tests. Two parts until 23/12/2026: WebKit 1 was cancelled at 45 min
-        # with no failing test, 32 min of tests after a slow install.
-        shard: [1, 2, 3]
+        # with no failing test, 32 min of tests after a slow install. Three parts until 24/12/2026: WebKit 2 ran past
+        # 45 min on main and on two branches, again with no failing test.
+        shard: [1, 2, 3, 4]
     env:
       DATABASE_URL: postgresql://ci:ci@127.0.0.1:5432/none
       AUTH_SECRET: ci-placeholder-not-a-secret
@@ -125,10 +107,10 @@ jobs:
           done
           cat serve.log
           exit 1
-      # Every third file (sorted by name) goes to each shard; together the three shards run all of tests/mobile.
+      # Every fourth file (sorted by name) goes to each shard; together the four shards run all of tests/mobile.
       - name: Phone tests
         run: |
-          files=$(ls tests/mobile/*.test.mjs | sort | awk -v s=${{ matrix.shard }} 'NR % 3 == s % 3')
+          files=$(ls tests/mobile/*.test.mjs | sort | awk -v s=${{ matrix.shard }} 'NR % 4 == s % 4')
           echo "$files"
           node --test --test-concurrency=1 $files
         env:

@@ -2326,7 +2326,7 @@ const ja: Catalogue = {
     "about.reason9Title":
         "選び抜き、理由も見せる",
     "about.reason9Text":
-        "2万本以上から選んだ1,970本以上。棚に並ぶのは特に良い約300本。スコアをタップすると計算方法が見られます。偽の利用者数は載せません。",
+        "2万本以上から選んだ{games}本以上。棚に並ぶのは特に良い{shelf}本以上。スコアをタップすると計算方法が見られます。偽の利用者数は載せません。",
     "about.reason10Title":
         "どの国のスタジオも権利はそのまま",
     "about.reason10Text":
@@ -6786,6 +6786,8 @@ const ja: Catalogue = {
         "Chip の宇宙船うちあげ",
     "owngame.g9k-time-train.title":
         "時間列車",
+    "owngame.g9k-chip-garden-design.title":
+        "Chip の庭づくり",
     "owngame.g9k-chip-spot-the-mistake.title":
         "Chip のまちがいさがし",
     "nav.wiki":
@@ -6804,6 +6806,10 @@ const ja: Catalogue = {
         "認可を受けた決済事業者を通じた、Launchpad でのスタジオ支援の受け付け",
     "roadmap.item.5.0.0.features.8":
         "任意加入の Game9K Plus：大きなルーム、大会、飾り。日程は未定、お金で勝つ仕組みはなし",
+    "owngame.g9k-chip-tallest-tower.title":
+        "Chip、世界一高いタワーをつくる",
+    "owngame.g9k-chip-spine-disc.title":
+        "Chip と椎間板のひみつ",
     "owngame.g9k-chip-family-tree-18.title":
         "Chip と18世代の呼び名",
     "astro.where.vnPart":
@@ -6816,6 +6822,18 @@ const ja: Catalogue = {
         "太陽を直接見ないでね。ISO 12312-2 の日食グラスか、小さな穴で紙に映した像で見よう。サングラスは安全ではありません。",
     "owngame.g9k-rice-breeder.title":
         "Chip の稲の品種づくり",
+    "home.trust.label":
+        "Game9Kの約束",
+    "home.trust.picked":
+        "棚のゲームは一本ずつ厳選",
+    "home.trust.noGambling":
+        "ギャンブル・賭けなし",
+    "home.trust.noInstall":
+        "ブラウザで遊べる、インストール不要",
+    "home.trust.free":
+        "無料、アカウント不要",
+    "owngame.g9k-chip-zoo.title":
+        "動物園で Chip をさがせ",
 };
 
 export default ja;

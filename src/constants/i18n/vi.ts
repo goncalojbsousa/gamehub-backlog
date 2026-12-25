@@ -2328,7 +2328,7 @@ const vi = {
     "about.reason9Title":
         "Chọn lọc và nói rõ vì sao",
     "about.reason9Text":
-        "Hơn 1.970 game chọn từ hơn 20.000; khoảng 300 game hay nhất được bày lên kệ. Bấm vào điểm để xem cách chấm. Không số người dùng ảo.",
+        "Hơn {games} game chọn từ hơn 20.000; hơn {shelf} game hay nhất được bày lên kệ. Bấm vào điểm để xem cách chấm. Không số người dùng ảo.",
     "about.reason10Title":
         "Studio mọi nước, giữ bản quyền",
     "about.reason10Text":
@@ -6788,6 +6788,8 @@ const vi = {
         "Chip Phóng Tàu",
     "owngame.g9k-time-train.title":
         "Đoàn Tàu Thời Gian",
+    "owngame.g9k-chip-garden-design.title":
+        "Chip thiết kế vườn",
     "owngame.g9k-chip-spot-the-mistake.title":
         "Chip soi chỗ sai",
     "nav.wiki":
@@ -6806,6 +6808,10 @@ const vi = {
         "Nhận tiền ủng hộ cho studio trên Launchpad, qua đơn vị thanh toán được cấp phép",
     "roadmap.item.5.0.0.features.8":
         "Gói Game9K Plus tự chọn: phòng chơi lớn hơn, giải đấu, đồ trang trí. Chưa có ngày, không mua để thắng",
+    "owngame.g9k-chip-tallest-tower.title":
+        "Chip chinh phục tháp cao nhất Thế Giới",
+    "owngame.g9k-chip-spine-disc.title":
+        "Chip tìm hiểu Thoát Vị",
     "owngame.g9k-chip-family-tree-18.title":
         "Chip tập gọi tên gia phả 18 đời",
     "astro.where.vnPart":
@@ -6818,6 +6824,18 @@ const vi = {
         "Đừng nhìn thẳng vào Mặt Trời. Dùng kính ISO 12312-2 hoặc xem bóng chiếu qua lỗ kim lên giấy. Kính râm không an toàn.",
     "owngame.g9k-rice-breeder.title":
         "Chip Lai Giống Lúa",
+    "home.trust.label":
+        "Cam kết của Game9K",
+    "home.trust.picked":
+        "Chọn từng game lên kệ",
+    "home.trust.noGambling":
+        "Không cờ bạc, cá cược",
+    "home.trust.noInstall":
+        "Chơi trên web, không cài đặt",
+    "home.trust.free":
+        "Miễn phí, không cần tài khoản",
+    "owngame.g9k-chip-zoo.title":
+        "Tìm Chip trong vườn thú",
 };
 
 export type TranslationKey = keyof typeof vi;

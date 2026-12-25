@@ -2326,7 +2326,7 @@ const hi: Catalogue = {
     "about.reason9Title":
         "चुने हुए गेम, वजह के साथ",
     "about.reason9Text":
-        "20,000 से ज़्यादा में से चुने गए 1,970 से ज़्यादा गेम; करीब 300 सबसे अच्छे शेल्फ़ पर हैं। स्कोर पर टैप करके देखें कि वह कैसे निकला। यूज़र की नकली संख्या नहीं।",
+        "20,000 से ज़्यादा में से चुने गए {games} से ज़्यादा गेम; {shelf} से ज़्यादा सबसे अच्छे शेल्फ़ पर हैं। स्कोर पर टैप करके देखें कि वह कैसे निकला। यूज़र की नकली संख्या नहीं।",
     "about.reason10Title":
         "हर देश के स्टूडियो, अधिकार उन्हीं के",
     "about.reason10Text":
@@ -6786,6 +6786,8 @@ const hi: Catalogue = {
         "Chip का रॉकेट सफ़र",
     "owngame.g9k-time-train.title":
         "समय की रेलगाड़ी",
+    "owngame.g9k-chip-garden-design.title":
+        "Chip का बगीचा डिज़ाइन",
     "owngame.g9k-chip-spot-the-mistake.title":
         "Chip ढूँढे गलती",
     "nav.wiki":
@@ -6804,6 +6806,10 @@ const hi: Catalogue = {
         "Launchpad पर लाइसेंस प्राप्त भुगतान सेवा से स्टूडियो के लिए समर्थन राशि लेना",
     "roadmap.item.5.0.0.features.8":
         "वैकल्पिक Game9K Plus: बड़े रूम, टूर्नामेंट, सजावट। अभी तारीख तय नहीं, और पैसे देकर जीत नहीं",
+    "owngame.g9k-chip-tallest-tower.title":
+        "Chip बनाए दुनिया की सबसे ऊँची मीनार",
+    "owngame.g9k-chip-spine-disc.title":
+        "Chip और रीढ़ की डिस्क",
     "owngame.g9k-chip-family-tree-18.title":
         "Chip सीखे 18 पीढ़ियों के नाम",
     "astro.where.vnPart":
@@ -6816,6 +6822,18 @@ const hi: Catalogue = {
         "सूर्य को सीधे न देखें। ISO 12312-2 चश्मा पहनें या बारीक छेद से कागज़ पर पड़ी छवि देखें। धूप का चश्मा सुरक्षित नहीं है।",
     "owngame.g9k-rice-breeder.title":
         "Chip और धान की नई किस्में",
+    "home.trust.label":
+        "Game9K के वादे",
+    "home.trust.picked":
+        "शेल्फ़ का हर गेम चुना हुआ",
+    "home.trust.noGambling":
+        "न जुआ, न सट्टा",
+    "home.trust.noInstall":
+        "वेब पर खेलें, इंस्टॉल नहीं",
+    "home.trust.free":
+        "मुफ़्त, खाता ज़रूरी नहीं",
+    "owngame.g9k-chip-zoo.title":
+        "चिड़ियाघर में Chip को ढूँढो",
 };
 
 export default hi;

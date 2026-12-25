@@ -72,9 +72,12 @@ Báo cho Game9K: `G9K.roundStart()` khi bấm bắt đầu, `G9K.score(T)` mỗi
 
 | Mục | Cách làm |
 |---|---|
-| Phân hạng máy lúc mở | `low` nếu WebGL phần mềm, `saveData`, `deviceMemory ≤ 2` hoặc `hardwareConcurrency ≤ 2`; `mid` nếu là máy cảm ứng hoặc `deviceMemory ≤ 4` / `hardwareConcurrency ≤ 4`; còn lại `high` |
-| Theo hạng | high: 135.000 cụm tuyết, 4.500 bông tuyết rơi, pixel ratio ≤ 2, khử răng cưa · mid: 90.000 / 2.500 / ≤ 1,5 / không khử răng cưa · low: 55.000 / 1.200 / 1 / không. Cụm tuyết to lên theo √(135.000 / số cụm) để mặt tuyết vẫn kín |
-| Tự hạ khi FPS thấp | Đo FPS mỗi 2 giây khi đang chơi; dưới 40 FPS thì hạ một bậc: giảm pixel ratio (bước 0,25, thấp nhất 0,6) → giảm số bông tuyết vẽ còn một nửa (thấp nhất 600) → tắt viền hoạt hình (outline) và quầng khí quyển. Trên 57 FPS liên tục 10 giây thì trả lại pixel ratio từng bậc, không vượt mức của hạng |
+| Phân hạng máy lúc mở | `low` nếu WebGL phần mềm, `saveData`, `deviceMemory ≤ 2` hoặc `hardwareConcurrency ≤ 2`; `phone` nếu ngón tay là cách trỏ chính và cạnh ngắn màn hình dưới 600 px; `mid` nếu là máy cảm ứng khác (máy tính bảng, laptop cảm ứng) hoặc `deviceMemory ≤ 4` / `hardwareConcurrency ≤ 4`; còn lại `high` |
+| Theo hạng | high: 135.000 cụm tuyết × 80 tam giác, 4.500 bông tuyết rơi, pixel ratio ≤ 2, khử răng cưa · mid: 90.000 × 80 / 2.500 / ≤ 1,5 / không khử răng cưa · phone: 45.000 × 36 / 1.500 / ≤ 1,25 / không, không vân tuyết · low: 55.000 × 36 (điện thoại 45.000) / 1.200 / 1 / không. Cụm tuyết to lên theo √(135.000 / số cụm) để mặt tuyết vẫn kín; riêng cụm ở mép vệt ủi co về cỡ hạng mid để vệt không bị lấp hẹp lại |
+| Tự hạ khi FPS thấp | Đo FPS mỗi 2 giây từ lúc đếm ngược; dưới 50 FPS (hai bậc đầu) hoặc dưới 40 FPS (các bậc sau) thì hạ một bậc: gỡ vân tuyết → đổi cụm tuyết sang hình ít mặt (80 xuống 36 tam giác; hạng đã dùng 36 thì xuống 20) → giảm pixel ratio (bước 0,25, thấp nhất 0,6) → giảm số bông tuyết vẽ còn một nửa (thấp nhất 600) → tắt viền hoạt hình và quầng khí quyển. Bậc đã hạ được nhớ 14 ngày (`localStorage`, khoá `g9k.snowPlow.qualityStep`), sau đó đo lại từ đầu. Trên 57 FPS liên tục 10 giây thì trả lại pixel ratio từng bậc, trừ điện thoại |
+| Nhịp khung | Máy cảm ứng vẽ tối đa khoảng 60 khung/giây, kể cả màn 90 và 120 Hz |
+| Kính mờ | Máy cảm ứng (`pointer: coarse`) bỏ hết `backdrop-filter`, thay bằng nền đặc hơi trong |
+| Đẩy dữ liệu | Độ cao tuyết chỉ đẩy dải cụm vừa đổi (`updateRange`); bảng xếp hạng chỉ dựng lại khi thứ hạng hoặc người chơi đổi, điểm đổi thì thay chữ tại chỗ |
 | Bóng | Game không dùng shadow map (đổ bóng bằng shader toon), nên bậc "bóng" là tắt viền outline (đỡ nửa số lần vẽ nhân vật) |
 | Âm thanh | Toàn bộ nhạc và tiếng động tạo bằng WebAudio, không có tệp; `AudioContext` chỉ tạo sau lần chạm/phím đầu tiên |
 | Ảnh | Game không tải ảnh nào. Ảnh bìa chỉ dùng ở thẻ game của Game9K |
@@ -82,8 +85,29 @@ Báo cho Game9K: `G9K.roundStart()` khi bấm bắt đầu, `G9K.score(T)` mỗi
 | Preload | `<link rel=preload as=script>` cho `vendor/three-r128.min.js` và `snow-plow.js` để tải song song với CSS |
 | Trang chơi | Iframe chỉ tải khi người chơi mở trang chơi (như mọi game) |
 
-- Thử hạng khác: thêm `?quality=low|mid|high` vào địa chỉ game (dùng khi chụp ảnh bìa và kiểm tra).
+- Thử hạng khác: thêm `?quality=low|phone|mid|high` vào địa chỉ game (dùng khi chụp ảnh bìa và kiểm tra). Khi ép hạng, game không đọc và không ghi bậc đã nhớ.
 - Đồng hồ lượt cộng thời gian thật giữa hai khung hình (tối đa 3 giây một lần, để máy rất chậm không "ăn gian" được thời gian), dừng khi thẻ ẩn hoặc khi mở menu ☰ trên điện thoại.
+
+### Đo trước và sau trên điện thoại (25/12/2026)
+
+Góp ý ngày 21/12: game quá chậm trên điện thoại Samsung. Đo bằng `tools/perf/snow-plow-measure.cjs`: khung 390×844, CPU chậm 4 lần, `deviceMemory` 6, lái thẳng 14 giây.
+
+| Số đo | Trước (hạng mid) | Sau (hạng phone) |
+|---|---|---|
+| Tam giác mỗi khung lúc mở | 7,27 triệu | 1,69 triệu (giảm 77%) |
+| Tam giác mỗi khung khi đang chơi, đã tự hạ bậc | 7,29 triệu | 0,98–0,99 triệu (giảm 86%) |
+| Lượt vẽ mỗi khung lúc mở | 236 | 236 |
+| Lượt vẽ mỗi khung khi đang chơi | 403–406 | 312–408 |
+| Dữ liệu đẩy lên card mỗi khung | 381 KB | 87–146 KB |
+| Phần tử dùng kính mờ đang có trong trang | 32 | 0 |
+| FPS (đồ hoạ phần mềm, chỉ để so) | 0,6–1,0 | 3,5–4,7 |
+
+- **FPS trên là của Chromium vẽ bằng CPU (SwiftShader), không phải của điện thoại.** Chưa đo trên máy thật. Máy đo quá chậm nên cả hai bản đều hạ gần hết các bậc trong lúc đo.
+- Lượt vẽ gần như không đổi: phần này là nhân vật, trùm và viền, không phải tuyết.
+- Điểm: công thức không đổi. Mô phỏng ủi 40 giây ở 60 khung/giây, 45.000 cụm so với 90.000 cụm cho điểm lệch từ -2,5% đến +4%, do mỗi khung làm tròn số khối (đã có sẵn giữa các hạng máy).
+- Màn 120 Hz trước đây được lợi: ở xe cấp 1, vẽ 120 khung/giây cho điểm cao hơn khoảng 70% so với 60 khung/giây, vì mỗi khung có tuyết được tính ít nhất 1 khối. Giới hạn 60 khung/giây bỏ phần lợi này trên máy cảm ứng. Máy tính màn 120 Hz vẫn còn.
+- Ảnh 390×844: `anh/18-dien-thoai-chon-truoc-390.webp`, `…-chon-sau-390.webp`, `…-choi-truoc-390.webp`, `…-choi-sau-390.webp` (chụp trước khi tự hạ bậc).
+- Để sau, nếu máy thật vẫn chậm: chia cụm tuyết theo vùng và ẩn vùng ở mặt khuất của hành tinh.
 
 ### Kích thước tải (đo 16/12/2026)
 
@@ -112,6 +136,7 @@ Tuổi `ALL`: đánh trùm bằng bóng tuyết kiểu hoạt hình, không máu
 
 - Chơi một mình: game không gọi mạng, không đọc gì của người chơi. Bản gốc lưu "callsign" vào `localStorage` và mã tab vào `sessionStorage`: đã gỡ cùng DOMAIN 11.
 - Chơi cùng bạn (S11, mục 13): chỉ lưu một biệt danh (`localStorage` khoá `g9k-snowplow-name`), chỉ gửi trạng thái game và biệt danh lên kênh Realtime của phòng; đọc `/api/friends` (cùng nguồn) để biết người chơi có nhóm bạn không. Không có trò chuyện.
+- Lưu trên máy bậc chất lượng hình đã hạ (`localStorage` khoá `g9k.snowPlow.qualityStep`: hạng máy, số bậc, thời điểm), không gửi đi đâu.
 - Không có tên người chơi khi chơi một mình: hàng của người chơi trên bảng điểm ghi "Bạn".
 - Không quảng cáo, không mua bán; "sao" chỉ dùng để nâng cấp máy ủi trong lượt và mất khi lượt kết thúc.
 

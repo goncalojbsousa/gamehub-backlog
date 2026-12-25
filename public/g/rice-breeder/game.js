@@ -93,7 +93,7 @@ G9K.load({ old: 'g9k_rice_breeder_v1', progress: RiceBreeder.reached, round: ['n
         var slip = null; result.fields.forEach(function (f, p) { var k = SLIP[reason(f, result.lines[p]).key]; if (k && !slip && couldHelp(f)) slip = k; }); if (coach) { if (slip) coach.miss(slip, hintOf(slip)); else coach.good(); }
         if (g.ref.mode !== 'long' ? !g.done : g.store > 0) C.now(g);
     }
-    /** A bar for each season so far. */
+    /** A bar for each of the last n seasons. Eight is the most that fits a 320 px page with three-digit harvests. */
     function years(box, n) { box.textContent = ''; var list = g.got.slice(-n), big = Math.max.apply(null, list.concat(1)); list.forEach(function (v) { var d = el('div', '', String(v)); d.style.height = Math.max(24, v / big * 100) + '%'; box.appendChild(d); }); box.setAttribute('role', 'img'); box.setAttribute('aria-label', T('Từng mùa: ', 'Each season: ') + g.got.join(', ')); return box; }
     function hudAfter() { years($('hist'), 9); $('hist').hidden = false; $('total').innerHTML = SACK + ' ' + num(g.total); if (g.ref.mode === 'long') $('season').textContent = T('Mùa ', 'Season ') + g.got.length + ' · ' + T('kho ', 'store ') + num(Math.max(0, g.store)); }
     /** Chip only speaks up when some other choice on the shelf would have been clearly better. */
@@ -149,7 +149,7 @@ G9K.load({ old: 'g9k_rice_breeder_v1', progress: RiceBreeder.reached, round: ['n
         var m = g.ref.mode, b = S.open('end'), face = el('div', 'chipBox'), top = g.lines.filter(function (l) { return !l.real; }).sort(function (x, y) { return C.base(y.dna) + 12 * count(y) - C.base(x.dna) - 12 * count(x); })[0], mine = view;
         function count(l) { return C.TRAIT.filter(function (t) { return C.has(l.dna, t); }).length; }
         put(b, el('h1', '', m === 'long' ? T('Đi được ', 'You went ') + g.got.length + T(' mùa', ' seasons') : T('Tám mùa đã xong!', 'Eight seasons done!')), el('b', 'big', num(g.total)), el('p', 'sub', T('giạ lúa', 'baskets of rice') + (replay ? ' · ' + T('chơi lại cho vui, không tính', 'a replay, not counted') : m === 'long' ? ' · ' + T('kỷ lục riêng ', 'your own best ') + num(kept.long) : m === 'day' ? ' · ' + T('đề hôm nay', 'today’s fields') : m === 'eight' ? ' · ' + T('kỷ lục ', 'best ') + num(kept.best) : '')));
-        b.appendChild(years(el('div', 'years'), 12));
+        b.appendChild(years(el('div', 'years'), 8));
         if (top) { var t = html('div', 'best', A.bag(shares(top.dna)) + '<div class="in"></div>'), box = t.querySelector('.in'); put(box, el('b', '', T('Dòng tốt nhất: nền ', 'Best line: base ') + C.base(top.dna)), html('div', '', A.genome(top.dna)), el('span', '', listed(C.TRAIT.filter(function (q) { return C.has(top.dna, q); })) || T('không có dấu nào', 'no sign'))); b.appendChild(t); }
         b.appendChild(face); Chip(function () { return mine === view && face.isConnected; }, 'result', { el: face, score: g.total, won: record || undefined, best: null, isRecord: record, say: function () { return tx(X.SAY[record ? 'record' : m === 'long' ? 'long' : 'good']); } });
         var cta = m === 'day' ? button('cta', T('Chép kết quả gửi bạn', 'Copy the result'), function () { copy(cta); }) : button('cta', T('Chơi lượt nữa', 'Play again'), function () { play({ mode: m }); }), two = el('div', 'two'); put(two, button('plain', tx(X.BOOK) + (news.length ? ' · +' + news.length : ''), function () { book('found', function () { endPage(record, news); }); }), button('plain', T('Về nhà', 'Home'), home)); put(b, cta, two); cta.focus({ preventScroll: true });

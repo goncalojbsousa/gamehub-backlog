@@ -2326,7 +2326,7 @@ const it: Catalogue = {
     "about.reason9Title":
         "Selezionati, spiegando il perché",
     "about.reason9Text":
-        "Oltre 1.970 giochi scelti tra oltre 20.000; circa 300 dei migliori sono sugli scaffali. Tocca un punteggio per vedere come è calcolato. Nessun numero di utenti finto.",
+        "Oltre {games} giochi scelti tra oltre 20.000; oltre {shelf} dei migliori sono sugli scaffali. Tocca un punteggio per vedere come è calcolato. Nessun numero di utenti finto.",
     "about.reason10Title":
         "Studi di ogni Paese, diritti loro",
     "about.reason10Text":
@@ -6786,6 +6786,8 @@ const it: Catalogue = {
         "Chip, il lancio spaziale",
     "owngame.g9k-time-train.title":
         "Il treno del tempo",
+    "owngame.g9k-chip-garden-design.title":
+        "Chip progetta un giardino",
     "owngame.g9k-chip-spot-the-mistake.title":
         "Chip trova l’errore",
     "nav.wiki":
@@ -6804,6 +6806,10 @@ const it: Catalogue = {
         "Ricevere sostegno per gli studi su Launchpad, tramite un fornitore di pagamenti autorizzato",
     "roadmap.item.5.0.0.features.8":
         "Game9K Plus facoltativo: stanze più grandi, tornei, decorazioni. Ancora senza data e senza pagare per vincere",
+    "owngame.g9k-chip-tallest-tower.title":
+        "Chip costruisce la torre più alta del mondo",
+    "owngame.g9k-chip-spine-disc.title":
+        "Chip esplora il disco della schiena",
     "owngame.g9k-chip-family-tree-18.title":
         "Chip impara i nomi di 18 generazioni",
     "astro.where.vnPart":
@@ -6816,6 +6822,18 @@ const it: Catalogue = {
         "Non guardare direttamente il Sole. Usa occhiali ISO 12312-2 o l'immagine proiettata su carta da un forellino. Gli occhiali da sole non sono sicuri.",
     "owngame.g9k-rice-breeder.title":
         "Chip incrocia le varietà di riso",
+    "home.trust.label":
+        "Gli impegni di Game9K",
+    "home.trust.picked":
+        "Ogni gioco in vetrina è scelto",
+    "home.trust.noGambling":
+        "Niente azzardo né scommesse",
+    "home.trust.noInstall":
+        "Si gioca sul web, senza installare",
+    "home.trust.free":
+        "Gratis, senza account",
+    "owngame.g9k-chip-zoo.title":
+        "Trova Chip allo zoo",
 };
 
 export default it;

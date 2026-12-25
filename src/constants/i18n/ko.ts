@@ -2326,7 +2326,7 @@ const ko: Catalogue = {
     "about.reason9Title":
         "엄선하고, 이유도 보여 줘요",
     "about.reason9Text":
-        "2만여 개가 넘는 게임에서 고른 1,970개 이상. 그중 가장 좋은 약 300개를 진열해요. 점수를 누르면 계산 방법을 볼 수 있어요. 가짜 이용자 수는 없어요.",
+        "2만여 개가 넘는 게임에서 고른 {games}개 이상. 그중 가장 좋은 {shelf}개 이상을 진열해요. 점수를 누르면 계산 방법을 볼 수 있어요. 가짜 이용자 수는 없어요.",
     "about.reason10Title":
         "어느 나라 스튜디오든 권리는 그대로",
     "about.reason10Text":
@@ -6786,6 +6786,8 @@ const ko: Catalogue = {
         "Chip 우주선 발사",
     "owngame.g9k-time-train.title":
         "시간 열차",
+    "owngame.g9k-chip-garden-design.title":
+        "Chip의 정원 설계",
     "owngame.g9k-chip-spot-the-mistake.title":
         "Chip의 틀린 곳 찾기",
     "nav.wiki":
@@ -6804,6 +6806,10 @@ const ko: Catalogue = {
         "인가된 결제 업체를 통한 Launchpad 스튜디오 후원 받기",
     "roadmap.item.5.0.0.features.8":
         "선택형 Game9K Plus: 더 큰 방, 대회, 꾸미기. 날짜 미정, 돈으로 이기는 요소 없음",
+    "owngame.g9k-chip-tallest-tower.title":
+        "Chip의 세계에서 가장 높은 탑 짓기",
+    "owngame.g9k-chip-spine-disc.title":
+        "Chip의 척추 디스크 탐구",
     "owngame.g9k-chip-family-tree-18.title":
         "Chip과 배우는 18대 호칭",
     "astro.where.vnPart":
@@ -6816,6 +6822,18 @@ const ko: Catalogue = {
         "태양을 직접 보지 마세요. ISO 12312-2 안경을 쓰거나 작은 구멍으로 종이에 비친 모습을 보세요. 선글라스는 안전하지 않아요.",
     "owngame.g9k-rice-breeder.title":
         "Chip의 벼 품종 만들기",
+    "home.trust.label":
+        "Game9K의 약속",
+    "home.trust.picked":
+        "진열 게임은 하나씩 선정",
+    "home.trust.noGambling":
+        "도박·베팅 없음",
+    "home.trust.noInstall":
+        "웹에서 바로, 설치 불필요",
+    "home.trust.free":
+        "무료, 계정 불필요",
+    "owngame.g9k-chip-zoo.title":
+        "동물원에서 Chip 찾기",
 };
 
 export default ko;

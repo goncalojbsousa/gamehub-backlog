@@ -10,6 +10,7 @@ import Link from '@/src/components/locale-link';
 import { Footer } from '@/src/components/footer';
 import { Navbar } from '@/src/components/navbar/navbar';
 import { useLanguage } from '@/src/context/languageContext';
+import { figure, overFigure } from '@/src/lib/shelves/shelf-figure';
 import { catalogueLine } from './verified-line';
 
 const vi = {
@@ -27,7 +28,7 @@ const vi = {
         {
             title: 'Con chơi game gì?',
             lines: [
-                'Kho có hơn 1.970 game, chọn từ hơn 20.000 game của nhà phát hành theo điểm người chơi chấm. Khoảng 300 game được bày lên kệ sau khi xem lại tên, mô tả và bìa từng game. Chúng tôi chưa chơi hết từng game.',
+                'Kho có hơn {games} game, chọn từ hơn 20.000 game của nhà phát hành theo điểm người chơi chấm. Hơn {shelf} game được bày lên kệ sau khi xem lại tên, mô tả và bìa từng game. Chúng tôi chưa chơi hết từng game.',
                 'Không có cờ bạc, game bài, mạt chược, cá cược. Chúng tôi gỡ cả game mở hòm vật phẩm ăn may.',
                 'Game bắn súng, đánh nhau có nhãn 12+ hoặc 16+. Trang chủ không đề xuất game 16+, và tài khoản của con chưa đủ tuổi thì không mở được.',
                 'Game do studio gửi phải có người của Game9K duyệt, và studio phải ký cam kết về nội dung và bản quyền.',
@@ -86,7 +87,7 @@ const en: typeof vi = {
         {
             title: 'What does my child play?',
             lines: [
-                'There are over 1,970 games, chosen from more than 20,000 by how players rated them. About 300 make the shelves after each title, description and cover was checked. We have not played every game to the end.',
+                'There are over {games} games, chosen from more than 20,000 by how players rated them. Over {shelf} make the shelves after each title, description and cover was checked. We have not played every game to the end.',
                 'No gambling, card games, mahjong or betting. We also removed a game about opening chance-based item cases.',
                 'Shooting and fighting games are labelled 12+ or 16+. The home page never suggests 16+ games, and an account that is too young cannot open them.',
                 'Someone at Game9K reviews every game a studio sends, and the studio signs a declaration about its content and rights.',
@@ -131,11 +132,13 @@ const en: typeof vi = {
     ],
 };
 
-/** `verifiedGames`: games an expert panel verified (S7, doc 20 §4); the line changes from 10 up. */
-export function ParentsPage({ verifiedGames = 0 }: { verifiedGames?: number }) {
+/** `verifiedGames`: games an expert panel verified (S7, doc 20 §4); the line changes from 10 up. `games`: games on the shelves now. `library`: every game that opens. */
+export function ParentsPage({ verifiedGames = 0, games, library }: { verifiedGames?: number; games: number; library: number }) {
     const { locale } = useLanguage();
     const lang = locale.startsWith('vi') ? 'vi' : 'en';
     const c = lang === 'vi' ? vi : en;
+    const say = (line: string) =>
+        catalogueLine(line, lang, verifiedGames).replace('{games}', figure(library, lang)).replace('{shelf}', figure(overFigure(games), lang));
     return (
         <main className="relative min-h-screen bg-background pt-20 sm:pt-32 lg:pt-24">
             <Navbar />
@@ -164,7 +167,7 @@ export function ParentsPage({ verifiedGames = 0 }: { verifiedGames?: number }) {
                         <h2 className="text-xl font-semibold text-color_text">{s.title}</h2>
                         <ul className="mt-3 list-disc space-y-2 pl-5 leading-relaxed text-color_text">
                             {s.lines.map((line) => (
-                                <li key={line}>{catalogueLine(line, lang, verifiedGames)}</li>
+                                <li key={line}>{say(line)}</li>
                             ))}
                         </ul>
                         {'link' in s && s.link ? (

@@ -2326,7 +2326,7 @@ const ru: Catalogue = {
     "about.reason9Title":
         "Отобрано, и видно почему",
     "about.reason9Text":
-        "Более 1970 игр, отобранных из более чем 20 000; около 300 лучших стоят на полках. Нажмите на оценку, чтобы увидеть, как она считается. Никаких выдуманных чисел игроков.",
+        "Более {games} игр, отобранных из более чем 20 000; более {shelf} лучших стоят на полках. Нажмите на оценку, чтобы увидеть, как она считается. Никаких выдуманных чисел игроков.",
     "about.reason10Title":
         "Студии из любой страны сохраняют права",
     "about.reason10Text":
@@ -6786,6 +6786,8 @@ const ru: Catalogue = {
         "Chip: космический старт",
     "owngame.g9k-time-train.title":
         "Поезд времени",
+    "owngame.g9k-chip-garden-design.title":
+        "Chip создаёт сад",
     "owngame.g9k-chip-spot-the-mistake.title":
         "Chip ищет ошибку",
     "nav.wiki":
@@ -6804,6 +6806,10 @@ const ru: Catalogue = {
         "Приём поддержки для студий в Launchpad через лицензированного платёжного партнёра",
     "roadmap.item.5.0.0.features.8":
         "Game9K Plus по желанию: комнаты побольше, турниры, украшения. Даты пока нет, победу купить нельзя",
+    "owngame.g9k-chip-tallest-tower.title":
+        "Chip строит самую высокую башню мира",
+    "owngame.g9k-chip-spine-disc.title":
+        "Chip изучает диск позвоночника",
     "owngame.g9k-chip-family-tree-18.title":
         "Chip учит имена 18 поколений",
     "astro.where.vnPart":
@@ -6816,6 +6822,18 @@ const ru: Catalogue = {
         "Не смотри прямо на Солнце. Нужны очки ISO 12312-2 или изображение на бумаге через маленькое отверстие. Солнечные очки небезопасны.",
     "owngame.g9k-rice-breeder.title":
         "Chip выводит сорта риса",
+    "home.trust.label":
+        "Обещания Game9K",
+    "home.trust.picked":
+        "Каждая игра на полке отобрана",
+    "home.trust.noGambling":
+        "Без азартных игр и ставок",
+    "home.trust.noInstall":
+        "Играйте в браузере без установки",
+    "home.trust.free":
+        "Бесплатно, без аккаунта",
+    "owngame.g9k-chip-zoo.title":
+        "Найди Chip в зоопарке",
 };
 
 export default ru;

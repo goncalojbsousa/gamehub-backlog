@@ -1,6 +1,6 @@
 # 129 · Bưu thiếp của Chip (đã duyệt, chờ người đọc lại dữ kiện)
 
-Ngày: 24/12/2026. Trạng thái: chủ dự án đã duyệt **hướng đi, phong cách hình, 12 nơi và cả sáu câu ở mục 8** (24/12/2026). Dữ kiện đã đối chiếu với văn bản gốc, còn 2 câu chưa kiểm chứng ([129b](129b-kiem-chung-buu-thiep.md)); chữ chưa lên web khi chưa có người đọc lại. Chưa có mã tính năng, chưa có migration.
+Ngày: 24/12/2026. Trạng thái: chủ dự án đã duyệt **hướng đi, phong cách hình, 12 nơi và cả sáu câu ở mục 8** (24/12/2026). Dữ kiện đã đối chiếu với văn bản gốc, còn hai câu về Đồng Văn thiếu nguồn gốc chính thức ([129b](129b-kiem-chung-buu-thiep.md)); chữ chưa lên web khi chưa có người đọc lại. Chưa có mã tính năng, chưa có migration.
 
 **Ý chính:** Chip đi tới những nơi có thật trên Trái Đất và gửi về một bưu thiếp. Người chơi mở bưu thiếp bằng cách chơi game. Mỗi tấm có một hình Chip ở nơi đó, 2–3 dòng kiến thức có nguồn, và gửi được cho bạn bè, người thân.
 
@@ -48,7 +48,7 @@ Sáu nơi ở Việt Nam, sáu nơi trên thế giới. Mỗi tấm có **đúng
 
 ### 2.2 Dữ kiện và nguồn
 
-> **Đã đối chiếu với văn bản gốc ngày 24/12/2026**, xem từng câu ở [tài liệu 129b](129b-kiem-chung-buu-thiep.md): 26 câu khớp, 4 câu đã sửa, 2 câu (Đồng Văn) **chưa kiểm chứng**. Vẫn cần người đọc lại trước khi chữ lên web.
+> **Đã đối chiếu với văn bản gốc ngày 24/12/2026**, xem từng câu ở [tài liệu 129b](129b-kiem-chung-buu-thiep.md): 26 câu khớp, 4 câu đã sửa. Hai câu về Đồng Văn đã đổi sang cách nói chung hơn (chủ dự án duyệt 25/12/2026), **còn thiếu nguồn gốc chính thức**. Vẫn cần người đọc lại trước khi chữ lên web.
 
 | Số | Câu cho người chơi (bản nháp) | Nguồn |
 | --- | --- | --- |
@@ -59,7 +59,7 @@ Sáu nơi ở Việt Nam, sáu nơi trên thế giới. Mỗi tấm có **đúng
 | 5 | San hô là động vật, không phải cây. · Mỗi con san hô nhỏ tự xây một bộ xương đá vôi, lâu ngày nối lại thành rạn. · Khu này có khoảng 3.000 rạn, trải dài khoảng 2.300 km. | [NOAA](https://oceanservice.noaa.gov/facts/coral.html), [NOAA, Great Barrier](https://oceanservice.noaa.gov/facts/gbrlargeststructure.html) |
 | 6 | Vùng đá vôi này bắt đầu hình thành từ khoảng 400 triệu năm trước. · Nơi đây có hơn 100 km hang động và sông ngầm. · Hang Sơn Đoòng được cho là có lối hang lớn nhất thế giới. | [UNESCO 2015](https://whc.unesco.org/archive/2015/whc15-39com-8B-en.pdf) |
 | 7 | Mỗi năm, các đàn linh dương đầu bò, linh dương gazelle và ngựa vằn đi một vòng khoảng 1.000 km. · Chúng đi để tìm cỏ và nước. | [UNESCO 2012](https://whc.unesco.org/archive/2012/whc12-36com-8Ee.pdf) |
-| 8 | Khoảng 60% vùng này là đá vôi. **(chưa kiểm chứng)** · Trong đá có hoá thạch san hô, bọ ba thuỳ và huệ biển, dấu vết của biển cổ. **(chưa kiểm chứng)** · Đây là Công viên địa chất toàn cầu UNESCO đầu tiên của Việt Nam. | [Bộ VHTTDL](https://bvhttdl.gov.vn/tiem-nang-lon-cho-du-lich-vung-nui-20251105093449557.htm), [UNESCO (chưa mở được)](https://www.unesco.org/en/iggp/dong-van-karst-plateau-unesco-global-geopark) |
+| 8 | Phần lớn vùng này là núi đá vôi. · Đá ở đây giữ nhiều hoá thạch rất cổ. · Đây là Công viên địa chất toàn cầu UNESCO đầu tiên của Việt Nam. | [Bộ VHTTDL](https://bvhttdl.gov.vn/tiem-nang-lon-cho-du-lich-vung-nui-20251105093449557.htm), [UNESCO (chưa mở được)](https://www.unesco.org/en/iggp/dong-van-karst-plateau-unesco-global-geopark) |
 | 9 | Sông Colorado bắt đầu tạo hẻm núi này khoảng 6 triệu năm trước. · Hẻm sâu khoảng 1,6 km. · Đá ở đáy hẻm già khoảng 1,8 tới 2 tỉ năm. | [NPS, số liệu](https://www.nps.gov/grca/learn/management/statistics.htm), [NPS, hỏi đáp](https://www.nps.gov/grca/faqs.htm) |
 | 10 | Nơi sông Negro gặp sông Solimões có những khu rừng ngập nước. · Hai loài cá heo nước ngọt sống ở đây. | [UNESCO 2015](https://whc.unesco.org/archive/2015/whc15-39com-8E-en.pdf) |
 | 11 | Có mười núi lửa trung tâm ở đây, tám ngọn nằm dưới băng. · Núi lửa hoạt động dưới băng có thể gây lũ bất ngờ. | [UNESCO, tin 2019](https://whc.unesco.org/en/news/2002) |
@@ -68,7 +68,7 @@ Sáu nơi ở Việt Nam, sáu nơi trên thế giới. Mỗi tấm có **đúng
 **Số liệu các nguồn ghi khác nhau, và cách đã chọn:**
 
 - Hạ Long: 1.133 đảo cho cả khu hiện nay; tài liệu cũ của UNESCO ghi khoảng 1.600.
-- Đồng Văn: UNESCO ghi khoảng 60% đá vôi, một trang của công viên ghi trên 90%.
+- Đồng Văn: tỉ lệ đá vôi mỗi nơi ghi một khác, từ 60% tới trên 90%, nên câu chỉ ghi "phần lớn".
 - Grand Canyon: hai trang của NPS ghi 1,8 tỉ và gần 2 tỉ năm, nên câu ghi cả khoảng.
 - Phong Nha: văn bản UNESCO 2015 ghi hơn 104 km hang; số 220 km chưa mở được trang gốc.
 - Chiều dài sông Mê Kông (4.763 tới gần 5.000 km) và diện tích ruộng Mù Cang Chải lệch nhiều, nên **không đưa vào câu**.
@@ -180,7 +180,7 @@ ALTER TABLE "ShareLink" ADD CONSTRAINT "ShareLink_postcard_check"
 
 | Rủi ro | Cách xử lý |
 | --- | --- |
-| **Dữ kiện còn 2 câu chưa kiểm chứng** (Đồng Văn) | Người có chuyên môn địa lý đọc lại theo [129b](129b-kiem-chung-buu-thiep.md), mục 4. Chưa xong thì chưa lên web. |
+| **Hai câu về Đồng Văn thiếu nguồn gốc chính thức** | Người có chuyên môn địa lý đọc lại theo [129b](129b-kiem-chung-buu-thiep.md), mục 4. Chưa xong thì chưa lên web. |
 | **Tên tỉnh sau sắp xếp năm 2025** | Đã khớp Nghị quyết 202/2025/QH15 (129b, mục 2): Hội An thuộc Đà Nẵng, Phong Nha thuộc Quảng Trị, Đồng Văn thuộc Tuyên Quang, Mù Cang Chải thuộc Lào Cai. |
 | **Hình sai thực tế** | Hình là tranh minh hoạ, trang ghi "Tranh vẽ, không theo tỉ lệ thật". Cần người xem lại: dáng thuyền, nhà Hội An, loài san hô, cá heo sông Amazon, núi lửa bốc khói. |
 | **Chủ quyền** | Không vẽ bản đồ. Nếu sau này có bản đồ Việt Nam thì phải đủ Hoàng Sa, Trường Sa và qua người duyệt. |

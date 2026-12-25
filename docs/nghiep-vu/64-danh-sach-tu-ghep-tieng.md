@@ -2,6 +2,8 @@
 
 Ngày soạn: 21/12/2026. **Trạng thái: chờ chủ dự án và hai người duyệt.** Chưa có mã game, chưa có migration.
 
+Sửa 25/12/2026: bỏ 7 từ, thêm 6 tiếng và 230 cụm chặn, gộp chủ đề bàn "Tính cách tốt" với "Cảm xúc tốt" (§5, §6, §8). Lần sửa này **không** thay cho lượt duyệt của hai người ở §9.
+
 Danh sách từ và danh sách chặn cho trò chữ "Ghép tiếng cùng Chip" (phác luật chơi ở `docs/nghiep-vu/63-cham-cong-1-tro-chu-ban-bong-ghep-3.md` §7, PR #271). Bàn 4×4, mỗi ô một **tiếng** có dấu; người chơi nối 2–3 ô kề nhau thành một từ. Hết giờ, game hiện các từ còn sót kèm nghĩa ngắn.
 
 | File | Là gì |
@@ -64,50 +66,70 @@ Theo `docs/quy-tac/02-noi-dung-an-toan.md`, không đưa vào danh sách từ:
 
 **Từ không đưa vào hoặc đã bỏ vì nghĩa lóng** (từ bình thường, nhưng có nghĩa lóng tục hay chê bai mà học sinh hay dùng): `bươm bướm`, các từ có tiếng `bưởi`, `trà xanh`, `dế mèn`, `dê con`, `bánh bèo` (không đưa vào khi soạn); `chim non`, `áo mưa` (đã soạn rồi bỏ, §8). Các tiếng hay cụm có nghĩa lóng nằm trong `chan.txt` để bàn không vô tình ghép ra.
 
-**Danh sách chặn** (`tools/ghep-tieng/chan.txt`): 96 tiếng và 145 cụm 2–3 tiếng, chia 7 nhóm: (1) tục, tình dục; (2) chửi, xúc phạm, kỳ thị; (3) bạo lực, chết chóc, bệnh nặng; (4) rượu bia, chất cấm; (5) cờ bạc; (6) tôn giáo, mê tín, ma quỷ, chuyện kỳ bí; (7) chính trị. Tài liệu này không chép lại các từ tục; xem trực tiếp file nếu cần.
+**Danh sách chặn** (`tools/ghep-tieng/chan.txt`): 102 tiếng và 375 cụm 2–3 tiếng (trước 25/12/2026: 96 và 145), chia 7 nhóm: (1) tục, tình dục, quan hệ người lớn; (2) chửi, xúc phạm, kỳ thị; (3) bạo lực, chết chóc, tự hại, bệnh nặng; (4) rượu bia, chất cấm; (5) cờ bạc; (6) tôn giáo, mê tín, ma quỷ, chuyện kỳ bí; (7) chính trị. Tài liệu này không chép lại các từ tục; xem trực tiếp file nếu cần.
 
 - Một **tiếng** trong danh sách chặn không bao giờ có trong từ nào và không bao giờ lên bàn.
 - Một **cụm** thường gồm các tiếng bình thường có trong danh sách (ví dụ "đỏ" và "đen" đều là màu). Không từ nào được trùng hay chứa cụm đó, và trên bàn không được có đường ô kề nhau đọc ra cụm đó **theo bất kỳ chiều nào**, vì người chơi vuốt được cả hai chiều.
 - Bộ tạo bàn trong `kiem-tra.mjs` loại mọi bàn có mục chặn. Game thật phải làm y như vậy (dùng chung `findBlocked`, hoặc chép logic sang mã game; khi đó danh sách chặn cần đi theo game dưới dạng khác, vì file này không được nằm trong `public/`, xem §9).
 
-**Tiếng có thể đứng lẻ trên một ô** mà nhìn riêng thì hơi nhạy cảm, giữ lại vì từ chứa nó rất thông dụng, và mọi cụm xấu với nó đã bị chặn: `mày` (lông mày), `cúng` (ấm cúng), `bói` (chim bói cá), `tử` (sư tử, tử tế), `đâm` (đâm chồi), `cút` (chim cút), `gái` (chị gái, con gái), `tiên` (tổ tiên), `hồn` (hồn nhiên), `lính` (lính cứu hoả), `pháo` (pháo hoa). **Người duyệt quyết** có giữ các từ này không.
+**Tiếng có thể đứng lẻ trên một ô** mà nhìn riêng thì hơi nhạy cảm (chủ dự án đồng ý cách xử lý ngày 25/12/2026):
+
+- **Không còn đứng lẻ:** `mày`, `cúng`, `bói`, `đâm`, `cút`, `lính`. Đã bỏ 7 từ chứa chúng (`lông mày`, `ấm cúng`, `chim bói cá`, `đâm chồi`, `chim cút`, `trứng cút`, `lính cứu hoả`) và đưa 6 tiếng này vào danh sách chặn dạng tiếng.
+- **Giữ lại, thêm cụm chặn:** `tử` (sư tử, tử tế): tử hình, tử thi, tử trận, tử sĩ. `gái` (chị gái, con gái): mê gái, tán gái, cua gái. `pháo` (pháo hoa): đại pháo, pháo kích. `tiên` (tổ tiên): ông tiên. `hồn` (hồn nhiên): cô hồn, cầu hồn.
+- **Chặn thêm theo góp ý phiên duyệt:** cờ vàng, bò đỏ, ba que, thắt cổ, cặp bồ, tiểu tam, ngoại tình, sinh dục, tổ tôm, tam cúc, xì tố.
+
+**Cụm rà thêm ngày 25/12/2026, chờ chủ dự án xem.** 207 cụm cùng loại, tự soạn, đều ghép được từ tiếng đang có trong danh sách và không trùng từ nào của danh sách. Vài cụm có nghĩa bình thường nhưng vẫn chặn cho chắc, vì chặn một cụm chỉ khiến bàn tránh xếp các ô đó cạnh nhau, không làm mất từ. Muốn bỏ cụm nào thì xoá dòng đó trong `chan.txt`.
+
+| Nhóm | Số cụm | Cụm thêm |
+|---|---:|---|
+| Chính trị nhạy cảm | 25 | ba sọc, hoàng sa, trường sa, biển đông, lưỡi bò, bán nước, đấu tố, thuyền nhân, vượt biên, giải phóng, đảo chính, đấu tranh, bí thư, cộng hoà, cộng nô, cộng quân, hồng quân, tàu cộng, trung cộng, thái thú, thiên an môn, đình công, bãi công, bãi khoá, tuần hành |
+| Tự hại | 11 | tự sát, tự rạch, rạch tay, rạch mặt, nhảy sông, buộc cổ, nhịn ăn, sinh tử, cảm tử, quyết tử, tử thương |
+| Quan hệ người lớn | 76 | bắt bồ, bồ nhà, cặp kè, cắm sừng, người tình, tình nhân, tình địch, tình tay ba, vợ bé, vợ nhỏ, ly hôn, ly dị, ly thân, thả thính, trăng hoa, nguyệt hoa, động phòng, hôn môi, hôn lưỡi, mê trai, tán trai, cua trai, dại trai, ham trai, dại gái, ham gái, gái tơ, trai tơ, gái ôm, làm gái, gái bán hoa, làng chơi, nhà thổ, vũ trường, hộp đêm, chăn dắt, chăn rau, hàng ngon, mát xa, phim nóng, phim đen, phim heo, phim con heo, cảnh nóng, ảnh nóng, vòng một, vòng ba, dạng chân, háo sắc, sắc dục, sắc tình, xuân tình, xuân dược, hứng tình, kích dục, dục vọng, tính dục, động dục, thú tính, giao hợp, giao hoan, hành lạc, hoan lạc, lạc thú, sinh lý, thụ tinh, tinh trùng, tinh hoàn, dương vật, quy đầu, cậu nhỏ, âm đạo, âm hộ, âm vật, đầu ti, hậu môn |
+| Cờ bạc, bài bạc | 36 | ba cây, bài cào, bài tây, bài ba lá, bài bạc, cát tê, bộ bài, quân bài, con bài, ván bài, bốc bài, chia bài, cắt bài, lật bài, con bạc, chơi bạc, thắng bạc, nhà bạc, chiếu bạc, canh bạc, ván bạc, cờ gian, lắc bầu, đá gà, bán độ, bắt độ, vé số, dò số, quay số, chơi số, số đỏ, soi cầu, đánh lô, chơi lô, con lô, quay hũ |
+| Chuyện ma, kỳ bí, mê tín | 59 | âm hồn, hương hồn, bắt hồn, âm ti, âm gian, dương gian, người âm, suối vàng, chín suối, về trời, hồi dương, áo quan, đầu lâu, xương người, nhà hoang, hồ ly, thành tinh, người sói, siêu nhiên, đồng cô, bà đồng, thầy đồng, bà cốt, thầy bà, thầy tướng, tướng số, tử vi, lá số, hoàng đạo, phong thuỷ, cầu cơ, giải hạn, vận hạn, sao quả tạ, vàng mã, hàng mã, hoá vàng, cầu an, cầu siêu, cầu tự, cầu tài, cầu may, cầu phúc, tế lễ, tế trời, thổ địa, thổ công, ông địa, tiên cá, tiên đồng, tiên nhân, thành tiên, tam bảo, đạo sĩ, đạo giáo, đạo hồi, giáo hội, giáo sĩ, hành hương |
+
+**Đã cân nhắc, chưa chặn, chờ chủ dự án quyết:** `nhà nước` (hai tiếng dùng nhiều nhất nhì, từ trung tính), `mây mưa` và `chăn gối` (nghĩa đen là thời tiết, đồ dùng), `vòng quay`, `âm dương`, `ông táo`, `công an`, `đồng tính`.
 
 ## 6. Thống kê
 
-Chạy `node tools/ghep-tieng/kiem-tra.mjs` ngày 21/12/2026.
+Chạy `node tools/ghep-tieng/kiem-tra.mjs` ngày 25/12/2026, sau khi sửa. Số của bản 21/12/2026 ghi trong ngoặc khi khác.
 
-- **2.096 từ**: 1.881 từ hai tiếng, 215 từ ba tiếng (**10,3%**).
-- Độ khó: **1 dễ 1.005**, **2 vừa 933**, **3 khó 158**.
-- **1.468 tiếng** khác nhau. Mỗi tiếng có mặt trung bình trong **3,00 từ**. **705 tiếng (48%)** chỉ xuất hiện trong một từ: các tiếng này hiếm khi lên bàn vì ít cách ghép.
-- Tiếng dùng nhiều nhất: hoa 47, nước 47, cá 44, cây 42, nhà 42, bánh 41, học 40, quả 32, xe 32, con 28.
+- **2.089 từ** (2.096): 1.876 từ hai tiếng, 213 từ ba tiếng (**10,2%**).
+- Độ khó: **1 dễ 1.002**, **2 vừa 929**, **3 khó 158**.
+- **1.462 tiếng** (1.468) khác nhau. Mỗi tiếng có mặt trung bình trong **3,00 từ**. **701 tiếng (48%)** chỉ xuất hiện trong một từ: các tiếng này hiếm khi lên bàn vì ít cách ghép.
+- Tiếng dùng nhiều nhất: hoa 47, nước 47, cá 43, cây 42, nhà 42, bánh 41, học 40, quả 32, xe 32, con 28.
 
 | Mã | Chủ đề | Số từ | Bàn theo chủ đề đạt ≥ 12 từ | Trung bình từ/bàn |
 |---|---|---:|---:|---:|
-| `gia-dinh` | Gia đình | 125 | 100% | 19,4 |
+| `gia-dinh` | Gia đình | 124 | 100% | 19,5 |
 | `truong-hoc` | Trường học | 147 | 100% | 16,6 |
-| `con-vat` | Con vật | 159 | 100% | 16,0 |
-| `cay-hoa` | Cây cối và hoa | 112 | 100% | 17,0 |
-| `mon-an` | Món ăn Việt | 173 | 100% | 18,4 |
+| `con-vat` | Con vật | 157 | 100% | 15,7 |
+| `cay-hoa` | Cây cối và hoa | 111 | 100% | 17,0 |
+| `mon-an` | Món ăn Việt | 172 | 100% | 18,7 |
 | `do-uong` | Đồ uống không cồn | 39 | 100% | 16,1 |
 | `trai-cay` | Trái cây | 68 | 100% | 15,5 |
 | `thoi-tiet` | Thời tiết và mùa | 85 | 100% | 16,7 |
 | `thien-nhien` | Thiên nhiên | 93 | 100% | 16,1 |
 | `do-dung` | Đồ dùng trong nhà | 116 | 100% | 14,7 |
 | `quan-ao` | Quần áo | 69 | 100% | 14,8 |
-| `nghe-nghiep` | Nghề nghiệp | 91 | 100% | 13,8 |
+| `nghe-nghiep` | Nghề nghiệp | 90 | 100% | 13,7 |
 | `phuong-tien` | Phương tiện | 83 | 100% | 14,7 |
-| `the-thao` | Thể thao | 68 | 100% | 14,5 |
-| `nghe-thuat` | Âm nhạc và nghệ thuật | 91 | 100% | 13,4 |
-| `co-the` | Cơ thể | 74 | 100% | 17,0 |
-| `cam-xuc` | Cảm xúc tốt | 70 | 100% | 14,8 |
-| `tinh-cach` | Tính cách tốt | 70 | **52,5%** | 11,7 |
+| `the-thao` | Thể thao | 68 | 100% | 14,4 |
+| `nghe-thuat` | Âm nhạc và nghệ thuật | 91 | 100% | 13,5 |
+| `co-the` | Cơ thể | 73 | 100% | 16,9 |
+| `cam-xuc` | Cảm xúc tốt (bàn gộp thêm `tinh-cach`) | 70 | 100% | 14,8 |
+| `tinh-cach` | Tính cách tốt | 70 | gộp vào `cam-xuc` | |
 | `mau-hinh` | Màu sắc và hình dạng | 68 | 100% | 15,5 |
 | `tet-le-hoi` | Tết và lễ hội dân gian | 73 | 100% | 13,5 |
-| `que-huong` | Quê hương | 75 | 100% | 15,5 |
+| `que-huong` | Quê hương | 75 | 100% | 15,6 |
 | `khoa-hoc` | Vũ trụ và khoa học | 84 | 100% | 13,1 |
-| `do-choi` | Đồ chơi và trò chơi dân gian | 63 | 98% | 13,4 |
+| `do-choi` | Đồ chơi và trò chơi dân gian | 63 | 98,5% | 13,4 |
 
-Cột "bàn theo chủ đề": 200 bàn mỗi chủ đề (`--chu-de`), bàn ưu tiên từ của chủ đề cho gợi ý "Hôm nay: …". Từ chỉ tính cách ít dùng chung tiếng với nhau, nên **không dùng "Tính cách tốt" làm chủ đề bàn riêng**; gộp với "Cảm xúc tốt" nếu cần.
+Cột "bàn theo chủ đề": 200 bàn mỗi chủ đề (`--chu-de`), bàn ưu tiên từ của chủ đề cho gợi ý "Hôm nay: …".
+
+**Chủ đề bàn gộp "Tính cách tốt" với "Cảm xúc tốt"** (chủ dự án đồng ý 25/12/2026). Từ chỉ tính cách ít dùng chung tiếng với nhau: đứng riêng chỉ 52,5% bàn đạt (bản 21/12/2026), gộp lại thì 200/200 bàn đạt. Vì vậy `tinh-cach` chỉ còn là mã ở cột `chu_de` của file từ, **không là chủ đề bàn riêng**. Danh sách chủ đề bàn là `BOARD_TOPICS` trong `kiem-tra.mjs` (22 chủ đề; mã `cam-xuc` lấy từ của cả hai, tên "Cảm xúc và tính cách tốt"); `makeBoard` báo lỗi nếu nhận mã `tinh-cach`.
+
+So với số phiên duyệt đo ngày 24/12: số từ (2.089), bàn chung (500/500 bàn đạt ≥ 12 từ, 0 bàn còn mục chặn) và chủ đề gộp (200/200) đều khớp, kể cả sau khi thêm các cụm ở §5. Chủ đề `do-choi` là chủ đề duy nhất dưới 100% (98,5%, tức 3/200 bàn dưới 12 từ; bản 21/12/2026 là 98%).
 
 ## 7. Thử tạo bàn
 
@@ -119,9 +141,9 @@ Cách tạo (hàm `makeBoard`, tất định theo hạt giống):
 4. Tối ưu cục bộ 250 bước: đổi một ô sang một tiếng ghép được với ô kề, giữ nếu số từ không giảm và không sinh mục chặn.
 5. Đếm mọi đường 2–3 ô đọc ra từ trong danh sách. Bàn có mục chặn hoặc dưới 12 từ thì thử lại với hạt giống phụ `<hạt giống>#1`, `#2`… (tối đa 20 lần, vẫn tất định: cùng ngày `YYYY-MM-DD` luôn ra cùng bàn).
 
-Kết quả 1.000 bàn (hạt giống `thu-chung-0` … `thu-chung-999`, không theo chủ đề):
+Kết quả 1.000 bàn, đo lại 25/12/2026 (hạt giống `thu-chung-0` … `thu-chung-999`, không theo chủ đề):
 
-- **1.000/1.000 bàn đạt ≥ 12 từ (100%)**. 96,0% đạt ngay lần đặt đầu, 4% cần thử lại hạt giống phụ.
+- **1.000/1.000 bàn đạt ≥ 12 từ (100%)**. 95,9% đạt ngay lần đặt đầu, 4,1% cần thử lại hạt giống phụ.
 - Trung bình **17,9 từ/bàn**, ít nhất 12.
 - **0 bàn** còn mục chặn.
 - Chạy mất khoảng 20 giây cho 1.000 bàn trên máy tạo PR (khoảng 20 ms một bàn). Trên điện thoại tầm trung có thể chậm hơn vài lần: game nên tạo bàn ngày sẵn (hoặc tạo trong Web Worker) chứ không chặn giao diện.
@@ -138,6 +160,8 @@ Sau khi soạn xong, đọc lại toàn bộ 2.098 từ một lượt riêng đ�
 - Trước lượt rà, lúc viết danh sách chặn, đã bỏ thêm `chim non` và chuyển các tiếng `cúng`, `bói`, `mày`, `đần` từ "tiếng chặn" sang "cụm chặn" vì chúng nằm trong từ tốt (`ấm cúng`, `chim bói cá`, `lông mày`, `đỡ đần`).
 
 Người soạn không phải người bản ngữ ở mọi vùng; nghĩa lóng thay đổi nhanh và khác theo vùng. Vì vậy hai người duyệt (§9) vẫn là bước bắt buộc.
+
+**Sửa ngày 25/12/2026** theo góp ý của phiên duyệt, chủ dự án đồng ý: bỏ 7 từ, thêm 6 tiếng chặn và 23 cụm chặn nêu đích danh; rà thêm 207 cụm cùng loại (§5). `cúng`, `bói`, `mày` vì vậy quay lại dạng "tiếng chặn". Danh sách còn 2.089 từ.
 
 ## 9. Hướng dẫn duyệt cho 2 người
 
@@ -178,6 +202,6 @@ Cũng đọc `tools/ghep-tieng/chan.txt` và §5 ("tiếng có thể đứng l�
 
 - Game tải `words.tsv` một lần (36 KB gzip), không gọi mạng nào khác.
 - Danh sách chặn **không** được nằm trong `public/`. Hai cách: (a) tạo bàn ngày trên máy chủ hoặc lúc build, chỉ gửi 16 tiếng xuống trình duyệt; (b) nếu tạo bàn ngẫu nhiên trên máy, build ra một file chỉ chứa **mã băm** của các cụm chặn, không chứa chữ. Chọn cách nào là việc của phiên làm game; cả hai đều phải chạy `findBlocked` hoặc logic tương đương.
-- Bàn ngày dùng hạt giống `YYYY-MM-DD`. Gợi ý chủ đề: không dùng `tinh-cach` làm chủ đề riêng (§6).
+- Bàn ngày dùng hạt giống `YYYY-MM-DD`. Gợi ý chủ đề: chọn trong `BOARD_TOPICS`, không dùng `tinh-cach` làm chủ đề riêng (§6).
 - Màn hết giờ hiện các từ còn sót kèm `nghia`.
 - Phiên làm game vẫn phải qua các cổng của skill `game9k-own-game-quality` trước khi viết mã.
