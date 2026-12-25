@@ -1027,20 +1027,28 @@
       const mem = nav.deviceMemory || 8;
       const cores = nav.hardwareConcurrency || 8;
       const saveData = !!(nav.connection && nav.connection.saveData);
-      const touch = (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) || (nav.maxTouchPoints || 0) > 0;
+      const coarse = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+      const touch = coarse || (nav.maxTouchPoints || 0) > 0;
+      // Điện thoại: ngón tay là cách trỏ chính và cạnh ngắn của màn hình dưới 600px (máy tính bảng ở hạng mid).
+      const phone = coarse && Math.min(window.screen.width, window.screen.height) < 600;
       const dpr = window.devicePixelRatio || 1;
       let tier = 'high';
       if (isSoftwareGl || saveData || mem <= 2 || cores <= 2) tier = 'low';
+      else if (phone) tier = 'phone';
       else if (touch || mem <= 4 || cores <= 4) tier = 'mid';
-      const forced = /[?&]quality=(low|mid|high)\b/.exec(location.search);
+      const forced = /[?&]quality=(low|phone|mid|high)\b/.exec(location.search);
       if (forced) tier = forced[1];
       const table = {
-        high: { tufts: 135000, flakes: 4500, maxDpr: 2, antialias: true },
-        mid: { tufts: 90000, flakes: 2500, maxDpr: 1.5, antialias: false },
-        low: { tufts: 55000, flakes: 1200, maxDpr: 1, antialias: false },
+        high: { tufts: 135000, tuftSeg: [8, 6], flakes: 4500, maxDpr: 2, antialias: true },
+        mid: { tufts: 90000, tuftSeg: [8, 6], flakes: 2500, maxDpr: 1.5, antialias: false },
+        phone: { tufts: 45000, tuftSeg: [6, 4], flakes: 1500, maxDpr: 1.25, antialias: false },
+        low: { tufts: phone ? 45000 : 55000, tuftSeg: [6, 4], flakes: 1200, maxDpr: 1, antialias: false },
       };
       const q = table[tier];
       q.tier = tier;
+      q.touch = touch;
+      q.phone = phone || tier === 'phone';
+      q.forced = !!forced;
       q.dpr = Math.min(dpr, q.maxDpr);
       document.documentElement.dataset.quality = tier;
       return q;
@@ -1245,6 +1253,7 @@
     planetGroup.add(coreSphere);
 
     const SNOW_TUFT_VERTEX = `
+      uniform float uTrailTuftScale;
       attribute vec3 aInstanceNormal;
       attribute vec2 aInstanceUv;
       attribute float aSnowHeight;
@@ -1272,6 +1281,10 @@
         float bermSwell = smoothstep(1.52, 2.05, aSnowHeight);
         localPos.y *= aSnowHeight * (0.94 + bermSwell * 0.14);
         float lateralExpand = mix(0.82, 1.24, clamp(aSnowHeight / 1.45, 0.0, 1.25));
+        // Hạng ít cụm thì cụm to: cụm ở mép và bờ vệt ủi co về cỡ của hạng mid để không lấp mất vệt.
+        // Tuyết chưa ủi cao 1,24 đến 1,62; mép vệt thấp hơn, bờ tuyết đùn cao hơn.
+        float besideTrail = max(1.0 - smoothstep(0.95, 1.22, aSnowHeight), smoothstep(1.50, 1.58, aSnowHeight));
+        lateralExpand *= mix(1.0, uTrailTuftScale, besideTrail);
         localPos.x *= lateralExpand;
         localPos.z *= lateralExpand;
 
@@ -1375,17 +1388,22 @@
     `;
 
     // Deep, wide, plush oblate snow-pillow geometry anchored above the recessed planet core
-    const tuftGeo = new THREE.SphereGeometry(0.38, 8, 6);
     // Ít cụm hơn (máy yếu) thì mỗi cụm rộng hơn để mặt tuyết vẫn kín.
     const tuftSpread = Math.pow(135000 / TUFT_COUNT, 0.5);
-    tuftGeo.scale(1.52 * tuftSpread, 0.78, 1.52 * tuftSpread);
-    tuftGeo.translate(0, 0.22, 0);
+    function makeTuftGeo(widthSeg, heightSeg) {
+      const geo = new THREE.SphereGeometry(0.38, widthSeg, heightSeg);
+      geo.scale(1.52 * tuftSpread, 0.78, 1.52 * tuftSpread);
+      geo.translate(0, 0.22, 0);
+      return geo;
+    }
+    const tuftGeo = makeTuftGeo(QUALITY.tuftSeg[0], QUALITY.tuftSeg[1]);
 
     const snowShaderMat = new THREE.ShaderMaterial({
       vertexShader: SNOW_TUFT_VERTEX,
       fragmentShader: SNOW_TUFT_FRAGMENT,
       uniforms: {
         uTime: { value: 0.0 },
+        uTrailTuftScale: { value: Math.min(1, Math.pow(TUFT_COUNT / 90000, 0.5)) },
         uSnowTex: { value: null },
         uTexMix: { value: 0.0 },
         uSnowTopColor: { value: new THREE.Color(PLANET_THEMES[0].snowTop) },
@@ -1397,10 +1415,11 @@
     const snowTuftMat = snowShaderMat;
 
     // Vân tuyết viết bằng code (procedural-textures.js, docs/nghiep-vu/66-van-be-mat-bang-code.md): nạp sau khi cảnh đã hiện,
-    // vẽ dần trong nền rồi phủ lên. Không bật trên máy hạng thấp (trừ ?tex=on); tắt bằng ?tex=off; FPS thấp thì
+    // vẽ dần trong nền rồi phủ lên. Không bật ở hạng low và phone (trừ ?tex=on); tắt bằng ?tex=off; FPS thấp thì
     // degradeOnce() gỡ vân trước tiên.
     let snowTexOn = false;
-    if ((QUALITY.tier !== 'low' || /[?&]tex=on\b/.test(location.search))) {
+    const SNOW_TEX_TIER = QUALITY.tier === 'high' || QUALITY.tier === 'mid';
+    if ((SNOW_TEX_TIER || /[?&]tex=on\b/.test(location.search))) {
       const sc = document.createElement('script');
       sc.src = 'procedural-textures.js';
       sc.onload = () => {
@@ -1465,22 +1484,58 @@
     const snowHeightAttr = new THREE.InstancedBufferAttribute(snowHeightArray, 1);
     snowHeightAttr.setUsage(THREE.DynamicDrawUsage);
 
-    tuftGeo.setAttribute('aInstanceNormal', new THREE.InstancedBufferAttribute(instanceNormals, 3));
-    tuftGeo.setAttribute('aInstanceUv', new THREE.InstancedBufferAttribute(instanceUvs, 2));
-    tuftGeo.setAttribute('aSnowHeight', snowHeightAttr);
+    const instanceNormalAttr = new THREE.InstancedBufferAttribute(instanceNormals, 3);
+    const instanceUvAttr = new THREE.InstancedBufferAttribute(instanceUvs, 2);
+    function attachSnowAttributes(geo) {
+      geo.setAttribute('aInstanceNormal', instanceNormalAttr);
+      geo.setAttribute('aInstanceUv', instanceUvAttr);
+      geo.setAttribute('aSnowHeight', snowHeightAttr);
+    }
+    attachSnowAttributes(tuftGeo);
     snowInstancedMesh.instanceMatrix.needsUpdate = true;
     planetGroup.add(snowInstancedMesh);
 
+    // Bậc hạ chất lượng: đổi mọi cụm tuyết sang hình ít mặt hơn. Bộ đệm theo cụm dùng chung, không tạo lại.
+    // 80 tam giác một cụm xuống 36; hạng đã dùng 36 thì xuống 20.
+    let snowTuftsReduced = false;
+    function reduceTuftGeometry() {
+      snowTuftsReduced = true;
+      const lowGeo = QUALITY.tuftSeg[0] > 6 ? makeTuftGeo(6, 4) : makeTuftGeo(5, 3);
+      attachSnowAttributes(lowGeo);
+      const oldGeo = snowInstancedMesh.geometry;
+      snowInstancedMesh.geometry = lowGeo;
+      // Bỏ bộ đệm theo cụm khỏi hình cũ trước khi dispose, nếu không three.js xoá luôn bộ đệm đang dùng chung.
+      ['aInstanceNormal', 'aInstanceUv', 'aSnowHeight'].forEach((name) => oldGeo.deleteAttribute(name));
+      oldGeo.dispose();
+    }
+
     let clearedTuftCount = 0;
-    let snowBufferDirty = false;
+
+    // Chỉ đẩy lên card đồ hoạ dải cụm vừa đổi, không phải cả mảng.
+    let snowDirtyLo = Infinity;
+    let snowDirtyHi = -1;
+    function markSnowDirty(lo, hi) {
+      if (lo < snowDirtyLo) snowDirtyLo = lo;
+      if (hi > snowDirtyHi) snowDirtyHi = hi;
+    }
+    /** Gọi ngay trước khi vẽ. three.js đặt lại updateRange.count = -1 sau khi đẩy xong. */
+    function flushSnowHeights() {
+      if (snowDirtyHi < snowDirtyLo) return;
+      const range = snowHeightAttr.updateRange;
+      if (range.count > 0) markSnowDirty(range.offset, range.offset + range.count - 1); // lần trước chưa đẩy
+      range.offset = snowDirtyLo;
+      range.count = snowDirtyHi - snowDirtyLo + 1;
+      snowHeightAttr.needsUpdate = true;
+      snowDirtyLo = Infinity;
+      snowDirtyHi = -1;
+    }
 
     function resetAllPlanetSnow() {
       for (let i = 0; i < TUFT_COUNT; i++) {
         snowHeightArray[i] = initialSnowHeights[i];
       }
       clearedTuftCount = 0;
-      snowBufferDirty = true;
-      snowHeightAttr.needsUpdate = true;
+      markSnowDirty(0, TUFT_COUNT - 1);
     }
     const resetSnowBlanket = resetAllPlanetSnow;
 
@@ -1521,7 +1576,8 @@
       const iStart = Math.max(0, Math.floor(((1.0 - yMax) * 0.5) * (TUFT_COUNT - 1)) - 2);
       const iEnd   = Math.min(TUFT_COUNT - 1, Math.ceil(((1.0 - yMin) * 0.5) * (TUFT_COUNT - 1)) + 2);
 
-      let dirty = false;
+      let dirtyLo = 0;
+      let dirtyHi = -1;
       for (let i = iStart; i <= iEnd; i++) {
         const idx3 = i * 3;
         const dot = instanceNormals[idx3] * dirX + instanceNormals[idx3 + 1] * dirY + instanceNormals[idx3 + 2] * dirZ;
@@ -1532,7 +1588,8 @@
             const depressedH = Math.min(snowHeightArray[i], 0.82);
             if (depressedH < snowHeightArray[i]) {
               snowHeightArray[i] = depressedH;
-              dirty = true;
+              if (dirtyHi < 0) dirtyLo = i;
+              dirtyHi = i;
             }
           } else {
             const t = (cosInner - dot) / Math.max(1e-6, cosInner - cosOuter);
@@ -1540,16 +1597,14 @@
             const blendedH = THREE.MathUtils.lerp(0.82, baseH, smoothT);
             if (blendedH < snowHeightArray[i]) {
               snowHeightArray[i] = blendedH;
-              dirty = true;
+              if (dirtyHi < 0) dirtyLo = i;
+              dirtyHi = i;
             }
           }
         }
       }
 
-      if (dirty) {
-        snowBufferDirty = true;
-        snowHeightAttr.needsUpdate = true;
-      }
+      if (dirtyHi >= 0) markSnowDirty(dirtyLo, dirtyHi);
       return 0;
     }
 
@@ -1585,7 +1640,8 @@
       const iEnd   = Math.min(TUFT_COUNT - 1, Math.ceil(((1.0 - yMin) * 0.5) * (TUFT_COUNT - 1)) + 2);
 
       let newlyCleared = 0;
-      let dirty = false;
+      let dirtyLo = 0;
+      let dirtyHi = -1;
 
       for (let i = iStart; i <= iEnd; i++) {
         const idx3 = i * 3;
@@ -1601,7 +1657,8 @@
               snowHeightArray[i] = 0.02;
               clearedTuftCount++;
               newlyCleared++;
-              dirty = true;
+              if (dirtyHi < 0) dirtyLo = i;
+              dirtyHi = i;
             }
           } else if (dot > cosOuter) {
             // Smooth sloped powder-snow trench edge
@@ -1610,7 +1667,8 @@
             const targetH = Math.min(currentH, 0.18 + smoothEdge * 0.72);
             if (targetH < currentH) {
               snowHeightArray[i] = targetH;
-              dirty = true;
+              if (dirtyHi < 0) dirtyLo = i;
+              dirtyHi = i;
             }
           } else if (pushBerm && currentH >= (initialSnowHeights[i] || 1.42) * 0.92) {
             // Soft, pillowy powder berm pushed along the sides of the plowed path
@@ -1620,16 +1678,14 @@
             const bermRidge = Math.max(baseAlpineH + 0.12, 1.54) + bermWave * 0.30;
             if (bermRidge > currentH) {
               snowHeightArray[i] = Math.min(1.94, bermRidge);
-              dirty = true;
+              if (dirtyHi < 0) dirtyLo = i;
+              dirtyHi = i;
             }
           }
         }
       }
 
-      if (dirty) {
-        snowBufferDirty = true;
-        snowHeightAttr.needsUpdate = true;
-      }
+      if (dirtyHi >= 0) markSnowDirty(dirtyLo, dirtyHi);
       // Chơi cùng bạn: gửi chỗ vừa dọn cho cả phòng (tin snow:carve).
       if (newlyCleared > 0 && !isNetworkCarve) coopQueueCarve(wx, wy, wz, carveRadiusWorld);
       // Return density-normalized cleared count (15000 / 135000 = 1/9) so snowball mass & star coin economy scale smoothly
@@ -1657,6 +1713,8 @@
       const iEnd   = Math.min(TUFT_COUNT - 1, Math.ceil(((1.0 - yMin) * 0.5) * (TUFT_COUNT - 1)) + 2);
 
       let regrown = 0;
+      let dirtyLo = 0;
+      let dirtyHi = -1;
       for (let i = iStart; i <= iEnd; i++) {
         const currentH = snowHeightArray[i];
         const targetBase = initialSnowHeights[i];
@@ -1670,13 +1728,12 @@
           }
           snowHeightArray[i] = targetBase;
           regrown++;
+          if (dirtyHi < 0) dirtyLo = i;
+          dirtyHi = i;
         }
       }
 
-      if (regrown > 0) {
-        snowBufferDirty = true;
-        snowHeightAttr.needsUpdate = true;
-      }
+      if (dirtyHi >= 0) markSnowDirty(dirtyLo, dirtyHi);
       return regrown;
     }
 
@@ -8231,6 +8288,9 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
 
     const _screenProj = { visible: false, x: 0, y: 0 };
 
+    let leaderboardOrderKey = '';
+    let leaderboardCells = [];
+
     function updateHudAndLeaderboard(dt) {
       const player = racersList[activeRacerIdx];
       if (!player) return;
@@ -8393,34 +8453,51 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
       // 4. Live Leaderboard Sorted by Points (Icon-only racer representation)
       if (racerRowsContainerEl) {
         const sorted = racersList.slice().sort((a, b) => (b.score - a.score) || (b.snowballRadius - a.snowballRadius));
-        racerRowsContainerEl.innerHTML = sorted.map((r, rankIdx) => {
-          const isLeader = rankIdx === 0;
-          const isHumanOnline = r.isPlayer || r.isRemotePlayer;
-          const titleLabel = r.isRemotePlayer ? `${r.remoteName} (${r.name})` : (r.isPlayer ? `${r.name} (Bạn)` : `${r.name} (máy lái)`);
-          const safeTitle = escapeHtml(titleLabel);
-          const safeId = escapeHtml(r.id);
-          const safeIcon = escapeHtml(r.icon);
-          const safeScore = Number(r.score) || 0;
-          return `
-            <div class="racer-row ${r.isPlayer ? 'active-player' : ''} ${isLeader ? 'is-leader' : ''}" data-racer-id="${safeId}" title="${safeTitle}">
-              <div class="racer-left">
-                <span class="racer-rank">#${rankIdx + 1}</span>
-                <div class="racer-identity">
-                  <div class="racer-name-line">
-                    <span style="font-size: 16px; line-height: 1;">${safeIcon}</span>
-                    ${isHumanOnline ? '<span class="racer-online-dot" title="Người chơi"></span>' : ''}
-                    <span class="racer-who ${isHumanOnline ? '' : 'is-bot'}">${r.isPlayer ? 'Bạn' : r.isRemotePlayer ? escapeHtml(r.remoteName || 'Bạn') : 'máy'}</span>
-                    ${isLeader ? '<span class="leader-crown-badge">👑</span>' : ''}
+        // Dựng lại hàng chỉ khi thứ hạng hoặc người chơi đổi; điểm và cỡ bóng đổi thì chỉ thay chữ của hàng đó.
+        const orderKey = sorted.map((r) => `${r.id}|${r.isPlayer ? 1 : 0}|${r.isRemotePlayer ? r.remoteName || '' : '-'}`).join('\n');
+        if (orderKey !== leaderboardOrderKey) {
+          leaderboardOrderKey = orderKey;
+          racerRowsContainerEl.innerHTML = sorted.map((r, rankIdx) => {
+            const isLeader = rankIdx === 0;
+            const isHumanOnline = r.isPlayer || r.isRemotePlayer;
+            const titleLabel = r.isRemotePlayer ? `${r.remoteName} (${r.name})` : (r.isPlayer ? `${r.name} (Bạn)` : `${r.name} (máy lái)`);
+            const safeTitle = escapeHtml(titleLabel);
+            const safeId = escapeHtml(r.id);
+            const safeIcon = escapeHtml(r.icon);
+            const safeScore = Number(r.score) || 0;
+            return `
+              <div class="racer-row ${r.isPlayer ? 'active-player' : ''} ${isLeader ? 'is-leader' : ''}" data-racer-id="${safeId}" title="${safeTitle}">
+                <div class="racer-left">
+                  <span class="racer-rank">#${rankIdx + 1}</span>
+                  <div class="racer-identity">
+                    <div class="racer-name-line">
+                      <span style="font-size: 16px; line-height: 1;">${safeIcon}</span>
+                      ${isHumanOnline ? '<span class="racer-online-dot" title="Người chơi"></span>' : ''}
+                      <span class="racer-who ${isHumanOnline ? '' : 'is-bot'}">${r.isPlayer ? 'Bạn' : r.isRemotePlayer ? escapeHtml(r.remoteName || 'Bạn') : 'máy'}</span>
+                      ${isLeader ? '<span class="leader-crown-badge">👑</span>' : ''}
+                    </div>
                   </div>
                 </div>
+                <div class="racer-metrics">
+                  <span class="racer-pts-badge">${safeScore} đ</span>
+                  <span class="racer-snowball-pill">⚪ ${r.snowballRadius.toFixed(1)}m</span>
+                </div>
               </div>
-              <div class="racer-metrics">
-                <span class="racer-pts-badge">${safeScore} đ</span>
-                <span class="racer-snowball-pill">⚪ ${r.snowballRadius.toFixed(1)}m</span>
-              </div>
-            </div>
-          `;
-        }).join('');
+            `;
+          }).join('');
+          leaderboardCells = Array.from(racerRowsContainerEl.querySelectorAll('.racer-row'), (row) => ({
+            pts: row.querySelector('.racer-pts-badge'),
+            ball: row.querySelector('.racer-snowball-pill'),
+          }));
+        } else {
+          sorted.forEach((r, rankIdx) => {
+            const cell = leaderboardCells[rankIdx];
+            const pts = `${Number(r.score) || 0} đ`;
+            const ball = `⚪ ${r.snowballRadius.toFixed(1)}m`;
+            if (cell.pts.textContent !== pts) cell.pts.textContent = pts;
+            if (cell.ball.textContent !== ball) cell.ball.textContent = ball;
+          });
+        }
       }
 
       // Project Floating Callsign Tags for Connected Friends
@@ -10078,6 +10155,8 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
       if (snowTexOn) {
         snowTexOn = false;
         snowShaderMat.uniforms.uTexMix.value = 0.0;
+      } else if (!snowTuftsReduced) {
+        reduceTuftGeometry();
       } else if (perf.dpr > MIN_DPR + 0.01) {
         applyDpr(Math.max(MIN_DPR, Math.round((perf.dpr - 0.25) * 100) / 100));
       } else if (activeSnowflakeCount > 600) {
@@ -10091,11 +10170,36 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
         return;
       }
       perf.step++;
+      rememberStep();
       document.documentElement.dataset.qualityStep = String(perf.step);
     }
+
+    // Nhớ bậc đã hạ cho lần chơi sau, riêng từng hạng máy. Quá 14 ngày thì đo lại từ đầu, để một hôm
+    // máy nóng hoặc đang tiết kiệm pin không làm hình xấu mãi. ?quality=… (chụp ảnh, kiểm tra) không đọc, không ghi.
+    const STEP_KEY = 'g9k.snowPlow.qualityStep';
+    const STEP_DAYS = 14;
+    function rememberStep() {
+      if (QUALITY.forced || perf.restoring) return;
+      try {
+        localStorage.setItem(STEP_KEY, JSON.stringify({ tier: QUALITY.tier, step: perf.step, at: Date.now() }));
+      } catch (_e) { /* chế độ riêng tư */ }
+    }
+    function restoreStep() {
+      if (QUALITY.forced || isSoftwareGl) return;
+      let saved = null;
+      try { saved = JSON.parse(localStorage.getItem(STEP_KEY) || 'null'); } catch (_e) { /* chế độ riêng tư */ }
+      if (!saved || saved.tier !== QUALITY.tier || !(Date.now() - saved.at < STEP_DAYS * 86400000)) return;
+      const target = Math.min(12, Math.floor(Number(saved.step)) || 0);
+      perf.restoring = true;
+      // Ở hạng có vân tuyết, bậc đầu là gỡ vân: lúc này vân chưa nạp và perf.step > 0 thì sẽ không nạp nữa.
+      for (let i = SNOW_TEX_TIER ? 1 : 0; i < target; i++) degradeOnce();
+      perf.restoring = false;
+      perf.step = target;
+      if (target) document.documentElement.dataset.qualityStep = String(target);
+    }
     function watchFps(now) {
-      // Đo khi đang chơi và thẻ đang hiện; WebGL phần mềm đã tự giãn nhịp, không đo.
-      if (isSoftwareGl || matchState !== 'PLAYING' || document.hidden) {
+      // Đo từ lúc đếm ngược và khi thẻ đang hiện; WebGL phần mềm đã tự giãn nhịp, không đo.
+      if (isSoftwareGl || (matchState !== 'PLAYING' && matchState !== 'COUNTDOWN') || document.hidden) {
         perf.frames = 0;
         perf.since = now;
         return;
@@ -10106,19 +10210,24 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
       const fps = (perf.frames * 1000) / span;
       perf.frames = 0;
       perf.since = now;
-      if (fps < 40) {
+      // Hai bậc đầu hạ sớm, dưới 50 FPS: hình đổi rất ít (vân tuyết, hình cụm tuyết, một nấc độ nét).
+      if (fps < (perf.step < 2 ? 50 : 40)) {
         perf.goodFor = 0;
         degradeOnce();
-      } else if (fps > 57) {
+      } else if (fps > 57 && !QUALITY.phone) {
         perf.goodFor += span;
         if (perf.goodFor >= 10000 && perf.dpr < QUALITY.dpr - 0.01) {
           perf.goodFor = 0;
           applyDpr(Math.min(QUALITY.dpr, perf.dpr + 0.25));
+          perf.step = Math.max(0, perf.step - 1);
+          rememberStep();
+          document.documentElement.dataset.qualityStep = String(perf.step);
         }
       } else {
         perf.goodFor = 0;
       }
     }
+    restoreStep();
     window.addEventListener('resize', () => renderer.setPixelRatio(perf.dpr));
 
     // Điện thoại hết bộ nhớ đồ hoạ: giữ điểm đã có, báo tải lại.
@@ -10171,8 +10280,25 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
       }
     }
 
+    function drawScene() {
+      flushSnowHeights();
+      renderer.render(scene, camera);
+    }
+
+    // Máy cảm ứng: tối đa khoảng 60 khung/giây trên màn 90 hoặc 120 Hz, cho máy mát và đỡ tốn pin.
+    // Bước 1/61 giây và dung sai 4 ms để màn 60 Hz không bao giờ bị bỏ khung; mốc cộng dồn để màn 90 Hz vẫn ra 60, không tụt còn 45.
+    const FRAME_STEP_MS = 1000 / 61;
+    let nextFrameAt = 0;
+
     function animate(nowMs) {
       const now = typeof nowMs === 'number' ? nowMs : performance.now();
+      if (QUALITY.touch && !isSoftwareGl) {
+        if (now < nextFrameAt - 4) {
+          scheduleNextFrame();
+          return;
+        }
+        nextFrameAt = Math.max(nextFrameAt, now - FRAME_STEP_MS) + FRAME_STEP_MS;
+      }
       const rawDt = Math.min(0.05, Math.max(0.001, (now - lastFrameTime) * 0.001));
       lastFrameTime = now;
       tickRound(performance.now());
@@ -10180,7 +10306,7 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
 
       if (hitstopTimer > 0) {
         hitstopTimer = Math.max(0, hitstopTimer - rawDt);
-        if (!COOP_NO_DRAW) renderer.render(scene, camera);
+        if (!COOP_NO_DRAW) drawScene();
         scheduleNextFrame();
         return;
       }
@@ -10226,7 +10352,7 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
       updateHudAndLeaderboard(dt);
       updateMultiplayerNetwork(dt);
 
-      if (!COOP_NO_DRAW) renderer.render(scene, camera);
+      if (!COOP_NO_DRAW) drawScene();
       scheduleNextFrame();
     }
 

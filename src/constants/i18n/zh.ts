@@ -2326,7 +2326,7 @@ const zh: Catalogue = {
     "about.reason9Title":
         "精选，并说明原因",
     "about.reason9Text":
-        "从两万多款游戏中选出 1970 多款，其中最好的约 300 款上架。点一下分数就能看到评分方法。没有虚假的用户数。",
+        "从两万多款游戏中选出 {games} 多款，其中最好的 {shelf} 多款上架。点一下分数就能看到评分方法。没有虚假的用户数。",
     "about.reason10Title":
         "各国工作室都保留版权",
     "about.reason10Text":
@@ -6786,6 +6786,8 @@ const zh: Catalogue = {
         "Chip 引力飞船",
     "owngame.g9k-time-train.title":
         "时光列车",
+    "owngame.g9k-chip-garden-design.title":
+        "Chip 设计花园",
     "owngame.g9k-chip-spot-the-mistake.title":
         "Chip 找错误",
     "nav.wiki":
@@ -6822,6 +6824,40 @@ const zh: Catalogue = {
         "Chip 水稻育种记",
     "owngame.g9k-tide-maze.title":
         "Chip 与潮汐",
+    "recap.minorNote":
+        "未满 18 岁，这份总结只有你自己能看到。想给家人看，可以把 Game9K 护照发到家庭群组。",
+    "result.stat.time":
+        "用时",
+    "result.stat.steps":
+        "步数",
+    "result.stat.moves":
+        "走法数",
+    "result.stat.cells":
+        "走过的格子",
+    "result.stat.distance":
+        "路程",
+    "result.stat.level":
+        "关卡",
+    "result.stat.combo":
+        "最长连击",
+    "result.stat.collected":
+        "已收集",
+    "result.stat.placed":
+        "已放置",
+    "result.stat.cleared":
+        "已清除",
+    "home.trust.label":
+        "Game9K 的承诺",
+    "home.trust.picked":
+        "上架游戏逐一挑选",
+    "home.trust.noGambling":
+        "无赌博，无投注",
+    "home.trust.noInstall":
+        "网页即玩，无需安装",
+    "home.trust.free":
+        "免费，无需账号",
+    "owngame.g9k-chip-zoo.title":
+        "在动物园找 Chip",
 };
 
 export default zh;

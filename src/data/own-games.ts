@@ -70,6 +70,8 @@ export interface OwnGame extends PlayComboGame {
  * 'g9k-chip-spot-the-mistake' in 20270130090000_own_game_chip_spot_the_mistake (docs/nghiep-vu/121-chip-soi-cho-sai.md),
  * 'g9k-chip-spine-disc' in 20270128100000_own_game_chip_spine_disc (docs/nghiep-vu/120-chip-tim-hieu-thoat-vi.md),
  * 'g9k-chip-tallest-tower' in 20270129100000_own_game_chip_tallest_tower (docs/nghiep-vu/122-chip-chinh-phuc-thap-cao-nhat.md),
+ * 'g9k-chip-garden-design' in 20270201090000_own_game_chip_garden_design (docs/nghiep-vu/125-chip-thiet-ke-vuon.md),
+ * 'g9k-chip-zoo' in 20270202090000_own_game_chip_zoo (docs/nghiep-vu/132-g-tim-chip-vuon-thu.md).
  * 'g9k-tide-maze' in 20270202090000_own_game_tide_maze (docs/nghiep-vu/130-g-chip-me-cung.md).
  */
 export const ownGames: OwnGame[] = [
@@ -561,6 +563,24 @@ export const ownGames: OwnGame[] = [
         searchEn: 'Maze game, mangrove forest, rising tide, clean up litter, plant trees.',
         category: 'arcade',
     },
+    {
+        id: 'g9k-chip-garden-design',
+        title: 'Chip thiết kế vườn',
+        url: '/g/chip-garden-design/index.html',
+        image: '/g/covers/chip-garden-design.png',
+        description: 'Xếp 19 loài cây có thật ở Việt Nam lên năm mảnh đất, xem vườn bằng bản vẽ và cảnh 3D, rồi cho mùa mưa, mùa khô, mùa nóng đi qua. Cây đúng chỗ thì xanh, có bóng mát, có ong bướm. Mỗi ngày một mảnh đất chung cho mọi người.',
+        searchEn: 'Garden design sandbox building game, 3D, plants, simulation.',
+        category: 'puzzle',
+    },
+    {
+        id: 'g9k-chip-zoo',
+        title: 'Tìm Chip trong vườn thú',
+        url: '/g/chip-zoo/index.html',
+        image: '/g/covers/chip-zoo.png',
+        description: 'Chip trốn giữa đám đông trong năm khu vườn thú, từ đồng cỏ Đông Phi tới Nam Cực. Tìm càng nhanh càng tốt; mỗi lần thấy Chip là mở một thẻ về loài có thật, có nguồn. Mỗi ngày một đề chung, có mã để thách bạn đúng màn vừa chơi.',
+        searchEn: 'Hidden object, find the character in the crowd, zoo animals.',
+        category: 'puzzle',
+    },
 ];
 
 const OWN_IDS: ReadonlySet<string> = new Set(ownGames.map((g) => g.id));
@@ -624,5 +644,7 @@ export const OWN_GAME_SKILLS: Readonly<Record<string, readonly [string, string?]
     'g9k-chip-spot-the-mistake': ['LOGIC', 'MEMORY'],
     'g9k-chip-spine-disc': ['LOGIC', 'MEMORY'],
     'g9k-chip-tallest-tower': ['LOGIC', 'REFLEX'],
+    'g9k-chip-garden-design': ['LOGIC', 'CREATIVITY'],
+    'g9k-chip-zoo': ['REFLEX', 'MEMORY'],
     'g9k-tide-maze': ['LOGIC', 'REFLEX'],
 };

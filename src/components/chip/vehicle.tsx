@@ -1,4 +1,6 @@
 import type { ItemDef } from '@/src/lib/chip-items/catalog';
+import type { PaintBook } from '@/src/lib/chip-items/paint';
+import { ItemArt } from '@/src/components/chip-paint/item-art';
 
 const ART = '/brand/chip-items';
 
@@ -24,7 +26,8 @@ const PART_FRONT = new Set(['part-legs', 'part-chute', 'part-lamp', 'part-foil',
 /** File suffix of a paint ("" for the original "Trắng xanh"). */
 const paintSuffix = (paint: string | null) => (paint && paint !== 'paint-classic' ? `-${paint.replace('paint-', '')}` : '');
 
-export function Vehicle({ id, paint, parts, decal, hullBuilt }: { id: VehicleId; paint: string | null; parts: ItemDef[]; decal: string | null; hullBuilt: number }) {
+/** `book`: the player's own colours (docs/nghiep-vu/139), on top of the paint in use. */
+export function Vehicle({ id, paint, parts, decal, hullBuilt, book }: { id: VehicleId; paint: string | null; parts: ItemDef[]; decal: string | null; hullBuilt: number; book: PaintBook }) {
     const v = VEHICLE[id];
     const [x, y, w, h] = v.box;
     const sx = paintSuffix(paint);
@@ -33,8 +36,7 @@ export function Vehicle({ id, paint, parts, decal, hullBuilt }: { id: VehicleId;
     const body = building ? `9kship-build-${Math.max(1, hullBuilt) * 25}${sx}` : `${id}${sx}`;
     const fitted = id === '9kship' && !building ? parts : [];
     const layer = (f: string) => (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img key={f} src={`${ART}/${f}.svg`} alt="" width={w} height={h} decoding="async" className="absolute inset-0 h-full w-full" />
+        <ItemArt key={f} src={`${ART}/${f}.svg`} book={book} width={w} height={h} decoding="async" className="absolute inset-0 h-full w-full" />
     );
     return (
         <div className="relative mx-auto w-full max-w-[15rem]" style={{ aspectRatio: `${w} / ${h}` }}>
@@ -42,10 +44,9 @@ export function Vehicle({ id, paint, parts, decal, hullBuilt }: { id: VehicleId;
             {layer(body)}
             {fitted.filter((p) => PART_FRONT.has(p.id)).map((p) => layer(p.id))}
             {decal && !building && (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
+                <ItemArt
                     src={`${ART}/${decal}-icon.svg`}
-                    alt=""
+                    book={book}
                     width={32}
                     height={32}
                     className="absolute -translate-x-1/2 -translate-y-1/2"

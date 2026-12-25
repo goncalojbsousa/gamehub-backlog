@@ -87,6 +87,9 @@ model User {
   feedbacks               Feedback[] // Góp ý this account sent (set to NULL when the account goes)
   siteUpdates             SiteUpdate[]            @relation("SiteUpdate_author")
   gameIdeaVotes           GameIdeaVote[] // "+1 Mình cũng muốn" on the ideas of a game (deleted with the account)
+  newsComments            NewsComment[]           @relation("NewsComment_author") // Góp ý dưới bài của Chip (deleted with the account)
+  newsCommentsReviewed    NewsComment[]           @relation("NewsComment_reviewer")
+  newsCommentReports      NewsCommentReport[]
   sponsorsApproved        EventSponsor[]          @relation("EventSponsorApprover") // Nhà tài trợ sự kiện admin này đã duyệt
   momentReportsResolved   GroupMomentReport[] // Khoảnh khắc bị báo cáo admin này đã xử lý
 
@@ -561,6 +564,9 @@ model Player {
   chipChoices       ChipChoice[]
   gameNotes         GameNote[]
   gameSaves         PlayerGameSave[]
+  connectorCodes    ConnectorCode[]
+  connectorGrants   ConnectorGrant[]
+  connectorReadDays ConnectorReadDay[]
   momentViews       GroupMomentView[]
   momentReportsMade GroupMomentReport[]   @relation("MomentReporter")
   momentReportsGot  GroupMomentReport[]   @relation("MomentReported")
@@ -784,7 +790,7 @@ model DailyChallenge {
 
 model ShareLink {
   code            String    @id @db.VarChar(12)
-  kind            String    @db.VarChar(10) // GAME | RESULT | CHALLENGE | RECAP | PLAN | JOURNEY | ASTRO | ORBIT | SEASON | IDEA
+  kind            String    @db.VarChar(10) // GAME | RESULT | CHALLENGE | RECAP | PLAN | JOURNEY | ASTRO | ORBIT | SEASON | IDEA | PASSPORT
   creatorPlayerId String    @db.Uuid
   channel         String    @db.VarChar(10) // zalo | messenger | facebook | tiktok | copy | native | qr
   gameSlug        String?   @db.VarChar(64)
@@ -898,6 +904,7 @@ model FriendGroupMember {
   momentsSent   GroupMoment[]
   momentMutes   GroupMomentMute[] @relation("MomentMuter")
   momentMutedBy GroupMomentMute[] @relation("MomentMuted")
+  passports     GroupPassport[]
 
   // Quan hệ ngược của khoá ngoại có trong migration (DB-4).
   storyChapterReads StoryChapterRead[] @relation("StoryChapterRead_member")
@@ -2351,6 +2358,21 @@ model GroupMoment {
   @@index([expiresAt], name: "idx_group_moment_expires")
 }
 
+// Hộ chiếu Game9K (docs/nghiep-vu/136-ho-chieu-game9k.md, migration 20270215090000_player_passport): a member
+// posted the passport of a year into a group. Who, where and which year only: the numbers are worked
+// out again on every read, and the row goes when the member leaves.
+model GroupPassport {
+  id        String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  groupId   String   @db.Uuid
+  playerId  String   @db.Uuid
+  year      Int      @db.SmallInt
+  createdAt DateTime @default(now()) @db.Timestamptz
+
+  member FriendGroupMember @relation(fields: [groupId, playerId], references: [groupId, playerId], onDelete: Cascade, map: "GroupPassport_member_fkey")
+
+  @@unique([groupId, playerId, year])
+}
+
 model GroupMomentView {
   momentId       String    @db.Uuid
   viewerPlayerId String    @db.Uuid
@@ -2631,4 +2653,128 @@ model SearchConsoleDay {
 
   @@id([day, url, query])
   @@index([slug, day], name: "idx_search_console_day_slug")
+}
+
+/// Tài liệu 140: góp ý dưới một bài /news/*. Câu có sẵn hoặc chữ tự do (chỉ từ 18 tuổi, database kiểm lại);
+/// chỉ APPROVED mới hiện công khai.
+model NewsComment {
+  id           BigInt    @id @default(autoincrement())
+  newsSlug     String    @db.VarChar(80)
+  userId       String    @db.Uuid
+  preset       String?   @db.VarChar(8) // EASY | LEARNED | TRIED | UNCLEAR | MORE
+  topic        String?   @db.VarChar(16) // only with MORE
+  body         String?   @db.VarChar(500)
+  lang         String?   @db.VarChar(5)
+  status       String    @default("PENDING") @db.VarChar(9) // PENDING | APPROVED | REJECTED | WITHDRAWN
+  nickname     String?   @db.VarChar(255) // the nickname an admin approved to show; NULL: "Một bạn chơi"
+  reply        String?   @db.VarChar(1000) // public, signed "Đội Game9K"
+  repliedAt    DateTime? @db.Timestamptz
+  reviewedAt   DateTime? @db.Timestamptz
+  reviewedById String?   @db.Uuid
+  createdAt    DateTime  @default(now()) @db.Timestamptz
+
+  user     User                @relation("NewsComment_author", fields: [userId], references: [id], onDelete: Cascade, map: "NewsComment_user_fkey")
+  reviewer User?               @relation("NewsComment_reviewer", fields: [reviewedById], references: [id], onDelete: SetNull, map: "NewsComment_reviewer_fkey")
+  reports  NewsCommentReport[]
+
+  @@index([newsSlug, status, createdAt(sort: Desc)], name: "idx_news_comment_article")
+  @@index([status, createdAt], name: "idx_news_comment_queue")
+  @@index([userId, createdAt], name: "idx_news_comment_user")
+  @@index([reviewedById], name: "idx_news_comment_reviewer")
+}
+
+/// Báo cáo một góp ý; 3 báo cáo chưa xử lý thì góp ý quay lại hàng chờ.
+model NewsCommentReport {
+  id         BigInt    @id @default(autoincrement())
+  commentId  BigInt
+  reporterId String    @db.Uuid
+  reason     String    @db.VarChar(8) // SPAM | MEAN | PRIVATE | OTHER
+  handledAt  DateTime? @db.Timestamptz
+  createdAt  DateTime  @default(now()) @db.Timestamptz
+
+  comment  NewsComment @relation(fields: [commentId], references: [id], onDelete: Cascade, map: "NewsCommentReport_comment_fkey")
+  reporter User        @relation(fields: [reporterId], references: [id], onDelete: Cascade, map: "NewsCommentReport_reporter_fkey")
+
+  @@unique([commentId, reporterId], map: "NewsCommentReport_once_key")
+  @@index([reporterId, createdAt], name: "idx_news_comment_report_reporter")
+}
+
+// Connector MCP chỉ đọc cho Claude (docs/nghiep-vu/138). Đọc, đổi token và ngắt đi qua các hàm app_private.*connector*.
+// Chỉ có một dòng, "claude". active = false là tạm dừng; audience = ADMIN là chưa mở cho người chơi khác.
+model ConnectorClient {
+  id        String   @id @db.VarChar(20)
+  active    Boolean  @default(false)
+  audience  String   @default("ADMIN") @db.VarChar(5) // ADMIN | ALL
+  updatedAt DateTime @default(now()) @db.Timestamptz
+
+  codes  ConnectorCode[]
+  grants ConnectorGrant[]
+}
+
+// Mã OAuth sống 60 giây, dùng một lần. Chỉ giữ SHA-256.
+model ConnectorCode {
+  codeHash       String   @id @db.Char(64)
+  clientId       String   @db.VarChar(20)
+  playerId       String   @db.Uuid
+  redirectUri    String   @db.VarChar(300)
+  codeChallenge  String   @db.Char(43)
+  scopes         String[]
+  consentVersion String   @db.VarChar(20)
+  createdAt      DateTime @default(now()) @db.Timestamptz
+  expiresAt      DateTime @db.Timestamptz
+
+  client ConnectorClient @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  player Player          @relation(fields: [playerId], references: [id], onDelete: Cascade)
+
+  @@index([clientId], map: "idx_connector_code_client")
+  @@index([playerId], map: "idx_connector_code_player")
+}
+
+// Một kết nối, đồng thời là nhật ký đồng ý (giữ 24 tháng sau khi ngắt).
+model ConnectorGrant {
+  id             String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  clientId       String    @db.VarChar(20)
+  playerId       String    @db.Uuid
+  scopes         String[] // xp:read | chip:read
+  consentVersion String    @db.VarChar(20)
+  consentedAt    DateTime  @db.Timestamptz
+  renewedAt      DateTime? @db.Timestamptz
+  expiresAt      DateTime  @db.Timestamptz
+  lastReadAt     DateTime? @db.Timestamptz
+  revokedAt      DateTime? @db.Timestamptz
+  revokedBy      String?   @db.VarChar(8) // PLAYER | CLIENT | ADMIN | LIMIT | REUSE | EXPIRED
+
+  client ConnectorClient  @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  player Player           @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  tokens ConnectorToken[]
+
+  @@index([clientId], map: "idx_connector_grant_client")
+  @@index([playerId, consentedAt(sort: Desc)], map: "idx_connector_grant_player")
+}
+
+model ConnectorToken {
+  tokenHash String    @id @db.Char(64)
+  grantId   String    @db.Uuid
+  kind      String    @db.VarChar(7) // ACCESS | REFRESH
+  expiresAt DateTime  @db.Timestamptz
+  rotatedAt DateTime? @db.Timestamptz
+
+  grant ConnectorGrant @relation(fields: [grantId], references: [id], onDelete: Cascade)
+
+  @@index([grantId], map: "idx_connector_token_grant")
+  @@index([expiresAt], map: "idx_connector_token_expires")
+}
+
+// Số lần đọc mỗi ngày (giờ Việt Nam), kiêm bộ đếm giới hạn. Giữ 90 ngày.
+model ConnectorReadDay {
+  playerId    String   @db.Uuid
+  day         DateTime @db.Date
+  reads       Int      @default(1)
+  minuteStart DateTime @db.Timestamptz
+  minuteReads Int      @default(1) @db.SmallInt
+
+  player Player @relation(fields: [playerId], references: [id], onDelete: Cascade)
+
+  @@id([playerId, day])
+  @@index([day], map: "idx_connector_read_day")
 }

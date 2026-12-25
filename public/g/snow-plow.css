@@ -2731,3 +2731,23 @@ body.hud-stacked #hud-zone-top-right {
 @media (pointer: coarse) and (max-width: 480px) {
   .touch-thumb-actions { bottom: 104px; }
 }
+
+/* ─── Máy cảm ứng: bỏ kính mờ ──────────────────────────────────────────────
+ * backdrop-filter phải làm mờ lại cảnh 3D phía sau từng bảng ở mỗi khung hình, rất tốn trên
+ * điện thoại. Thay bằng nền đặc hơn, vẫn hơi trong. Xem docs/nghiep-vu/18 mục 6. */
+@media (pointer: coarse) {
+  :root {
+    --glass-bg: rgba(22, 28, 44, 0.8);
+    --glass-bg-hover: rgba(32, 40, 60, 0.86);
+    --glass-bg-strong: rgba(20, 26, 40, 0.88);
+  }
+  * {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  .manga-pop,
+  .world-snowball-badge { background: rgba(15, 20, 32, 0.72); }
+  .touch-thumb-actions .combat-trigger-btn { background: rgba(18, 24, 38, 0.78); }
+  .mobile-start-sheet-backdrop,
+  .run-summary-modal { background: rgba(8, 12, 22, 0.8); }
+}

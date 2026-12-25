@@ -2328,7 +2328,7 @@ const vi = {
     "about.reason9Title":
         "Chọn lọc và nói rõ vì sao",
     "about.reason9Text":
-        "Hơn 1.970 game chọn từ hơn 20.000; khoảng 300 game hay nhất được bày lên kệ. Bấm vào điểm để xem cách chấm. Không số người dùng ảo.",
+        "Hơn {games} game chọn từ hơn 20.000; hơn {shelf} game hay nhất được bày lên kệ. Bấm vào điểm để xem cách chấm. Không số người dùng ảo.",
     "about.reason10Title":
         "Studio mọi nước, giữ bản quyền",
     "about.reason10Text":
@@ -6788,6 +6788,8 @@ const vi = {
         "Chip Phóng Tàu",
     "owngame.g9k-time-train.title":
         "Đoàn Tàu Thời Gian",
+    "owngame.g9k-chip-garden-design.title":
+        "Chip thiết kế vườn",
     "owngame.g9k-chip-spot-the-mistake.title":
         "Chip soi chỗ sai",
     "nav.wiki":
@@ -6824,6 +6826,40 @@ const vi = {
         "Chip Lai Giống Lúa",
     "owngame.g9k-tide-maze.title":
         "Chip Và Con Nước",
+    "recap.minorNote":
+        "Dưới 18 tuổi, tổng kết này chỉ mình cậu xem. Muốn khoe với nhà, hãy đăng Hộ chiếu Game9K vào nhóm gia đình.",
+    "result.stat.time":
+        "Thời gian",
+    "result.stat.steps":
+        "Số bước",
+    "result.stat.moves":
+        "Số nước đi",
+    "result.stat.cells":
+        "Số ô đã đi",
+    "result.stat.distance":
+        "Quãng đường",
+    "result.stat.level":
+        "Màn",
+    "result.stat.combo":
+        "Chuỗi dài nhất",
+    "result.stat.collected":
+        "Đã nhặt",
+    "result.stat.placed":
+        "Đã xếp",
+    "result.stat.cleared":
+        "Đã dọn",
+    "home.trust.label":
+        "Cam kết của Game9K",
+    "home.trust.picked":
+        "Chọn từng game lên kệ",
+    "home.trust.noGambling":
+        "Không cờ bạc, cá cược",
+    "home.trust.noInstall":
+        "Chơi trên web, không cài đặt",
+    "home.trust.free":
+        "Miễn phí, không cần tài khoản",
+    "owngame.g9k-chip-zoo.title":
+        "Tìm Chip trong vườn thú",
 };
 
 export type TranslationKey = keyof typeof vi;

@@ -1,6 +1,6 @@
 'use client'
 
-import React, { createContext, useState, useContext, useEffect } from 'react';
+import React, { createContext, useState, useContext, useEffect, useMemo, useCallback, startTransition } from 'react';
 
 /**
  * Type definition for theme context
@@ -18,6 +18,24 @@ type ThemeContextType = {
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 /**
+ * Updates the document's theme attribute to apply CSS custom properties
+ * Applies dark theme by setting data-theme attribute, removes it for light theme
+ *
+ * @param isDark - Boolean indicating if dark mode should be applied
+ */
+const updateTheme = (isDark: boolean) => {
+  try {
+    if (isDark) {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+    }
+  } catch (e) {
+    // Ignore errors if document is not available (SSR)
+  }
+};
+
+/**
  * ThemeProvider component - Manages application theme state
  * Handles theme persistence, system preference detection, and theme switching
  * Provides dark/light mode functionality with localStorage persistence
@@ -26,9 +44,9 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
  * @returns Context provider with theme state management
  */
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  // Theme state management
+  // Theme state management. Light on the server and in the first render, so hydration matches; the
+  // inline script in app-shell.tsx has already set data-theme before the first paint.
   const [darkMode, setDarkMode] = useState(false);
-  const [mounted, setMounted] = useState(false); // Prevents hydration mismatch
 
   useEffect(() => {
     /**
@@ -50,11 +68,13 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       }
     };
 
-    // Initialize theme based on stored preference or system setting
+    // Initialize theme based on stored preference or system setting.
+    // No state change for a light theme (the usual case), and a transition for a dark one: an urgent
+    // context update right after hydration makes React drop the server HTML of any part of the page
+    // still hydrating and show its loading.tsx again (/search, 24/12/2026).
     const isDark = checkTheme();
-    setDarkMode(isDark);
+    if (isDark) startTransition(() => setDarkMode(true));
     updateTheme(isDark);
-    setMounted(true);
 
     /**
      * Listens for system theme changes and updates accordingly
@@ -78,28 +98,10 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   }, []);
 
   /**
-   * Updates the document's theme attribute to apply CSS custom properties
-   * Applies dark theme by setting data-theme attribute, removes it for light theme
-   * 
-   * @param isDark - Boolean indicating if dark mode should be applied
-   */
-  const updateTheme = (isDark: boolean) => {
-    try {
-      if (isDark) {
-        document.documentElement.setAttribute('data-theme', 'dark');
-      } else {
-        document.documentElement.removeAttribute('data-theme');
-      }
-    } catch (e) {
-      // Ignore errors if document is not available (SSR)
-    }
-  };
-
-  /**
    * Toggles between light and dark themes
    * Updates state, persists preference to localStorage, and applies theme changes
    */
-  const toggleDarkMode = () => {
+  const toggleDarkMode = useCallback(() => {
     const newDarkMode = !darkMode;
     setDarkMode(newDarkMode);
     try {
@@ -108,10 +110,13 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       // Ignore errors if localStorage is not available
     }
     updateTheme(newDarkMode);
-  };
+  }, [darkMode]);
+
+  // The same object until the theme changes, so a render of this provider does not re-render every reader.
+  const value = useMemo(() => ({ darkMode, toggleDarkMode }), [darkMode, toggleDarkMode]);
 
   return (
-    <ThemeContext.Provider value={{ darkMode, toggleDarkMode }}>
+    <ThemeContext.Provider value={value}>
       {children}
     </ThemeContext.Provider>
   );

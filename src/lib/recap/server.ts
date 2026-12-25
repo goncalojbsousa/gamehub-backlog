@@ -5,6 +5,7 @@
 
 import { prisma } from '@/src/lib/prisma';
 import { shareNickname } from '@/src/lib/auth/public-username';
+import { isMinor } from '@/src/lib/player/age';
 import { vnDay } from '@/src/lib/player/ids';
 import { liveStreak } from '@/src/lib/player/streak';
 import { gameLookup } from '@/src/lib/catalog/studio';
@@ -144,13 +145,19 @@ export function publicYear(recap: YearRecap): YearRecapPublic {
     return rest;
 }
 
-/** The creator's public year for a RECAP link (its score holds the year). */
+/** Under 18 the year stays with its owner: no public link, no picture (owner 25/12/2026, doc 136 mục 3). */
+export async function recapStaysPrivate(playerId: string): Promise<boolean> {
+    const p = await prisma.player.findUnique({ where: { id: playerId }, select: { user: { select: { birthYear: true } } } });
+    return isMinor(p?.user?.birthYear);
+}
+
+/** The creator's public year for a RECAP link (its score holds the year); null once the creator is known to be under 18. */
 export async function recapForShare(code: string): Promise<{ recap: YearRecapPublic; nickname: string | null } | null> {
     const link = await prisma.shareLink.findUnique({
         where: { code },
         select: { kind: true, score: true, creator: { select: { id: true, userId: true, user: { select: { username: true, name: true, birthYear: true } } } } },
     });
-    if (!link || link.kind !== 'RECAP' || link.score === null) return null;
+    if (!link || link.kind !== 'RECAP' || link.score === null || isMinor(link.creator.user?.birthYear)) return null;
     const year = Number(link.score);
     const ids = link.creator.userId
         ? (await prisma.player.findMany({ where: { userId: link.creator.userId }, select: { id: true } })).map((p) => p.id)

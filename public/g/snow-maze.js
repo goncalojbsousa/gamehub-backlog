@@ -16,7 +16,7 @@
     var W = 0, H = 0, dpr = 1, cs = 20, ox = 0, oy = 0;
 
     var L = null;            // the level from MazeCore.buildLevel
-    var lv = 0, total = 0, runFlakes = 0, runMs = 0;
+    var lv = 0, total = 0, runFlakes = 0, runMs = 0, runCells = 0;
     var got = 0, flakes = 0, wrong = 0, hints = 0;
     var cur = 0, from = 0, to = 0, p = 0, dir = -1, queue = [], moving = false, pending = null;
     var facing = 1, bump = null, trail = [], hintPath = null, hintUntil = 0, firstMove = false, betweenLevels = false;
@@ -61,7 +61,7 @@
     /* ---------- the round ---------- */
 
     function startRun() {
-        lv = 0; total = 0; runFlakes = 0; runMs = 0;
+        lv = 0; total = 0; runFlakes = 0; runMs = 0; runCells = 0;
         $('score').textContent = num(0);
         startLevel();
     }
@@ -133,6 +133,7 @@
         round.end(total, {
             heading: T('Xong 6 màn! 🎄', 'All 6 levels done! 🎄'),
             text: M.LEVELS + T(' từ · ❄ ', ' words · ❄ ') + runFlakes + ' · ' + clockText(Math.floor(runMs / 1000)),
+            stats: { time: Math.floor(runMs / 1000), cells: runCells, collected: runFlakes },
         });
     }
 
@@ -210,7 +211,7 @@
     }
 
     function arrive(cell) {
-        cur = cell;
+        cur = cell; runCells++;
         if (trail[trail.length - 1] !== cell) trail.push(cell);
         if (trail.length > 3000) trail.shift();
         take(cell);

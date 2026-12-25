@@ -7,6 +7,7 @@
  * the card and the link preview carry public numbers only.
  */
 
+import dynamic from 'next/dynamic';
 import { EmptyNext } from '@/src/components/ui/empty-next';
 import Link from '@/src/components/locale-link';
 import { useEffect, useState } from 'react';
@@ -20,9 +21,13 @@ import { vnDay } from '@/src/lib/player/ids';
 import { thisWeek, weekDays, type ThisWeek } from './this-week';
 import { playPath } from '@/src/data/play-path';
 
+const PassportInvite = dynamic(() => import('@/src/components/year-passport/invite'), { ssr: false });
+
 interface Payload {
     week: WeekRecap;
     year: YearRecap | null;
+    /** Under 18: no link and no picture (doc 136). */
+    minor: boolean;
 }
 
 type Load = { state: 'loading' } | { state: 'ok'; data: Payload } | { state: 'none' } | { state: 'error' };
@@ -57,6 +62,7 @@ export function MyRecapView() {
     }, [identity]);
 
     const year = load.state === 'ok' ? load.data.year : null;
+    const minor = load.state === 'ok' && load.data.minor;
 
     // S12: this week so far, from this device: what the result card has just shown.
     const [week, setWeek] = useState<ThisWeek | null>(null);
@@ -76,7 +82,7 @@ export function MyRecapView() {
 
     // The card needs the player's headers, so it is fetched, not linked.
     useEffect(() => {
-        if (!identity || !year || year.rounds === 0) return;
+        if (!identity || !year || year.rounds === 0 || minor) return;
         let url: string | null = null;
         let cancelled = false;
         fetch('/api/player/recap/card', { headers: authHeaders(identity), credentials: 'same-origin', cache: 'no-store' })
@@ -90,7 +96,7 @@ export function MyRecapView() {
             cancelled = true;
             if (url) URL.revokeObjectURL(url);
         };
-    }, [identity, year]);
+    }, [identity, year, minor]);
 
     const nf = (n: number) => n.toLocaleString(locale);
     const shortDate = (day: string) =>
@@ -100,6 +106,7 @@ export function MyRecapView() {
     return (
         <div className="container mx-auto max-w-3xl px-4 py-6">
             <h1 className="text-2xl font-bold text-color_text sm:text-3xl">{t('recap.title')}</h1>
+            <PassportInvite className="mt-4" />
 
             {load.state === 'error' ? (
                 <p role="alert" className="mt-6 rounded-lg border border-border_detail bg-color_sec p-4 text-sm text-color_text">{t('skills.offline')}</p>
@@ -123,7 +130,7 @@ export function MyRecapView() {
                 <section aria-labelledby="recap-year" className="mt-6 rounded-lg border border-border_detail bg-color_sec p-4">
                     <h2 id="recap-year" className="text-lg font-semibold text-color_text">{t('recap.yearTitle', { year: year.year })}</h2>
                     <p className="mt-1 text-sm text-color_text_sec">{t('recap.yearOpen')}</p>
-                    <div className="mt-4 grid gap-6 sm:grid-cols-[1fr_220px]">
+                    <div className={`mt-4 grid gap-6 ${minor ? '' : 'sm:grid-cols-[1fr_220px]'}`}>
                         <div>
                             <dl className="grid grid-cols-2 gap-3">
                                 <Stat value={nf(year.rounds)} label={t('recap.rounds')} />
@@ -147,6 +154,9 @@ export function MyRecapView() {
                             ) : null}
                             {year.topSkill ? <p className="mt-3 text-sm text-color_text">{t('recap.topSkill', { skill: skillName(year.topSkill) })}</p> : null}
                         </div>
+                        {minor ? (
+                            <p className="text-sm text-color_text_sec">{t('recap.minorNote')}</p>
+                        ) : (
                         <div>
                             {card ? (
                                 // eslint-disable-next-line @next/next/no-img-element
@@ -181,6 +191,7 @@ export function MyRecapView() {
                             </div>
                             <p className="mt-2 text-xs text-color_text_sec">{t('recap.publicNote')}</p>
                         </div>
+                        )}
                     </div>
                 </section>
             ) : null}

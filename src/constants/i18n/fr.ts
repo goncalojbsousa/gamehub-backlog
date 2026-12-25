@@ -2326,7 +2326,7 @@ const fr: Catalogue = {
     "about.reason9Title":
         "Des jeux choisis, et on dit pourquoi",
     "about.reason9Text":
-        "Plus de 1 970 jeux choisis parmi plus de 20 000 ; environ 300 des meilleurs sont mis en avant. Touche une note pour voir comment elle est calculée. Aucun faux chiffre d'utilisateurs.",
+        "Plus de {games} jeux choisis parmi plus de 20 000 ; plus de {shelf} des meilleurs sont mis en avant. Touche une note pour voir comment elle est calculée. Aucun faux chiffre d'utilisateurs.",
     "about.reason10Title":
         "Les studios de tous pays gardent leurs droits",
     "about.reason10Text":
@@ -6786,6 +6786,8 @@ const fr: Catalogue = {
         "Chip, décollage spatial",
     "owngame.g9k-time-train.title":
         "Le train du temps",
+    "owngame.g9k-chip-garden-design.title":
+        "Chip dessine un jardin",
     "owngame.g9k-chip-spot-the-mistake.title":
         "Chip cherche l’erreur",
     "nav.wiki":
@@ -6822,6 +6824,40 @@ const fr: Catalogue = {
         "Chip croise les riz",
     "owngame.g9k-tide-maze.title":
         "Chip et la marée",
+    "recap.minorNote":
+        "Avant 18 ans, ce bilan n'est visible que par toi. Pour le montrer à ta famille, publie ton Passeport Game9K dans un groupe famille.",
+    "result.stat.time":
+        "Temps",
+    "result.stat.steps":
+        "Pas",
+    "result.stat.moves":
+        "Coups",
+    "result.stat.cells":
+        "Cases parcourues",
+    "result.stat.distance":
+        "Distance",
+    "result.stat.level":
+        "Niveau",
+    "result.stat.combo":
+        "Plus longue série",
+    "result.stat.collected":
+        "Ramassés",
+    "result.stat.placed":
+        "Placés",
+    "result.stat.cleared":
+        "Dégagés",
+    "home.trust.label":
+        "Les engagements de Game9K",
+    "home.trust.picked":
+        "Chaque jeu en rayon est choisi",
+    "home.trust.noGambling":
+        "Ni jeux d’argent ni paris",
+    "home.trust.noInstall":
+        "Sur le web, sans installation",
+    "home.trust.free":
+        "Gratuit, sans compte",
+    "owngame.g9k-chip-zoo.title":
+        "Trouve Chip au zoo",
 };
 
 export default fr;

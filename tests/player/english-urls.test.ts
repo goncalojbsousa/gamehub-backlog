@@ -51,9 +51,10 @@ const APPROVED = new Set(
     time train facts
     family tree generations
     spot the mistake models view
-    winter bells river detective father mother sister brother immune team organ tank friend art life pond drop meal rice field lens leaf cell patrol mitosis molecule duo forest reveal grid animal shapes word words news page
-    pin coast ground fine places
-    pea garden scene
+    zoo
+    winter bells river detective father mother sister brother immune team organ tank friend art life pond drop meal rice field lens leaf cell patrol mitosis molecule duo forest reveal grid animal shapes word words news page comments
+    pin coast ground fine places gloss
+    pea garden scene design plan models sprites
     breeder
     tide
     jam jams entries compute publish votes judges judging preview pairs
@@ -70,8 +71,11 @@ const APPROVED = new Set(
     hall songs synth
     english hunt speech voice kitchen classroom market bedroom beach park scenes lines
     idea ideas tag tags tap taps note notes
+    webhooks
+    passport passports groups
     webhooks contact holdings
     notebook coach saves
+    mcp token revoke cancel authorize connect connections connector claude authorization server protected resource
     wiki`.split(/\s+/).filter(Boolean),
 );
 
@@ -81,6 +85,7 @@ const EXCEPTIONS: Record<string, string> = {
     '9kship': 'Game9K brand name of the group ship.',
     '9kcar': 'Game9K brand name of the car.',
     g: 'Folder of the own games, public/g/: one letter keeps the game addresses short.',
+    '.well-known': 'Standard folder of RFC 8615, where Claude looks for the OAuth documents.',
     g9k: 'Game9K brand prefix of own games and of public/g/g9k.js.',
     resend: 'Resend, the mail service that calls /api/webhooks/resend; never shown to a visitor.',
     c: 'Short challenge link /c/<code>: one letter keeps the shared link short.',

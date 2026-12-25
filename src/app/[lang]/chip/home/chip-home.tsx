@@ -35,12 +35,14 @@ import {
 } from '@/src/lib/chip/care';
 import dynamic from 'next/dynamic';
 import { useJourney } from '@/src/components/journey/hub/use-journey';
+import type { JourneyPayload } from '@/src/components/journey/hub/model';
 import { useGarden } from '@/src/lib/chip/use-garden';
 import { fill, useChipHomeCopy } from './copy';
 import { ChipLaunch } from '@/src/components/play/chip-launch/chip-launch';
 
 // Đợt 2: the Garage things and the family garden load after the page (Garage words and catalogue).
 const ChipThings = dynamic(() => import('./chip-home-extras').then((m) => m.ChipThings), { ssr: false });
+const GardenShip = dynamic(() => import('./chip-home-extras').then((m) => m.GardenShip), { ssr: false });
 const FamilyGarden = dynamic(() => import('./chip-home-extras').then((m) => m.FamilyGarden), { ssr: false });
 
 const FOOD_ICON: Record<Food, string> = { chestnut: '🌰', blueberry: '🫐', apple: '🍎' };
@@ -107,6 +109,7 @@ export function ChipHome() {
                                 pose={pose}
                                 line={care.ready ? line : c.loading}
                                 moodLabel={limit === 'hit' ? c.mood.asleep : c.mood[mood]}
+                                journey={journey.data}
                             />
                         </section>
 
@@ -237,15 +240,16 @@ export function ChipHome() {
     );
 }
 
-function Garden({ night, pose, line, moodLabel }: { night: boolean; pose: string; line: string; moodLabel: string }) {
+function Garden({ night, pose, line, moodLabel, journey }: { night: boolean; pose: string; line: string; moodLabel: string; journey: JourneyPayload | null }) {
     return (
         <div
             className={`relative h-72 overflow-hidden rounded-2xl border border-border_detail sm:h-80 lg:h-[26rem] ${night ? 'bg-gradient-to-b from-indigo-950 via-indigo-900 to-emerald-900' : 'bg-gradient-to-b from-sky-200 via-sky-100 to-emerald-200'}`}
         >
             <span aria-hidden className={`absolute right-6 top-5 h-11 w-11 rounded-full ${night ? 'bg-amber-100 shadow-[0_0_0_8px_rgba(254,243,199,0.15)]' : 'bg-amber-200 shadow-[0_0_0_10px_rgba(253,230,138,0.35)]'}`} />
             <span aria-hidden className="absolute inset-x-0 bottom-0 h-[38%] rounded-t-[50%] bg-emerald-300/80 dark:bg-emerald-800/80" />
-            {/* eslint-disable-next-line @next/next/no-img-element -- small SVGs, nothing to optimise */}
-            <img src="/brand/chip-fox/ship-9kship.svg" alt="" width={200} height={200} className="absolute bottom-[22%] right-[5%] w-32 sm:w-40 lg:w-52" decoding="async" />
+            <div className="absolute bottom-[20%] right-[5%] w-32 sm:w-40 lg:w-52">
+                <GardenShip journey={journey} />
+            </div>
             {/* eslint-disable-next-line @next/next/no-img-element -- small SVGs, nothing to optimise */}
             <img
                 src={poseSrc(pose)}

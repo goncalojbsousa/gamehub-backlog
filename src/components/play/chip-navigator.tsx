@@ -19,6 +19,7 @@ import { authHeaders } from '@/src/lib/player/sync';
 import { useChipVoice } from '@/src/components/chip-talk/use-voice';
 import { laterStep, type NextStep, type NextStepGame } from '@/src/lib/chip/next-step';
 import { playHref } from '@/src/components/play/play-extras';
+import { readWornLayers } from '@/src/lib/chip-items/worn';
 import { cardImageUrl } from '@/src/data/playcombo';
 
 /** The navigator's own voice switch, apart from the chat's (src/lib/chip/talk.ts). */
@@ -91,9 +92,25 @@ function useLaterStep(props: ChipNavigatorProps): NextStep | null | undefined {
     return step;
 }
 
+/** Chip in the clothes the player chose in the Garage (doc 134 B), read from this device; null: the usual pointing Chip. */
+function useMyChip(): string[] | null {
+    const playerId = useOptionalPlayer()?.identity?.playerId;
+    const [layers, setLayers] = useState<string[] | null>(null);
+    useEffect(() => {
+        if (!playerId) return;
+        let live = true;
+        void readWornLayers(playerId).then((l) => live && setLayers(l));
+        return () => {
+            live = false;
+        };
+    }, [playerId]);
+    return layers;
+}
+
 export function ChipNavigator(props: ChipNavigatorProps) {
     const { t, locale } = useLanguage();
     const step = useLaterStep(props);
+    const mine = useMyChip();
     const voice = useChipVoice(locale, NAVI_VOICE_KEY);
     const fmt = (n: number) => n.toLocaleString(locale);
 
@@ -135,8 +152,17 @@ export function ChipNavigator(props: ChipNavigatorProps) {
     return (
         <section data-testid="chip-navigator" data-step={step.kind} aria-label={t('navi.label')} className="mt-4 rounded-xl border border-border_detail p-3">
             <div className="flex items-center gap-3">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={resting ? '/brand/chip-fox/chip-sleep.svg' : '/brand/chip-fox/chip-point.svg'} alt="" width={40} height={40} decoding="async" className="h-10 w-10 shrink-0" />
+                {mine && !resting ? (
+                    <span data-testid="my-chip" aria-hidden className="relative block h-14 w-[3.35rem] shrink-0">
+                        {mine.map((f) => (
+                            // eslint-disable-next-line @next/next/no-img-element
+                            <img key={f} src={`/brand/chip-items/${f}`} alt="" width={196} height={206} decoding="async" className="absolute inset-0 h-full w-full" />
+                        ))}
+                    </span>
+                ) : (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={resting ? '/brand/chip-fox/chip-sleep.svg' : '/brand/chip-fox/chip-point.svg'} alt="" width={40} height={40} decoding="async" className="h-10 w-10 shrink-0" />
+                )}
                 <p id={props.lineId} data-testid="chip-navigator-line" aria-live="polite" className="min-w-0 flex-1 text-base font-semibold leading-snug text-color_text">
                     <span aria-hidden>→ </span>
                     {text}

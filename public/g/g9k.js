@@ -1,24 +1,22 @@
 /**
- * Game9K SDK 3: tells the Game9K play page when a round starts and ends, so a
- * game gets personal bests, challenges between friends and a place on
- * "Play with friends"; and when the game is ready to play, so the soft launch
- * measures real load time and crash-free plays without anyone typing them.
+ * Game9K SDK 3: tells the Game9K play page when a round starts and ends, so a game gets
+ * personal bests, challenges and a place on "Play with friends"; and when it is ready to
+ * play, so the soft launch measures real load time and crash-free plays.
  *
- * AUTOMATIC (nothing else to write when the game already carries the Poki or
- * CrazyGames SDK). Put this line FIRST in <head>:
+ * AUTOMATIC (the game already carries the Poki or CrazyGames SDK). Put this line FIRST in <head>:
  *
  *   <script src="https://game9k.com/g/g9k.js" data-auto></script>
  *
- *   On Game9K, calls to PokiSDK / CrazyGames.SDK are answered here: their
- *   gameplayStart and gameplayStop become rounds, and no ad is ever shown (a
- *   rewarded ad gives its reward at once). On every other site this line does
- *   nothing, so one build works everywhere.
+ *   On Game9K, calls to PokiSDK / CrazyGames.SDK are answered here: gameplayStart and gameplayStop
+ *   become rounds, no ad is ever shown (a rewarded ad gives its reward at once). Elsewhere it does nothing.
  *   Optional: G9K.score(1250) whenever the score changes.
  *
  * BY HAND, two calls:
  *
  *   G9K.roundStart();
  *   G9K.roundEnd(1250);   // leave the number out if the game has no score
+ *
+ *   G9K.roundEnd(1250, { stats: { time: 83, moves: 41 } });   // optional: up to 3 numbers under the score (keys: STATS)
  *
  *   G9K.together(true);   // before roundStart(): two people on this device, no XP or record
  *
@@ -27,20 +25,18 @@
  *   G9K.loading(40);      // 0–100 while assets load; the page may show it
  *   G9K.ready();          // the first screen a player can use is up
  *
- *   Automatic mode maps PokiSDK.gameLoadingFinished() and CrazyGames
- *   game.loadingStop() to G9K.ready(), so those games need nothing more.
+ *   Automatic mode takes PokiSDK.gameLoadingFinished() and CrazyGames game.loadingStop() for G9K.ready().
  *
- * STUDY NOTEBOOK (optional): G9K.learn('vitamin-c') when the player meets a note of
- * g9k-notes.json. Only the id travels; Game9K shows the words it approved.
+ * STUDY NOTEBOOK (optional): G9K.learn('vitamin-c') when the player meets a note of g9k-notes.json.
  * Format and checker: /playground/test-game#study-notes
  *
  * SAVES (optional): the player comes back, on any machine, to the level they were on.
  *
- *   G9K.load().then(function (state) { start(state || newGame()); });   // once, before the game starts
- *   G9K.save({ level: 4, coins: 120 }, { progress: 4 });                // a level done, a pause, the page hidden
- *   G9K.save(newGame(), { restart: true });                             // "Start over": the old run is kept aside
+ *   G9K.load().then(function (state) { start(state || newGame()); });  // once, before the game starts
+ *   G9K.save({ level: 4, coins: 120 }, { progress: 4 });  // a level done, a pause, the page hidden
+ *   G9K.save(newGame(), { restart: true });  // "Start over": the old run is kept aside
  *   G9K.restore().then(function (state) { if (state) start(state); });  // back to the copy kept aside
- *   G9K.canRestore();                                                   // is there one?
+ *   G9K.canRestore();  // is there one?
  *
  *   The state is yours: plain JSON up to 32 KB (32,768 bytes as UTF-8) that only your game gets back.
  *   Game9K never reads or shows it and never ranks by it: ranks come from roundEnd() alone. Put no
@@ -49,19 +45,14 @@
  *   played apart, the further copy stays; without it, the newer one. The other is kept aside.
  *   Optional in load(): round: ['board'], the keys of the unfinished round (a challenge or the daily card
  *   starts a new one and keeps it), and show: fn(state) returning { level: 4, score: 1200, done: false }.
- *   Your game kept its own save in localStorage before? G9K.load({ old: 'my-key', progress: fn })
- *   takes that JSON in, once; fn(state) says how far it is. Kept some other way (a cookie, many
- *   keys)? Give `old` a function that returns the state, or null. Outside Game9K the same calls keep the
- *   state in localStorage (under `old` when given), so one build works everywhere.
+ *   Your game kept its own save in localStorage before? G9K.load({ old: 'my-key', progress: fn }) takes that
+ *   JSON in, once; fn(state) says how far it is. `old` may be a function that returns the state, or null.
+ *   Outside Game9K the same calls keep the state in localStorage (under `old` when given).
  *
- * ERRORS: once this file is on the page, an uncaught error or a rejected
- * promise is reported as { type: 'g9k:error', kind } where kind is only the
- * error's class name (TypeError, ScriptError...). No message, no stack, no
- * address, nothing about the player. At most 5 reports per page.
+ * ERRORS: an uncaught error or a rejected promise is reported as { type: 'g9k:error', kind }, kind being
+ * only its class name (TypeError...). No message, stack or address, nothing about the player; 5 per page at most.
  *
- * Common mistakes are repaired or ignored, with the reason in the browser
- * console: two starts in a row, an end called on every frame, a score that is
- * text or has decimals. Nothing about the player is read or sent.
+ * Common mistakes (two starts in a row, an end on every frame) are repaired; the console says why.
  */
 (function () {
     'use strict';
@@ -99,6 +90,16 @@
         return Math.round(n);
     }
 
+    /** time in seconds, distance in metres; shown once and kept nowhere, the words are Game9K's. */
+    var STATS = 'time steps moves cells distance level combo collected placed cleared'.split(' ');
+    function extras(stats) {
+        return Object.keys(Object(stats)).filter(function (key) {
+            var n = stats[key], ok = STATS.indexOf(key) >= 0 && typeof n === 'number' && n >= 0 && n < 1e7;
+            if (!ok) warn('stats: ' + key + ' is left out: unknown, or not a number from 0 up.');
+            return ok;
+        }).slice(0, 3).map(function (key) { return { key: key, value: Math.round(stats[key]) }; });
+    }
+
     /** The class name of an error, and nothing else: "TypeError", never its message. */
     function kindOf(value, fallback) {
         var name = value && typeof value === 'object' ? value.name : undefined;
@@ -133,12 +134,15 @@
             lastScore = undefined;
             post({ type: 'g9k:round_start' });
         },
-        roundEnd: function (score) {
+        roundEnd: function (score, more) {
             if (!playing) return warn('roundEnd() without roundStart(), or called twice; ignored.');
             playing = false;
             if (together) return; // no XP, no record; play time still counts
             var n = whole(score === undefined ? lastScore : score);
-            post(n === undefined ? { type: 'g9k:round_end' } : { type: 'g9k:round_end', score: n });
+            var message = { type: 'g9k:round_end' }, stats = extras(more && more.stats);
+            if (n !== undefined) message.score = n;
+            if (stats.length) message.stats = stats;
+            post(message);
         },
         /** The coming rounds end unreported. */
         together: function (on) { together = on === true; },
@@ -158,10 +162,8 @@
             lastScore = score;
         },
         /**
-         * Khoảnh khắc Game9K (doc 48): a game that can describe its last round as plain data
-         * (never a picture) registers how here, e.g. G9K.scene(function () { return { g: grid }; }).
-         * Game9K's play page reads it with G9K.moment() on the same origin, only when the player
-         * opens "Gửi khoảnh khắc", and checks its shape on the server.
+         * Khoảnh khắc Game9K (doc 48): how to describe the last round as plain data, e.g. G9K.scene(function () { return { g: grid }; }).
+         * The play page reads it with G9K.moment(), same origin, only when the player opens "Gửi khoảnh khắc"; the server checks it.
          */
         scene: function (fn) {
             sceneOf = typeof fn === 'function' ? fn : null;
@@ -233,7 +235,7 @@
         if (framed && typeof window.addEventListener === 'function') {
             window.addEventListener('message', function (e) {
                 // WebKit (every iPhone browser) can name this frame itself as the sender when the page answers after a
-                // download: the answer to a message is then run in the asker's name. Any other window is still refused.
+                // download. Any other window is still refused.
                 var fromPage = e.source === window.parent || e.source === window;
                 if (answer && fromPage && e.data && e.data.type === 'g9k:loaded') answer(e.data);
             });
@@ -319,7 +321,6 @@
             if (String(target.tagName).toUpperCase() === 'SCRIPT') reportError('ScriptLoadError');
             return; // a missing picture or sound does not stop the game
         }
-        // Another origin's script hides its error behind "Script error.": only the kind is kept anyway.
         reportError(kindOf(e && e.error, 'ScriptError'));
     }, true);
     if (typeof window.addEventListener === 'function') window.addEventListener('unhandledrejection', function (e) {
@@ -342,8 +343,7 @@
 
     var startedAt = 0;
     var active = false;
-    // Portal SDKs also stop and start around a pause. A stop within the first
-    // seconds is taken for one, so a quick pause does not make a round.
+    // Portal SDKs also stop around a pause: a stop in the first seconds is taken for one.
     function start() {
         if (active) return;
         active = true;
