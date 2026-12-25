@@ -6860,6 +6860,8 @@ const ja: Catalogue = {
         "動物園で Chip をさがせ",
     "owngame.g9k-color-lab.title":
         "Chip の色の実験室",
+    "owngame.g9k-green-village.title":
+        "Chip の緑の村づくり",
 };
 
 export default ja;

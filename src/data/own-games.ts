@@ -73,7 +73,8 @@ export interface OwnGame extends PlayComboGame {
  * 'g9k-chip-garden-design' in 20270201090000_own_game_chip_garden_design (docs/nghiep-vu/125-chip-thiet-ke-vuon.md),
  * 'g9k-chip-zoo' in 20270202090000_own_game_chip_zoo (docs/nghiep-vu/132-g-tim-chip-vuon-thu.md).
  * 'g9k-tide-maze' in 20270202090000_own_game_tide_maze (docs/nghiep-vu/130-g-chip-me-cung.md),
- * 'g9k-color-lab' in 20270203090000_own_game_color_lab (docs/nghiep-vu/133-phong-mau-cua-chip.md).
+ * 'g9k-color-lab' in 20270203090000_own_game_color_lab (docs/nghiep-vu/133-phong-mau-cua-chip.md),
+ * 'g9k-green-village' in 20270205090000_own_game_green_village (docs/nghiep-vu/131-cham-cong-1-chip-xay-lang-xanh.md).
  */
 export const ownGames: OwnGame[] = [
     {
@@ -591,6 +592,15 @@ export const ownGames: OwnGame[] = [
         searchEn: 'Color mixing match science puzzle.',
         category: 'puzzle',
     },
+    {
+        id: 'g9k-green-village',
+        title: 'Chip Xây Làng Xanh',
+        url: '/g/green-village/index.html',
+        image: '/g/covers/green-village.png',
+        description: 'Đặt nhà, đường, cây, cửa hàng, xưởng và trạm xe buýt lên bản đồ có sông có đồi, rồi cho 30 ngày trôi qua. Trồng cây cho nhà mát, dời xưởng ra xa để không khí sạch, đặt trạm để bớt xe. Mười hai làng, thêm một làng chung mỗi ngày.',
+        searchEn: 'City building village simulation strategy game, town planning, clean air.',
+        category: 'puzzle',
+    },
 ];
 
 const OWN_IDS: ReadonlySet<string> = new Set(ownGames.map((g) => g.id));
@@ -658,4 +668,5 @@ export const OWN_GAME_SKILLS: Readonly<Record<string, readonly [string, string?]
     'g9k-chip-zoo': ['REFLEX', 'MEMORY'],
     'g9k-tide-maze': ['LOGIC', 'REFLEX'],
     'g9k-color-lab': ['LOGIC', 'CREATIVITY'],
+    'g9k-green-village': ['LOGIC', 'CREATIVITY'],
 };

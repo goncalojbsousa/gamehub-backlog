@@ -340,5 +340,11 @@
         "webgl": false,
         "fps": 49,
         "slow": 0
+    },
+    "g9k-green-village": {
+        "kb": 115,
+        "webgl": false,
+        "fps": 38,
+        "slow": 2
     }
 }

@@ -6860,6 +6860,8 @@ const ru: Catalogue = {
         "Найди Chip в зоопарке",
     "owngame.g9k-color-lab.title":
         "Цветная лаборатория Chip",
+    "owngame.g9k-green-village.title":
+        "Chip строит зелёную деревню",
 };
 
 export default ru;

@@ -1,10 +1,12 @@
 # 131 · Chấm cổng 1: Chip xây làng xanh
 
-Ngày: 24/12/2026. Chủ dự án yêu cầu "Chấm G làng xanh". Chỉ chấm điểm, chưa viết mã game. Công thức và ngưỡng: skill `game9k-own-game-quality`, cổng 1.
+Ngày: 24/12/2026. Chủ dự án yêu cầu "Chấm G làng xanh". Mục 1 tới 9 là bản chấm, viết trước khi có mã; bản đã làm ở mục 10. Công thức và ngưỡng: skill `game9k-own-game-quality`, cổng 1.
 
 ## 1. Kết luận
 
 **G = 69,4. Chưa qua ngưỡng 70. Đề xuất: chưa làm lúc này.**
+
+> **Chủ dự án quyết 24/12/2026: "Vẫn làm làng xanh".** Đây là ngoại lệ do chủ dự án chọn, điểm G giữ nguyên 69,4. Mã viết mới, không chép Sky Metropolis. Bản đã làm và những chỗ khác với bản thiết kế: mục 10.
 
 | Mục | Trọng số | Điểm | Nhân ra |
 | --- | --- | --- | --- |
@@ -203,24 +205,26 @@ Vẽ nghiêng bằng canvas thì kho đã có kinh nghiệm. Trừ vì cần kho
 
 ## 7. Kiểm dữ kiện khoa học
 
-Mạng của phiên chặn EPA, WHO, NBER, NACTO và nhiều trang tạp chí, nên ưu tiên bài gốc mở được trên PubMed Central. Không dùng Wikipedia.
+Mạng của phiên chặn EPA, WHO, NACTO và nhiều trang tạp chí, nên ưu tiên bài gốc mở được trên PubMed Central. Không dùng Wikipedia.
 
 - **Đã mở:** đọc được phần tóm tắt trên trang gốc.
 - **Trích đoạn:** chỉ thấy câu do công cụ tìm kiếm trả về. **Chưa kiểm chứng.**
+
+**Chủ dự án duyệt cho dùng cả bốn dòng khi đó còn "chưa kiểm chứng" (24/12/2026), và cho mở `www.nber.org`.** Hai dòng NBER sau đó đã đối chiếu với phần tóm tắt trên trang gốc. Hai dòng còn lại bị PMC chặn bằng bước kiểm tra trình duyệt nên vẫn ghi "chưa kiểm chứng", và **game không dùng hai dòng này**.
 
 | Điều game định nói | Nguồn nói gì | Nguồn | Mức kiểm |
 | --- | --- | --- | --- |
 | Thành phố thường nóng hơn vùng quanh nó; ít cây và nhiều mặt bê tông là một phần lý do | Đúng ý này; nghiên cứu ở TP. Hồ Chí Minh | [PMC5922196](https://pmc.ncbi.nlm.nih.gov/articles/PMC5922196/) | Đã mở |
 | Cây làm mát không khí quanh nó, rõ nhất lúc trưa nắng | Mát hơn khoảng 1,6 °C giữa trưa trời quang, ít hơn khi có mây; đo ở New Haven, Mỹ | [PMC10862499](https://pmc.ncbi.nlm.nih.gov/articles/PMC10862499/) | Đã mở |
-| Mặt bê tông giữ nóng tới buổi tối | Ấm hơn rõ nhất lúc 17–20 giờ, khoảng 1,1 °C | cùng bài trên | Đã mở |
+| Mặt bê tông giữ nóng tới buổi tối | Ấm hơn rõ nhất lúc 17–20 giờ, khoảng 1,1 °C | [PMC10862499](https://pmc.ncbi.nlm.nih.gov/articles/PMC10862499/) | Đã mở |
 | Công viên mát hơn chỗ không có cây | Trung bình khoảng 1 °C (Bowler và cộng sự, 2010), do một bài khác dẫn lại | [PMC8910066](https://pmc.ncbi.nlm.nih.gov/articles/PMC8910066/) | **Chưa kiểm chứng** |
 | Nhà máy thải chất độc làm bẩn không khí chủ yếu ở gần nó | Chỉ thấy ảnh hưởng trong vòng 1 dặm (khoảng 1,6 km); 1.600 nhà máy ở Mỹ | [PMC4847734](https://pmc.ncbi.nlm.nih.gov/articles/PMC4847734/) | Đã mở |
 | Cây lọc sạch khói bụi | **Sai nếu nói mạnh.** Cây trong đô thị ở Anh chỉ giảm bụi PM2.5 trung bình khoảng 1%; giảm từ nguồn thải có ích hơn | [PMC7536036](https://pmc.ncbi.nlm.nih.gov/articles/PMC7536036/) | Đã mở |
 | Hàng cây trên phố đông xe luôn làm sạch không khí | **Sai.** Mùa hè ở Rotterdam, phố đông xe nhiều cây có NO₂ và muội than cao hơn, vì tán lá giữ khí thải lại | [PMC11844741](https://pmc.ncbi.nlm.nih.gov/articles/PMC11844741/) | Đã mở |
 | Khí thải xe giảm dần khi xa đường | Phần lớn về mức nền sau khoảng 115–570 m | [PMC6716115](https://pmc.ncbi.nlm.nih.gov/articles/PMC6716115/) | **Chưa kiểm chứng** |
 | Người đi xe buýt chuyển sang ô tô riêng thì đường đông hơn | Mô hình cho đô thị Mỹ: 25% người đi xe công cộng và đi chung chuyển sang ô tô một mình thì mỗi ngày đi về lâu thêm 12 phút (New York) tới 20 phút (San Francisco) | [PMC9833534](https://pmc.ncbi.nlm.nih.gov/articles/PMC9833534/) | Đã mở |
-| Xe công cộng ngừng chạy thì đường kẹt hơn | Los Angeles năm 2003: thời gian chậm trễ trên cao tốc tăng 47% | [NBER w18757](https://www.nber.org/papers/w18757) | **Chưa kiểm chứng** |
-| Thêm xe buýt là hết kẹt đường | **Các nguồn không thống nhất.** Một nghiên cứu lớn ở Mỹ kết luận thêm đường hay thêm xe công cộng khó làm giảm kẹt xe | [NBER w15376](https://www.nber.org/papers/w15376) | **Chưa kiểm chứng** |
+| Xe công cộng ngừng chạy thì đường kẹt hơn | Los Angeles năm 2003: thời gian chậm trễ trên cao tốc tăng 47% | [NBER w18757](https://www.nber.org/papers/w18757) | Đã mở |
+| Thêm xe buýt là hết kẹt đường | **Các nguồn không thống nhất.** Một nghiên cứu lớn ở Mỹ kết luận thêm đường hay thêm xe công cộng khó làm giảm kẹt xe | [NBER w15376](https://www.nber.org/papers/w15376) | Đã mở |
 
 Hệ quả cho luật chơi:
 
@@ -241,8 +245,61 @@ Hệ quả cho luật chơi:
 - Tên linh vật luôn viết "Chip". Đủ 12 ngôn ngữ như các game tự làm khác.
 - Không lấy tên, hình hay giao diện của game xây thành phố có thương hiệu.
 
-## 9. Cần chủ dự án quyết
+## 9. Đã hỏi chủ dự án
+
+Câu 1 đã trả lời: vẫn làm. Câu 3 không còn cần, vì không chép mã.
 
 1. Đồng ý **chưa làm**, chấm lại sau khi hai game Chip nói trên có số liệu?
 2. Chip thiết kế vườn (PR #432) có lên kệ không? Đây là điều đổi điểm nhiều nhất.
 3. Chủ dự án có biết bản gốc Sky Metropolis của @ammaar và giấy phép của nó không? Chỉ cần trả lời nếu muốn chép mã.
+
+## 10. Bản đã làm
+
+Mã `g9k-green-village`, chơi ở `/play/g9k-green-village`, tệp ở `public/g/green-village/`. Nhánh `claude/chip-green-village`. Migration `20270205090000_own_game_green_village` **chưa áp lên Supabase**.
+
+### Khác với bản thiết kế ở mục 6
+
+| Mục 6 đề xuất | Bản đã làm | Lý do |
+| --- | --- | --- |
+| Lưới nghiêng 9x9, chạm hai bước | Lưới vuông nhìn chéo từ trên, 8 cột x 9 hàng; màn ngang thì xoay thành 9 x 8 | Ô to hơn nên chạm một lần là đặt. Đặt nhầm thì dỡ trong ngày, lấy lại đủ gạch |
+| Dân có đường mới tới ở | Như vậy, và cửa hàng, xưởng, trạm cũng phải nối đường ra cổng | Để con đường là một phần của câu đố |
+| Trạm bớt xe | Xe trên một đoạn đường là số dân trong hai ô; có trạm thì còn một nửa. Hơn 42 xe là đông, không khí cạnh đường bị bẩn | Người chơi nhìn là hiểu |
+| Kỷ lục giữa các bản đồ khó so | Làng nào cũng có đúng 9 ô sông, 5 ô đồi, 3 ô đường vào | Các làng khó gần bằng nhau, nhưng không bằng hẳn |
+| Mục tiêu theo bản đồ | Năm việc giống nhau ở mọi làng, thứ tự cố định | Công bằng khi so điểm |
+
+### Số trong game
+
+| Món | Giá (gạch) | Tác dụng |
+| --- | --- | --- |
+| Đường | 1, cầu 4 | Nối ra cổng làng |
+| Nhà | 8 | Thêm 2 người mỗi ngày, chỗ ở 10; có bóng cây thêm 4, gần cửa hàng thêm 3, chỗ bẩn bớt 6 |
+| Cây | 4 | Mát tám ô quanh; trồng được trên đồi |
+| Cửa hàng | 14 | 1 gạch cho mỗi 12 người trong hai ô, tối đa 5 |
+| Xưởng | 22 | 6 gạch mỗi ngày; khói lan hai ô |
+| Trạm xe buýt | 12 | Bớt nửa số xe trong hai ô |
+
+Bắt đầu với 50 gạch. Mỗi ngày làng thu 3 gạch, thêm 1 cho mỗi 12 người. Sao từ 1.000, 2.000 và 3.000 điểm.
+
+Máy chơi thử (`tools/games/green-village-sim.mjs`, hai làng): bấm bừa gần 0 điểm, chơi vội khoảng 1.100 tới 1.300, kế hoạch tốt nhất máy tìm được khoảng 3.600 tới 3.800. **Chưa có người thật chơi thử**, nên độ khó và độ vui chưa biết.
+
+### Lượt chơi, bản lưu, sổ tay
+
+- Đặt món đầu tiên là `round_start`; hết ngày 30 là `round_end` có điểm (DESC). Bỏ giữa chừng thì `round_end` không điểm. Mở lại làng đang dở thì tính là lượt mới.
+- Lưu bằng `G9K.save` sau mỗi lần đặt và mỗi ngày. Có "Xây lại làng này" kèm hộp xác nhận, giữ kỷ lục.
+- "Làng hôm nay" chung cho mọi người theo ngày Việt Nam; thêm mười hai làng cố định. Hai người muốn so điểm thì cùng chơi một làng: link Thách bạn hiện **chưa tự mở đúng làng**.
+- Sổ tay có 7 trang, gửi qua `G9K.learn`. Mỗi trang ghi nguồn; chỉ dùng các dòng "Đã mở" ở mục 7.
+- Chip nói một câu theo tình huống. Lời nằm trong game, không dùng `chip-coach.js`, vì tệp đó chỉ có tiếng Việt và tiếng Anh.
+
+### Kỹ thuật
+
+- Canvas 2D, mọi hình vẽ bằng code, không thư viện. Tải 115 kB. Không gọi mạng ngoài.
+- Máy đo của kho (CPU chậm 6 lần, không GPU, bấm liên tục): 38 hình/giây; để yên thì khoảng 60. Chưa đo trên điện thoại thật.
+- 12 ngôn ngữ, kiểm bố cục ở sáu cỡ màn hình bằng Chromium. WebKit chưa chạy ở đây. Mười bản dịch ngoài tiếng Việt và tiếng Anh chưa có người bản ngữ đọc.
+
+### Cổng 2: tự nhận xét
+
+Ảnh hai cỡ: [`anh/green-village/`](anh/green-village/), chụp lại bằng `node tools/games/green-village-shots.mjs`. Trên điện thoại 390x844 một ô rộng 46 px; trong khung game thấp 358x592 còn 39 px, dưới mức 44 px, nhưng các ô nằm sát nhau và đặt nhầm thì dỡ được ngay.
+
+- **Được:** một phong cách thống nhất, đọc được ngay nhà nào khói, đường nào đông; nhà cao dần khi đông người; làng đầy lên thấy rõ qua 30 ngày.
+- **Còn yếu:** mỗi loại công trình chỉ có một hình (nhà có ba mức), chưa có người đi lại, không có cảnh đêm.
+- **Chưa kết luận "đẹp ngang game top"**: chưa mở và chơi được Village Builder hay Empire City để đặt cạnh, nên cổng 2 chưa thể ghi là đạt.

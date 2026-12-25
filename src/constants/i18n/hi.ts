@@ -6860,6 +6860,8 @@ const hi: Catalogue = {
         "चिड़ियाघर में Chip को ढूँढो",
     "owngame.g9k-color-lab.title":
         "Chip की रंग प्रयोगशाला",
+    "owngame.g9k-green-village.title":
+        "Chip का हरा गाँव",
 };
 
 export default hi;

@@ -6860,6 +6860,8 @@ const es: Catalogue = {
         "Encuentra a Chip en el zoo",
     "owngame.g9k-color-lab.title":
         "El laboratorio de color de Chip",
+    "owngame.g9k-green-village.title":
+        "Chip construye un pueblo verde",
 };
 
 export default es;

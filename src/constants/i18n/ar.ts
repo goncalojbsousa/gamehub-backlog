@@ -6860,6 +6860,8 @@ const ar: Catalogue = {
         "ابحث عن Chip في حديقة الحيوان",
     "owngame.g9k-color-lab.title":
         "مختبر الألوان مع Chip",
+    "owngame.g9k-green-village.title":
+        "Chip يبني قرية خضراء",
 };
 
 export default ar;

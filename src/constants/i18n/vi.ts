@@ -6862,6 +6862,8 @@ const vi = {
         "Tìm Chip trong vườn thú",
     "owngame.g9k-color-lab.title":
         "Phòng màu của Chip",
+    "owngame.g9k-green-village.title":
+        "Chip Xây Làng Xanh",
 };
 
 export type TranslationKey = keyof typeof vi;

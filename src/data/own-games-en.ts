@@ -66,6 +66,7 @@ export const OWN_GAME_DESCRIPTIONS_EN: Readonly<Record<string, string>> = {
     'g9k-chip-garden-design': 'Place 19 plant species that grow in Vietnam on five plots, see the garden as a plan and in 3D, then let the rainy, dry and hot seasons pass. Plants in the right spot stay green, give shade and bring bees. A shared plot every day.',
     'g9k-chip-zoo': 'Chip hides in the crowd in five zoo areas, from the East African savanna to Antarctica. Find him as fast as you can; every find opens a card about a real animal, with its source. One shared zoo a day, and codes to challenge a friend to the same scenes.',
     'g9k-color-lab': 'Mix three lamps, then three inks, to match a target color in as few mixes as you can. See why adding lamps makes it brighter and adding ink makes it darker. A color set every day, codes for friends, and a mode that reads colors in words.',
+    'g9k-green-village': 'Place homes, roads, trees, shops, workshops and bus stops on a map with a river and hills, then let 30 days go by. Plant trees to cool the homes, keep workshops away so the air stays clean, and add bus stops to thin the traffic. Twelve villages, plus one shared village every day.',
 };
 
 /** The game as a page in `locale` tells about it: an own game in English on `/en`, every other case as it is. */

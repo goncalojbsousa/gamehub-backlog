@@ -6860,6 +6860,8 @@ const ko: Catalogue = {
         "동물원에서 Chip 찾기",
     "owngame.g9k-color-lab.title":
         "Chip의 색깔 실험실",
+    "owngame.g9k-green-village.title":
+        "Chip의 초록 마을 만들기",
 };
 
 export default ko;

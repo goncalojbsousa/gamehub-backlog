@@ -6860,6 +6860,8 @@ const zh: Catalogue = {
         "在动物园找 Chip",
     "owngame.g9k-color-lab.title":
         "Chip 的色彩实验室",
+    "owngame.g9k-green-village.title":
+        "Chip 建绿色村庄",
 };
 
 export default zh;
