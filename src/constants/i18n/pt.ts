@@ -6824,6 +6824,8 @@ const pt: Catalogue = {
         "Não olhe direto para o Sol. Use óculos ISO 12312-2 ou a imagem projetada no papel por um furinho. Óculos de sol não são seguros.",
     "owngame.g9k-rice-breeder.title":
         "Chip cruza variedades de arroz",
+    "owngame.g9k-tide-maze.title":
+        "Chip e a maré",
     "recap.minorNote":
         "Com menos de 18 anos, só você vê este resumo. Para mostrar à família, publique o seu Passaporte Game9K num grupo de família.",
     "result.stat.time":
@@ -6858,6 +6860,50 @@ const pt: Catalogue = {
         "Grátis, sem precisar de conta",
     "owngame.g9k-chip-zoo.title":
         "Encontre o Chip no zoológico",
+    "owngame.g9k-color-lab.title":
+        "O laboratório de cores do Chip",
+    "owngame.g9k-green-village.title":
+        "Chip constrói uma vila verde",
+    "today.title":
+        "Metas de hoje",
+    "today.streakDays":
+        "dias seguidos",
+    "today.round":
+        "Termine uma partida",
+    "today.newGame":
+        "Experimente um jogo novo",
+    "today.daily":
+        "Jogue o jogo do dia",
+    "today.allDone":
+        "As três metas de hoje concluídas!",
+    "today.play":
+        "Jogar agora",
+    "today.month":
+        "Emblema de {month}",
+    "today.monthCount":
+        "{n}/{target} metas neste mês",
+    "played.tab":
+        "Jogados",
+    "played.title":
+        "Jogos que você jogou",
+    "played.private":
+        "Lista privada: só o dono e os administradores veem.",
+    "played.privateSetting":
+        "Lista de jogos jogados: Privada",
+    "played.privateHelp":
+        "Sempre ativado. Só você e os administradores veem, ninguém de fora.",
+    "played.rounds":
+        "Partidas: {n}",
+    "played.last":
+        "Jogado pela última vez em {date}",
+    "played.empty":
+        "Nenhum jogo ainda. Jogue uma partida e ele aparece aqui.",
+    "played.error":
+        "A lista não carregou.",
+    "played.retry":
+        "Tentar de novo",
+    "passport.menuSoon":
+        "Abre em {date}",
 };
 
 export default pt;

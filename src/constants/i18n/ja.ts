@@ -6824,6 +6824,8 @@ const ja: Catalogue = {
         "太陽を直接見ないでね。ISO 12312-2 の日食グラスか、小さな穴で紙に映した像で見よう。サングラスは安全ではありません。",
     "owngame.g9k-rice-breeder.title":
         "Chip の稲の品種づくり",
+    "owngame.g9k-tide-maze.title":
+        "Chip と潮の満ち引き",
     "recap.minorNote":
         "18 歳未満は、このまとめを見られるのは自分だけだよ。家族に見せたいときは、Game9K パスポートを家族グループにのせてね。",
     "result.stat.time":
@@ -6858,6 +6860,50 @@ const ja: Catalogue = {
         "無料、アカウント不要",
     "owngame.g9k-chip-zoo.title":
         "動物園で Chip をさがせ",
+    "owngame.g9k-color-lab.title":
+        "Chip の色の実験室",
+    "owngame.g9k-green-village.title":
+        "Chip の緑の村づくり",
+    "today.title":
+        "今日のミッション",
+    "today.streakDays":
+        "日連続",
+    "today.round":
+        "1回プレイする",
+    "today.newGame":
+        "新しいゲームを試す",
+    "today.daily":
+        "今日のゲームで遊ぶ",
+    "today.allDone":
+        "今日の3つを達成！",
+    "today.play":
+        "今すぐ遊ぶ",
+    "today.month":
+        "{month}のバッジ",
+    "today.monthCount":
+        "今月のミッション {n}/{target}",
+    "played.tab":
+        "プレイ済み",
+    "played.title":
+        "遊んだゲーム",
+    "played.private":
+        "非公開の一覧：本人と管理者だけが見られます。",
+    "played.privateSetting":
+        "遊んだゲームの一覧：非公開",
+    "played.privateHelp":
+        "常にオン。自分と管理者だけが見られ、外部の人は見られません。",
+    "played.rounds":
+        "{n} 回",
+    "played.last":
+        "最後に遊んだ日 {date}",
+    "played.empty":
+        "まだありません。1回遊ぶとここに表示されます。",
+    "played.error":
+        "一覧を読み込めませんでした。",
+    "played.retry":
+        "もう一度",
+    "passport.menuSoon":
+        "{date} に公開",
 };
 
 export default ja;

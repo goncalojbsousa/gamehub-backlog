@@ -79,7 +79,7 @@ const es: PassportCopy = {
         play: 'Jugar ahora',
         gone: 'Este enlace de pasaporte ya no se abre.',
     },
-    soon: 'El pasaporte {year} se abre el 26 de diciembre de {year}. Juega como siempre, todo queda anotado.',
+    soon: 'El pasaporte {year} se abre el 25 de diciembre de {year}. Juega como siempre, todo queda anotado.',
     none: 'Termina una partida y tendrás tu pasaporte.',
     error: 'El pasaporte no se ha cargado.',
     retry: 'Reintentar',

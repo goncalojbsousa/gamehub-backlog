@@ -1,0 +1,113 @@
+{
+ "version": 1,
+ "notes": [
+  {
+   "id": "tip-one",
+   "kind": "tip",
+   "title": {
+    "vi": "Đổi từng thứ một",
+    "en": "Change one thing at a time"
+   },
+   "text": {
+    "vi": "Giữ nguyên hai thứ, chỉ đổi một. Xem màu thay đổi thế nào thì biết nên thêm hay bớt.",
+    "en": "Keep two things as they are and change only one. The way the color moves tells you whether to add or take away."
+   }
+  },
+  {
+   "id": "tip-bright",
+   "kind": "tip",
+   "title": {
+    "vi": "Nhìn sáng tối trước",
+    "en": "Light or dark first"
+   },
+   "text": {
+    "vi": "Màu đích sáng hơn hay tối hơn màu bạn vừa pha? Chỉnh sáng tối trước, chỉnh sắc màu sau.",
+    "en": "Is the target lighter or darker than your mix? Fix that first, then the hue."
+   }
+  },
+  {
+   "id": "tip-ink",
+   "kind": "tip",
+   "title": {
+    "vi": "Mực thì ngược với đèn",
+    "en": "Ink works the other way"
+   },
+   "text": {
+    "vi": "Muốn sáng lên thì bớt giọt. Thử bỏ bớt một loại mực xem sao.",
+    "en": "To make it lighter, use fewer drops. Try taking one ink out."
+   }
+  },
+  {
+   "id": "three-cones",
+   "kind": "found",
+   "title": {
+    "vi": "Ba loại tế bào nón",
+    "en": "Three kinds of cone cells"
+   },
+   "text": {
+    "vi": "Trong mắt có ba loại tế bào nón, mỗi loại nhạy với một khoảng bước sóng. Ta thấy rất nhiều màu nhờ ba loại này được kích thích nhiều ít khác nhau.",
+    "en": "The eye has three kinds of cone cells, each sensitive to its own range of wavelengths. We see so many colors because the three are stimulated by different amounts."
+   }
+  },
+  {
+   "id": "red-green-yellow",
+   "kind": "found",
+   "title": {
+    "vi": "Đỏ và lục thành vàng",
+    "en": "Red and green make yellow"
+   },
+   "text": {
+    "vi": "Đèn đỏ và đèn lục cùng chiếu thì mắt có thể thấy màu vàng. Màn hình tạo ra rất nhiều màu bằng các chấm đỏ, lục và lam.",
+    "en": "When a red lamp and a green lamp shine together, the eye can see yellow. Screens make a great many colors out of red, green and blue dots."
+   }
+  },
+  {
+   "id": "ink-takes-away",
+   "kind": "found",
+   "title": {
+    "vi": "Mực giữ lại một phần ánh sáng",
+    "en": "Ink keeps some of the light"
+   },
+   "text": {
+    "vi": "Vật có màu vì nó hấp thụ một phần ánh sáng và phản xạ phần còn lại. Máy in phun thường dùng mực lơ, sen, vàng và đen. Mực trong game là mô hình đơn giản, không giống hẳn mực thật.",
+    "en": "Things have color because they absorb part of the light and reflect the rest. Ink-jet printers usually use cyan, magenta, yellow and black ink. The ink in this game is a simple model, not quite like real ink."
+   }
+  },
+  {
+   "id": "prism-spread",
+   "kind": "found",
+   "title": {
+    "vi": "Lăng kính trải ánh sáng",
+    "en": "A prism spreads light out"
+   },
+   "text": {
+    "vi": "Ánh sáng trắng là hỗn hợp nhiều bước sóng. Qua lăng kính, tím lệch nhiều hơn đỏ, nên các màu tách ra.",
+    "en": "White light is a mixture of many wavelengths. In a prism violet bends more than red, so the colors come apart."
+   }
+  },
+  {
+   "id": "rainbow-continuous",
+   "kind": "found",
+   "title": {
+    "vi": "Dải màu không có vạch chia",
+    "en": "The band has no borders"
+   },
+   "text": {
+    "vi": "Cầu vồng là một dải liên tục, bảy màu chỉ là cách gọi. Mắt người thường thấy ánh sáng từ khoảng 380 đến 700 nanomet.",
+    "en": "A rainbow is one continuous band; seven colors is just a way of naming it. People usually see light from about 380 to 700 nanometers."
+   }
+  },
+  {
+   "id": "color-distance",
+   "kind": "found",
+   "title": {
+    "vi": "Đo hai màu xa hay gần",
+    "en": "How far apart are two colors?"
+   },
+   "text": {
+    "vi": "Game dùng một con số để đo hai màu khác nhau bao nhiêu, gọi là ΔEOK. Số càng nhỏ thì hai màu càng giống nhau.",
+    "en": "The game uses one number, called ΔEOK, to measure how different two colors are. The smaller it is, the more alike they look."
+   }
+  }
+ ]
+}

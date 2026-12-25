@@ -11,6 +11,7 @@ import { AdminIcon } from "@/src/components/svg/navigation/admin-icon";
 import { useUser } from "@/src/context/userContext";
 import { isGoogleImage } from "@/src/utils/imageUtils";
 import { useLanguage } from "@/src/context/languageContext";
+import { FIRST_PASSPORT_YEAR, latestPassportYear, passportOpensOn, passportPath } from "@/src/lib/year-passport/window";
 
 interface UserProps {
     usernameSlug: string;
@@ -36,6 +37,9 @@ export const NavbarUser: React.FC<UserProps> = ({ usernameSlug, userImage, userR
         import("@/src/lib/feedback/unread-signal").then((m) => (stop = m.watchUnread(setFeedbackNews)), () => undefined);
         return () => stop?.();
     }, [isAuthenticated]);
+
+    // Worked out only once the menu opens (in the browser), so the server and the page never disagree on the date.
+    const passportYear = menuOpen ? latestPassportYear() : null;
 
     const validUserImage = userImage || "/placeholder-user.webp";
 
@@ -148,6 +152,20 @@ export const NavbarUser: React.FC<UserProps> = ({ usernameSlug, userImage, userR
                                 {t('nav.profile')}
                             </Link>
                             
+                            <Link
+                                href={passportPath(passportYear ?? FIRST_PASSPORT_YEAR)}
+                                onClick={closeMenu}
+                                role="menuitem"
+                                prefetch={false}
+                                className="flex min-h-11 items-center px-4 py-3 text-color_text hover:bg-color_hover rounded-lg transition duration-200 active:bg-color_click select-none font-medium"
+                            >
+                                <span aria-hidden="true" className="mr-3 inline-flex w-5 justify-center">🛂</span>
+                                <span className="flex-1">
+                                    {t('nav.passport')}
+                                    {passportYear === null ? <span className="block text-xs font-normal text-color_text_sec">{t('passport.menuSoon').replace('{date}', passportOpensOn(FIRST_PASSPORT_YEAR))}</span> : null}
+                                </span>
+                            </Link>
+
                             <Link 
                                 href="/user/settings" 
                                 onClick={closeMenu}

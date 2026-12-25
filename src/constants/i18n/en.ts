@@ -6824,6 +6824,8 @@ const en: Catalogue = {
         "Never look straight at the Sun. Use ISO 12312-2 glasses or a pinhole image on paper. Sunglasses are not safe.",
     "owngame.g9k-rice-breeder.title":
         "Chip's Rice Breeders",
+    "owngame.g9k-tide-maze.title":
+        "Chip and the Tide",
     "recap.minorNote":
         "Under 18, only you can see this recap. To show your family, post your Game9K Passport in a family group.",
     "result.stat.time":
@@ -6858,6 +6860,50 @@ const en: Catalogue = {
         "Free, no account needed",
     "owngame.g9k-chip-zoo.title":
         "Find Chip at the Zoo",
+    "owngame.g9k-color-lab.title":
+        "Chip's Color Lab",
+    "owngame.g9k-green-village.title":
+        "Chip Builds a Green Village",
+    "today.title":
+        "Today's goals",
+    "today.streakDays":
+        "day streak",
+    "today.round":
+        "Finish a round",
+    "today.newGame":
+        "Try a new game",
+    "today.daily":
+        "Play the game of the day",
+    "today.allDone":
+        "All three done today!",
+    "today.play":
+        "Play now",
+    "today.month":
+        "{month} badge",
+    "today.monthCount":
+        "{n}/{target} goals this month",
+    "played.tab":
+        "Played",
+    "played.title":
+        "Games you played",
+    "played.private":
+        "Private list: only its owner and admins can see it.",
+    "played.privateSetting":
+        "Played games list: Private",
+    "played.privateHelp":
+        "Always on. Only you and admins can see it, outsiders never can.",
+    "played.rounds":
+        "Rounds: {n}",
+    "played.last":
+        "Last played {date}",
+    "played.empty":
+        "No games yet. Play a round and it shows up here.",
+    "played.error":
+        "The list did not load.",
+    "played.retry":
+        "Try again",
+    "passport.menuSoon":
+        "Opens {date}",
 };
 
 export default en;

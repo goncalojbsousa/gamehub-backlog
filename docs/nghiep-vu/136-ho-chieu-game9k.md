@@ -27,10 +27,12 @@ Cảm hứng là trang tổng kết năm dạng cuốn hộ chiếu của Google
 
 ## 2. Thời gian
 
+Chủ dự án đổi ngày mở sang **25/12** (25/12/2026). Menu ảnh đại diện luôn có mục Hộ chiếu.
+
 | Lúc | Trang hộ chiếu | Lời mời ở `/gamification`, `/me/recap`, trang nhóm |
 | --- | --- | --- |
-| Trước 26/12 | Nói ngày mở, có lối vào game | Không có |
-| 26/12 tới 20/2 (qua Tết) | Mở | Có thẻ mời |
+| Trước 25/12 | Nói ngày mở, có lối vào game | Không có |
+| 25/12 tới 20/2 (qua Tết) | Mở | Có thẻ mời |
 | Sau 20/2 | **Vẫn mở, vẫn chia sẻ được** | Chỉ còn một dòng link |
 
 Mỗi năm có cuốn riêng ở địa chỉ riêng. Không đếm ngược, không câu chữ sợ lỡ.

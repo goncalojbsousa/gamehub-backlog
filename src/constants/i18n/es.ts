@@ -6824,6 +6824,8 @@ const es: Catalogue = {
         "No mires directamente al Sol. Usa gafas ISO 12312-2 o su imagen proyectada en papel por un agujerito. Las gafas de sol no son seguras.",
     "owngame.g9k-rice-breeder.title":
         "Chip cruza variedades de arroz",
+    "owngame.g9k-tide-maze.title":
+        "Chip y la marea",
     "recap.minorNote":
         "Con menos de 18 años, este resumen solo lo ves tú. Para enseñárselo a tu familia, publica tu Pasaporte Game9K en un grupo familiar.",
     "result.stat.time":
@@ -6858,6 +6860,50 @@ const es: Catalogue = {
         "Gratis, sin necesidad de cuenta",
     "owngame.g9k-chip-zoo.title":
         "Encuentra a Chip en el zoo",
+    "owngame.g9k-color-lab.title":
+        "El laboratorio de color de Chip",
+    "owngame.g9k-green-village.title":
+        "Chip construye un pueblo verde",
+    "today.title":
+        "Metas de hoy",
+    "today.streakDays":
+        "días seguidos",
+    "today.round":
+        "Termina una partida",
+    "today.newGame":
+        "Prueba un juego nuevo",
+    "today.daily":
+        "Juega el juego del día",
+    "today.allDone":
+        "¡Las tres metas de hoy, hechas!",
+    "today.play":
+        "Jugar ya",
+    "today.month":
+        "Insignia de {month}",
+    "today.monthCount":
+        "{n}/{target} metas este mes",
+    "played.tab":
+        "Jugados",
+    "played.title":
+        "Juegos que jugaste",
+    "played.private":
+        "Lista privada: solo la ven su dueño y los administradores.",
+    "played.privateSetting":
+        "Lista de juegos jugados: Privada",
+    "played.privateHelp":
+        "Siempre activado. Solo tú y los administradores la ven, nadie de fuera.",
+    "played.rounds":
+        "Partidas: {n}",
+    "played.last":
+        "Jugado por última vez {date}",
+    "played.empty":
+        "Aún no hay juegos. Juega una partida y aparecerá aquí.",
+    "played.error":
+        "No se pudo cargar la lista.",
+    "played.retry":
+        "Reintentar",
+    "passport.menuSoon":
+        "Se abre el {date}",
 };
 
 export default es;

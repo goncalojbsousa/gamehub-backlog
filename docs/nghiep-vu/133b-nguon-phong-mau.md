@@ -10,6 +10,21 @@ Cột "Đã xem":
 
 **Giấy phép OpenStax:** kho gốc của *College Physics 2e* ghi CC BY-NC-SA 4.0. Vì vậy chỉ lấy dữ kiện, **không chép câu, bảng hay hình** của sách.
 
+## Sổ trong game
+
+Mỗi trang sổ chỉ dùng dữ kiện đã đọc ở bản gốc. Các dòng "Trích đoạn" bên dưới **không** nằm trong sổ.
+
+| Mã trang | Ý trong game | Nguồn | Đã xem |
+| --- | --- | --- | --- |
+| `three-cones` | Ba loại tế bào nón, mỗi loại nhạy với một khoảng bước sóng | [OpenStax 26.3](https://openstax.org/books/college-physics-2e/pages/26-3-color-and-color-vision), dòng 1 | Đọc |
+| `red-green-yellow` | Đèn đỏ và đèn lục cho cảm giác màu vàng; màn hình dùng chấm đỏ, lục, lam | [OpenStax 26.3](https://openstax.org/books/college-physics-2e/pages/26-3-color-and-color-vision), dòng 2 | Đọc |
+| `ink-takes-away` | Vật hấp thụ một phần ánh sáng, phản xạ phần còn lại. Máy in phun thường dùng lơ, sen, vàng và đen | [OpenStax 26.3](https://openstax.org/books/college-physics-2e/pages/26-3-color-and-color-vision), dòng 5, và [OpenStax 18.8](https://openstax.org/books/college-physics-2e/pages/18-8-applications-of-electrostatics), dòng 24 | Đọc |
+| `prism-spread` | Ánh sáng trắng là hỗn hợp nhiều bước sóng. Qua lăng kính, tím lệch nhiều hơn đỏ | [OpenStax 25.5](https://openstax.org/books/college-physics-2e/pages/25-5-dispersion-the-rainbow-and-prisms), dòng 12 và 13 | Đọc |
+| `rainbow-continuous` | Dải màu liên tục; mắt thấy khoảng 380 đến 700 nanomet | [OpenStax 25.5](https://openstax.org/books/college-physics-2e/pages/25-5-dispersion-the-rainbow-and-prisms), [NASA](https://science.nasa.gov/ems/09_visiblelight/), dòng 11 và 16 | Đọc |
+| `color-distance` | ΔEOK: số càng nhỏ, hai màu càng giống | [W3C, CSS Color 4](https://www.w3.org/TR/css-color-4/#color-difference-OK), dòng 17 | Đọc |
+
+Màn cầu nối cho thấy lơ và vàng của **mô hình trong game**: hai đèn ra màu nhạt, hai mực ra lục. Câu chữ ở đó mô tả điều người chơi vừa thấy, không viện dẫn nguồn.
+
 ## Ánh sáng và pha cộng
 
 | # | Dữ kiện | Nguồn | Đã xem | Ghi chú |
@@ -29,6 +44,7 @@ Cột "Đã xem":
 | 8 | Sơn vừa hấp thụ vừa tán xạ ánh sáng, nên khó đoán hơn kính màu. Mô hình Kubelka–Munk tính cả hai | [Luận văn, RIT](https://repository.rit.edu/theses/6632/) | Trích đoạn | Lý do không gọi phần 2 là "sơn" |
 | 9 | Mixbox dùng Kubelka–Munk, giấy phép CC BY-NC 4.0 | [Kho Mixbox](https://github.com/scrtwpns/mixbox) | Đọc | Không dùng được, trượt cổng 3 |
 | 10 | Mỗi giọt mực nhân ánh sáng lọt qua với một hệ số (ý của định luật Beer–Lambert) | [IUPAC Gold Book](https://goldbook.iupac.org/terms/view/B00626) | **Chưa kiểm chứng** | Trang không mở được. Hệ số từng giọt là số Game9K đặt |
+| 24 | Máy in phun màu dùng một đầu mực đen và ba đầu mực màu gốc, thường là lơ, sen, vàng | [OpenStax 18.8](https://openstax.org/books/college-physics-2e/pages/18-8-applications-of-electrostatics) | Đọc | Thêm khi làm game |
 
 ## Lăng kính
 

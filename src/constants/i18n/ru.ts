@@ -6824,6 +6824,8 @@ const ru: Catalogue = {
         "Не смотри прямо на Солнце. Нужны очки ISO 12312-2 или изображение на бумаге через маленькое отверстие. Солнечные очки небезопасны.",
     "owngame.g9k-rice-breeder.title":
         "Chip выводит сорта риса",
+    "owngame.g9k-tide-maze.title":
+        "Chip и прилив",
     "recap.minorNote":
         "До 18 лет эти итоги видишь только ты. Чтобы показать семье, размести Паспорт Game9K в семейной группе.",
     "result.stat.time":
@@ -6858,6 +6860,50 @@ const ru: Catalogue = {
         "Бесплатно, без аккаунта",
     "owngame.g9k-chip-zoo.title":
         "Найди Chip в зоопарке",
+    "owngame.g9k-color-lab.title":
+        "Цветная лаборатория Chip",
+    "owngame.g9k-green-village.title":
+        "Chip строит зелёную деревню",
+    "today.title":
+        "Задания на сегодня",
+    "today.streakDays":
+        "дней подряд",
+    "today.round":
+        "Завершите раунд",
+    "today.newGame":
+        "Попробуйте новую игру",
+    "today.daily":
+        "Сыграйте в игру дня",
+    "today.allDone":
+        "Все три задания выполнены!",
+    "today.play":
+        "Играть",
+    "today.month":
+        "Значок: {month}",
+    "today.monthCount":
+        "{n}/{target} заданий за месяц",
+    "played.tab":
+        "Сыгранные",
+    "played.title":
+        "Игры, в которые вы играли",
+    "played.private":
+        "Закрытый список: его видят только владелец и администраторы.",
+    "played.privateSetting":
+        "Список сыгранных игр: закрытый",
+    "played.privateHelp":
+        "Всегда включено. Его видите только вы и администраторы, посторонние — никогда.",
+    "played.rounds":
+        "Партий: {n}",
+    "played.last":
+        "Последний раз {date}",
+    "played.empty":
+        "Пока нет игр. Сыграйте партию, и игра появится здесь.",
+    "played.error":
+        "Список не загрузился.",
+    "played.retry":
+        "Повторить",
+    "passport.menuSoon":
+        "Откроется {date}",
 };
 
 export default ru;

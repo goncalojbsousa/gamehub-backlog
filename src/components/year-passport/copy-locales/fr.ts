@@ -79,7 +79,7 @@ const fr: PassportCopy = {
         play: 'Jouer maintenant',
         gone: "Ce lien de passeport ne s'ouvre plus.",
     },
-    soon: "Le passeport {year} ouvre le 26 décembre {year}. Joue comme d'habitude, tout est noté.",
+    soon: "Le passeport {year} ouvre le 25 décembre {year}. Joue comme d'habitude, tout est noté.",
     none: 'Termine une partie et tu as ton passeport.',
     error: "Le passeport ne s'est pas chargé.",
     retry: 'Réessayer',

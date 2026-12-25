@@ -6824,6 +6824,8 @@ const zh: Catalogue = {
         "不要直视太阳。请用 ISO 12312-2 日食眼镜，或看小孔投在纸上的影像。墨镜不安全。",
     "owngame.g9k-rice-breeder.title":
         "Chip 水稻育种记",
+    "owngame.g9k-tide-maze.title":
+        "Chip 与潮汐",
     "recap.minorNote":
         "未满 18 岁，这份总结只有你自己能看到。想给家人看，可以把 Game9K 护照发到家庭群组。",
     "result.stat.time":
@@ -6858,6 +6860,50 @@ const zh: Catalogue = {
         "免费，无需账号",
     "owngame.g9k-chip-zoo.title":
         "在动物园找 Chip",
+    "owngame.g9k-color-lab.title":
+        "Chip 的色彩实验室",
+    "owngame.g9k-green-village.title":
+        "Chip 建绿色村庄",
+    "today.title":
+        "今日任务",
+    "today.streakDays":
+        "天连续",
+    "today.round":
+        "完成一局",
+    "today.newGame":
+        "尝试一款新游戏",
+    "today.daily":
+        "玩每日游戏",
+    "today.allDone":
+        "今天三个任务全部完成！",
+    "today.play":
+        "立即开玩",
+    "today.month":
+        "{month}徽章",
+    "today.monthCount":
+        "本月任务 {n}/{target}",
+    "played.tab":
+        "玩过的",
+    "played.title":
+        "玩过的游戏",
+    "played.private":
+        "私密列表：只有本人和管理员能看到。",
+    "played.privateSetting":
+        "玩过的游戏列表：私密",
+    "played.privateHelp":
+        "始终开启。只有你和管理员能看到，其他人永远看不到。",
+    "played.rounds":
+        "{n} 局",
+    "played.last":
+        "上次游玩 {date}",
+    "played.empty":
+        "还没有游戏。玩一局就会显示在这里。",
+    "played.error":
+        "列表加载失败。",
+    "played.retry":
+        "重试",
+    "passport.menuSoon":
+        "{date} 开放",
 };
 
 export default zh;

@@ -6824,6 +6824,8 @@ const ar: Catalogue = {
         "لا تنظر إلى الشمس مباشرة. استخدم نظارات ISO 12312-2 أو شاهد صورتها على ورقة عبر ثقب صغير. النظارات الشمسية ليست آمنة.",
     "owngame.g9k-rice-breeder.title":
         "Chip يهجّن أصناف الأرز",
+    "owngame.g9k-tide-maze.title":
+        "Chip والمد والجزر",
     "recap.minorNote":
         "لمن هم دون 18 عامًا، لا يرى هذا الملخص أحد غيرك. لتُريه لعائلتك، انشر جواز سفر Game9K في مجموعة العائلة.",
     "result.stat.time":
@@ -6858,6 +6860,50 @@ const ar: Catalogue = {
         "مجاني ودون حساب",
     "owngame.g9k-chip-zoo.title":
         "ابحث عن Chip في حديقة الحيوان",
+    "owngame.g9k-color-lab.title":
+        "مختبر الألوان مع Chip",
+    "owngame.g9k-green-village.title":
+        "Chip يبني قرية خضراء",
+    "today.title":
+        "أهداف اليوم",
+    "today.streakDays":
+        "أيام متتالية",
+    "today.round":
+        "أكمل جولة",
+    "today.newGame":
+        "جرّب لعبة جديدة",
+    "today.daily":
+        "العب لعبة اليوم",
+    "today.allDone":
+        "أنجزت أهداف اليوم الثلاثة!",
+    "today.play":
+        "العب الآن",
+    "today.month":
+        "شارة {month}",
+    "today.monthCount":
+        "{n}/{target} أهداف هذا الشهر",
+    "played.tab":
+        "ما لعبته",
+    "played.title":
+        "الألعاب التي لعبتها",
+    "played.private":
+        "قائمة خاصة: لا يراها إلا صاحبها والمشرفون.",
+    "played.privateSetting":
+        "قائمة الألعاب التي لعبتها: خاصة",
+    "played.privateHelp":
+        "مفعّل دائمًا. لا يراها إلا أنت والمشرفون، ولا يراها الغرباء أبدًا.",
+    "played.rounds":
+        "الجولات: {n}",
+    "played.last":
+        "آخر لعب {date}",
+    "played.empty":
+        "لا ألعاب بعد. العب جولة لتظهر هنا.",
+    "played.error":
+        "تعذّر تحميل القائمة.",
+    "played.retry":
+        "أعد المحاولة",
+    "passport.menuSoon":
+        "يُفتح في {date}",
 };
 
 export default ar;

@@ -1,7 +1,7 @@
 /**
  * Hộ chiếu Game9K (docs/nghiep-vu/136-ho-chieu-game9k.md): calendar and shapes, client-safe.
  *
- * A year's passport opens on 26/12 (Vietnam time) and is shown off until 20/2, through Tết. After
+ * A year's passport opens on 25/12 (Vietnam time) and is shown off until 20/2, through Tết. After
  * that the invitations go away but the passport does not: it opens at the same address for good,
  * with the numbers of its own year.
  */
@@ -9,10 +9,13 @@
 import { vnDay } from '@/src/lib/player/ids';
 
 export const FIRST_PASSPORT_YEAR = 2026;
-const OPENS = '12-26';
+const OPENS = '12-25';
 const SEASON_ENDS = '02-20';
 
-/** The newest year whose passport has opened, or null before 26/12/2026. */
+/** The day that year's passport opens, as dd/mm/yyyy. */
+export const passportOpensOn = (year: number) => `${OPENS.slice(3)}/${OPENS.slice(0, 2)}/${year}`;
+
+/** The newest year whose passport has opened, or null before 25/12/2026. */
 export function latestPassportYear(now: Date = new Date()): number | null {
     const today = vnDay(now);
     const y = Number(today.slice(0, 4));
@@ -20,7 +23,7 @@ export function latestPassportYear(now: Date = new Date()): number | null {
     return year >= FIRST_PASSPORT_YEAR ? year : null;
 }
 
-/** The year being celebrated now (26/12 to 20/2): the only time other pages invite people to it. */
+/** The year being celebrated now (25/12 to 20/2): the only time other pages invite people to it. */
 export function passportSeason(now: Date = new Date()): number | null {
     const day = vnDay(now).slice(5);
     return day >= OPENS || day <= SEASON_ENDS ? latestPassportYear(now) : null;

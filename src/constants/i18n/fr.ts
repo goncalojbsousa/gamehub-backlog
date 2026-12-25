@@ -6824,6 +6824,8 @@ const fr: Catalogue = {
         "Ne regarde pas le Soleil en face. Lunettes ISO 12312-2 ou image projetée sur papier par un petit trou. Les lunettes de soleil ne protègent pas.",
     "owngame.g9k-rice-breeder.title":
         "Chip croise les riz",
+    "owngame.g9k-tide-maze.title":
+        "Chip et la marée",
     "recap.minorNote":
         "Avant 18 ans, ce bilan n'est visible que par toi. Pour le montrer à ta famille, publie ton Passeport Game9K dans un groupe famille.",
     "result.stat.time":
@@ -6858,6 +6860,50 @@ const fr: Catalogue = {
         "Gratuit, sans compte",
     "owngame.g9k-chip-zoo.title":
         "Trouve Chip au zoo",
+    "owngame.g9k-color-lab.title":
+        "Le labo des couleurs de Chip",
+    "owngame.g9k-green-village.title":
+        "Chip construit un village vert",
+    "today.title":
+        "Objectifs du jour",
+    "today.streakDays":
+        "jours d’affilée",
+    "today.round":
+        "Termine une partie",
+    "today.newGame":
+        "Essaie un nouveau jeu",
+    "today.daily":
+        "Joue au jeu du jour",
+    "today.allDone":
+        "Les trois objectifs du jour sont faits !",
+    "today.play":
+        "Jouer",
+    "today.month":
+        "Badge de {month}",
+    "today.monthCount":
+        "{n}/{target} objectifs ce mois-ci",
+    "played.tab":
+        "Joués",
+    "played.title":
+        "Jeux joués",
+    "played.private":
+        "Liste privée : visible uniquement par son propriétaire et les administrateurs.",
+    "played.privateSetting":
+        "Liste des jeux joués : Privée",
+    "played.privateHelp":
+        "Toujours activé. Seuls toi et les administrateurs la voient, personne d’autre.",
+    "played.rounds":
+        "Parties : {n}",
+    "played.last":
+        "Joué pour la dernière fois le {date}",
+    "played.empty":
+        "Aucun jeu pour l’instant. Joue une partie et il apparaîtra ici.",
+    "played.error":
+        "La liste ne s’est pas chargée.",
+    "played.retry":
+        "Réessayer",
+    "passport.menuSoon":
+        "Ouvre le {date}",
 };
 
 export default fr;

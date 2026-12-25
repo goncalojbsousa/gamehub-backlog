@@ -6826,6 +6826,8 @@ const vi = {
         "Đừng nhìn thẳng vào Mặt Trời. Dùng kính ISO 12312-2 hoặc xem bóng chiếu qua lỗ kim lên giấy. Kính râm không an toàn.",
     "owngame.g9k-rice-breeder.title":
         "Chip Lai Giống Lúa",
+    "owngame.g9k-tide-maze.title":
+        "Chip Và Con Nước",
     "recap.minorNote":
         "Dưới 18 tuổi, tổng kết này chỉ mình cậu xem. Muốn khoe với nhà, hãy đăng Hộ chiếu Game9K vào nhóm gia đình.",
     "result.stat.time":
@@ -6860,6 +6862,50 @@ const vi = {
         "Miễn phí, không cần tài khoản",
     "owngame.g9k-chip-zoo.title":
         "Tìm Chip trong vườn thú",
+    "owngame.g9k-color-lab.title":
+        "Phòng màu của Chip",
+    "owngame.g9k-green-village.title":
+        "Chip Xây Làng Xanh",
+    "today.title":
+        "Nhiệm vụ hôm nay",
+    "today.streakDays":
+        "ngày liên tiếp",
+    "today.round":
+        "Chơi xong một lượt",
+    "today.newGame":
+        "Thử một game mới",
+    "today.daily":
+        "Chơi game của ngày",
+    "today.allDone":
+        "Xong cả ba nhiệm vụ hôm nay!",
+    "today.play":
+        "Chơi ngay",
+    "today.month":
+        "Huy hiệu {month}",
+    "today.monthCount":
+        "{n}/{target} nhiệm vụ trong tháng",
+    "played.tab":
+        "Đã chơi",
+    "played.title":
+        "Game đã chơi",
+    "played.private":
+        "Danh sách riêng tư: chỉ chủ hồ sơ và quản trị viên thấy.",
+    "played.privateSetting":
+        "Danh sách game đã chơi: Riêng tư",
+    "played.privateHelp":
+        "Luôn bật, không tắt được. Chỉ bạn và quản trị viên thấy, người ngoài không bao giờ xem được.",
+    "played.rounds":
+        "{n} lượt",
+    "played.last":
+        "Chơi lần cuối {date}",
+    "played.empty":
+        "Bạn chưa chơi game nào. Chơi một lượt là game hiện ở đây.",
+    "played.error":
+        "Chưa tải được danh sách.",
+    "played.retry":
+        "Thử lại",
+    "passport.menuSoon":
+        "Mở ngày {date}",
 };
 
 export type TranslationKey = keyof typeof vi;

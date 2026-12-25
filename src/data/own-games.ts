@@ -72,6 +72,9 @@ export interface OwnGame extends PlayComboGame {
  * 'g9k-chip-tallest-tower' in 20270129100000_own_game_chip_tallest_tower (docs/nghiep-vu/122-chip-chinh-phuc-thap-cao-nhat.md),
  * 'g9k-chip-garden-design' in 20270201090000_own_game_chip_garden_design (docs/nghiep-vu/125-chip-thiet-ke-vuon.md),
  * 'g9k-chip-zoo' in 20270202090000_own_game_chip_zoo (docs/nghiep-vu/132-g-tim-chip-vuon-thu.md).
+ * 'g9k-tide-maze' in 20270202090000_own_game_tide_maze (docs/nghiep-vu/130-g-chip-me-cung.md),
+ * 'g9k-color-lab' in 20270203090000_own_game_color_lab (docs/nghiep-vu/133-phong-mau-cua-chip.md),
+ * 'g9k-green-village' in 20270205090000_own_game_green_village (docs/nghiep-vu/131-cham-cong-1-chip-xay-lang-xanh.md).
  */
 export const ownGames: OwnGame[] = [
     {
@@ -554,6 +557,15 @@ export const ownGames: OwnGame[] = [
         category: 'puzzle',
     },
     {
+        id: 'g9k-tide-maze',
+        title: 'Chip Và Con Nước',
+        url: '/g/tide-maze/index.html',
+        image: '/g/covers/tide-maze.png',
+        description: 'Dẫn Chip qua rừng ngập mặn, nhặt rác nhựa và trồng cây rồi về chòi trước khi nước lên. Nước lên thì đường chìm, nước rút thì mê cung mở lại. Ba con nước mỗi lượt, mỗi ngày một bản đồ chung, đố bạn bằng mã.',
+        searchEn: 'Maze game, mangrove forest, rising tide, clean up litter, plant trees.',
+        category: 'arcade',
+    },
+    {
         id: 'g9k-chip-garden-design',
         title: 'Chip thiết kế vườn',
         url: '/g/chip-garden-design/index.html',
@@ -569,6 +581,24 @@ export const ownGames: OwnGame[] = [
         image: '/g/covers/chip-zoo.png',
         description: 'Chip trốn giữa đám đông trong năm khu vườn thú, từ đồng cỏ Đông Phi tới Nam Cực. Tìm càng nhanh càng tốt; mỗi lần thấy Chip là mở một thẻ về loài có thật, có nguồn. Mỗi ngày một đề chung, có mã để thách bạn đúng màn vừa chơi.',
         searchEn: 'Hidden object, find the character in the crowd, zoo animals.',
+        category: 'puzzle',
+    },
+    {
+        id: 'g9k-color-lab',
+        title: 'Phòng màu của Chip',
+        url: '/g/color-lab/index.html',
+        image: '/g/covers/color-lab.png',
+        description: 'Pha ba ngọn đèn rồi pha ba lọ mực cho khớp màu đích, càng ít lần pha càng nhiều điểm. Thấy vì sao thêm đèn thì sáng lên, thêm mực lại tối đi. Có màu của ngày, mã thách bạn và chế độ đọc màu bằng chữ cho người khó phân biệt màu.',
+        searchEn: 'Color mixing match science puzzle.',
+        category: 'puzzle',
+    },
+    {
+        id: 'g9k-green-village',
+        title: 'Chip Xây Làng Xanh',
+        url: '/g/green-village/index.html',
+        image: '/g/covers/green-village.png',
+        description: 'Đặt nhà, đường, cây, cửa hàng, xưởng và trạm xe buýt lên bản đồ có sông có đồi, rồi cho 30 ngày trôi qua. Trồng cây cho nhà mát, dời xưởng ra xa để không khí sạch, đặt trạm để bớt xe. Mười hai làng, thêm một làng chung mỗi ngày.',
+        searchEn: 'City building village simulation strategy game, town planning, clean air.',
         category: 'puzzle',
     },
 ];
@@ -636,4 +666,7 @@ export const OWN_GAME_SKILLS: Readonly<Record<string, readonly [string, string?]
     'g9k-chip-tallest-tower': ['LOGIC', 'REFLEX'],
     'g9k-chip-garden-design': ['LOGIC', 'CREATIVITY'],
     'g9k-chip-zoo': ['REFLEX', 'MEMORY'],
+    'g9k-tide-maze': ['LOGIC', 'REFLEX'],
+    'g9k-color-lab': ['LOGIC', 'CREATIVITY'],
+    'g9k-green-village': ['LOGIC', 'CREATIVITY'],
 };

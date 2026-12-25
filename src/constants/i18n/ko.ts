@@ -6824,6 +6824,8 @@ const ko: Catalogue = {
         "태양을 직접 보지 마세요. ISO 12312-2 안경을 쓰거나 작은 구멍으로 종이에 비친 모습을 보세요. 선글라스는 안전하지 않아요.",
     "owngame.g9k-rice-breeder.title":
         "Chip의 벼 품종 만들기",
+    "owngame.g9k-tide-maze.title":
+        "Chip과 밀물 썰물",
     "recap.minorNote":
         "18세 미만은 이 정리를 본인만 볼 수 있어. 가족에게 보여 주려면 Game9K 여권을 가족 그룹에 올려 줘.",
     "result.stat.time":
@@ -6858,6 +6860,50 @@ const ko: Catalogue = {
         "무료, 계정 불필요",
     "owngame.g9k-chip-zoo.title":
         "동물원에서 Chip 찾기",
+    "owngame.g9k-color-lab.title":
+        "Chip의 색깔 실험실",
+    "owngame.g9k-green-village.title":
+        "Chip의 초록 마을 만들기",
+    "today.title":
+        "오늘의 목표",
+    "today.streakDays":
+        "일 연속",
+    "today.round":
+        "한 판 끝내기",
+    "today.newGame":
+        "새 게임 해보기",
+    "today.daily":
+        "오늘의 게임 하기",
+    "today.allDone":
+        "오늘 목표 세 개 완료!",
+    "today.play":
+        "지금 하기",
+    "today.month":
+        "{month} 배지",
+    "today.monthCount":
+        "이번 달 목표 {n}/{target}",
+    "played.tab":
+        "플레이함",
+    "played.title":
+        "플레이한 게임",
+    "played.private":
+        "비공개 목록: 본인과 관리자만 볼 수 있어요.",
+    "played.privateSetting":
+        "플레이한 게임 목록: 비공개",
+    "played.privateHelp":
+        "항상 켜짐. 나와 관리자만 볼 수 있고 다른 사람은 볼 수 없어요.",
+    "played.rounds":
+        "{n}판",
+    "played.last":
+        "마지막 플레이 {date}",
+    "played.empty":
+        "아직 게임이 없어요. 한 판 하면 여기에 보여요.",
+    "played.error":
+        "목록을 불러오지 못했어요.",
+    "played.retry":
+        "다시 시도",
+    "passport.menuSoon":
+        "{date}에 열림",
 };
 
 export default ko;

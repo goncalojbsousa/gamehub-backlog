@@ -6824,6 +6824,8 @@ const hi: Catalogue = {
         "सूर्य को सीधे न देखें। ISO 12312-2 चश्मा पहनें या बारीक छेद से कागज़ पर पड़ी छवि देखें। धूप का चश्मा सुरक्षित नहीं है।",
     "owngame.g9k-rice-breeder.title":
         "Chip और धान की नई किस्में",
+    "owngame.g9k-tide-maze.title":
+        "Chip और ज्वार",
     "recap.minorNote":
         "18 साल से कम उम्र में यह सारांश सिर्फ़ आप देख सकते हैं। परिवार को दिखाने के लिए अपना Game9K पासपोर्ट परिवार के ग्रुप में डालें।",
     "result.stat.time":
@@ -6858,6 +6860,50 @@ const hi: Catalogue = {
         "मुफ़्त, खाता ज़रूरी नहीं",
     "owngame.g9k-chip-zoo.title":
         "चिड़ियाघर में Chip को ढूँढो",
+    "owngame.g9k-color-lab.title":
+        "Chip की रंग प्रयोगशाला",
+    "owngame.g9k-green-village.title":
+        "Chip का हरा गाँव",
+    "today.title":
+        "आज के लक्ष्य",
+    "today.streakDays":
+        "दिन लगातार",
+    "today.round":
+        "एक राउंड पूरा करें",
+    "today.newGame":
+        "एक नया गेम आज़माएँ",
+    "today.daily":
+        "आज का गेम खेलें",
+    "today.allDone":
+        "आज के तीनों लक्ष्य पूरे!",
+    "today.play":
+        "अभी खेलें",
+    "today.month":
+        "{month} का बैज",
+    "today.monthCount":
+        "इस महीने {n}/{target} लक्ष्य",
+    "played.tab":
+        "खेले गए",
+    "played.title":
+        "आपके खेले गए गेम",
+    "played.private":
+        "निजी सूची: इसे सिर्फ़ इसका मालिक और एडमिन देख सकते हैं।",
+    "played.privateSetting":
+        "खेले गए गेम की सूची: निजी",
+    "played.privateHelp":
+        "हमेशा चालू। इसे सिर्फ़ आप और एडमिन देख सकते हैं, बाहरी लोग कभी नहीं।",
+    "played.rounds":
+        "{n} राउंड",
+    "played.last":
+        "आख़िरी बार {date} को खेला",
+    "played.empty":
+        "अभी कोई गेम नहीं। एक राउंड खेलें, वह यहाँ दिखेगा।",
+    "played.error":
+        "सूची लोड नहीं हुई।",
+    "played.retry":
+        "फिर कोशिश करें",
+    "passport.menuSoon":
+        "{date} को खुलेगा",
 };
 
 export default hi;

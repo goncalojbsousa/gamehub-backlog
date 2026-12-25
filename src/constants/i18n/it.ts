@@ -6824,6 +6824,8 @@ const it: Catalogue = {
         "Non guardare direttamente il Sole. Usa occhiali ISO 12312-2 o l'immagine proiettata su carta da un forellino. Gli occhiali da sole non sono sicuri.",
     "owngame.g9k-rice-breeder.title":
         "Chip incrocia le varietà di riso",
+    "owngame.g9k-tide-maze.title":
+        "Chip e la marea",
     "recap.minorNote":
         "Sotto i 18 anni questo riepilogo lo vedi solo tu. Per mostrarlo alla famiglia, pubblica il tuo Passaporto Game9K in un gruppo famiglia.",
     "result.stat.time":
@@ -6858,6 +6860,50 @@ const it: Catalogue = {
         "Gratis, senza account",
     "owngame.g9k-chip-zoo.title":
         "Trova Chip allo zoo",
+    "owngame.g9k-color-lab.title":
+        "Il laboratorio dei colori di Chip",
+    "owngame.g9k-green-village.title":
+        "Chip costruisce un villaggio verde",
+    "today.title":
+        "Obiettivi di oggi",
+    "today.streakDays":
+        "giorni di fila",
+    "today.round":
+        "Finisci una partita",
+    "today.newGame":
+        "Prova un gioco nuovo",
+    "today.daily":
+        "Gioca al gioco del giorno",
+    "today.allDone":
+        "Tutti e tre gli obiettivi di oggi fatti!",
+    "today.play":
+        "Gioca ora",
+    "today.month":
+        "Distintivo di {month}",
+    "today.monthCount":
+        "{n}/{target} obiettivi questo mese",
+    "played.tab":
+        "Giocati",
+    "played.title":
+        "Giochi a cui hai giocato",
+    "played.private":
+        "Elenco privato: lo vedono solo il proprietario e gli amministratori.",
+    "played.privateSetting":
+        "Elenco dei giochi giocati: Privato",
+    "played.privateHelp":
+        "Sempre attivo. Lo vedete solo tu e gli amministratori, nessun altro.",
+    "played.rounds":
+        "Partite: {n}",
+    "played.last":
+        "Ultima partita {date}",
+    "played.empty":
+        "Ancora nessun gioco. Fai una partita e apparirà qui.",
+    "played.error":
+        "L’elenco non si è caricato.",
+    "played.retry":
+        "Riprova",
+    "passport.menuSoon":
+        "Apre il {date}",
 };
 
 export default it;

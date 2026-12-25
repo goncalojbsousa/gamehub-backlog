@@ -16,8 +16,8 @@ export const EDUCATION_GAMES: Readonly<Record<EduSubject, readonly string[]>> = 
     chemistry: ['g9k-molecule-lab', 'g9k-carbon-chain'],
     // Plants, a pond's microbes, how a protein chain folds (HP model), and telling animals apart.
     biology: ['g9k-leaf-cell', 'g9k-pea-garden', 'g9k-rice-breeder', 'g9k-rice-field', 'g9k-pond-drop', 'g9k-gap-chuoi', 'g9k-animal-guess', 'g9k-chip-spot-the-mistake', 'g9k-chip-garden-design', 'g9k-chip-zoo'],
-    // Forces in a bridge, electric power for a city, and what holds a very tall tower.
-    physics: ['g9k-bridge-builder', 'g9k-light-city', 'g9k-orbit-launch', 'g9k-chip-tallest-tower'],
+    // Forces in a bridge, electric power for a city, mixing light and ink, and what holds a very tall tower.
+    physics: ['g9k-bridge-builder', 'g9k-light-city', 'g9k-color-lab', 'g9k-orbit-launch', 'g9k-chip-tallest-tower'],
     math: [
         'g9k-fair-slice', 'g9k-tinh-nham', 'g9k-sudoku', 'g9k-2048', 'g9k-o-an-quan',
         'math-battle', 'kobadoo-arithmetic', 'matchstick-math-puzzle', 'math-fight-club', 'kobadoo-numbers', 'daily-sudoku', 'daily-mini-sudoku',
@@ -26,8 +26,8 @@ export const EDUCATION_GAMES: Readonly<Record<EduSubject, readonly string[]>> = 
     music: ['g9k-music-hall', 'robot-band', 'jump-in-rhythm-to-the-hit-cat-disco'],
     // English words: hearing and finding them, then spelling them.
     language: ['g9k-english-hunt', 'my-100-first-words', 'picturewords', 'bee-english'],
-    // Real places, climates and animals on a world map (doc 106); flags of countries.
-    geography: ['g9k-earth-pin', 'kobadoo-flags', 'flags-maniac'],
+    // Real places, climates and animals on a world map (doc 106); how a village shapes its shade, air and traffic (doc 131); flags of countries.
+    geography: ['g9k-earth-pin', 'g9k-green-village', 'kobadoo-flags', 'flags-maniac'],
     // Writing programs, and how a computer finds the shortest way (the notebook of the river game).
     computing: ['g9k-command-car', 'g9k-river-detective'],
 };

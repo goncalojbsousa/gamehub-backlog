@@ -441,6 +441,18 @@ export function ProfileSettings() {
                     </div>
                   </div>
 
+                  {/* The played-games list is private for good: the switch is shown on and cannot be moved. */}
+                  <div className="flex items-center justify-between gap-4 rounded-lg border border-border_detail p-4">
+                    <div>
+                      <p className="text-sm font-semibold text-color_text">{t('played.privateSetting')}</p>
+                      <p className="mt-1 text-xs text-color_text_sec">{t('played.privateHelp')}</p>
+                    </div>
+                    <button type="button" role="switch" aria-checked="true" aria-label={t('played.privateSetting')} disabled
+                      className="relative inline-flex h-6 w-11 shrink-0 cursor-not-allowed items-center rounded-full bg-color_accent opacity-60">
+                      <span className="inline-block h-4 w-4 translate-x-6 transform rounded-full bg-white" />
+                    </button>
+                  </div>
+
                   {/* D4: daily reminder, a device setting saved at once */}
                   <ReminderSwitch />
 
