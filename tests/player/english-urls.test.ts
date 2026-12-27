@@ -53,14 +53,13 @@ const APPROVED = new Set(
     family tree generations
     spot the mistake models view
     zoo
-    winter bells river detective father mother sister brother immune team organ tank friend art life pond drop meal rice field lens leaf cell patrol mitosis molecule duo forest reveal grid animal shapes word words news page comments
+    winter bells river detective father mother sister brother immune team organ tank friend art life pond drop meal rice field lens leaf cell patrol mitosis molecule duo forest reveal grid animal shapes word words news page comments bakery
     pin coast ground fine places gloss played today
     pea garden scene design plan models sprites
-    breeder color lab
+    breeder color lab hex gems
     tide
     robot workshop
     green village
-    hex gems
     jam jams entries compute publish votes judges judging preview pairs
     starter kits html5 downloads host style
     nerve path levels

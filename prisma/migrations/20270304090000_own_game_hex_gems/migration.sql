@@ -1,8 +1,9 @@
--- Ngọc lục giác (g9k-hex-gems, public/g/hex-gems/index.html), game Game9K tự làm, docs/nghiep-vu/145.
--- Kỹ năng LOGIC (tính hướng nổ, đặt cụm ngọc), phụ CREATIVITY (dựng combo, xế ngọc theo màu).
--- Game báo lượt qua public/g/g9k.js nên bật hasResultSdk. Điểm càng cao càng tốt (DESC).
--- Tuổi ALL: xếp khối, không may rủi, không mua bán, không bạo lực.
+-- Ngọc Lục Giác (g9k-hex-gems, public/g/hex-gems/index.html), game xếp khối lục giác Game9K chuyển từ mẫu MIT: docs/nghiep-vu/146-ngoc-luc-giac.md.
+-- Kỹ năng LOGIC (chọn chỗ đặt khối để đầy đường).
+-- Game báo lượt và điểm qua public/g/g9k.js nên bật hasResultSdk. CAO HƠN LÀ TỐT HƠN (DESC).
+-- Tuổi ALL: không bạo lực, không cờ bạc, không mua bán.
 -- Chỉ thêm hàng; chỉnh sửa sau này của admin không bao giờ bị đè.
-INSERT INTO "GameCuration" ("gameSlug", "shelf", "ageRating", "primarySkill", "secondarySkill", "scoreOrder", "hasResultSdk")
-VALUES ('g9k-hex-gems', 'SHELF', 'ALL', 'LOGIC', 'CREATIVITY', 'DESC', true)
+INSERT INTO "GameCuration" ("gameSlug", "shelf", "ageRating", "primarySkill", "scoreOrder", "hasResultSdk")
+VALUES
+    ('g9k-hex-gems', 'SHELF', 'ALL', 'LOGIC', 'DESC', true)
 ON CONFLICT ("gameSlug") DO NOTHING;

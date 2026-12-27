@@ -5648,6 +5648,10 @@ const zh: Catalogue = {
         "Cún 一家：Chip 的家人",
     "seo.chipFamily.description":
         "认识 Cún 一家四代十口：爷爷奶奶讲地球故事，爸爸造 9KShip，妈妈开 9KCar，兄弟姐妹带领各个行星站。",
+    "seo.chipBakery.title":
+        "Chip 的蛋糕店：设计 Chip 造型蛋糕",
+    "seo.chipBakery.description":
+        "设计 Cún 家族、Chip 的车和 9KShip 空间站物件造型的蛋糕，复制卡片自己做。免费，什么都不卖。",
     "chip.open":
         "Chip 的消息",
     "chip.new":
@@ -6262,6 +6266,8 @@ const zh: Catalogue = {
         "车库",
     "nav.chip.family":
         "Cún 一家",
+    "nav.chip.bakery":
+        "蛋糕店",
     "nav.chip.ask":
         "问问 Chip",
     "nav.chip.ship":
@@ -6641,7 +6647,7 @@ const zh: Catalogue = {
     "seo.chipQuiz.title":
         "Chip 考考你 — Game9K 24/7 问答",
     "seo.chipQuiz.description":
-        "每天从 Game9K 手工编写的游戏中随机抽取一组「Chip 考考你」问答。不计分，想玩多少次就玩多少次。",
+        "每天从 Game9K 自制游戏中随机挑选一组“Chip 考考你”。看得分、拿徽章，可随意重试。",
     "seo.chipStickers.title":
         "Chip 的贴纸打印 — 在笔记本、手机、盒子上预览",
     "seo.chipStickers.description":
@@ -6948,8 +6954,6 @@ const zh: Catalogue = {
         "Chip 的色彩实验室",
     "owngame.g9k-green-village.title":
         "Chip 建绿色村庄",
-    "owngame.g9k-hex-gems.title":
-        "六边形宝石",
     "today.title":
         "今日任务",
     "today.streakDays":
@@ -6997,7 +7001,7 @@ const zh: Catalogue = {
     "chipQuiz.progress":
         "你已完成 {total} 个测验中的 {n} 个",
     "chipQuiz.local":
-        "仅保存在本设备上，不打分。",
+        "得分和徽章仅保存在本设备上。平均分和次数是匿名汇总。",
     "chipQuiz.all":
         "全部",
     "chipQuiz.other":
@@ -7007,7 +7011,7 @@ const zh: Catalogue = {
     "chipQuiz.questions":
         "{n} 道题",
     "chipQuiz.invite":
-        "看看你对这款游戏了解多少，可以随意重试。",
+        "看看你对这款游戏了解多少。首次答对才得分。",
     "chipQuiz.share":
         "分享此测验",
     "chipQuiz.copied":
@@ -7019,7 +7023,35 @@ const zh: Catalogue = {
     "seo.chipQuizGame.title":
         "{game}小测验：Chip 考考你",
     "seo.chipQuizGame.description":
-        "关于 Game9K 游戏{game}的三道小题。不打分，可随意重试。",
+        "关于 Game9K 游戏{game}的三道小题。看得分、拿徽章，可随意重试。",
+    "owngame.g9k-hex-gems.title":
+        "六角宝石",
+    "chipQuiz.score":
+        "首次答对：{n}/{total}",
+    "chipQuiz.everyone":
+        "所有玩家：平均 {avg}/{total} · 作答次数 {n}",
+    "chipQuiz.points":
+        "你的得分",
+    "chipQuiz.badges":
+        "徽章",
+    "chipQuiz.average":
+        "所有玩家平均分",
+    "chipQuiz.attempts":
+        "作答次数",
+    "chipQuiz.earned":
+        "已获得",
+    "chipQuiz.badge.first":
+        "完成第一个测验",
+    "chipQuiz.badge.count":
+        "完成 {n} 个测验",
+    "chipQuiz.badge.all":
+        "完成全部测验",
+    "chipQuiz.badge.perfect":
+        "一个测验全对",
+    "chipQuiz.badge.perfectMany":
+        "{n} 个测验全对",
+    "chipQuiz.badge.group":
+        "完成“{group}”全部",
 };
 
 export default zh;

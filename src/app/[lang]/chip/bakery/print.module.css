@@ -1,0 +1,22 @@
+/* The A4 sheet (print-sheet.tsx). --mm is one millimetre of the page: scaled to the preview on screen, real on paper. */
+.root { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; padding: 0.75rem; background: rgba(0, 0, 0, 0.6); }
+.panel { display: flex; flex-direction: column; width: 100%; max-width: 34rem; max-height: 94dvh; overflow: hidden; border-radius: 1rem; background: #fff; color: #18181b; }
+.scroll { min-height: 0; overflow-y: auto; padding: 0.75rem; background: #f4f4f5; }
+.page { container-type: inline-size; }
+.sheet {
+    --mm: calc(100cqw / 210);
+    display: flex; flex-direction: column; gap: calc(var(--mm) * 4);
+    width: calc(var(--mm) * 210); height: calc(var(--mm) * 297); padding: calc(var(--mm) * 12);
+    overflow: hidden; background: #fff; color: #18181b;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.picture > * { max-width: none; }
+
+@media print {
+    :global(html):has(.root), :global(html) :global(body):has(.root) { position: static !important; top: 0 !important; height: auto !important; overflow: visible !important; background: #fff !important; }
+    :global(body):has(> .root) > :global(*):not(.root) { display: none !important; }
+    .root, .panel, .scroll, .page { position: static; display: block; max-width: none; max-height: none; overflow: visible; padding: 0; border-radius: 0; background: #fff; }
+    .bar { display: none !important; }
+    .page { container-type: normal; }
+    .sheet { --mm: 1mm; height: 296mm; }
+}

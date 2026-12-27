@@ -5648,6 +5648,10 @@ const hi: Catalogue = {
         "कुन परिवार: Chip का परिवार",
     "seo.chipFamily.description":
         "कुन परिवार की चार पीढ़ियों के दस सदस्यों से मिलें: दादा-दादी पृथ्वी की कहानियाँ सुनाते हैं, पापा 9KShip बनाते हैं, मम्मी 9KCar चलाती हैं।",
+    "seo.chipBakery.title":
+        "Chip की केक शॉप: Chip के आकार का केक बनाएँ",
+    "seo.chipBakery.description":
+        "Cún परिवार, Chip के वाहन और 9KShip स्टेशन के आकार वाले केक डिज़ाइन करें, कार्ड कॉपी करें और बनाएँ। मुफ़्त, कुछ नहीं बिकता।",
     "chip.open":
         "Chip के संदेश",
     "chip.new":
@@ -6262,6 +6266,8 @@ const hi: Catalogue = {
         "गैराज",
     "nav.chip.family":
         "कुन परिवार",
+    "nav.chip.bakery":
+        "केक शॉप",
     "nav.chip.ask":
         "Chip से पूछें",
     "nav.chip.ship":
@@ -6641,7 +6647,7 @@ const hi: Catalogue = {
     "seo.chipQuiz.title":
         "Chip आपको चुनौती देता है — Game9K 24/7 पहेलियाँ",
     "seo.chipQuiz.description":
-        "रोज़ Game9K के hand-made गेमों से \"Chip आपको चुनौती देता है\" पहेलियाँ निरंक चुनकर मिलती हैं। कोई मार्क नहीं, बार-बार खेलें।",
+        "हर दिन Game9K के अपने गेम्स में से एक \"Chip का सवाल\" क्विज़ चुनी जाती है। स्कोर पाएँ, बैज जीतें, जितनी बार चाहें दोहराएँ।",
     "seo.chipStickers.title":
         "Chip के स्टीकर कीप्रींट — लॅपटॉप, मोबाइल और बॉक्स पर पूर्वानुमान",
     "seo.chipStickers.description":
@@ -6948,8 +6954,6 @@ const hi: Catalogue = {
         "Chip की रंग प्रयोगशाला",
     "owngame.g9k-green-village.title":
         "Chip का हरा गाँव",
-    "owngame.g9k-hex-gems.title":
-        "षट्कोणीय मणियाँ",
     "today.title":
         "आज के लक्ष्य",
     "today.streakDays":
@@ -6997,7 +7001,7 @@ const hi: Catalogue = {
     "chipQuiz.progress":
         "आपने {total} में से {n} क्विज़ पूरी की हैं",
     "chipQuiz.local":
-        "केवल इसी डिवाइस पर सहेजा जाता है। कोई अंक नहीं।",
+        "आपका स्कोर और बैज इसी डिवाइस पर रहते हैं। औसत और प्रयास बिना नाम के कुल आँकड़े हैं।",
     "chipQuiz.all":
         "सभी",
     "chipQuiz.other":
@@ -7007,7 +7011,7 @@ const hi: Catalogue = {
     "chipQuiz.questions":
         "{n} सवाल",
     "chipQuiz.invite":
-        "देखें कि आप इस गेम के बारे में क्या जानते हैं। जितनी बार चाहें कोशिश करें।",
+        "देखें कि आप इस गेम के बारे में क्या जानते हैं। पहली बार में सही जवाब पर अंक मिलते हैं।",
     "chipQuiz.share":
         "क्विज़ साझा करें",
     "chipQuiz.copied":
@@ -7019,7 +7023,35 @@ const hi: Catalogue = {
     "seo.chipQuizGame.title":
         "{game} क्विज़: Chip का सवाल",
     "seo.chipQuizGame.description":
-        "Game9K के {game} पर तीन छोटे सवाल। कोई अंक नहीं, जितनी बार चाहें आज़माएँ।",
+        "Game9K के {game} पर तीन छोटे सवाल। स्कोर पाएँ, बैज जीतें, जितनी बार चाहें दोहराएँ।",
+    "owngame.g9k-hex-gems.title":
+        "षट्कोण रत्न",
+    "chipQuiz.score":
+        "पहली बार में सही: {n}/{total}",
+    "chipQuiz.everyone":
+        "सभी खिलाड़ी: औसत {avg}/{total} · प्रयास: {n}",
+    "chipQuiz.points":
+        "आपका स्कोर",
+    "chipQuiz.badges":
+        "बैज",
+    "chipQuiz.average":
+        "सभी खिलाड़ियों का औसत",
+    "chipQuiz.attempts":
+        "प्रयास",
+    "chipQuiz.earned":
+        "मिल गया",
+    "chipQuiz.badge.first":
+        "पहली क्विज़ पूरी",
+    "chipQuiz.badge.count":
+        "{n} क्विज़ पूरी",
+    "chipQuiz.badge.all":
+        "सारी क्विज़ पूरी",
+    "chipQuiz.badge.perfect":
+        "एक क्विज़ पूरी सही",
+    "chipQuiz.badge.perfectMany":
+        "{n} क्विज़ पूरी सही",
+    "chipQuiz.badge.group":
+        "{group} की सभी",
 };
 
 export default hi;

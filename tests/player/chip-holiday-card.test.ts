@@ -138,5 +138,5 @@ test('second review round: ready-made greetings only, 44px targets, Vietnamese d
     assert.doesNotMatch(read('src/constants/i18n/ar.ts'), /تشيب/, 'P12: Chip stays Latin in Arabic');
     assert.doesNotMatch(read('src/constants/i18n/ko.ts'), /칩의/, 'P12: Chip stays Latin in Korean');
     assert.doesNotMatch(read('src/constants/i18n/ru.ts'), /Чипа/, 'P12: Chip stays Latin in Russian');
-    assert.match(read('docs/quy-tac/README.md'), /Cập nhật lần cuối: 25\/12\/2026/, 'the OFL line of rule 05 is dated where the rules are indexed');
+    assert.match(read('docs/quy-tac/README.md'), /25\/12\/2026 \(file 05: giấy phép OFL/, 'the OFL line of rule 05 is dated where the rules are indexed');
 });

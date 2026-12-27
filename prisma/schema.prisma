@@ -2846,3 +2846,11 @@ model ClaimCode {
 
   @@index([dropSlug, expiresAt], map: "idx_claim_code_drop_expires")
 }
+
+// "Chip đố bạn" (doc 144): shared totals per quiz; no player is stored.
+model QuizStat {
+  quizId    String   @id @db.VarChar(64)
+  attempts  Int      @default(0)
+  points    Int      @default(0)
+  updatedAt DateTime @default(now()) @db.Timestamptz
+}

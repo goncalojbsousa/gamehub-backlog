@@ -5648,6 +5648,10 @@ const ru: Catalogue = {
         "Семья Кун: семья Chipа",
     "seo.chipFamily.description":
         "Познакомься с десятью членами семьи Кун, четыре поколения: бабушка и дедушка рассказывают о Земле, папа строит 9KShip, мама водит 9KCar.",
+    "seo.chipBakery.title":
+        "Кондитерская Chip: придумай торт с Chip",
+    "seo.chipBakery.description":
+        "Придумай торты в форме семьи Cún, машин Chip и предметов станции 9KShip, скопируй карточку и испеки. Бесплатно, ничего не продаётся.",
     "chip.open":
         "Сообщения от Chip",
     "chip.new":
@@ -6262,6 +6266,8 @@ const ru: Catalogue = {
         "Гараж",
     "nav.chip.family":
         "Семья Кун",
+    "nav.chip.bakery":
+        "Кондитерская",
     "nav.chip.ask":
         "Спросить Chip",
     "nav.chip.ship":
@@ -6641,7 +6647,7 @@ const ru: Catalogue = {
     "seo.chipQuiz.title":
         "Chip бросает вызов — викторины Game9K 24/7",
     "seo.chipQuiz.description":
-        "Ежедневно из игр Game9K, написанных вручную, случайным образом выбирается набор викторин «Chip бросает вызов». Нет оценок, играйте сколько угодно раз.",
+        "Каждый день случайно выбирается викторина «Вопросы от Chip» по собственным играм Game9K. Очки, значки и сколько угодно попыток.",
     "seo.chipStickers.title":
         "Печать стикеров Chip — предпросмотр на ноутбуке, телефоне и коробке",
     "seo.chipStickers.description":
@@ -6948,8 +6954,6 @@ const ru: Catalogue = {
         "Цветная лаборатория Chip",
     "owngame.g9k-green-village.title":
         "Chip строит зелёную деревню",
-    "owngame.g9k-hex-gems.title":
-        "Гекса-самоцветы",
     "today.title":
         "Задания на сегодня",
     "today.streakDays":
@@ -6997,7 +7001,7 @@ const ru: Catalogue = {
     "chipQuiz.progress":
         "Пройдено викторин: {n} из {total}",
     "chipQuiz.local":
-        "Сохраняется только на этом устройстве. Без оценок.",
+        "Счёт и значки хранятся на этом устройстве. Средний балл и попытки — общие итоги без имён.",
     "chipQuiz.all":
         "Все",
     "chipQuiz.other":
@@ -7007,7 +7011,7 @@ const ru: Catalogue = {
     "chipQuiz.questions":
         "Вопросов: {n}",
     "chipQuiz.invite":
-        "Проверьте, что вы знаете об этой игре. Пробовать можно сколько угодно.",
+        "Проверьте, что вы знаете об этой игре. Очки дают ответы с первой попытки.",
     "chipQuiz.share":
         "Поделиться викториной",
     "chipQuiz.copied":
@@ -7019,7 +7023,35 @@ const ru: Catalogue = {
     "seo.chipQuizGame.title":
         "Викторина по игре {game}: вопросы от Chip",
     "seo.chipQuizGame.description":
-        "Три коротких вопроса об игре {game} на Game9K. Без оценок, пробуйте сколько угодно.",
+        "Три коротких вопроса об игре {game} на Game9K. Очки, значки и сколько угодно попыток.",
+    "owngame.g9k-hex-gems.title":
+        "Шестигранные самоцветы",
+    "chipQuiz.score":
+        "С первой попытки: {n}/{total}",
+    "chipQuiz.everyone":
+        "Все игроки: в среднем {avg}/{total} · попыток: {n}",
+    "chipQuiz.points":
+        "Ваш счёт",
+    "chipQuiz.badges":
+        "Значки",
+    "chipQuiz.average":
+        "Средний балл всех",
+    "chipQuiz.attempts":
+        "Попытки",
+    "chipQuiz.earned":
+        "получен",
+    "chipQuiz.badge.first":
+        "Первая викторина",
+    "chipQuiz.badge.count":
+        "Викторин пройдено: {n}",
+    "chipQuiz.badge.all":
+        "Пройдены все викторины",
+    "chipQuiz.badge.perfect":
+        "Викторина без ошибок",
+    "chipQuiz.badge.perfectMany":
+        "Без ошибок: {n}",
+    "chipQuiz.badge.group":
+        "Вся группа «{group}»",
 };
 
 export default ru;

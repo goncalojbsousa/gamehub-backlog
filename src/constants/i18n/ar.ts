@@ -5648,6 +5648,10 @@ const ar: Catalogue = {
         "عائلة كون: عائلة Chip",
     "seo.chipFamily.description":
         "تعرّف إلى أفراد عائلة كون العشرة عبر أربعة أجيال: الجدّان يرويان حكايات الأرض، والأب يبني 9KShip، والأم تقود 9KCar.",
+    "seo.chipBakery.title":
+        "متجر كعك Chip: صمم كعكة بشكل Chip",
+    "seo.chipBakery.description":
+        "صمم كعكًا على شكل عائلة Cún ومركبات Chip وقطع محطة 9KShip، ثم انسخ البطاقة واخبز. مجاني ولا يُباع شيء.",
     "chip.open":
         "رسائل Chip",
     "chip.new":
@@ -6262,6 +6266,8 @@ const ar: Catalogue = {
         "المرآب",
     "nav.chip.family":
         "عائلة كون",
+    "nav.chip.bakery":
+        "متجر الكعك",
     "nav.chip.ask":
         "اسأل Chip",
     "nav.chip.ship":
@@ -6641,7 +6647,7 @@ const ar: Catalogue = {
     "seo.chipQuiz.title":
         "Chip يتحدّاك — ألغاز Game9K على مدار الساعة",
     "seo.chipQuiz.description":
-        "يوميًا يتم اختيار مجموعة ألغاز \"Chip يتحدّاك\" عشوائيًا من ألعاب Game9K المكتوبة يدويًا. لا توجد درجات، ويمكنك اللعب مرارًا وتكرارًا.",
+        "كل يوم يُختار عشوائيًا اختبار \"Chip يسألك\" من ألعاب Game9K الخاصة. احصل على نقاط وشارات وأعد المحاولة كما تشاء.",
     "seo.chipStickers.title":
         "طباعة ملصقات تشب — معاينة على الحاسوب المحمول والهاتف والصندوق",
     "seo.chipStickers.description":
@@ -6948,8 +6954,6 @@ const ar: Catalogue = {
         "مختبر الألوان مع Chip",
     "owngame.g9k-green-village.title":
         "Chip يبني قرية خضراء",
-    "owngame.g9k-hex-gems.title":
-        "جواهر الخلية السداسية",
     "today.title":
         "أهداف اليوم",
     "today.streakDays":
@@ -6997,7 +7001,7 @@ const ar: Catalogue = {
     "chipQuiz.progress":
         "أنهيت {n} من {total} اختبارًا",
     "chipQuiz.local":
-        "يُحفظ على هذا الجهاز فقط، دون درجات.",
+        "تُحفظ نقاطك وشاراتك على هذا الجهاز. المتوسط والمحاولات مجاميع دون أسماء.",
     "chipQuiz.all":
         "الكل",
     "chipQuiz.other":
@@ -7007,7 +7011,7 @@ const ar: Catalogue = {
     "chipQuiz.questions":
         "{n} أسئلة",
     "chipQuiz.invite":
-        "اختبر ما تعرفه عن هذه اللعبة. يمكنك المحاولة كما تشاء.",
+        "اختبر ما تعرفه عن هذه اللعبة. تُحتسب الإجابات الصحيحة من أول محاولة.",
     "chipQuiz.share":
         "شارك الاختبار",
     "chipQuiz.copied":
@@ -7019,7 +7023,35 @@ const ar: Catalogue = {
     "seo.chipQuizGame.title":
         "اختبار {game}: Chip يسألك",
     "seo.chipQuizGame.description":
-        "ثلاثة أسئلة قصيرة عن {game} على Game9K. دون درجات، وحاول كما تشاء.",
+        "ثلاثة أسئلة قصيرة عن {game} على Game9K. احصل على نقاط وشارات وأعد المحاولة كما تشاء.",
+    "owngame.g9k-hex-gems.title":
+        "جواهر سداسية",
+    "chipQuiz.score":
+        "إجابات صحيحة من أول محاولة: {n}/{total}",
+    "chipQuiz.everyone":
+        "كل اللاعبين: المتوسط {avg}/{total} · المحاولات: {n}",
+    "chipQuiz.points":
+        "نقاطك",
+    "chipQuiz.badges":
+        "الشارات",
+    "chipQuiz.average":
+        "متوسط كل اللاعبين",
+    "chipQuiz.attempts":
+        "المحاولات",
+    "chipQuiz.earned":
+        "حصلت عليها",
+    "chipQuiz.badge.first":
+        "أول اختبار مكتمل",
+    "chipQuiz.badge.count":
+        "{n} اختبارًا مكتملًا",
+    "chipQuiz.badge.all":
+        "كل الاختبارات مكتملة",
+    "chipQuiz.badge.perfect":
+        "اختبار بلا أخطاء",
+    "chipQuiz.badge.perfectMany":
+        "{n} اختبارات بلا أخطاء",
+    "chipQuiz.badge.group":
+        "كل مجموعة {group}",
 };
 
 export default ar;

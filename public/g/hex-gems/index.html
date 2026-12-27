@@ -4,18 +4,32 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>Ngọc lục giác</title>
-<!-- Ngọc lục giác · Game9K tự làm, lấy cảm hứng từ template hexa-clear-puzzle của OpenGame (Apache-2.0). docs/nghiep-vu/145-ngoc-luc-giac.md -->
+<title>Ngọc Lục Giác</title>
+<!-- Ngọc Lục Giác · chuyển từ mẫu hexa-clear-puzzle (nexu-io/opengame, MIT): licenses.txt.
+     Font Baloo 2 và Plus Jakarta Sans: SIL Open Font License 1.1, xem ../chip-courier/fonts/licenses.txt -->
 <link rel="stylesheet" href="../shell.css">
+<link rel="stylesheet" href="../sheet.css">
 <link rel="stylesheet" href="game.css">
 </head>
 <body>
-<div class="hud"><div><small id="l1"></small><b id="stage">1/10</b></div><div><small id="l2"></small><b id="score">0</b></div><div><small id="l3"></small><b id="lines">0/2</b></div><div><small id="l4"></small><b id="combo">×0</b></div></div>
-<div class="stage"><canvas id="board" tabindex="0" aria-label="Bàn tổ ong"></canvas><div class="banner" id="banner" hidden></div><button class="go next" id="next" type="button" hidden></button></div>
+<main class="field" id="field">
+    <div id="play" hidden>
+        <header class="top"><button class="round" id="bHome" type="button"></button><div class="bank"><b id="score">0</b><span id="stage"></span></div><span id="soundSlot"></span></header>
+        <div class="goal"><div class="meter"><i id="fill"></i></div><p><b id="lines"></b><span id="streak"></span></p></div>
+        <div class="area" id="area">
+            <canvas id="scene" tabindex="0"></canvas>
+            <button class="slot" type="button" data-slot="0"></button><button class="slot" type="button" data-slot="1"></button><button class="slot" type="button" data-slot="2"></button>
+        </div>
+        <p class="tip" id="tip" role="status"></p>
+    </div>
+</main>
+<div class="veil" id="veil" hidden role="dialog" aria-modal="true"></div>
 <script src="../g9k.js"></script>
 <script src="../shell.js"></script>
 <script src="../fx.js"></script>
+<script src="../sheet.js"></script>
 <script src="core.js"></script>
+<script src="art.js"></script>
 <script src="game.js"></script>
 </body>
 </html>

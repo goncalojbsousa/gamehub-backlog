@@ -14,6 +14,7 @@ export const CHIP_PAGES = [
     { href: '/chip/garage', label: 'nav.chip.garage', icon: '🔧' },
     { href: '/chip/station', label: 'nav.chip.station', icon: '🚀' },
     { href: '/chip/family', label: 'nav.chip.family', icon: '🌳' },
+    { href: '/chip/bakery', label: 'nav.chip.bakery', icon: '🎂' },
     { href: '/chip/holiday-card', label: 'nav.chip.holidayCard', icon: '🎄' },
     { href: '/chip/quiz', label: 'nav.chip.quiz', icon: '❓' },
     { href: '/chip/stickers', label: 'nav.chip.stickers', icon: '🏷️' },

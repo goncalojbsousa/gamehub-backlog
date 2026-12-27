@@ -5648,6 +5648,10 @@ const en: Catalogue = {
         "The Cún family: Chip’s family",
     "seo.chipFamily.description":
         "Meet the ten members of the Cún family, Chip’s four generations: grandparents tell Earth stories, Dad builds 9KShip, Mom drives 9KCar, siblings lead the planet stages.",
+    "seo.chipBakery.title":
+        "Chip's Cake Shop: design a Chip-shaped cake",
+    "seo.chipBakery.description":
+        "Design cakes shaped like the Cún family, Chip’s vehicles and the 9KShip station pieces, then copy the card and bake. Free, nothing for sale.",
     "chip.open":
         "Messages from Chip",
     "chip.new":
@@ -6262,6 +6266,8 @@ const en: Catalogue = {
         "Garage",
     "nav.chip.family":
         "The Cún family",
+    "nav.chip.bakery":
+        "Cake Shop",
     "nav.chip.ask":
         "Ask Chip",
     "nav.chip.ship":
@@ -6645,7 +6651,7 @@ const en: Catalogue = {
     "seo.chipQuiz.title":
         "Chip asks you — the 24/7 quiz of Game9K",
     "seo.chipQuiz.description":
-        "Each day one \"Chip asks you\" quiz is picked at random from Game9K's own-code games. No grades, and you can play it again as often as you like.",
+        "Each day one \"Chip asks you\" quiz is picked at random from Game9K's own-code games. Get a score, earn badges, and retry as often as you like.",
     "seo.chipStickers.title":
         "Chip's sticker printing — preview on Laptop, Phone, box",
     "seo.chipStickers.description":
@@ -6948,8 +6954,6 @@ const en: Catalogue = {
         "Chip's Color Lab",
     "owngame.g9k-green-village.title":
         "Chip Builds a Green Village",
-    "owngame.g9k-hex-gems.title":
-        "Hex Gems",
     "today.title":
         "Today's goals",
     "today.streakDays":
@@ -6997,7 +7001,7 @@ const en: Catalogue = {
     "chipQuiz.progress":
         "You have finished {n} of {total} quizzes",
     "chipQuiz.local":
-        "Saved on this device only. No grades.",
+        "Your score and badges stay on this device. Averages and attempts are shared totals with no names.",
     "chipQuiz.all":
         "All",
     "chipQuiz.other":
@@ -7007,7 +7011,7 @@ const en: Catalogue = {
     "chipQuiz.questions":
         "{n} questions",
     "chipQuiz.invite":
-        "See what you know about this game. You can try as often as you like.",
+        "See what you know about this game. You score for answers right first time.",
     "chipQuiz.share":
         "Share this quiz",
     "chipQuiz.copied":
@@ -7019,7 +7023,35 @@ const en: Catalogue = {
     "seo.chipQuizGame.title":
         "{game} quiz: Chip asks you",
     "seo.chipQuizGame.description":
-        "Three short questions about {game} on Game9K. No grades, try as often as you like.",
+        "Three short questions about {game} on Game9K. Get a score, earn badges, retry as often as you like.",
+    "owngame.g9k-hex-gems.title":
+        "Hex Gems",
+    "chipQuiz.score":
+        "Right first time: {n}/{total}",
+    "chipQuiz.everyone":
+        "All players: average {avg}/{total} · {n} attempts",
+    "chipQuiz.points":
+        "Your score",
+    "chipQuiz.badges":
+        "Badges",
+    "chipQuiz.average":
+        "Average of all players",
+    "chipQuiz.attempts":
+        "Attempts",
+    "chipQuiz.earned":
+        "earned",
+    "chipQuiz.badge.first":
+        "First quiz finished",
+    "chipQuiz.badge.count":
+        "{n} quizzes finished",
+    "chipQuiz.badge.all":
+        "Every quiz finished",
+    "chipQuiz.badge.perfect":
+        "One perfect quiz",
+    "chipQuiz.badge.perfectMany":
+        "{n} perfect quizzes",
+    "chipQuiz.badge.group":
+        "All of {group}",
 };
 
 export default en;

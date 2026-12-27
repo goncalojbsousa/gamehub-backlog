@@ -5648,6 +5648,10 @@ const es: Catalogue = {
         "La familia Cún: la familia de Chip",
     "seo.chipFamily.description":
         "Conoce a los diez miembros de la familia Cún, cuatro generaciones: los abuelos cuentan historias de la Tierra, papá construye la 9KShip, mamá conduce el 9KCar.",
+    "seo.chipBakery.title":
+        "La pastelería de Chip: diseña un pastel de Chip",
+    "seo.chipBakery.description":
+        "Diseña pasteles con la forma de la familia Cún, los vehículos de Chip y la estación 9KShip, copia la ficha y hornea. Gratis, no se vende nada.",
     "chip.open":
         "Mensajes de Chip",
     "chip.new":
@@ -6262,6 +6266,8 @@ const es: Catalogue = {
         "Garaje",
     "nav.chip.family":
         "La familia Cún",
+    "nav.chip.bakery":
+        "Pastelería",
     "nav.chip.ask":
         "Pregunta a Chip",
     "nav.chip.ship":
@@ -6641,7 +6647,7 @@ const es: Catalogue = {
     "seo.chipQuiz.title":
         "Chip te reta — preguntas de Game9K 24/7",
     "seo.chipQuiz.description":
-        "Cada día se elige al azar un conjunto de preguntas de \"Chip te reta\" de los juegos hechos a mano de Game9K. Sin puntuación, juegas las veces que quieras.",
+        "Cada día se elige al azar un cuestionario \"Chip te pregunta\" de los juegos propios de Game9K. Puntúa, gana insignias y repite cuanto quieras.",
     "seo.chipStickers.title":
         "Impresión de pegatinas de Chip — vista previa en el portátil, el teléfono y la caja",
     "seo.chipStickers.description":
@@ -6948,8 +6954,6 @@ const es: Catalogue = {
         "El laboratorio de color de Chip",
     "owngame.g9k-green-village.title":
         "Chip construye un pueblo verde",
-    "owngame.g9k-hex-gems.title":
-        "Gemas hexagonales",
     "today.title":
         "Metas de hoy",
     "today.streakDays":
@@ -6997,7 +7001,7 @@ const es: Catalogue = {
     "chipQuiz.progress":
         "Has terminado {n} de {total} cuestionarios",
     "chipQuiz.local":
-        "Se guarda solo en este dispositivo. Sin notas.",
+        "Tu puntuación e insignias se guardan en este dispositivo. Las medias e intentos son totales sin nombres.",
     "chipQuiz.all":
         "Todos",
     "chipQuiz.other":
@@ -7007,7 +7011,7 @@ const es: Catalogue = {
     "chipQuiz.questions":
         "{n} preguntas",
     "chipQuiz.invite":
-        "Comprueba cuánto sabes de este juego. Puedes intentarlo las veces que quieras.",
+        "Comprueba cuánto sabes de este juego. Puntúan los aciertos a la primera.",
     "chipQuiz.share":
         "Compartir cuestionario",
     "chipQuiz.copied":
@@ -7019,7 +7023,35 @@ const es: Catalogue = {
     "seo.chipQuizGame.title":
         "Cuestionario de {game}: Chip te pregunta",
     "seo.chipQuizGame.description":
-        "Tres preguntas cortas sobre {game} en Game9K. Sin notas, inténtalo cuanto quieras.",
+        "Tres preguntas cortas sobre {game} en Game9K. Puntúa, gana insignias y repite cuanto quieras.",
+    "owngame.g9k-hex-gems.title":
+        "Gemas hexagonales",
+    "chipQuiz.score":
+        "Aciertos a la primera: {n}/{total}",
+    "chipQuiz.everyone":
+        "Todos: media {avg}/{total} · intentos: {n}",
+    "chipQuiz.points":
+        "Tu puntuación",
+    "chipQuiz.badges":
+        "Insignias",
+    "chipQuiz.average":
+        "Media de todos",
+    "chipQuiz.attempts":
+        "Intentos",
+    "chipQuiz.earned":
+        "conseguida",
+    "chipQuiz.badge.first":
+        "Primer cuestionario",
+    "chipQuiz.badge.count":
+        "{n} cuestionarios",
+    "chipQuiz.badge.all":
+        "Todos los cuestionarios",
+    "chipQuiz.badge.perfect":
+        "Un cuestionario perfecto",
+    "chipQuiz.badge.perfectMany":
+        "{n} cuestionarios perfectos",
+    "chipQuiz.badge.group":
+        "Todo {group}",
 };
 
 export default es;

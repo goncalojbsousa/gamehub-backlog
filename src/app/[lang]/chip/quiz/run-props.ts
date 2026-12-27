@@ -13,7 +13,8 @@ export function quizRunProps(gameId: string, locale: LocaleCode) {
         gameId,
         questions: GAME_QUIZZES[gameId][lang],
         quizCopy: { ...WIKI_COPY[lang].quiz, invite: t('chipQuiz.invite') },
-        copy: { share: t('chipQuiz.share'), copied: t('chipQuiz.copied'), next: t('chipQuiz.next') },
+        copy: { share: t('chipQuiz.share'), copied: t('chipQuiz.copied'), next: t('chipQuiz.next'), score: t('chipQuiz.score'), everyone: t('chipQuiz.everyone') },
+        locale,
         path: localePath(quizPath(gameId), locale),
         order: quizGames().map((g) => ({ id: g.id, href: quizPath(g.id) })),
     };

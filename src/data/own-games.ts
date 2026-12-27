@@ -77,7 +77,6 @@ export interface OwnGame extends PlayComboGame {
  * 'g9k-color-lab' in 20270203090000_own_game_color_lab (docs/nghiep-vu/133-phong-mau-cua-chip.md),
  * 'g9k-green-village' in 20270205090000_own_game_green_village (docs/nghiep-vu/131-cham-cong-1-chip-xay-lang-xanh.md),
  * 'g9k-robot-workshop' in 20270303090000_own_game_robot_workshop (docs/nghiep-vu/142-xuong-lap-robot.md).
- * 'g9k-hex-gems' in 20270304090000_own_game_hex_gems (docs/nghiep-vu/145-ngoc-luc-giac.md).
  */
 export const ownGames: OwnGame[] = [
     {
@@ -624,11 +623,11 @@ export const ownGames: OwnGame[] = [
     },
     {
         id: 'g9k-hex-gems',
-        title: 'Ngọc lục giác',
+        title: 'Ngọc Lục Giác',
         url: '/g/hex-gems/index.html',
         image: '/g/covers/hex-gems.png',
-        description: 'Kéo cụm ngọc vào bàn tổ ong. Hàng đầy theo một trong ba hướng thì nổ, nổ liên tiếp thì điểm nhân lên. Mười chặng từ dễ tới khó, hết nước đi thì dừng.',
-        searchEn: 'Hexagonal block puzzle, honeycomb board, line clear, gems.',
+        description: 'Xếp khối ngọc lên bảng tổ ong, lấp kín một đường theo ba hướng để xoá. Mười chặng từ dễ đến khó, xoá liền nhiều lượt thì điểm nhân lên. Kéo thả hoặc chạm, không tính giờ, đủ 12 ngôn ngữ.',
+        searchEn: 'Hexa hexagon block puzzle, gem lines clear.',
         category: 'puzzle',
     },
 ];
@@ -701,5 +700,5 @@ export const OWN_GAME_SKILLS: Readonly<Record<string, readonly [string, string?]
     'g9k-color-lab': ['LOGIC', 'CREATIVITY'],
     'g9k-green-village': ['LOGIC', 'CREATIVITY'],
     'g9k-robot-workshop': ['MEMORY', 'CREATIVITY'],
-    'g9k-hex-gems': ['LOGIC', 'CREATIVITY'],
+    'g9k-hex-gems': ['LOGIC'],
 };

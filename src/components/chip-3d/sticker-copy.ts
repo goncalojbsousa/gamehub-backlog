@@ -30,6 +30,14 @@ const vi = {
     empty: 'Chưa in thử sticker nào. Chọn một hình ở trên và bấm lên đối tượng.',
     hint: 'Kéo để xoay nhìn, Ctrl + bánh lăn để thu phóng.',
     loading: 'Chip đang mở xem trước sticker…',
+    studio: {
+        tapObject: "Chạm vào {target} để dán. Bấm chuột thì cũng kéo thả được.",
+        adjust: "Kéo sticker để dời. Chỉnh cỡ và xoay ở dưới.",
+        center: "Dán vào giữa",
+        size: "Cỡ {n} mm",
+        turnLeft: "Xoay trái",
+        turnRight: "Xoay phải",
+    },
     print: {
         open: 'In A4 / Xem trước',
         close: 'Đóng',
@@ -68,6 +76,14 @@ const en: typeof vi = {
     empty: 'No sticker printed yet. Pick a picture above and tap an object.',
     hint: 'Drag to look around, Ctrl + scroll to zoom.',
     loading: 'Chip is opening the sticker preview…',
+    studio: {
+        tapObject: "Tap the {target} to stick it on. With a mouse you can drag it too.",
+        adjust: "Drag the sticker to move it. Resize and turn it below.",
+        center: "Stick it in the middle",
+        size: "{n} mm wide",
+        turnLeft: "Turn left",
+        turnRight: "Turn right",
+    },
     print: {
         open: 'Print A4 / Preview',
         close: 'Close',
