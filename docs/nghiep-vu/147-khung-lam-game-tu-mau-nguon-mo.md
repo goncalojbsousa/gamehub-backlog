@@ -92,7 +92,7 @@ Mỗi bước ghi rõ **ai làm**, **bằng chứng**, và **cổng dừng**. Ag
 | Chỗ trên web | Có không | Vì sao |
 | --- | --- | --- |
 | Billboard "Game của hôm nay", Top 10, mảng ô nổi bật | **Không** | `buildLobby` lấy cả ba từ `src/data/selection.json`; `g9k-hex-gems` không có trong đó (game tự làm đi qua `ownGames`) |
-| Kệ "Rèn trí nhớ và logic" (`brain`) | Có trong danh sách, **ước lượng thứ ~82/626** | `primarySkill=LOGIC` ∈ `BRAIN_SKILLS`; trang chủ chỉ nhận 48 game đầu (`SHELF_SIZE*2`) → không hiện trên trang chủ, chỉ có ở `/games?shelf=brain` |
+| Kệ "Rèn trí nhớ và logic" (`brain`) | Có trong danh sách, **ước lượng thứ ~80/626** | `primarySkill=LOGIC` ∈ `BRAIN_SKILLS`; trang chủ chỉ nhận 48 game đầu (`SHELF_SIZE*2`) → không hiện trên trang chủ, chỉ có ở `/games?shelf=brain` |
 | Kệ "Chơi cùng bạn" (`friends`) | Có, **ước lượng thứ ~56/60** | `hasResultSdk=true`; vẫn quá ngưỡng 48 → không lên trang chủ |
 | Kệ "Mới lên kệ" (`fresh`) | **Không** | Kệ lọc theo `game.added`; `added` chỉ có trong `src/data/playcombo-games.json`, còn mục game tự làm trong `src/data/own-games.ts` **không có field này** → **cả 56 game tự làm đều không bao giờ vào kệ này** |
 | Nhãn "Mới" trên thẻ | **Không** | `isNewGame` (shared.ts) cũng cần `added` |
