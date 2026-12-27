@@ -54,7 +54,7 @@ export const AdminDashboard: React.FC = () => {
   const tabs = [
     // E5: game review first - the daily job of an admin in phase 1.
     { id: 'curation', name: t('adm.tabCuration'), icon: <FiCheckSquare /> },
-    // Game tự làm: the five gates of an own game (front end only for now).
+    // Game tự làm: the five gates of each own game, saved through /api/admin/own-games/review.
     { id: 'ownGames', name: ownCopy.tab, icon: <FiClipboard /> },
     // E1: studio invites and the QA queue for games studios send.
     { id: 'studio', name: t('adm.tabStudio'), icon: <FiPackage /> },
