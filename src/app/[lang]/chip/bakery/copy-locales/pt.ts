@@ -33,6 +33,11 @@ const copy: BakeryCopy = {
     copy: "Copiar ficha",
     copied: "Copiado",
     select: "Texto selecionado, toque em copiar",
+    print: "Imprimir este bolo",
+    printNow: "Imprimir / Salvar PDF",
+    guides: "Mostrar linhas de corte",
+    printHint: "Imprima em 100% em papel A4 para manter o tamanho real. Meça a linha de 50 mm para conferir.",
+    topper: "Topo de bolo: recorte na linha tracejada",
 };
 
 export default copy;

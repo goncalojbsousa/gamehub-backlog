@@ -33,6 +33,11 @@ const copy: BakeryCopy = {
     copy: "Copier la fiche",
     copied: "Copié",
     select: "Texte sélectionné, appuie sur copier",
+    print: "Imprimer ce gâteau",
+    printNow: "Imprimer / Enregistrer en PDF",
+    guides: "Afficher les lignes de découpe",
+    printHint: "Imprime à 100 % sur du papier A4 pour garder la taille réelle. Mesure le trait de 50 mm pour vérifier.",
+    topper: "Décor du gâteau : découpe sur les pointillés",
 };
 
 export default copy;

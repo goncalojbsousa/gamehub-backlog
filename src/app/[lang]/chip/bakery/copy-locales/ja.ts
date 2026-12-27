@@ -33,6 +33,11 @@ const copy: BakeryCopy = {
     copy: "カードをコピー",
     copied: "コピーしました",
     select: "選択しました。コピーを押してください",
+    print: "このケーキを印刷",
+    printNow: "印刷 / PDF保存",
+    guides: "切り取り点線を表示",
+    printHint: "実寸にするにはA4用紙に100%で印刷してください。50mmの線を測って確認できます。",
+    topper: "ケーキトッパー：点線で切り取る",
 };
 
 export default copy;

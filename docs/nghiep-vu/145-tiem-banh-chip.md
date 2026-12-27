@@ -7,6 +7,7 @@ Chủ dự án, 25–27/12/2026: làm bánh hình Họ nhà Chip (`/chip/family`
 - Mỗi bánh cắt theo đúng hình đã có trong `public/brand/` (hình vẽ là mặt kem, bóng xếp lớp là thân bánh). Không thêm ảnh mới.
 - 10 bánh họ nhà Cún, 3 bánh tàu xe, 5 bánh Chip thay đồ, 6 hộp cupcake phụ kiện, 10 bánh món trong trạm (chạm ngay trong phòng).
 - Chọn vị, cỡ, lời chúc, thêm vào **phiếu mẫu bánh** rồi chép. Phiếu chỉ lưu trên máy.
+- **In bánh này** (chủ dự án, 27/12/2026): mỗi bánh trong phiếu in được một tờ A4 gồm hình bánh, dòng phiếu và hình cắt rời đúng kích thước (6/8/10 cm; cupcake 6 hình 4,5 cm), đường cắt đứt và vạch 50 mm, theo kiểu `/chip/stickers`. In bằng hộp thoại trình duyệt (lưu PDF được).
 
 ## Giới hạn
 

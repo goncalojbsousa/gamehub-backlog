@@ -33,6 +33,11 @@ const copy: BakeryCopy = {
     copy: "Copiar ficha",
     copied: "Copiada",
     select: "Texto seleccionado, pulsa copiar",
+    print: "Imprimir este pastel",
+    printNow: "Imprimir / Guardar PDF",
+    guides: "Mostrar líneas de corte",
+    printHint: "Imprime al 100 % en papel A4 para conservar el tamaño real. Mide la línea de 50 mm para comprobarlo.",
+    topper: "Adorno para el pastel: recorta por la línea discontinua",
 };
 
 export default copy;

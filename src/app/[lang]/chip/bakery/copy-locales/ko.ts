@@ -33,6 +33,11 @@ const copy: BakeryCopy = {
     copy: "카드 복사",
     copied: "복사했어요",
     select: "선택했어요. 복사를 눌러 주세요",
+    print: "이 케이크 인쇄",
+    printNow: "인쇄 / PDF 저장",
+    guides: "자르는 점선 표시",
+    printHint: "실제 크기를 유지하려면 A4 용지에 100% 배율로 인쇄하세요. 50mm 선을 재어 확인하세요.",
+    topper: "케이크 토퍼: 점선을 따라 자르세요",
 };
 
 export default copy;
