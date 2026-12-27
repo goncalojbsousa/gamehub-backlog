@@ -35,7 +35,7 @@ Tiêu chuẩn gốc vẫn ở `.claude/skills/game9k-own-game-quality/SKILL.md`;
 - Nâng trần bộ chọn trong `tests/player/selection.test.ts` từ 380 lên 390 (game này là số 381).
 - Dòng `GameCuration` thật (đọc Supabase 27/12/2026): `shelf=SHELF`, `ageRating=ALL`, `primarySkill=LOGIC`, `secondarySkill=null`, `scoreOrder=DESC`, `hasResultSdk=true`, `panelScore=null`, `madeBy=null`, `updatedAt=2026-12-27T04:56:21Z`.
 - `GameQualitySnapshot` có **0** dòng và `PlayerGameDay` có **0** dòng cho `g9k-hex-gems` (đợt chấm gần nhất `computedOn=2026-12-26`) → job đêm chưa biết đến game.
-- Bản production gần nhất của Vercel dựng lúc **20/12/2026 11:29 UTC** (commit `d20d7f0`, PR #238), không còn bản nào mới hơn → `main` hôm nay chưa được deploy.
+- ~~Bản production gần nhất của Vercel dựng lúc **20/12/2026 11:29 UTC** (commit `d20d7f0`, PR #238) → `main` hôm nay chưa được deploy.~~ — **đã sửa 27/12/2026**: chủ dự án deploy xong, game chạy thật. Ghi chú kỹ thuật: credential Vercel nối vào Arena vẫn chỉ tới project `gamehub-backlog` của team `xuankhanh1612s-projects` và không thấy bản dựng nào sau 20/12, `list_domains` trả rỗng → **domain game9k.com nằm ngoài tầm nhìn của credential đó**; bằng chứng deploy phải lấy từ chính site.
 
 ## 3. Khung cho các game sắp tới
 
@@ -73,6 +73,7 @@ Mỗi bước ghi rõ **ai làm**, **bằng chứng**, và **cổng dừng**. Ag
 - [ ] Test player + mobile xanh; ảnh 2 cỡ; tự so cổng 2
 - [ ] PR đúng phạm vi; commit sạch tên AI
 - [ ] Chủ dự án đã chơi thử và nói "merge"
+- [ ] Sau deploy: **đo trên site thật** — mở `/games?shelf=…` tìm vị trí thật của game, chụp HTML trang chủ xem có thẻ không (đừng chỉ suy từ DB)
 
 ## 5. Điều cấm không đổi
 
@@ -84,6 +85,7 @@ Mỗi bước ghi rõ **ai làm**, **bằng chứng**, và **cổng dừng**. Ag
 
 - Cổng 1 và cổng 5 dùng điểm tự chấm; cần 3 tháng dữ liệu thật để hiệu chỉnh lại ngưỡng.
 - Chưa có cách tự động rà "khoảng trống kho"; nên thêm một lệnh đếm trùng trước khi chấm G.
+- Bản deploy hôm nay chắc chắn chứa PR #495 (trang game đã chạy) nhưng **chưa xác nhận được có chứa PR #501 hay không**: `/api/admin/own-games/review` không đọc được từ ngoài — công cụ fetch gộp mọi mã lỗi thành một thông báo (đã đối chứng: một URL cố ý sai cũng cho đúng lỗi đó), nên không phân biệt 401 với 404; credential Vercel của Arena thì không thấy bản dựng nào sau 20/12. **Người kiểm phải mở `/admin` bằng tài khoản admin** và tìm tab "Game tự làm".
 
 ## 7. Ngọc Lục Giác đang nằm ở đâu trên kệ (kiểm 27/12/2026)
 
@@ -92,21 +94,24 @@ Mỗi bước ghi rõ **ai làm**, **bằng chứng**, và **cổng dừng**. Ag
 | Chỗ trên web | Có không | Vì sao |
 | --- | --- | --- |
 | Billboard "Game của hôm nay", Top 10, mảng ô nổi bật | **Không** | `buildLobby` lấy cả ba từ `src/data/selection.json`; `g9k-hex-gems` không có trong đó (game tự làm đi qua `ownGames`) |
-| Kệ "Rèn trí nhớ và logic" (`brain`) | Có trong danh sách, **ước lượng thứ ~80/626** | `primarySkill=LOGIC` ∈ `BRAIN_SKILLS`; trang chủ chỉ nhận 48 game đầu (`SHELF_SIZE*2`) → không hiện trên trang chủ, chỉ có ở `/games?shelf=brain` |
-| Kệ "Chơi cùng bạn" (`friends`) | Có, **ước lượng thứ ~56/60** | `hasResultSdk=true`; vẫn quá ngưỡng 48 → không lên trang chủ |
+| Kệ "Rèn trí nhớ và logic" (`brain`) | Có trong danh sách, **thứ 46/152** (đo trên site thật 27/12) | `primarySkill=LOGIC` ∈ `BRAIN_SKILLS`; rail trang chủ chỉ vẽ 24 thẻ → không hiện trên trang chủ, thấy ở `/games?shelf=brain` trang 2 |
+| Kệ "Chơi cùng bạn" (`friends`) | Có, **thứ 38/56** (đo trên site thật) | `hasResultSdk=true`; quá 24 thẻ đầu → không lên rail trang chủ |
 | Kệ "Mới lên kệ" (`fresh`) | **Không** | Kệ lọc theo `game.added`; `added` chỉ có trong `src/data/playcombo-games.json`, còn mục game tự làm trong `src/data/own-games.ts` **không có field này** → **cả 56 game tự làm đều không bao giờ vào kệ này** |
 | Nhãn "Mới" trên thẻ | **Không** | `isNewGame` (shared.ts) cũng cần `added` |
 | Kệ "Giải trí 5 phút" (`quick`) | **Không** | `category: 'puzzle'` ∉ `QUICK_CATEGORIES`; `medianRoundMs` chưa đo (map đang luôn rỗng) |
 | Rail "Có bản mới cho bạn" | **Không** | chưa đặt `updatedOn` / `updateNote` (doc 71) |
 | Rail "Tiến sĩ xác nhận", rail "Game giáo dục" | **Không** | chưa có xác nhận chuyên gia; `primarySkill` không phải MATH |
 | `/play`, `/games`, mục lục puzzle, tìm kiếm, trang hồ sơ game | **Có** | game đã vào `playComboGames` (vị trí mục lục số 286/381) |
-| **game9k.com lúc này** | **Chưa ở đâu cả** | production chạy bản dựng 20/12, trước khi PR #495 merge; check Vercel của PR đỏ vì "Account is blocked" |
+| **game9k.com** | **Đã lên kệ từ 27/12/2026** (bản deploy của chủ dự án) | Trang game và trang hồ sơ trả 200; vị trí thật: Não 46/152, Bạn 38/56, không vào 24 thẻ nào của trang chủ |
 
-*Phương pháp:* xếp theo `assembleShelves`, `baseScore = 0.30·Q + 0.15·trend + 0.10·fresh`, `q=null` tính như 50, cùng điểm thì theo `catalogueRank`. Supabase 7 ngày gần nhất chỉ **74 lượt chơi toàn kho** (game nhiều nhất 18 lượt) → gần như mọi game đều nằm ở mức sàn 0,15 và thứ tự do vị trí trong mục lục quyết định; con số 82/56 là **ước lượng**, sai số vài chục vị trí, nhưng kết luận "không vào nổi 48 game đầu" thì vững.
+**Đo thật trên game9k.com (27/12/2026, sau khi chủ dự án deploy):** `/g/hex-gems/index.html` trả 200; `/play/g9k-hex-gems` vẽ đủ tiếng Việt, ảnh bìa `/g/covers/hex-gems.png`, mục "Game giống thế này"; `/games?shelf=brain` có **152** game và Ngọc Lục Giác đứng **thứ 46**; `/games?shelf=friends` có **56** game, đứng **thứ 38**. HTML trang chủ: bốn rail "Giải trí 5 phút", "Rèn trí nhớ và logic", "Chơi cùng bạn", "Mới lên kệ" — **không rail nào có thẻ Ngọc Lục Giác**, và rail "Mới lên kệ" toàn game nhà phát hành → xác nhận đúng như suy ra từ code (own game không có `added`).
+
+*Sai số của phép ước lượng hôm trước:* em tính kệ Não là ~82/626 — con số đó sai vì 626 là số dòng `GameCuration` có kỹ năng Não, chưa lọc qua bộ chọn (`isSelectedGame`) và `onHome`; kho thật của kệ là **152**. Vị trí thật (46) gần hơn nhiều với ngưỡng 48/24 của kệ. Bài học cho khung: **bao giờ cũng đo trên site thật trước khi kết luận**, ước lượng từ DB một mình thì dễ lạc cả trăm game.
+
 
 ## 8. Việc phải xử trước khi làm game thứ hai
 
-1. **Deploy đã, rồi mới nói tới kệ** (chủ dự án): mở khoá tài khoản Vercel, redeploy `main`, xác nhận `/g/hex-gems/index.html` trả 200 và `/play/hex-gems` mở được. Không có bước này, cổng 5 và mọi số liệu đều vô nghĩa.
+1. ~~**Deploy đã, rồi mới nói tới kệ**~~ — **xong 27/12/2026**: chủ dự án đã deploy, game lên thật (số đo ở mục 7). Còn lại: bảng `OwnGameReview` đã áp migration `20270306090000` (checksum `f636a115…`) và **0 dòng**, nên tab Admin › Game tự làm đang trống; cổng 1 của hex-gems (G = 72) chưa được ghi vào đó.
 2. **Cho game tự làm một đường nhìn thật** (một PR nghiệp vụ riêng, không gắn vào PR game): thêm `added` vào các mục `own-games.ts`, hoặc mở kệ `fresh` cho own game theo `GameCuration.updatedAt`. Đây là luật kệ → chủ dự án chốt.
 3. **Khai nguồn gốc theo doc 115**: điền `madeBy` + `madeByConfirmedAt` cho `g9k-hex-gems` (game chuyển từ mã nguồn mở, làm có trợ giúp AI). Hiện toàn kho mới 1/2235 dòng có `madeBy`.
 4. **Lưu điểm cổng 1** vào `GameCuration.panelScore` (đang null dù hồ sơ 146 ghi G = 72) để tái lập được quyết định.
@@ -119,10 +124,14 @@ Mỗi bước ghi rõ **ai làm**, **bằng chứng**, và **cổng dừng**. Ag
 
 | Mốc | Việc | Ai | Xong khi |
 | --- | --- | --- | --- |
-| 27–28/12/2026 | Mở Vercel, redeploy, xác nhận game lên thật | chủ dự án | URL production 200, chơi được 1 chặng trên điện thoại thật |
-| Tuần đầu 2027 | Sửa kệ cho game tự làm (`added`/`fresh`, `madeBy`, `panelScore`) + đủ ảnh cổng 2 | agent làm, chủ dự án duyệt | PR xanh, game xuất hiện ở `/games?shelf=…` và có ngày lên kệ |
+| 27/12/2026 | ~~Mở Vercel, redeploy, xác nhận game lên thật~~ **xong** — chủ dự án đã deploy | chủ dự án | `/g/hex-gems/index.html` 200, `/play/g9k-hex-gems` đủ tiếng Việt + ảnh bìa |
+| 27–28/12/2026 | Ghi cổng 1–4 của hex-gems vào tab **Admin › Game tự làm** (bảng `OwnGameReview` đã áp, đang 0 dòng): G = 72, `launchedOn = 2026-12-27`, tick các mục đã thật sự kiểm | chủ dự án (agent không tự ghi) | `SELECT count(*) FROM "OwnGameReview"` > 0 và đúng 1 dòng `g9k-hex-gems` |
+| 28/12/2026 | Chơi thử trên điện thoại thật + WebKit (PR #495 chưa làm) | chủ dự án + agent | ảnh chụp 390×844 từ máy thật vào `docs/nghiep-vu/anh/hex-gems/` |
+| Tuần đầu 2027 | Sửa kệ cho game tự làm (`added`/`fresh`, `madeBy`, `panelScore`) + đủ ảnh cổng 2 | agent làm, chủ dự án duyệt | PR xanh; thẻ game hiện ở rail "Mới lên kệ"; dòng "Ai làm game này" không còn "Chưa khai báo" |
 | 03/01/2027 (đủ 7 ngày có traffic) | Chấm cổng 5 cho hex-gems bằng số thật | agent | có E và phân vị; dưới phân vị 40 thì sửa một vòng rồi quyết |
 | Từ tuần 2/2027 | Mỗi tuần một game theo khung mục 3 | agent làm bước 1–5, chủ dự án bước 0, 6, 7 | G ≥ 70 sau khi rà kho; ảnh 390×844 và 1440×900 ngang hoặc hơn game top Poki/CrazyGames |
+
+**Ngưỡng nhìn thấy được (đo 27/12):** một game tự làm muốn **xuất hiện trên trang chủ** phải vào **24 thẻ đầu** của rail, tức hiện nằm trong khoảng **1–24/152** (Não) hoặc **1–24/56** (Bạn). Ngọc Lục Giác đang 46 và 38 → chỉ có người vào `/games?shelf=…` mới gặp. Muốn lên trang chủ mà không chờ số liệu: `shelf=FEATURED` trong `GameCuration` (admin bấm, `rank = -1` → dẫn đầu kệ).
 
 **Ứng viên kế tiếp — phải chấm lại, đừng lấy điểm cũ.** Rà `src/data/playcombo-games.json`: kho đã có 8 game kiểu vít/ốc (`screw-puzzle-nuts-bolts`, `nuts-and-bolts-screw-puzzle`, `screw-sort-pin-puzzle`…), rất nhiều game xếp nước/đổ màu (`water-sort-color-puzzle-game`, `test-tubes-water-sort`, `goods-sort-puzzle`…) và cả họ 2048-merge. Bộ chọn hiện chia theo thể loại: **puzzle 117**, sports 43, racing 42, arcade 41, adventure/quiz/girls 23, platform 21, match3 18, 2048 13, **memory 8, shooter 8**.
 
