@@ -7018,6 +7018,8 @@ const ar: Catalogue = {
         "اختبار {game}: Chip يسألك",
     "seo.chipQuizGame.description":
         "ثلاثة أسئلة قصيرة عن {game} على Game9K. دون درجات، وحاول كما تشاء.",
+    "owngame.g9k-hex-gems.title":
+        "جواهر سداسية",
 };
 
 export default ar;

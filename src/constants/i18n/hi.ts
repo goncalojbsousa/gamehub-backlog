@@ -7018,6 +7018,8 @@ const hi: Catalogue = {
         "{game} क्विज़: Chip का सवाल",
     "seo.chipQuizGame.description":
         "Game9K के {game} पर तीन छोटे सवाल। कोई अंक नहीं, जितनी बार चाहें आज़माएँ।",
+    "owngame.g9k-hex-gems.title":
+        "षट्कोण रत्न",
 };
 
 export default hi;

@@ -19,7 +19,8 @@ test('the selection is small, real and shown whole', () => {
     // /about and /parents count the shelves themselves (about-live-count.test.ts). 360: room for own games such as Gấp chuỗi (351 on 17/12/2026).
     // 370 (23/12/2026): the owner adds ten learning games of our own; Đoàn Tàu Thời Gian is number 361.
     // 380 (24/12/2026): own games the owner approved one by one since then; Chip tập gọi tên gia phả 18 đời is number 371.
-    assert.ok(playComboGames.length >= 250 && playComboGames.length <= 380, String(playComboGames.length));
+    // 390 (27/12/2026): the owner chose Ngọc Lục Giác (Hexa Clear), number 381.
+    assert.ok(playComboGames.length >= 250 && playComboGames.length <= 390, String(playComboGames.length));
     for (const id of selection as string[]) assert.ok(isSelectedGame(id), id);
 });
 

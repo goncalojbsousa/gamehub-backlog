@@ -7018,6 +7018,8 @@ const es: Catalogue = {
         "Cuestionario de {game}: Chip te pregunta",
     "seo.chipQuizGame.description":
         "Tres preguntas cortas sobre {game} en Game9K. Sin notas, inténtalo cuanto quieras.",
+    "owngame.g9k-hex-gems.title":
+        "Gemas hexagonales",
 };
 
 export default es;
