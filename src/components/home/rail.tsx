@@ -24,6 +24,8 @@ export interface RailProps {
     onOpen?: (game: PlayComboGame, position: number) => void;
     /** Number the cards: the order of this rail means something. */
     ranked?: boolean;
+    /** Today (YYYY-MM-DD): tiles of games that arrived lately say "Mới". */
+    newOn?: string;
     /** `dark`: the rail sits on a dark, coloured panel (the season row). */
     tone?: 'default' | 'dark';
     /** S12: a two-row grid from lg up instead of a rail (home shelves); a ranked rail keeps its row. */

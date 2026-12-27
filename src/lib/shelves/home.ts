@@ -111,12 +111,17 @@ export function assembleShelves(
     });
     const brain = visible.filter((r) => r.primarySkill !== null && BRAIN_SKILLS.has(r.primarySkill));
     const friends = visible.filter((r) => r.hasResultSdk);
-    const fresh = visible.filter((r) => now.getTime() - (onTrial(r) ? r.updatedAt.getTime() : added.get(r.gameSlug) ?? 0) <= FRESH_DAYS * 86_400_000);
+    // The day a game arrived: a studio's trial by its curation row, everything else by the catalogue's `added`.
+    const arrived = (r: CurationRow) => (onTrial(r) ? r.updatedAt.getTime() : added.get(r.gameSlug) ?? 0);
+    const fresh = visible.filter((r) => now.getTime() - arrived(r) <= FRESH_DAYS * 86_400_000);
+    const at = new Map(fresh.map((r) => [r.gameSlug, arrived(r)]));
+    // "Mới lên kệ" alone is read newest first; games of the same day keep the base order.
+    const newestFirst = (a: ShelfGame, b: ShelfGame) => demotedLast(a, b) || at.get(b.slug)! - at.get(a.slug)! || byBase(a, b);
 
     // Trial games below the cut still ride along (a few at most), so the client
     // can give them the discovery slots (E2: 10–15% of a shelf).
-    const pick = (list: CurationRow[]) => {
-        const sorted = list.map(toGame).sort(byBase);
+    const pick = (list: CurationRow[], order = byBase) => {
+        const sorted = list.map(toGame).sort(order);
         if (whole) return sorted;
         const top = sorted.slice(0, SHELF_SIZE * 2);
         return [...top, ...sorted.slice(SHELF_SIZE * 2).filter((g) => g.trial).slice(0, MAX_TRIAL_EXTRA)];
@@ -125,7 +130,7 @@ export function assembleShelves(
         { id: 'quick', games: pick(quick) },
         { id: 'brain', games: pick(brain) },
         { id: 'friends', games: pick(friends) },
-        { id: 'fresh', games: pick(fresh) },
+        { id: 'fresh', games: pick(fresh, newestFirst) },
     ];
     return all.filter((s) => s.games.length >= SHELF_MIN);
 }
@@ -160,6 +165,6 @@ export function withGames(data: Omit<HomeShelves, 'games'>, studio: PlayComboGam
     const slugs = new Set(data.shelves.flatMap((s) => s.games.map((g) => g.slug)));
     const games: PlayComboGame[] = [...studio, ...openPlayComboGames]
         .filter((g) => slugs.has(g.id))
-        .map((g) => ({ id: g.id, title: g.title, url: g.url, image: g.image, category: g.category, ...(g.studio ? { studio: g.studio } : {}), description: g.description.length > 160 ? `${g.description.slice(0, 157)}…` : g.description }));
+        .map((g) => ({ id: g.id, title: g.title, url: g.url, image: g.image, category: g.category, ...(g.added ? { added: g.added } : {}), ...(g.studio ? { studio: g.studio } : {}), description: g.description.length > 160 ? `${g.description.slice(0, 157)}…` : g.description }));
     return { ...data, games };
 }

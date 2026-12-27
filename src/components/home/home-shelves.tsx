@@ -134,7 +134,8 @@ export function HomeShelves({
   const shelves = useMemo(
     () =>
       data.shelves.map((shelf) => {
-        const ordered = orderShelf(shelf.games, weights ?? NO_TASTE, SHELF_SIZE, `${seed}:${shelf.id}`);
+        // "Mới lên kệ" stays newest first: taste and the day's picks would bury what just arrived.
+        const ordered = shelf.id === "fresh" ? shelf.games.slice(0, SHELF_SIZE) : orderShelf(shelf.games, weights ?? NO_TASTE, SHELF_SIZE, `${seed}:${shelf.id}`);
         // The light games the cut at SHELF_SIZE left out join in; no other game leaves for them.
         const cut = light ? shelf.games.filter((g) => byId.get(g.slug)?.fit && !ordered.includes(g)) : [];
         return { id: shelf.id, games: resolve(byId, [...ordered, ...cut]) };
@@ -178,6 +179,9 @@ export function HomeShelves({
       rows: lobby.rows.map((r, i) => ({ ...r, games: rest[shelves.length + i] })),
     };
   }, [lobby, shelves, because, showBecause, light]);
+
+  // The Vietnam day the shelves were built: the same on the server and in the browser.
+  const today = vnDay(new Date(data.generatedAt));
 
   const track = (shelf: string) => (game: PlayComboGame, position: number) =>
     void player?.record({
@@ -253,6 +257,7 @@ export function HomeShelves({
             subtitle={t(`home.shelf.${shelf.id}Sub` as TranslationKey)}
             href={`/games?shelf=${shelf.id}`}
             games={shelf.games}
+            newOn={shelf.id === "fresh" ? today : undefined}
           byDevice={light}
             onOpen={track(shelf.id)}
           />

@@ -58,7 +58,7 @@ async function build(ageLimit: string): Promise<HomeShelves> {
 
 /** Home shelves for an age limit, cached for 10 minutes across requests. */
 // The key outlives deployments in the data cache: bump it when the shelf logic or the removed games change.
-export const homeShelves = cachedRead('homeShelves', build, catalogueShelves, ['home-shelves-v8'], { revalidate: SHELVES_TTL_S, tags: [CURATION_TAG, CATALOG_TAG] });
+export const homeShelves = cachedRead('homeShelves', build, catalogueShelves, ['home-shelves-v9'], { revalidate: SHELVES_TTL_S, tags: [CURATION_TAG, CATALOG_TAG] });
 
 async function buildLists(ageLimit: string): Promise<ShelfLists> {
     const [s, studio] = await Promise.all([readSignals(), studioGames()]);

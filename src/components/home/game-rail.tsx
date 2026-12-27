@@ -11,10 +11,11 @@
 
 import { GameTile } from '@/src/components/play/game-tile';
 import { Rail, isGrid, type RailProps } from './rail';
+import { RAIL_NEW_DAYS, isNewGame } from '@/src/lib/shelves/shared';
 import { TILE_COLUMNS, idleArrows, tileGrid } from './tile-grid';
 
 export function GameRail(props: RailProps) {
-    const { ranked, pagerBelow, onOpen } = props;
+    const { ranked, pagerBelow, onOpen, newOn } = props;
     const grid = isGrid(props);
     // Two rows under a thumb when they fill the screen; "Chơi tiếp" is one row by the owner's word (17/12/2026), a ranking reads in one line.
     const twoRows = (n: number) => !ranked && !pagerBelow && n >= 8;
@@ -35,7 +36,7 @@ export function GameRail(props: RailProps) {
                         {shown.map((game, i) => (
                             <li key={game.id} className={`relative min-w-0 snap-start ${ranked ? 'ps-7 sm:ps-12' : ''} ${tiles?.cell(i) ?? ''}`}>
                                 {ranked ? <span className="absolute bottom-0 start-0 text-5xl font-black leading-none tracking-tighter text-color_text/80 sm:text-7xl">{i + 1}</span> : null}
-                                <GameTile game={game} onOpen={() => onOpen?.(game, i)} large={tiles?.large(i)} className={`aspect-[8/5] ${tiles?.shape(i) ?? ''}`} />
+                                <GameTile game={game} onOpen={() => onOpen?.(game, i)} large={tiles?.large(i)} isNew={newOn ? isNewGame(game, newOn, RAIL_NEW_DAYS) : false} className={`aspect-[8/5] ${tiles?.shape(i) ?? ''}`} />
                             </li>
                         ))}
                     </ol>

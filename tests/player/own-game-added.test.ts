@@ -4,7 +4,7 @@
  *
  * Ngày 27/12/2026 chủ dự án đo thật trên game9k.com: Ngọc Lục Giác đã lên production
  * (PR #495) mà không có mặt ở rail nào, kể cả rail "Mới lên kệ", vì 61 game tự làm đều
- * để trống ô đó — `added` thiếu thì so sánh ra `NaN` và game không bao giờ được coi là mới.
+ * để trống ô đó — `added` thiếu thì mốc thành 0 và game không bao giờ được coi là mới.
  * docs/nghiep-vu/147-khung-lam-game-tu-mau-nguon-mo.md, mục 10.
  */
 import { strict as assert } from 'node:assert';
@@ -12,9 +12,10 @@ import { test } from 'node:test';
 import { ownGames } from '../../src/data/own-games';
 import { getPlayComboGame } from '../../src/data/playcombo-games';
 import { catalogueLists } from '../../src/lib/shelves/home';
-import { SELECTION_OPENED } from '../../src/lib/shelves/shared';
+import { vnDay } from '../../src/lib/player/ids';
+import { RAIL_NEW_DAYS, SELECTION_OPENED, isNewGame } from '../../src/lib/shelves/shared';
 
-/** Ngày chủ dự án báo lỗi; cũng là mốc chót của mọi ô `added` hiện có. */
+/** Ngày chủ dự án báo lỗi: kệ được tính tại ngày này. */
 const DAY = '2026-12-27';
 
 test('every own game says the day it went on the shelf', () => {
@@ -23,7 +24,7 @@ test('every own game says the day it went on the shelf', () => {
         assert.match(g.added ?? '', /^\d{4}-\d{2}-\d{2}$/, `${g.id}: added must be a YYYY-MM-DD day`);
         // Earlier than the opening batch or later than today: a typo, not a launch day.
         assert.ok(g.added >= SELECTION_OPENED, `${g.id}: added ${g.added} is before the selection opened`);
-        assert.ok(g.added <= DAY, `${g.id}: added ${g.added} is in the future`);
+        assert.ok(g.added <= vnDay(), `${g.id}: added ${g.added} is in the future`);
     }
 });
 
@@ -46,6 +47,19 @@ test('own games reach the "Mới lên kệ" shelf while they are still new', () 
 
 test('a date older than 30 days takes an own game off the shelf again', () => {
     const own = new Set(ownGames.map((g) => g.id));
-    const later = (catalogueLists('ALL', new Date('2027-03-01T12:00:00Z')).fresh ?? []).filter((id) => own.has(id));
+    const newest = Math.max(...ownGames.map((g) => Date.parse(g.added)));
+    const later = (catalogueLists('ALL', new Date(newest + 31 * 86_400_000)).fresh ?? []).filter((id) => own.has(id));
     assert.deepEqual(later, [], 'every own game stayed "new" too long');
+});
+
+test('"Mới lên kệ" reads newest first', () => {
+    const fresh = catalogueLists('ALL', new Date(`${DAY}T12:00:00Z`)).fresh ?? [];
+    const days = fresh.map((id) => getPlayComboGame(id)!).filter((g) => !g.url.includes('htmlgames')).map((g) => g.added!);
+    assert.deepEqual(days, [...days].sort().reverse());
+});
+
+test('a rail tile says "Mới" for 14 days', () => {
+    const game = { added: '2026-12-27' };
+    assert.equal(isNewGame(game, '2027-01-09', RAIL_NEW_DAYS), true);
+    assert.equal(isNewGame(game, '2027-01-10', RAIL_NEW_DAYS), false);
 });
