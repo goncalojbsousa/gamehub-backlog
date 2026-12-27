@@ -21,6 +21,14 @@ const it: StickerCopy = {
     empty: 'Nessun adesivo stampato ancora. Scegli un disegno sopra e tocca un oggetto.',
     hint: 'Trascina per guardare, Ctrl + rotella per ingrandire.',
     loading: 'Chip apre l\'anticipazione degli adesivi…',
+    studio: {
+        tapObject: "Tocca: {target}, per attaccarlo. Col mouse puoi anche trascinarlo.",
+        adjust: "Trascina l’adesivo per spostarlo. Sotto cambi misura e rotazione.",
+        center: "Attacca al centro",
+        size: "Largo {n} mm",
+        turnLeft: "Gira a sinistra",
+        turnRight: "Gira a destra",
+    },
     print: {
         open: "Stampa A4 / Anteprima",
         close: "Chiudi",

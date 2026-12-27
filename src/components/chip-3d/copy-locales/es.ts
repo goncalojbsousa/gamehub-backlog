@@ -21,6 +21,14 @@ const es: StickerCopy = {
     empty: 'Aún no hay pegatina impresa. Elige un dibujo arriba y toca un objeto.',
     hint: 'Arrastra para mirar, Ctrl + rueda para acercar.',
     loading: 'Chip está abriendo la vista previa de pegatinas…',
+    studio: {
+        tapObject: "Toca: {target}, para pegarlo. Con ratón también puedes arrastrarlo.",
+        adjust: "Arrastra el sticker para moverlo. Abajo cambias tamaño y giro.",
+        center: "Pegar en el centro",
+        size: "{n} mm de ancho",
+        turnLeft: "Girar a la izquierda",
+        turnRight: "Girar a la derecha",
+    },
     print: {
         open: "Imprimir A4 / Vista previa",
         close: "Cerrar",
