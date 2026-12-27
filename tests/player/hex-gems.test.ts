@@ -6,7 +6,7 @@ import { isOwnGame, OWN_GAME_SKILLS, OWN_GAMES_LOWER_IS_BETTER, ownGames } from 
 import { getPlayComboGame } from '../../src/data/playcombo-games';
 import { OWN_GAME_PLAY } from '../../src/components/play/play-extras';
 
-// Ngọc Lục Giác: luật, mười chặng, bản lưu, chữ, giấy phép. docs/nghiep-vu/145-ngoc-luc-giac.md
+// Ngọc Lục Giác: luật, mười chặng, bản lưu, chữ, giấy phép. docs/nghiep-vu/146-ngoc-luc-giac.md
 const read = (f: string) => readFileSync(f, 'utf8');
 const ID = 'g9k-hex-gems', DIR = 'public/g/hex-gems/';
 const CODES = ['vi', 'en', 'zh', 'es', 'hi', 'ar', 'fr', 'pt', 'ru', 'ja', 'ko', 'it'];

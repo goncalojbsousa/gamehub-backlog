@@ -1,4 +1,4 @@
-# 145 · Ngọc Lục Giác (g9k-hex-gems)
+# 146 · Ngọc Lục Giác (g9k-hex-gems)
 
 Xếp khối ngọc lên bảng tổ ong, lấp kín một đường theo ba hướng để xoá. Mười chặng.
 Chủ dự án chọn làm ngày 27/12/2026 ("Hexa Clear").
