@@ -5,7 +5,7 @@ import { ChipTabs } from '@/src/components/chip/chip-tabs';
 import { QuizHub } from '@/src/components/quiz/quiz-hub';
 import { QuizRun } from '@/src/components/quiz/quiz-run';
 import { dailyQuizGame } from '@/src/lib/quiz/daily';
-import { QUIZ_GROUPS, quizGames, quizGroupOf, quizPath } from '@/src/lib/quiz/catalog';
+import { QUIZ_GROUPS, quizGames, quizGroupOf, quizPath, type QuizGroup } from '@/src/lib/quiz/catalog';
 import { quizRunProps } from './run-props';
 import { ownGames } from '@/src/data/own-games';
 import { categoryLabel, gameTitle } from '@/src/data/playcombo';
@@ -46,10 +46,21 @@ export default async function ChipQuizPage({ params }: PageProps) {
         group: quizGroupOf(g.category),
         count: GAME_QUIZZES[g.id][lang].length,
     }));
+    const groupName = (id: QuizGroup) => (id === 'other' ? t('chipQuiz.other') : categoryLabel(id, t));
     const groups = [
         { id: 'all', label: t('chipQuiz.all') },
-        ...QUIZ_GROUPS.map((id) => ({ id, label: id === 'other' ? t('chipQuiz.other') : categoryLabel(id, t) })),
+        ...QUIZ_GROUPS.map((id) => ({ id, label: groupName(id) })),
     ];
+
+    const badge = {
+        first: t('chipQuiz.badge.first'),
+        ten: t('chipQuiz.badge.count').replace('{n}', '10'),
+        thirty: t('chipQuiz.badge.count').replace('{n}', '30'),
+        all: t('chipQuiz.badge.all'),
+        perfect: t('chipQuiz.badge.perfect'),
+        perfectTen: t('chipQuiz.badge.perfectMany').replace('{n}', '10'),
+        ...(Object.fromEntries(QUIZ_GROUPS.map((id) => [id, t('chipQuiz.badge.group').replace('{group}', groupName(id))])) as Record<QuizGroup, string>),
+    };
 
     return (
         <main className="relative min-h-screen bg-background pt-20 sm:pt-32 lg:pt-24">
@@ -79,7 +90,8 @@ export default async function ChipQuizPage({ params }: PageProps) {
                 <QuizHub
                     cards={cards}
                     groups={groups}
-                    copy={{ title: t('chipQuiz.hubTitle'), progress: t('chipQuiz.progress'), local: t('chipQuiz.local'), done: t('chipQuiz.done'), questions: t('chipQuiz.questions') }}
+                    locale={locale}
+                    copy={{ title: t('chipQuiz.hubTitle'), progress: t('chipQuiz.progress'), local: t('chipQuiz.local'), done: t('chipQuiz.done'), questions: t('chipQuiz.questions'), points: t('chipQuiz.points'), badges: t('chipQuiz.badges'), average: t('chipQuiz.average'), attempts: t('chipQuiz.attempts'), earned: t('chipQuiz.earned'), badge }}
                 />
             </div>
             <Footer />

@@ -1,6 +1,6 @@
 /**
  * Which "Chip đố bạn" quizzes were finished on this device (/chip/quiz). Only the game ids, only in this
- * browser: no score, no streak, nothing sent (rule P8). A browser that blocks storage just shows no ticks.
+ * browser; the scores are in scores.ts. No streak. A browser that blocks storage just shows no ticks.
  */
 export const SOLVED_KEY = 'g9k-quiz-solved';
 
