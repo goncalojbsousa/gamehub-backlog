@@ -19,4 +19,15 @@ BEGIN
     EXECUTE format('ALTER TABLE public."ShareLink" ADD CONSTRAINT "ShareLink_kind_check" CHECK ("kind" IN (%s))',
                    (SELECT string_agg(quote_literal(k), ',' ORDER BY k) FROM unnest(v_kinds) AS k));
 END $$;
-ALTER TABLE "ShareLink" ADD CONSTRAINT "ShareLink_wiki_check" CHECK ("kind" <> 'WIKI' OR ("gameSlug" IS NOT NULL AND "score" IS NULL));
+-- Chạy lại phải vô hại: production đã có ràng buộc này (áp tay, thiếu dòng lịch sử),
+-- nên `ADD CONSTRAINT` trần sẽ chết với "already exists" khi Prisma áp lại.
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM pg_constraint
+         WHERE conname = 'ShareLink_wiki_check' AND conrelid = 'public."ShareLink"'::regclass
+    ) THEN
+        ALTER TABLE public."ShareLink" ADD CONSTRAINT "ShareLink_wiki_check"
+            CHECK ("kind" <> 'WIKI' OR ("gameSlug" IS NOT NULL AND "score" IS NULL));
+    END IF;
+END $$;

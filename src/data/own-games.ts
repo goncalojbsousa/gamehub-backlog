@@ -21,6 +21,20 @@ export interface OwnGame extends PlayComboGame {
      * on /en goes in own-games-en.ts.
      */
     searchEn: string;
+    /**
+     * Ngày game lên kệ, `YYYY-MM-DD`. Bắt buộc: kệ "Mới lên kệ"
+     * (`src/lib/shelves/home.ts`, cửa sổ `FRESH_DAYS`) và nhãn "Mới" trên ô game
+     * (`isNewGame`, `src/lib/shelves/shared.ts`) chỉ đọc đúng ô này; một game thiếu nó
+     * không bao giờ được coi là mới. Chủ dự án gặp lỗi thật ngày 27/12/2026: Ngọc Lục Giác
+     * lên kệ production rồi mà vẫn vắng mặt trên mọi rail vì ô này để trống
+     * (docs/nghiep-vu/147-khung-lam-game-tu-mau-nguon-mo.md, mục 10).
+     *
+     * Ngày lấy từ commit đầu tiên đưa game vào danh sách này
+     * (`git log --reverse --format=%ad --date=short -S"<id>" -- src/data`), KHÔNG lấy từ
+     * tên migration: migration own game cố tình đặt mốc tương lai để giữ thứ tự
+     * (`20270303090000_own_game_robot_workshop` thật chạy giữa tháng 12/2026).
+     */
+    added: string;
     updatedOn?: string;
     updateNote?: { vi: string; en: string };
 }
@@ -87,6 +101,7 @@ export const ownGames: OwnGame[] = [
         description: 'Lật hai thẻ giống nhau để ghi điểm qua 3 bàn. Càng ít lật sai và càng nhanh thì điểm càng cao.',
         searchEn: 'Memory matching game.',
         category: 'memory',
+        added: '2026-12-16',
     },
     {
         id: 'g9k-tinh-nham',
@@ -96,6 +111,7 @@ export const ownGames: OwnGame[] = [
         description: 'Trả lời càng nhiều phép tính càng tốt trong 60 giây. Đúng liên tiếp thì điểm nhân thêm, sai bị trừ 3 giây. Có chế độ 2 người cùng máy, mỗi người chọn một mức riêng.',
         searchEn: 'Mental maths game.',
         category: 'quiz',
+        added: '2026-12-16',
     },
     {
         id: 'g9k-2048',
@@ -105,6 +121,7 @@ export const ownGames: OwnGame[] = [
         description: 'Vuốt để dồn ô, hai ô giống nhau ghép thành một. Tính trước vài nước để đi xa hơn 2048.',
         searchEn: 'Classic number merging.',
         category: '2048',
+        added: '2026-12-16',
     },
     {
         id: 'g9k-cham-nhanh',
@@ -114,6 +131,7 @@ export const ownGames: OwnGame[] = [
         description: 'Chạm hình tròn xanh thật nhanh và tránh ô đỏ trong 45 giây. Càng phản xạ nhanh càng nhiều điểm.',
         searchEn: 'Reaction game.',
         category: 'arcade',
+        added: '2026-12-16',
     },
     {
         id: 'g9k-xe-ui-tuyet',
@@ -123,6 +141,7 @@ export const ownGames: OwnGame[] = [
         description: 'Lái xe ủi trên hành tinh tuyết 3D, dọn càng nhiều tuyết càng tốt trong 3 phút, ném bóng tuyết hạ trùm và nâng cấp máy ủi. Chơi một mình hoặc chơi cùng tối đa 4 bạn.',
         searchEn: '3D snow plow game, up to 4 players.',
         category: 'arcade',
+        added: '2026-12-16',
     },
     {
         id: 'g9k-dau-phao-tuyet',
@@ -132,6 +151,7 @@ export const ownGames: OwnGame[] = [
         description: 'Hai người tuyết ném bóng tuyết qua đồi theo lượt: canh góc, lực và gió, chọn sáu kiểu ném từ chùm bông tuyết tới tuyết lăn. Đấu máy ba mức hoặc hai người chung máy.',
         searchEn: 'Turn-based snowball duel.',
         category: 'arcade',
+        added: '2026-12-17',
     },
     {
         id: 'g9k-me-cung-giang-sinh',
@@ -141,6 +161,7 @@ export const ownGames: OwnGame[] = [
         description: 'Vuốt để đưa chim cánh cụt qua mê cung tuyết, nhặt chữ dọc đường cho đủ một từ Giáng Sinh rồi tới cây thông. 6 màn, mê cung mới mỗi lượt, bông tuyết thưởng điểm.',
         searchEn: 'Christmas word maze.',
         category: 'puzzle',
+        added: '2026-12-19',
     },
     {
         id: 'g9k-xay-thap',
@@ -150,6 +171,7 @@ export const ownGames: OwnGame[] = [
         description: 'Canh lúc cần cẩu đung đưa để thả từng tầng nhà cho thẳng. Đặt khít được thưởng, rơi ba lần là hết lượt. Điểm là số tầng.',
         searchEn: 'Tower stacking game.',
         category: 'arcade',
+        added: '2026-12-17',
     },
     {
         id: 'g9k-ban-sao',
@@ -159,6 +181,7 @@ export const ownGames: OwnGame[] = [
         description: 'Lái phi thuyền, bắn hạ những ngôi sao và hình khối tròn bay tới từ mọi phía, nhặt vật phẩm tăng sức mạnh qua từng cấp.',
         searchEn: 'Arena shooter with shapes.',
         category: 'arcade',
+        added: '2026-12-17',
     },
     {
         id: 'g9k-sudoku',
@@ -168,6 +191,7 @@ export const ownGames: OwnGame[] = [
         description: 'Điền số 1 đến 9 sao cho mỗi hàng, cột và khối 3×3 đủ chín số. Bốn mức từ Dễ đến Rất khó, giải càng nhanh càng tốt.',
         searchEn: 'Sudoku puzzle.',
         category: 'puzzle',
+        added: '2026-12-17',
     },
     {
         id: 'g9k-o-an-quan',
@@ -177,6 +201,7 @@ export const ownGames: OwnGame[] = [
         description: 'Trò chơi dân gian: rải quân quanh bàn mười ô dân, hai ô quan và ăn thật nhiều quân. Mỗi quan tính 10 điểm. Đấu máy hai mức hoặc hai người chung máy.',
         searchEn: 'Vietnamese mancala.',
         category: 'puzzle',
+        added: '2026-12-17',
     },
     {
         id: 'g9k-co-caro',
@@ -186,6 +211,7 @@ export const ownGames: OwnGame[] = [
         description: 'Xếp 5 quân liền hàng ngang, dọc hoặc chéo trước đối thủ. Đấu máy ba mức Dễ, Vừa, Khó, hoặc hai người chung máy. Thắng máy càng ít nước, điểm càng cao.',
         searchEn: 'Gomoku, five in a row.',
         category: 'puzzle',
+        added: '2026-12-17',
     },
     {
         id: 'g9k-co-vua-3d',
@@ -195,6 +221,7 @@ export const ownGames: OwnGame[] = [
         description: 'Cờ vua 3D với quân đá dưới trời sao: đấu máy ba mức Dễ, Vừa, Khó hoặc hai người chung máy, kéo để xoay bàn, quân bị ăn vỡ thành mảnh đá. Thắng máy càng ít nước, điểm càng cao.',
         searchEn: '3D chess.',
         category: 'puzzle',
+        added: '2026-12-18',
     },
     {
         id: 'g9k-co-vua-thang-dau',
@@ -204,6 +231,7 @@ export const ownGames: OwnGame[] = [
         description: 'Leo thang 8 đối thủ cờ vua, từ Bé Su 600 Elo tới Ông Đức 2000 Elo, mỗi người một lối đánh. Thắng để mở khoá người kế, có bảng ghi nước, đi lại và thành tích từng đối thủ.',
         searchEn: 'Chess ladder vs 8 bots.',
         category: 'puzzle',
+        added: '2026-12-19',
     },
     {
         id: 'g9k-xep-bi',
@@ -213,6 +241,7 @@ export const ownGames: OwnGame[] = [
         description: 'Đưa bi tới ô trống để xếp 5 bi cùng màu thẳng hàng và dọn chúng. Mỗi nước hụt lại có 3 bi mới, bàn đầy là hết lượt.',
         searchEn: 'Colour balls puzzle.',
         category: 'puzzle',
+        added: '2026-12-17',
     },
     {
         id: 'g9k-ran-san-moi',
@@ -222,6 +251,7 @@ export const ownGames: OwnGame[] = [
         description: 'Vuốt để lái rắn ăn mồi và dài ra, tránh đâm tường hay cắn vào thân. Rắn càng dài càng nhanh. Điểm là độ dài con rắn.',
         searchEn: 'Snake game.',
         category: 'arcade',
+        added: '2026-12-17',
     },
     {
         id: 'g9k-do-min',
@@ -231,6 +261,7 @@ export const ownGames: OwnGame[] = [
         description: 'Mở hết các ô không có mìn, dựa vào con số cho biết số mìn xung quanh. Ba mức, cắm cờ bằng nhấn giữ. Giải càng nhanh càng tốt.',
         searchEn: 'Minesweeper.',
         category: 'puzzle',
+        added: '2026-12-17',
     },
     {
         id: 'g9k-noi-so',
@@ -240,6 +271,7 @@ export const ownGames: OwnGame[] = [
         description: 'Chạm lần lượt từ 1 đến 25 trên lưới xáo trộn càng nhanh càng tốt. Chạm nhầm bị cộng 2 giây. Rèn mắt và sự tập trung.',
         searchEn: 'Number order game.',
         category: 'quiz',
+        added: '2026-12-17',
     },
     {
         id: 'g9k-gap-chuoi',
@@ -249,6 +281,7 @@ export const ownGames: OwnGame[] = [
         description: 'Kéo và xoay chuỗi hạt trên lưới để giấu các hạt cam sợ nước vào trong, cho chúng chạm nhau. 11 màn, từ 8 hạt tới các chuỗi chuẩn của giới khoa học.',
         searchEn: '2D folding puzzle (HP model).',
         category: 'puzzle',
+        added: '2026-12-17',
     },
     {
         id: 'g9k-chip-courier',
@@ -258,6 +291,7 @@ export const ownGames: OwnGame[] = [
         description: 'Lái xe cùng Chip qua thị trấn kênh đào 3D, giao hàng đúng thứ tự trước khi hết giờ, ném trúng tâm để nhân đôi điểm.',
         searchEn: '3D delivery driving.',
         category: 'racing',
+        added: '2026-12-20',
     },
     {
         id: 'g9k-chip-taxi-puzzle',
@@ -267,6 +301,7 @@ export const ownGames: OwnGame[] = [
         description: 'Kéo các xe trên bãi đỗ 6x6 để mở đường cho taxi của Chip ra cổng. 40 màn từ dễ tới rất khó, mỗi màn có số nước tối thiểu: càng ít nước càng nhiều sao. Có đi lùi, làm lại, gợi ý miễn phí, bàn 2D và 3D.',
         searchEn: 'Sliding car parking puzzle.',
         category: 'puzzle',
+        added: '2026-12-20',
     },
     {
         id: 'g9k-forest-reveal',
@@ -276,6 +311,7 @@ export const ownGames: OwnGame[] = [
         description: 'Chạm hoặc kéo để tô mọi vùng có chấm, để trắng vùng không chấm: một con vật hiện ra giữa hoa văn lá, sóng, núi. Rồi tìm 2 trái tim giấu trong tranh. 24 tranh qua rừng, đồng cỏ, sông, núi, biển, có tranh của ngày.',
         searchEn: 'Dot colouring reveal.',
         category: 'puzzle',
+        added: '2026-12-21',
         updatedOn: '2026-12-22T12:10:00+07:00',
         updateNote: { vi: 'Chương mới Phủ chất liệu: 6 tranh ghép từ gỗ, đá, lá, nước, cỏ và tuyết', en: 'New Materials chapter: 6 pictures in wood, stone, leaf, water, grass and snow' },
     },
@@ -287,6 +323,7 @@ export const ownGames: OwnGame[] = [
         description: 'Tô ô theo gợi ý số ở mỗi hàng và cột để hiện ra tranh con vật. 31 màn từ 5x5 tới 15x15, mỗi màn có đúng một lời giải, tìm bằng suy luận, không cần đoán. Có gợi ý, chế độ gạch ô và tranh của ngày.',
         searchEn: 'Logic picture puzzle.',
         category: 'puzzle',
+        added: '2026-12-21',
     },
     {
         id: 'g9k-pond-drop',
@@ -296,6 +333,7 @@ export const ownGames: OwnGame[] = [
         description: 'Nuôi chín nhóm sinh vật tí hon có thật và một loại virus trong một giọt nước: giữ đủ mồi cho thợ săn, chọn môi trường để đột biến có lợi lan ra, rồi mang bào nang sang giọt mới.',
         searchEn: 'Microbe evolution idle clicker.',
         category: 'puzzle',
+        added: '2026-12-22',
     },
     {
         id: 'g9k-animal-cell',
@@ -305,6 +343,7 @@ export const ownGames: OwnGame[] = [
         description: 'Cắt mở một tế bào động vật 3D, cùng Chip ghé 14 phần, rồi truy tìm bào quan theo câu đố: đúng ngay và nhanh thì điểm cao.',
         searchEn: 'Animal cell 3D biology quiz.',
         category: 'quiz',
+        added: '2026-12-26',
     },
     {
         id: 'g9k-robot-workshop',
@@ -314,6 +353,7 @@ export const ownGames: OwnGame[] = [
         description: 'Xem bản vẽ, nhớ từng bộ phận rồi lắp robot giống hệt: 5 đơn hàng, mỗi đơn khó hơn. Hoặc lắp tự do, đổi đầu, tay, chân, màu rồi cất lên kệ.',
         searchEn: 'Robot builder memory puzzle for kids.',
         category: 'puzzle',
+        added: '2026-12-26',
     },
     {
         id: 'g9k-leaf-cell',
@@ -323,6 +363,7 @@ export const ownGames: OwnGame[] = [
         description: 'Xây một tế bào lá có thật từ bên trong: lục lạp làm đường ban ngày, ty thể tạo ATP, ribosome dựng protein. Tìm chỗ nghẽn để nới, cất tinh bột cho ban đêm, rồi tự tay chia tế bào.',
         searchEn: 'Plant cell biology idle clicker.',
         category: 'puzzle',
+        added: '2026-12-22',
     },
     {
         id: 'g9k-molecule-lab',
@@ -332,6 +373,7 @@ export const ownGames: OwnGame[] = [
         description: 'Kéo các nguyên tử chạm nhau để ghép phân tử đúng hoá trị, cân bằng 13 phản ứng hoá học có thật trên cân hai đĩa, rồi cho bình này làm ra nguyên liệu cho bình kia. Có thí nghiệm pH, kim loại và sổ phòng thí nghiệm.',
         searchEn: 'Chemistry lab idle puzzle.',
         category: 'puzzle',
+        added: '2026-12-22',
     },
     {
         id: 'g9k-nerve-path',
@@ -341,6 +383,7 @@ export const ownGames: OwnGame[] = [
         description: 'Nối đường tín hiệu từ mắt, tai, da tới não, tuỷ sống rồi tới cơ, qua 30 tình huống đời thường: chạm cốc nóng, bắt bóng, dừng đèn đỏ. Chọn đường ngắn, bọc bao myelin đúng chỗ để tín hiệu kịp nhịp.',
         searchEn: 'Nervous system connect puzzle.',
         category: 'puzzle',
+        added: '2026-12-22',
     },
     {
         id: 'g9k-heart-beat',
@@ -350,6 +393,7 @@ export const ownGames: OwnGame[] = [
         description: 'Giúp tim, phổi và những hồng cầu dễ thương đưa O₂ tới sáu cơ quan: chỉnh nhịp tim, nhịp thở theo lúc nghỉ, đi nhanh hay đá bóng, tìm chỗ nghẽn để mở rộng mạng mao mạch.',
         searchEn: 'Heart and lungs idle management game.',
         category: 'puzzle',
+        added: '2026-12-22',
     },
     {
         id: 'g9k-rice-field',
@@ -359,6 +403,7 @@ export const ownGames: OwnGame[] = [
         description: 'Nuôi một khóm lúa qua 120 ngày, từ hạt nảy mầm tới bông chín: giữ rễ, thân và lá cân nhau, chỉnh mực nước, đọc màu lá để biết cây thiếu đạm, lân hay kali, rồi gặt hạt giống cho vụ sau.',
         searchEn: 'Rice plant growing idle game.',
         category: 'puzzle',
+        added: '2026-12-22',
     },
     {
         id: 'g9k-pea-garden',
@@ -368,6 +413,7 @@ export const ownGames: OwnGame[] = [
         description: 'Trồng và lai đậu Hà Lan như Mendel: đoán tỉ lệ đời con, đếm 160 cây, xem ô Punnett rồi tìm giống thuần chủng. Năm vụ đi từ một tính trạng tới liên kết gene và di truyền quần thể.',
         searchEn: 'Pea breeding genetics idle garden.',
         category: 'puzzle',
+        added: '2026-12-22',
     },
     {
         id: 'g9k-meal-journey',
@@ -377,6 +423,7 @@ export const ownGames: OwnGame[] = [
         description: 'Gắp từng món rồi theo chân thức ăn từ miệng tới ruột già: nhỏ đúng enzyme đúng chỗ, đánh thức mười trợ thủ, giữ đủ năm nhóm chất và nấu bữa mới.',
         searchEn: 'Digestive system idle game.',
         category: 'puzzle',
+        added: '2026-12-22',
     },
     {
         id: 'g9k-carbon-chain',
@@ -386,6 +433,7 @@ export const ownGames: OwnGame[] = [
         description: 'Nối carbon và nhóm chức thành 30 chất hữu cơ có thật, xâu chúng thành 10 loại polymer như PE, nylon, tơ tằm, rồi chọn đúng vật liệu để làm đồ dùng. Hoá hữu cơ lớp 11, 12.',
         searchEn: 'Organic chemistry idle builder.',
         category: 'puzzle',
+        added: '2026-12-22',
     },
     {
         id: 'g9k-immune-team',
@@ -395,6 +443,7 @@ export const ownGames: OwnGame[] = [
         description: 'Điều khiển đại thực bào bảo vệ phổi, dạ dày, thận, gan, tim, não: kháng thể dán nhãn vi khuẩn, bạn ăn thật nhanh thành chuỗi. Chơi một mình, hai người cùng đội hoặc đấu nhau trên một máy.',
         searchEn: 'Immune system defense, 2 player.',
         category: 'arcade',
+        added: '2026-12-22',
     },
     {
         id: 'g9k-organ-tank',
@@ -404,6 +453,7 @@ export const ownGames: OwnGame[] = [
         description: 'Lái xe tăng tưởng tượng cùng Chip trong phổi, dạ dày, thận, gan, tim, não: bắn vi khuẩn, dựng khiên chặn đường, gọi hàng phòng thủ thật của cơ quan. Một mình, hai người cùng đội hoặc đấu nhau trên một máy.',
         searchEn: 'Tiny tank defense, 2 player.',
         category: 'arcade',
+        added: '2026-12-22',
     },
     {
         id: 'g9k-light-city',
@@ -413,6 +463,7 @@ export const ownGames: OwnGame[] = [
         description: 'Đặt tấm pin mặt trời, tua-bin gió, đập thuỷ điện và pin trữ, rồi kéo dây tới nhà, trường học, bệnh viện. Xem biểu đồ để biết giờ nào thiếu điện, chạy cả ngày và nhìn thành phố lên đèn. Mười hai thành phố, thêm một thành phố lớn dần mỗi ngày.',
         searchEn: 'City building strategy: power grid, renewable energy.',
         category: 'puzzle',
+        added: '2026-12-23',
     },
     {
         id: 'g9k-cell-patrol',
@@ -422,6 +473,7 @@ export const ownGames: OwnGame[] = [
         description: 'Ăn virus để gọi đội bạch cầu, rồi cử tế bào T hay tế bào NK đi dọn năm khối tế bào lạ biết giấu thẻ và giơ phanh. Né bóng ru ngủ, dán kháng thể, chơi một mình hoặc hai người một máy.',
         searchEn: 'Immune system boss battle shooter.',
         category: 'arcade',
+        added: '2026-12-22',
     },
     {
         id: 'g9k-river-detective',
@@ -431,6 +483,7 @@ export const ownGames: OwnGame[] = [
         description: 'Cùng thám tử nhí Chip suy luận 28 vụ qua sông: ai lên đò trước để không quá cân, sói và dê ngồi đâu, chiếc đèn qua cầu đêm. Mỗi ngày một câu đố mới, thách bạn bằng mã.',
         searchEn: 'River crossing logic puzzle.',
         category: 'puzzle',
+        added: '2026-12-23',
     },
     {
         id: 'g9k-chip-runner',
@@ -440,6 +493,7 @@ export const ownGames: OwnGame[] = [
         description: 'Chip thu nhỏ, chạy và nhảy đôi qua phổi, dạ dày, thận, gan, tim, não, phóng kháng thể vào vi khuẩn và virus có thật, giữ khiên đỡ bong bóng, gọi bạch cầu chạy cùng. Mỗi cơ quan có một đàn lớn ở cuối. Một người hoặc hai người cùng đội trên một máy.',
         searchEn: 'Side-scrolling platformer, 2 player.',
         category: 'platform',
+        added: '2026-12-23',
     },
     {
         id: 'g9k-command-car',
@@ -449,6 +503,7 @@ export const ownGames: OwnGame[] = [
         description: 'Ghép khối lệnh để xe tự hành của Chip lấy mẫu đá và về trạm: đi tới, rẽ, lặp, nếu và hàm. 28 màn từ sân tập tới Mặt Trăng, Sao Hoả, càng ít khối càng nhiều sao. Mỗi ngày một đường mới.',
         searchEn: 'Block coding robot puzzle for kids.',
         category: 'puzzle',
+        added: '2026-12-23',
     },
     {
         id: 'g9k-fair-slice',
@@ -458,6 +513,7 @@ export const ownGames: OwnGame[] = [
         description: 'Vuốt một nhát để cắt đúng một nửa, một phần ba hay 30% chiếc bánh, rồi chia đều cho cả nhà. Mười món mỗi lượt, đo lệch từng phần trăm. Có mâm của ngày và chế độ hai người một máy.',
         searchEn: 'Fraction slicing maths game, 2 player.',
         category: 'puzzle',
+        added: '2026-12-23',
     },
     {
         id: 'g9k-animal-guess',
@@ -467,6 +523,7 @@ export const ownGames: OwnGame[] = [
         description: 'Chip nghĩ tới một trong 24 loài vật có thật, từ sao la tới bạch tuộc. Hỏi câu có hoặc không thật khéo để loại dần và gọi đúng tên. Có sổ loài vật và chế độ hai người một máy.',
         searchEn: 'Animal guessing yes or no questions, 2 player.',
         category: 'quiz',
+        added: '2026-12-23',
     },
     {
         id: 'g9k-music-hall',
@@ -476,6 +533,7 @@ export const ownGames: OwnGame[] = [
         description: 'Chạm đúng nhịp để cùng Chip chơi bảy bài dân ca trên trống cơm, đàn T’rưng, sáo trúc, đàn tranh, đàn nguyệt và đàn bầu. Ba mức độ khó, chơi được cả khi tắt tiếng, có sổ nhạc cụ và chế độ hai bạn chung một bài.',
         searchEn: 'Music rhythm tap game, piano, folk instruments, 2 player.',
         category: 'arcade',
+        added: '2026-12-23',
     },
     {
         id: 'g9k-winter-bells',
@@ -485,6 +543,7 @@ export const ownGames: OwnGame[] = [
         description: 'Rung dàn chuông tay đúng nhịp để thắp sáng từng ô cửa trong phố tuyết. Sáu giai điệu quen thuộc, ba mức từ dễ tới khó. Chơi một mình hoặc hai người một máy, mỗi người giữ nửa bộ chuông, cùng rung mới thành bài.',
         searchEn: 'Music rhythm game with bells, 2 player.',
         category: 'arcade',
+        added: '2026-12-23',
     },
     {
         id: 'g9k-english-hunt',
@@ -494,6 +553,7 @@ export const ownGames: OwnGame[] = [
         description: 'Nghe Chip đọc tiếng Anh rồi chạm đúng món đồ trong tranh: căn bếp, lớp học, công viên, chợ quê, phòng ngủ, bãi biển. Đi từ một từ, tới cụm từ, rồi cả câu ngắn. Có sổ từ kèm phiên âm và tranh mới mỗi ngày.',
         searchEn: 'Hidden object game to learn English words, vocabulary and listening for kids.',
         category: 'quiz',
+        added: '2026-12-23',
     },
     {
         id: 'g9k-earth-pin',
@@ -503,6 +563,7 @@ export const ownGames: OwnGame[] = [
         description: 'Chip đưa manh mối về một nơi có thật: cảnh vật, khí hậu, con vật chỉ sống ở đó. Bạn thả ghim lên bản đồ thế giới, càng gần càng nhiều điểm. 10 chuyến đi, 50 nơi, mỗi ngày một đề chung cho mọi người. Chơi một mình hoặc hai người trên một máy.',
         searchEn: 'World map geography quiz, 2 player.',
         category: 'puzzle',
+        added: '2026-12-23',
     },
     {
         id: 'g9k-bridge-builder',
@@ -512,6 +573,7 @@ export const ownGames: OwnGame[] = [
         description: 'Nối thanh gỗ, thép và dây cáp trong ngân sách để xe của Chip qua sông. Thanh bị kéo màu xanh, thanh bị nén màu cam, nên bạn biết ngay chỗ cần gia cố. 15 màn, từ nhịp gỗ nhỏ tới cầu dây văng, kèm sổ về những cây cầu có thật.',
         searchEn: 'Bridge building physics puzzle.',
         category: 'puzzle',
+        added: '2026-12-23',
     },
     {
         id: 'g9k-orbit-launch',
@@ -521,6 +583,7 @@ export const ownGames: OwnGame[] = [
         description: 'Xoay hướng, chọn lực rồi phóng tàu cùng Chip. Lướt qua các hành tinh để mượn lực hút, như Voyager và Cassini từng làm, và tới đích với ít nhiên liệu nhất. 24 chuyến bay, mỗi ngày một bản đồ mới, hai người chơi trên một máy.',
         searchEn: 'Gravity slingshot space puzzle, planets, astronomy, 2 player.',
         category: 'puzzle',
+        added: '2026-12-23',
     },
     {
         id: 'g9k-time-train',
@@ -530,6 +593,7 @@ export const ownGames: OwnGame[] = [
         description: 'Xếp 54 toa tàu theo đúng thứ tự thời gian: phát minh, thế giới và lịch sử Việt Nam. Mỗi ngày một chuyến chung đề, hai người chơi được trên một máy.',
         searchEn: 'History timeline ordering puzzle, 2 player.',
         category: 'quiz',
+        added: '2026-12-23',
     },
     {
         id: 'g9k-chip-family-tree-18',
@@ -539,6 +603,7 @@ export const ownGames: OwnGame[] = [
         description: 'Treo tên từng đời lên đúng đèn trên cây gia đình cùng Chip: từ cha mẹ, cụ, kị lên tới tị tổ, từ con, cháu, chắt xuống tới nhĩ tôn. Biết cả cách gọi ở miền Bắc và miền Nam. Sáu chặng, và một chuyến leo đủ 18 đời để lập kỷ lục.',
         searchEn: 'Vietnamese family tree, kinship words, generations, memory game.',
         category: 'puzzle',
+        added: '2026-12-24',
     },
     {
         id: 'g9k-rice-breeder',
@@ -548,6 +613,7 @@ export const ownGames: OwnGame[] = [
         description: 'Lai những giống lúa có thật để qua mùa ngập, mùa mặn và mùa hạn ở đồng bằng sông Cửu Long: chọn cây bố mẹ, xem DNA của tám cây con, gieo ba ruộng rồi đếm giạ lúa qua tám mùa.',
         searchEn: 'Rice breeding strategy farm game.',
         category: 'puzzle',
+        added: '2026-12-24',
     },
     {
         id: 'g9k-chip-spot-the-mistake',
@@ -557,6 +623,7 @@ export const ownGames: OwnGame[] = [
         description: 'Xoay mô hình 3D của mười loài có thật rồi chạm vào chỗ vẽ sai: nhện sáu chân, cá voi có mang, gà mọc răng. Đúng thì mô hình tự sửa và Chip kể vì sao, có ghi nguồn. Mỗi lượt sai một chỗ khác, mỗi ngày một đề chung.',
         searchEn: 'Spot the mistake 3D animal anatomy puzzle, biology.',
         category: 'puzzle',
+        added: '2026-12-24',
     },
     {
         id: 'g9k-chip-spine-disc',
@@ -566,6 +633,7 @@ export const ownGames: OwnGame[] = [
         description: 'Chăm đĩa đệm thắt lưng qua một ngày: ngồi học, gõ máy, bê thùng, đi ngủ. Chọn tư thế rồi xem đĩa đệm bị ép hay hút nước, ghi điểm khi lưng được nhẹ. Bốn nhân vật, một ngày dài đổi mỗi hôm, có màn ôn trước và sổ tay.',
         searchEn: 'Human body health simulation: spine, intervertebral disc, posture, back care.',
         category: 'puzzle',
+        added: '2026-12-24',
     },
     {
         id: 'g9k-chip-tallest-tower',
@@ -575,6 +643,7 @@ export const ownGames: OwnGame[] = [
         description: 'Cùng Chip và đội kỹ sư xây tháp cao 828 m qua sáu chặng: khoan cọc, cân ba cánh, thử hầm gió, bơm bê tông lên cao, trộn đá lạnh ngày nóng và nâng chóp. Càng khéo thì tháp càng ít lắc, điểm càng cao. Kèm sổ kỹ sư có nguồn.',
         searchEn: 'Skyscraper building engineering game, physics, wind tunnel.',
         category: 'puzzle',
+        added: '2026-12-24',
     },
     {
         id: 'g9k-tide-maze',
@@ -584,6 +653,7 @@ export const ownGames: OwnGame[] = [
         description: 'Dẫn Chip qua rừng ngập mặn, nhặt rác nhựa và trồng cây rồi về chòi trước khi nước lên. Nước lên thì đường chìm, nước rút thì mê cung mở lại. Ba con nước mỗi lượt, mỗi ngày một bản đồ chung, đố bạn bằng mã.',
         searchEn: 'Maze game, mangrove forest, rising tide, clean up litter, plant trees.',
         category: 'arcade',
+        added: '2026-12-24',
     },
     {
         id: 'g9k-chip-garden-design',
@@ -593,6 +663,7 @@ export const ownGames: OwnGame[] = [
         description: 'Xếp 19 loài cây có thật ở Việt Nam lên năm mảnh đất, xem vườn bằng bản vẽ và cảnh 3D, rồi cho mùa mưa, mùa khô, mùa nóng đi qua. Cây đúng chỗ thì xanh, có bóng mát, có ong bướm. Mỗi ngày một mảnh đất chung cho mọi người.',
         searchEn: 'Garden design sandbox building game, 3D, plants, simulation.',
         category: 'puzzle',
+        added: '2026-12-24',
     },
     {
         id: 'g9k-chip-zoo',
@@ -602,6 +673,7 @@ export const ownGames: OwnGame[] = [
         description: 'Chip trốn giữa đám đông trong năm khu vườn thú, từ đồng cỏ Đông Phi tới Nam Cực. Tìm càng nhanh càng tốt; mỗi lần thấy Chip là mở một thẻ về loài có thật, có nguồn. Mỗi ngày một đề chung, có mã để thách bạn đúng màn vừa chơi.',
         searchEn: 'Hidden object, find the character in the crowd, zoo animals.',
         category: 'puzzle',
+        added: '2026-12-24',
     },
     {
         id: 'g9k-color-lab',
@@ -611,6 +683,7 @@ export const ownGames: OwnGame[] = [
         description: 'Pha ba ngọn đèn rồi pha ba lọ mực cho khớp màu đích, càng ít lần pha càng nhiều điểm. Thấy vì sao thêm đèn thì sáng lên, thêm mực lại tối đi. Có màu của ngày, mã thách bạn và chế độ đọc màu bằng chữ cho người khó phân biệt màu.',
         searchEn: 'Color mixing match science puzzle.',
         category: 'puzzle',
+        added: '2026-12-24',
     },
     {
         id: 'g9k-green-village',
@@ -620,6 +693,7 @@ export const ownGames: OwnGame[] = [
         description: 'Đặt nhà, đường, cây, cửa hàng, xưởng và trạm xe buýt lên bản đồ có sông có đồi, rồi cho 30 ngày trôi qua. Trồng cây cho nhà mát, dời xưởng ra xa để không khí sạch, đặt trạm để bớt xe. Mười hai làng, thêm một làng chung mỗi ngày.',
         searchEn: 'City building village simulation strategy game, town planning, clean air.',
         category: 'puzzle',
+        added: '2026-12-24',
     },
     {
         id: 'g9k-hex-gems',
@@ -629,6 +703,7 @@ export const ownGames: OwnGame[] = [
         description: 'Xếp khối ngọc lên bảng tổ ong, lấp kín một đường theo ba hướng để xoá. Mười chặng từ dễ đến khó, xoá liền nhiều lượt thì điểm nhân lên. Kéo thả hoặc chạm, không tính giờ, đủ 12 ngôn ngữ.',
         searchEn: 'Hexa hexagon block puzzle, gem lines clear.',
         category: 'puzzle',
+        added: '2026-12-27',
     },
 ];
 

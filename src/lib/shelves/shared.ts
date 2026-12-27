@@ -66,6 +66,8 @@ export function baseScore(g: ShelfGame): number {
 export const demotedLast = (a: { demoted?: boolean }, b: { demoted?: boolean }) => Number(Boolean(a.demoted)) - Number(Boolean(b.demoted));
 
 export const NEW_DAYS = 30;
+/** On the "Mới lên kệ" rail a tile says "Mới" for this long. */
+export const RAIL_NEW_DAYS = 14;
 /** The selection opened on this day with 194 games at once: those are the catalogue, not arrivals. */
 export const SELECTION_OPENED = '2026-12-16';
 
@@ -74,10 +76,10 @@ export const SELECTION_OPENED = '2026-12-16';
  * before `today` (YYYY-MM-DD): its tile says "Mới". A mark on most tiles would
  * mean nothing, so the opening batch never wears it.
  */
-export function isNewGame(game: Pick<PlayComboGame, 'added'>, today: string): boolean {
+export function isNewGame(game: Pick<PlayComboGame, 'added'>, today: string, days: number = NEW_DAYS): boolean {
     if (!game.added || game.added <= SELECTION_OPENED) return false;
     const age = (Date.parse(`${today}T00:00:00Z`) - Date.parse(`${game.added}T00:00:00Z`)) / 86_400_000;
-    return age >= 0 && age < NEW_DAYS;
+    return age >= 0 && age < days;
 }
 
 /** Doc 80 · Light games first, everything else after them; both keep their order and nothing is dropped. */
