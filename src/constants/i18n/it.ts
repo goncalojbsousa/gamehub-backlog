@@ -5648,6 +5648,10 @@ const it: Catalogue = {
         "La famiglia Cún: la famiglia di Chip",
     "seo.chipFamily.description":
         "Conosci i dieci membri della famiglia Cún, quattro generazioni: i nonni raccontano la Terra, papà costruisce la 9KShip, mamma guida la 9KCar.",
+    "seo.chipBakery.title":
+        "La pasticceria di Chip: disegna una torta di Chip",
+    "seo.chipBakery.description":
+        "Disegna torte a forma della famiglia Cún, dei veicoli di Chip e della stazione 9KShip, copia la scheda e cucina. Gratis, niente in vendita.",
     "chip.open":
         "Messaggi di Chip",
     "chip.new":
@@ -6262,6 +6266,8 @@ const it: Catalogue = {
         "Garage",
     "nav.chip.family":
         "La famiglia Cún",
+    "nav.chip.bakery":
+        "Pasticceria",
     "nav.chip.ask":
         "Chiedi a Chip",
     "nav.chip.ship":

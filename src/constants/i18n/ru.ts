@@ -5648,6 +5648,10 @@ const ru: Catalogue = {
         "Семья Кун: семья Chipа",
     "seo.chipFamily.description":
         "Познакомься с десятью членами семьи Кун, четыре поколения: бабушка и дедушка рассказывают о Земле, папа строит 9KShip, мама водит 9KCar.",
+    "seo.chipBakery.title":
+        "Кондитерская Chip: придумай торт с Chip",
+    "seo.chipBakery.description":
+        "Придумай торты в форме семьи Cún, машин Chip и предметов станции 9KShip, скопируй карточку и испеки. Бесплатно, ничего не продаётся.",
     "chip.open":
         "Сообщения от Chip",
     "chip.new":
@@ -6262,6 +6266,8 @@ const ru: Catalogue = {
         "Гараж",
     "nav.chip.family":
         "Семья Кун",
+    "nav.chip.bakery":
+        "Кондитерская",
     "nav.chip.ask":
         "Спросить Chip",
     "nav.chip.ship":

@@ -1,0 +1,38 @@
+import type { BakeryCopy } from '../copy';
+
+const copy: BakeryCopy = {
+    title: "Chip 的蛋糕店",
+    lead: "挑一个 Chip 家人、车库里的车或空间站物件形状的蛋糕，再选口味、尺寸和祝福语。",
+    note: "Game9K 不卖蛋糕、不接订单、不收钱。复制蛋糕卡，和大人一起做，或交给蛋糕店。",
+    family: "Chip 的家人",
+    garage: "Chip 的车库",
+    station: "Chip 的空间站",
+    cake: "{name}蛋糕",
+    cupcakes: "配件纸杯蛋糕",
+    vehicles: "飞船和车",
+    dress: "Chip 换装",
+    stationHint: "点房间里的物件，选那个形状的蛋糕。",
+    choose: "选蛋糕",
+    flavor: "口味",
+    vani: "香草",
+    socola: "巧克力",
+    dau: "草莓",
+    matcha: "抹茶",
+    size: "尺寸",
+    small: "小号，14 厘米，4–6 人",
+    medium: "中号，18 厘米，8–10 人",
+    large: "大号，24 厘米，14–18 人",
+    message: "蛋糕上的祝福语",
+    placeholder: "生日快乐！",
+    add: "加入卡片",
+    close: "关闭",
+    box: "蛋糕卡",
+    empty: "卡片是空的，选一个蛋糕吧。",
+    remove: "移除",
+    slip: "卡片内容",
+    copy: "复制卡片",
+    copied: "已复制",
+    select: "文字已选中，请按复制",
+};
+
+export default copy;

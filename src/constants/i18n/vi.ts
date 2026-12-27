@@ -5650,6 +5650,10 @@ const vi = {
         "Họ nhà Cún: gia đình của Chip",
     "seo.chipFamily.description":
         "Gặp mười thành viên Họ nhà Cún, gia đình bốn đời của Chip: ông bà kể chuyện Trái Đất, bố đóng 9KShip, mẹ lái 9KCar, anh chị em dẫn các chặng hành tinh.",
+    "seo.chipBakery.title":
+        "Tiệm bánh nhà Chip: thiết kế bánh hình Chip",
+    "seo.chipBakery.description":
+        "Thiết kế bánh hình Họ nhà Cún, xe của Chip và món trong Trạm 9KShip, rồi chép phiếu để tự làm. Miễn phí, không bán gì.",
     "chip.open":
         "Tin nhắn của Chip",
     "chip.new":
@@ -6264,6 +6268,8 @@ const vi = {
         "Garage",
     "nav.chip.family":
         "Họ nhà Cún",
+    "nav.chip.bakery":
+        "Tiệm bánh",
     "nav.chip.ask":
         "Hỏi Chip",
     "nav.chip.ship":

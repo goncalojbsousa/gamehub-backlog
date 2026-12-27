@@ -1,0 +1,38 @@
+import type { BakeryCopy } from '../copy';
+
+const copy: BakeryCopy = {
+    title: "Chip의 케이크 가게",
+    lead: "Chip의 가족, 차고의 탈것, 스테이션 물건 모양의 케이크를 고르고 맛, 크기, 메시지를 정해 보세요.",
+    note: "Game9K는 케이크를 팔지 않고, 주문을 받지 않으며, 돈을 받지 않아요. 케이크 카드를 복사해 어른과 함께 만들거나 빵집에 보여 주세요.",
+    family: "Chip의 가족",
+    garage: "Chip의 차고",
+    station: "Chip의 스테이션",
+    cake: "{name} 케이크",
+    cupcakes: "액세서리 컵케이크",
+    vehicles: "우주선과 자동차",
+    dress: "Chip 옷 갈아입기",
+    stationHint: "방 안의 물건을 눌러 그 모양의 케이크를 고르세요.",
+    choose: "케이크 고르기",
+    flavor: "맛",
+    vani: "바닐라",
+    socola: "초콜릿",
+    dau: "딸기",
+    matcha: "말차",
+    size: "크기",
+    small: "소, 14cm, 4–6명",
+    medium: "중, 18cm, 8–10명",
+    large: "대, 24cm, 14–18명",
+    message: "케이크 메시지",
+    placeholder: "생일 축하해!",
+    add: "카드에 담기",
+    close: "닫기",
+    box: "케이크 카드",
+    empty: "카드가 비어 있어요. 케이크를 골라 보세요.",
+    remove: "빼기",
+    slip: "카드 내용",
+    copy: "카드 복사",
+    copied: "복사했어요",
+    select: "선택했어요. 복사를 눌러 주세요",
+};
+
+export default copy;

@@ -1,0 +1,38 @@
+import type { BakeryCopy } from '../copy';
+
+const copy: BakeryCopy = {
+    title: "A confeitaria do Chip",
+    lead: "Escolha um bolo no formato de alguém da família do Chip, um veículo da garagem ou um item da estação; depois o sabor, o tamanho e a mensagem.",
+    note: "O Game9K não vende bolos, não recebe pedidos nem cobra. Copie sua ficha e asse com um adulto, ou leve a uma confeitaria.",
+    family: "A família do Chip",
+    garage: "A garagem do Chip",
+    station: "A estação do Chip",
+    cake: "Bolo {name}",
+    cupcakes: "Cupcakes de acessórios",
+    vehicles: "Naves e carros",
+    dress: "Chip se fantasia",
+    stationHint: "Toque em um item da sala para escolher um bolo nesse formato.",
+    choose: "Escolher bolo",
+    flavor: "Sabor",
+    vani: "Baunilha",
+    socola: "Chocolate",
+    dau: "Morango",
+    matcha: "Matcha",
+    size: "Tamanho",
+    small: "Pequeno, 14 cm, 4–6 pessoas",
+    medium: "Médio, 18 cm, 8–10 pessoas",
+    large: "Grande, 24 cm, 14–18 pessoas",
+    message: "Mensagem no bolo",
+    placeholder: "Feliz aniversário!",
+    add: "Adicionar à ficha",
+    close: "Fechar",
+    box: "Ficha do bolo",
+    empty: "A ficha está vazia. Escolha um bolo.",
+    remove: "Remover",
+    slip: "Texto da ficha",
+    copy: "Copiar ficha",
+    copied: "Copiado",
+    select: "Texto selecionado, toque em copiar",
+};
+
+export default copy;

@@ -51,6 +51,8 @@ export const PAGES = [
     '/chip/station',
     // Họ nhà Cún; the Chip tab bar sits on all six Chip pages (doc 61).
     '/chip/family',
+    // Tiệm bánh nhà Chip: cake cards, the station room, the choose-a-cake dialog.
+    '/chip/bakery',
     // Thiệp Giáng sinh 3D của Chip (doc 141): the framed card app, no sideways scroll.
     '/chip/holiday-card',
     // Bài Viết từ Chip (doc 94): the list and one article.

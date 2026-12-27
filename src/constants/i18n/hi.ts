@@ -5648,6 +5648,10 @@ const hi: Catalogue = {
         "कुन परिवार: Chip का परिवार",
     "seo.chipFamily.description":
         "कुन परिवार की चार पीढ़ियों के दस सदस्यों से मिलें: दादा-दादी पृथ्वी की कहानियाँ सुनाते हैं, पापा 9KShip बनाते हैं, मम्मी 9KCar चलाती हैं।",
+    "seo.chipBakery.title":
+        "Chip की केक शॉप: Chip के आकार का केक बनाएँ",
+    "seo.chipBakery.description":
+        "Cún परिवार, Chip के वाहन और 9KShip स्टेशन के आकार वाले केक डिज़ाइन करें, कार्ड कॉपी करें और बनाएँ। मुफ़्त, कुछ नहीं बिकता।",
     "chip.open":
         "Chip के संदेश",
     "chip.new":
@@ -6262,6 +6266,8 @@ const hi: Catalogue = {
         "गैराज",
     "nav.chip.family":
         "कुन परिवार",
+    "nav.chip.bakery":
+        "केक शॉप",
     "nav.chip.ask":
         "Chip से पूछें",
     "nav.chip.ship":

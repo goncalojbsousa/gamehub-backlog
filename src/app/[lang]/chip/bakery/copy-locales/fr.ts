@@ -1,0 +1,38 @@
+import type { BakeryCopy } from '../copy';
+
+const copy: BakeryCopy = {
+    title: "La pâtisserie de Chip",
+    lead: "Choisis un gâteau en forme d'un membre de la famille de Chip, d'un véhicule du garage ou d'un objet de la station, puis le parfum, la taille et le message.",
+    note: "Game9K ne vend pas de gâteaux, ne prend pas de commandes et n'encaisse rien. Copie ta fiche et cuisine avec un adulte, ou montre-la à une pâtisserie.",
+    family: "La famille de Chip",
+    garage: "Le garage de Chip",
+    station: "La station de Chip",
+    cake: "Gâteau {name}",
+    cupcakes: "Cupcakes accessoires",
+    vehicles: "Vaisseaux et voitures",
+    dress: "Chip se déguise",
+    stationHint: "Touche un objet de la pièce pour choisir un gâteau de cette forme.",
+    choose: "Choisir ce gâteau",
+    flavor: "Parfum",
+    vani: "Vanille",
+    socola: "Chocolat",
+    dau: "Fraise",
+    matcha: "Matcha",
+    size: "Taille",
+    small: "Petit, 14 cm, 4–6 parts",
+    medium: "Moyen, 18 cm, 8–10 parts",
+    large: "Grand, 24 cm, 14–18 parts",
+    message: "Message sur le gâteau",
+    placeholder: "Joyeux anniversaire !",
+    add: "Ajouter à la fiche",
+    close: "Fermer",
+    box: "Fiche gâteau",
+    empty: "La fiche est vide. Choisis un gâteau.",
+    remove: "Retirer",
+    slip: "Texte de la fiche",
+    copy: "Copier la fiche",
+    copied: "Copié",
+    select: "Texte sélectionné, appuie sur copier",
+};
+
+export default copy;

@@ -1,0 +1,38 @@
+import type { BakeryCopy } from '../copy';
+
+const copy: BakeryCopy = {
+    title: "Chipのケーキ屋さん",
+    lead: "Chipの家族、ガレージの乗り物、ステーションのアイテムの形からケーキを選び、味・サイズ・メッセージを決めよう。",
+    note: "Game9Kはケーキを販売せず、注文も受けず、お金もいただきません。ケーキカードをコピーして大人と一緒に作るか、ケーキ屋さんに見せてください。",
+    family: "Chipの家族",
+    garage: "Chipのガレージ",
+    station: "Chipのステーション",
+    cake: "{name}ケーキ",
+    cupcakes: "アクセサリーのカップケーキ",
+    vehicles: "宇宙船と車",
+    dress: "Chipのきせかえ",
+    stationHint: "部屋のアイテムをタップすると、その形のケーキを選べます。",
+    choose: "ケーキを選ぶ",
+    flavor: "味",
+    vani: "バニラ",
+    socola: "チョコレート",
+    dau: "いちご",
+    matcha: "抹茶",
+    size: "サイズ",
+    small: "小、14cm、4〜6人",
+    medium: "中、18cm、8〜10人",
+    large: "大、24cm、14〜18人",
+    message: "ケーキのメッセージ",
+    placeholder: "お誕生日おめでとう！",
+    add: "カードに追加",
+    close: "閉じる",
+    box: "ケーキカード",
+    empty: "カードは空です。ケーキを選んでね。",
+    remove: "削除",
+    slip: "カードの内容",
+    copy: "カードをコピー",
+    copied: "コピーしました",
+    select: "選択しました。コピーを押してください",
+};
+
+export default copy;

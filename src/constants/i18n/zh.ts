@@ -5648,6 +5648,10 @@ const zh: Catalogue = {
         "Cún 一家：Chip 的家人",
     "seo.chipFamily.description":
         "认识 Cún 一家四代十口：爷爷奶奶讲地球故事，爸爸造 9KShip，妈妈开 9KCar，兄弟姐妹带领各个行星站。",
+    "seo.chipBakery.title":
+        "Chip 的蛋糕店：设计 Chip 造型蛋糕",
+    "seo.chipBakery.description":
+        "设计 Cún 家族、Chip 的车和 9KShip 空间站物件造型的蛋糕，复制卡片自己做。免费，什么都不卖。",
     "chip.open":
         "Chip 的消息",
     "chip.new":
@@ -6262,6 +6266,8 @@ const zh: Catalogue = {
         "车库",
     "nav.chip.family":
         "Cún 一家",
+    "nav.chip.bakery":
+        "蛋糕店",
     "nav.chip.ask":
         "问问 Chip",
     "nav.chip.ship":

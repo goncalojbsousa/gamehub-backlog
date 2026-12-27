@@ -5648,6 +5648,10 @@ const ja: Catalogue = {
         "クン一家：Chipの家族",
     "seo.chipFamily.description":
         "4世代10人のクン一家を紹介。祖父母は地球のお話、お父さんは 9KShip をつくり、お母さんは 9KCar を運転します。",
+    "seo.chipBakery.title":
+        "Chipのケーキ屋さん：Chipの形のケーキをデザイン",
+    "seo.chipBakery.description":
+        "Cún一家、Chipの乗り物、9KShipステーションのアイテムの形のケーキをデザインして、カードをコピーして作ろう。無料で、販売はありません。",
     "chip.open":
         "Chip からのメッセージ",
     "chip.new":
@@ -6262,6 +6266,8 @@ const ja: Catalogue = {
         "ガレージ",
     "nav.chip.family":
         "クン一家",
+    "nav.chip.bakery":
+        "ケーキ屋さん",
     "nav.chip.ask":
         "Chipに聞く",
     "nav.chip.ship":

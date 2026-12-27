@@ -1,0 +1,23 @@
+/* A cake cut to the shape of a drawing: the drawing is the icing, the stacked shadows are the sides. */
+.stage { position: relative; display: grid; place-items: center; height: 12rem; overflow: hidden; border-radius: 1rem; background: #dbeafe; }
+.board { position: absolute; bottom: 14px; width: 76%; height: 44px; border-radius: 50%; background: #fff; box-shadow: 0 5px 0 #cbd5e1; }
+.cake {
+    position: relative; width: 148px; height: 148px; margin-bottom: 14px;
+    filter: drop-shadow(0 3px 0 #fff1dc) drop-shadow(0 4px 0 var(--sponge)) drop-shadow(0 3px 0 var(--filling)) drop-shadow(0 5px 0 var(--sponge)) drop-shadow(0 2px 0 var(--edge));
+}
+.cake img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transform: scaleY(0.9); }
+.vani { --sponge: #f6d186; --filling: #fff4d6; --edge: #b9822f; }
+.socola { --sponge: #7a4326; --filling: #f3d9b8; --edge: #4a2414; }
+.dau { --sponge: #f9a8b8; --filling: #fff1f4; --edge: #c85a75; }
+.matcha { --sponge: #a7c97a; --filling: #f2f8e4; --edge: #5f7f38; }
+.cup .cake { width: 110px; height: 110px; margin-bottom: 62px; filter: drop-shadow(0 4px 0 var(--edge)); }
+.liner { position: absolute; bottom: 26px; width: 104px; height: 56px; background: repeating-linear-gradient(90deg, #2563eb 0 9px, #1d4ed8 9px 13px); clip-path: polygon(0 0, 100% 0, 84% 100%, 16% 100%); }
+.cream { position: absolute; bottom: 72px; width: 124px; height: 34px; border-radius: 50%; background: var(--filling); box-shadow: 0 5px 0 var(--sponge); }
+.room { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 1.5rem; }
+.room > img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.spot { position: absolute; padding: 0; filter: drop-shadow(0 2px 0 #fff1dc) drop-shadow(0 4px 0 #f6d186) drop-shadow(0 2px 0 #b9822f); }
+.spot img { width: 100%; height: 100%; object-fit: contain; }
+@media (prefers-reduced-motion: no-preference) {
+    .spot { transition: transform 0.15s; }
+    .spot:hover, .spot:focus-visible { transform: translateY(-4px) scale(1.04); }
+}

@@ -5648,6 +5648,10 @@ const ar: Catalogue = {
         "عائلة كون: عائلة Chip",
     "seo.chipFamily.description":
         "تعرّف إلى أفراد عائلة كون العشرة عبر أربعة أجيال: الجدّان يرويان حكايات الأرض، والأب يبني 9KShip، والأم تقود 9KCar.",
+    "seo.chipBakery.title":
+        "متجر كعك Chip: صمم كعكة بشكل Chip",
+    "seo.chipBakery.description":
+        "صمم كعكًا على شكل عائلة Cún ومركبات Chip وقطع محطة 9KShip، ثم انسخ البطاقة واخبز. مجاني ولا يُباع شيء.",
     "chip.open":
         "رسائل Chip",
     "chip.new":
@@ -6262,6 +6266,8 @@ const ar: Catalogue = {
         "المرآب",
     "nav.chip.family":
         "عائلة كون",
+    "nav.chip.bakery":
+        "متجر الكعك",
     "nav.chip.ask":
         "اسأل Chip",
     "nav.chip.ship":

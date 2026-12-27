@@ -29,7 +29,7 @@ async function newPage(browser, viewport) {
 const go = (page, path) => page.goto(BASE + path, { waitUntil: 'networkidle', timeout: 60_000 });
 const noSideways = (page) => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
 const focused = (page) => page.evaluate(() => document.activeElement?.getAttribute('data-chip-menu') ?? document.activeElement?.getAttribute('data-testid'));
-const ENTRIES = ['/chip', '/chip/home', '/chip/garage', '/chip/station', '/chip/family', '/chip/holiday-card', '/news', 'ask', 'ship'];
+const ENTRIES = ['/chip', '/chip/home', '/chip/garage', '/chip/station', '/chip/family', '/chip/bakery', '/chip/holiday-card', '/news', 'ask', 'ship'];
 
 for (const engine of ENGINES) {
     describe(`Menu của Chip · ${engine}`, () => {

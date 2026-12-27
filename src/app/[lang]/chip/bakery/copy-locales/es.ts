@@ -1,0 +1,38 @@
+import type { BakeryCopy } from '../copy';
+
+const copy: BakeryCopy = {
+    title: "La pastelería de Chip",
+    lead: "Elige un pastel con la forma de alguien de la familia de Chip, un vehículo del garaje o un objeto de la estación; luego el sabor, el tamaño y el mensaje.",
+    note: "Game9K no vende pasteles, no acepta pedidos ni cobra. Copia tu ficha y hornéalo con un adulto, o llévala a una pastelería.",
+    family: "La familia de Chip",
+    garage: "El garaje de Chip",
+    station: "La estación de Chip",
+    cake: "Pastel de {name}",
+    cupcakes: "Cupcakes de accesorios",
+    vehicles: "Naves y coches",
+    dress: "Chip se disfraza",
+    stationHint: "Toca un objeto de la sala para elegir un pastel con esa forma.",
+    choose: "Elegir pastel",
+    flavor: "Sabor",
+    vani: "Vainilla",
+    socola: "Chocolate",
+    dau: "Fresa",
+    matcha: "Matcha",
+    size: "Tamaño",
+    small: "Pequeño, 14 cm, 4–6 personas",
+    medium: "Mediano, 18 cm, 8–10 personas",
+    large: "Grande, 24 cm, 14–18 personas",
+    message: "Mensaje en el pastel",
+    placeholder: "¡Feliz cumpleaños!",
+    add: "Añadir a la ficha",
+    close: "Cerrar",
+    box: "Ficha del pastel",
+    empty: "La ficha está vacía. Elige un pastel.",
+    remove: "Quitar",
+    slip: "Texto de la ficha",
+    copy: "Copiar ficha",
+    copied: "Copiada",
+    select: "Texto seleccionado, pulsa copiar",
+};
+
+export default copy;
