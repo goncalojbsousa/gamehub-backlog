@@ -7054,6 +7054,12 @@ const ko: Catalogue = {
         "만점 퀴즈 {n}개",
     "chipQuiz.badge.group":
         "{group} 모두 완료",
+    "nav.chip.tv":
+        "TV",
+    "seo.chipTv.title":
+        "Chip의 TV: 한 문장이 만화로",
+    "seo.chipTv.description":
+        "한 문장을 쓰면 Chip이 옛날 TV에서 만화로 연기해요. 감독은 바로 당신이에요.",
 };
 
 export default ko;

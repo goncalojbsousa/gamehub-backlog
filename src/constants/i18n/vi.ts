@@ -7056,6 +7056,12 @@ const vi = {
         "{n} bộ đúng hết",
     "chipQuiz.badge.group":
         "Xong nhóm {group}",
+    "nav.chip.tv":
+        "Tivi",
+    "seo.chipTv.title":
+        "Tivi của Chip: viết một câu, xem thành hoạt hình",
+    "seo.chipTv.description":
+        "Viết một câu, Chip diễn thành phim hoạt hình trên chiếc tivi cổ. Bạn là đạo diễn.",
 };
 
 export type TranslationKey = keyof typeof vi;

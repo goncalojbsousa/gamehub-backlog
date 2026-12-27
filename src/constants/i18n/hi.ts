@@ -7054,6 +7054,12 @@ const hi: Catalogue = {
         "{n} क्विज़ पूरी सही",
     "chipQuiz.badge.group":
         "{group} की सभी",
+    "nav.chip.tv":
+        "टीवी",
+    "seo.chipTv.title":
+        "Chip का टीवी: एक वाक्य लिखें, कार्टून देखें",
+    "seo.chipTv.description":
+        "एक वाक्य लिखें और Chip उसे पुराने टीवी पर कार्टून बनाकर दिखाएगा। निर्देशक आप हैं।",
 };
 
 export default hi;

@@ -1,0 +1,44 @@
+{
+  "nav.chip.tv": [
+    "Tivi",
+    "TV",
+    "电视",
+    "Tele",
+    "टीवी",
+    "التلفاز",
+    "Télé",
+    "TV",
+    "Телевизор",
+    "テレビ",
+    "TV",
+    "TV"
+  ],
+  "seo.chipTv.title": [
+    "Tivi của Chip: viết một câu, xem thành hoạt hình",
+    "Chip's TV: write a sentence, watch a cartoon",
+    "Chip 的电视：写一句话，看动画",
+    "La tele de Chip: escribe una frase y mira el dibujo",
+    "Chip का टीवी: एक वाक्य लिखें, कार्टून देखें",
+    "تلفاز Chip: اكتب جملة وشاهد الرسوم",
+    "La télé de Chip : une phrase, un dessin animé",
+    "A TV do Chip: escreva uma frase, veja o desenho",
+    "Телевизор Chip: напишите фразу, смотрите мультик",
+    "Chipのテレビ：一文がアニメになる",
+    "Chip의 TV: 한 문장이 만화로",
+    "La TV di Chip: scrivi una frase, guarda il cartone"
+  ],
+  "seo.chipTv.description": [
+    "Viết một câu, Chip diễn thành phim hoạt hình trên chiếc tivi cổ. Bạn là đạo diễn.",
+    "Write one sentence and Chip acts it out as a cartoon on a vintage TV. You are the director.",
+    "写一句话，Chip 就会在老式电视上把它演成动画。你来当导演。最好用英语写。",
+    "Escribe una frase y Chip la convierte en dibujos animados en una tele antigua. Tú diriges.",
+    "एक वाक्य लिखें और Chip उसे पुराने टीवी पर कार्टून बनाकर दिखाएगा। निर्देशक आप हैं।",
+    "اكتب جملة واحدة ليمثّلها Chip رسومًا متحركة على تلفاز قديم. أنت المخرج.",
+    "Écris une phrase et Chip la joue en dessin animé sur une vieille télé. C'est toi qui réalises.",
+    "Escreva uma frase e o Chip a transforma em desenho numa TV antiga. A direção é sua.",
+    "Напишите одно предложение, и Chip разыграет его мультфильмом на старом телевизоре. Вы режиссёр.",
+    "一文を書くと、Chipがレトロなテレビでアニメにしてくれます。監督はあなたです。",
+    "한 문장을 쓰면 Chip이 옛날 TV에서 만화로 연기해요. 감독은 바로 당신이에요.",
+    "Scrivi una frase e Chip la recita come cartone su una vecchia TV. Il regista sei tu."
+  ]
+}

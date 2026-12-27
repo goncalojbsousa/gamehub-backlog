@@ -7054,6 +7054,12 @@ const ru: Catalogue = {
         "Без ошибок: {n}",
     "chipQuiz.badge.group":
         "Вся группа «{group}»",
+    "nav.chip.tv":
+        "Телевизор",
+    "seo.chipTv.title":
+        "Телевизор Chip: напишите фразу, смотрите мультик",
+    "seo.chipTv.description":
+        "Напишите одно предложение, и Chip разыграет его мультфильмом на старом телевизоре. Вы режиссёр.",
 };
 
 export default ru;

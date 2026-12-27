@@ -7054,6 +7054,12 @@ const ja: Catalogue = {
         "全問正解{n}回",
     "chipQuiz.badge.group":
         "{group}を全クリア",
+    "nav.chip.tv":
+        "テレビ",
+    "seo.chipTv.title":
+        "Chipのテレビ：一文がアニメになる",
+    "seo.chipTv.description":
+        "一文を書くと、Chipがレトロなテレビでアニメにしてくれます。監督はあなたです。",
 };
 
 export default ja;
