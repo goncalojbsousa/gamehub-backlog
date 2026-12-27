@@ -5223,7 +5223,9 @@ const vi = {
     "tb.lab.open":
         "Phòng thí nghiệm quỹ đạo",
     "manifesto.mission":
-        "Chung tay chăm sóc thế giới con người được trao tặng, và thương yêu nhau.",
+        "Game giáo dục cho cả nhà chơi chung: cùng Chip khám phá khoa học.",
+    "manifesto.footer":
+        "Cả nhà cùng chơi, cùng học với Chip.",
     "pmenu.tip.tools":
         "Nhà, cây, thuyền, mây… để đặt lên hành tinh của nhóm",
     "pmenu.tip.view":

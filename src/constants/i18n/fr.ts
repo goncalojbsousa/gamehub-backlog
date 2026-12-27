@@ -5221,7 +5221,9 @@ const fr: Catalogue = {
     "tb.lab.open":
         "Labo des orbites",
     "manifesto.mission":
-        "Ensemble, prendre soin du monde confié aux humains, et nous aimer les uns les autres.",
+        "Des jeux éducatifs à jouer en famille : explorez la science avec Chip.",
+    "manifesto.footer":
+        "Toute la famille joue et apprend avec Chip.",
     "pmenu.tip.tools":
         "Maisons, arbres, bateaux, nuages… à poser sur la planète du groupe",
     "pmenu.tip.view":

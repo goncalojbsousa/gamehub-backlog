@@ -33,7 +33,7 @@ export function Manifesto({ variant, onBand = false }: { variant: 'hero' | 'line
     if (variant === 'line') {
         return (
             <p className="mb-6 text-center text-sm italic text-color_text_sec">
-                {t('manifesto.mission')}
+                {t('manifesto.footer')}
                 <span className="mx-2 not-italic" aria-hidden="true">·</span>
                 <span className="not-italic">{t('manifesto.tap')}</span>
             </p>
