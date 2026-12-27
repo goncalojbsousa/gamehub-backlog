@@ -9,6 +9,7 @@ import { useGarageCopy } from '../garage/copy';
 import { useStationCopy } from '../station/copy';
 import { CAKES, FLAVORS, SIZES, type Cake, type Flavor, type Size } from './cakes';
 import { useBakeryCopy, type BakeryCopy } from './copy';
+import { WishCake } from './wish-cake';
 import css from './bakery.module.css';
 
 type Line = { id: string; flavor: Flavor; size: Size; message: string };
@@ -184,10 +185,11 @@ function Card({ t, lines, describe, remove }: { t: BakeryCopy; lines: Line[]; de
                 <p className="text-color_text">{t.empty}</p>
             ) : (
                 <>
-                    <ul className="flex flex-col gap-2">
+                    <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                         {lines.map((l, i) => (
-                            <li key={i} className="flex items-center justify-between gap-3">
-                                <span className="min-w-0 break-words text-sm text-color_text">{describe(l)}</span>
+                            <li key={i} className="flex min-w-0 flex-col items-center gap-2 rounded-2xl border border-border_detail bg-background p-3">
+                                <WishCake cake={CAKES.find((c) => c.id === l.id)!} flavor={l.flavor} message={l.message} alt={describe(l)} />
+                                <span className="w-full min-w-0 grow break-words text-center text-sm text-color_text">{describe(l)}</span>
                                 <button type="button" className={secondary} onClick={() => remove(i)}>
                                     {t.remove}
                                 </button>
@@ -245,8 +247,7 @@ function Chooser({ t, cake, name, close, add }: { t: BakeryCopy; cake: Cake; nam
                 }}
             >
                 <h2 className="text-xl font-bold text-color_text">{name}</h2>
-                <Drawing cake={cake} flavor={flavor} />
-                <p className="min-h-6 break-words text-center font-bold text-color_text">{message}</p>
+                <WishCake cake={cake} flavor={flavor} message={message} alt={[name, message].filter(Boolean).join(' · ')} />
                 {radios(t.flavor, 'flavor', FLAVORS, flavor, setFlavor)}
                 {!cake.cup && radios(t.size, 'size', SIZES, size, setSize)}
                 <label className="flex flex-col gap-1 text-sm font-semibold text-color_text">
