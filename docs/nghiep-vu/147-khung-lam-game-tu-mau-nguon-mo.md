@@ -148,7 +148,7 @@ Cách làm: liệt kê 152 thư mục `prisma/migrations/*` trên `origin/main`,
 | File migration trên `main` | 152 (không file nào thiếu `migration.sql`) |
 | Dòng trong `_prisma_migrations` | 149 — `finished_at IS NULL`: 0, `rolled_back_at`: 0 |
 | Dòng có tên không có trên `main` | 0 |
-| Checksum khớp file (mẫu 12 dòng mới nhất) | 12/12 khớp |
+| Checksum khớp file | **149/149** (đối chiếu cả bảng bằng `md5(string_agg(name||':'||checksum, '|' ORDER BY name))` = `1e0403a90de88f9d3ae81e7919670f51`, tính lại từ 149 file trên `main`; kiểm rời 12 dòng mới nhất cũng khớp) |
 | `20270306090000_own_game_review` | **đã áp**, checksum `f636a115cdaec23cec677b08deaec9a593f33e969021028f87330c6011b5276b` |
 
 **Ba migration trên `main` chưa có trong lịch sử**, và trạng thái thật khác nhau:
