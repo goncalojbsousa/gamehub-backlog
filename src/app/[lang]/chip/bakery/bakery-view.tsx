@@ -9,6 +9,7 @@ import { useGarageCopy } from '../garage/copy';
 import { useStationCopy } from '../station/copy';
 import { CAKES, FLAVORS, SIZES, type Cake, type Flavor, type Size } from './cakes';
 import { useBakeryCopy, type BakeryCopy } from './copy';
+import { PrintSheet } from './print-sheet';
 import { WishCake } from './wish-cake';
 import css from './bakery.module.css';
 
@@ -167,6 +168,7 @@ function Card({ t, lines, describe, remove }: { t: BakeryCopy; lines: Line[]; de
     const area = useRef<HTMLTextAreaElement>(null);
     const text = [t.title, ...lines.map((l, i) => `${i + 1}. ${describe(l)}`)].join('\n');
     const [state, setState] = useState<{ text: string; said: string } | null>(null);
+    const [printing, setPrinting] = useState<Line | null>(null);
 
     const copy = async () => {
         try {
@@ -190,9 +192,14 @@ function Card({ t, lines, describe, remove }: { t: BakeryCopy; lines: Line[]; de
                             <li key={i} className="flex min-w-0 flex-col items-center gap-2 rounded-2xl border border-border_detail bg-background p-3">
                                 <WishCake cake={CAKES.find((c) => c.id === l.id)!} flavor={l.flavor} message={l.message} alt={describe(l)} />
                                 <span className="w-full min-w-0 grow break-words text-center text-sm text-color_text">{describe(l)}</span>
-                                <button type="button" className={secondary} onClick={() => remove(i)}>
-                                    {t.remove}
-                                </button>
+                                <div className="flex flex-wrap justify-center gap-2">
+                                    <button type="button" data-testid="bakery-print" className={primary} onClick={() => setPrinting(l)}>
+                                        {t.print}
+                                    </button>
+                                    <button type="button" className={secondary} onClick={() => remove(i)}>
+                                        {t.remove}
+                                    </button>
+                                </div>
                             </li>
                         ))}
                     </ul>
@@ -206,6 +213,17 @@ function Card({ t, lines, describe, remove }: { t: BakeryCopy; lines: Line[]; de
                     <p role="status" className="text-sm text-color_text">
                         {state?.text === text ? state.said : ''}
                     </p>
+                    {printing && (
+                        <PrintSheet
+                            t={t}
+                            cake={CAKES.find((c) => c.id === printing.id)!}
+                            flavor={printing.flavor}
+                            size={printing.size}
+                            message={printing.message}
+                            details={describe(printing)}
+                            close={() => setPrinting(null)}
+                        />
+                    )}
                 </>
             )}
         </section>

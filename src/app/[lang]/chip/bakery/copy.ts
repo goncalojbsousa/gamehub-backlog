@@ -40,6 +40,11 @@ const vi = {
     copy: "Sao chép phiếu",
     copied: "Đã sao chép",
     select: "Đã bôi đen, hãy bấm sao chép",
+    print: "In bánh này",
+    printNow: "In / Lưu PDF",
+    guides: "Hiện đường cắt nét đứt",
+    printHint: "In ở tỷ lệ 100% trên giấy A4 để giữ đúng kích thước. Đo vạch 50 mm để kiểm tra.",
+    topper: "Hình đặt lên bánh: cắt theo đường đứt",
 };
 
 const en: typeof vi = {
@@ -75,6 +80,11 @@ const en: typeof vi = {
     copy: "Copy card",
     copied: "Copied",
     select: "Text selected, now press copy",
+    print: "Print this cake",
+    printNow: "Print / Save PDF",
+    guides: "Show dashed cut lines",
+    printHint: "Print at 100% scale on A4 paper to keep the true size. Measure the 50 mm line to check.",
+    topper: "Cake topper: cut along the dashed line",
 };
 
 export type BakeryCopy = typeof vi;

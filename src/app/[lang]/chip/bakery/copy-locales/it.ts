@@ -33,6 +33,11 @@ const copy: BakeryCopy = {
     copy: "Copia scheda",
     copied: "Copiata",
     select: "Testo selezionato, premi copia",
+    print: "Stampa questa torta",
+    printNow: "Stampa / Salva PDF",
+    guides: "Mostra le linee di taglio",
+    printHint: "Stampa al 100% su carta A4 per mantenere le dimensioni reali. Misura la linea di 50 mm per controllare.",
+    topper: "Decorazione per la torta: ritaglia lungo il tratteggio",
 };
 
 export default copy;

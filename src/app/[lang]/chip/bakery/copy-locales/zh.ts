@@ -33,6 +33,11 @@ const copy: BakeryCopy = {
     copy: "复制卡片",
     copied: "已复制",
     select: "文字已选中，请按复制",
+    print: "打印这个蛋糕",
+    printNow: "打印 / 保存 PDF",
+    guides: "显示虚线裁切线",
+    printHint: "用 A4 纸按 100% 比例打印才是真实尺寸。量一下 50 毫米标线核对。",
+    topper: "蛋糕插片：沿虚线剪下",
 };
 
 export default copy;
