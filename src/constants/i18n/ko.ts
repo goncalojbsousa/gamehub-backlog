@@ -6647,7 +6647,7 @@ const ko: Catalogue = {
     "seo.chipQuiz.title":
         "Chip이 도전 — Game9K 24/7 퀴즈",
     "seo.chipQuiz.description":
-        "매일 Game9K의 손으로 만든 게임 중에서 \"Chip이 도전\" 퀴즈 세트를 무작위로 뽑습니다. 점수는 없고, 원하는 만큼 여러 번 플레이할 수 있습니다.",
+        "매일 Game9K 자체 게임 중에서 \"Chip의 질문\" 퀴즈 하나를 무작위로 골라요. 점수와 배지를 받고 몇 번이든 도전하세요.",
     "seo.chipStickers.title":
         "Chip의 스티커 인쇄 — 노트북, 휴대폰, 상자에서 미리보기",
     "seo.chipStickers.description":
@@ -7001,7 +7001,7 @@ const ko: Catalogue = {
     "chipQuiz.progress":
         "퀴즈 {total}개 중 {n}개를 풀었어요",
     "chipQuiz.local":
-        "이 기기에만 저장돼요. 점수는 없어요.",
+        "점수와 배지는 이 기기에만 저장돼요. 평균과 횟수는 이름 없는 합계예요.",
     "chipQuiz.all":
         "전체",
     "chipQuiz.other":
@@ -7011,7 +7011,7 @@ const ko: Catalogue = {
     "chipQuiz.questions":
         "{n}문제",
     "chipQuiz.invite":
-        "이 게임을 얼마나 아는지 확인해 보세요. 몇 번이든 다시 고를 수 있어요.",
+        "이 게임을 얼마나 아는지 확인해 보세요. 첫 시도에 맞혀야 점수가 돼요.",
     "chipQuiz.share":
         "퀴즈 공유",
     "chipQuiz.copied":
@@ -7023,9 +7023,35 @@ const ko: Catalogue = {
     "seo.chipQuizGame.title":
         "{game} 퀴즈: Chip의 질문",
     "seo.chipQuizGame.description":
-        "Game9K의 {game}에 관한 짧은 세 문제. 점수 없이 몇 번이든 도전하세요.",
+        "Game9K의 {game}에 관한 짧은 세 문제. 점수와 배지를 받고 몇 번이든 도전하세요.",
     "owngame.g9k-hex-gems.title":
         "육각 보석",
+    "chipQuiz.score":
+        "첫 시도에 정답: {n}/{total}",
+    "chipQuiz.everyone":
+        "전체 평균 {avg}/{total} · 도전 {n}회",
+    "chipQuiz.points":
+        "내 점수",
+    "chipQuiz.badges":
+        "배지",
+    "chipQuiz.average":
+        "전체 평균 점수",
+    "chipQuiz.attempts":
+        "도전 횟수",
+    "chipQuiz.earned":
+        "획득함",
+    "chipQuiz.badge.first":
+        "첫 퀴즈 완료",
+    "chipQuiz.badge.count":
+        "퀴즈 {n}개 완료",
+    "chipQuiz.badge.all":
+        "모든 퀴즈 완료",
+    "chipQuiz.badge.perfect":
+        "만점 퀴즈 1개",
+    "chipQuiz.badge.perfectMany":
+        "만점 퀴즈 {n}개",
+    "chipQuiz.badge.group":
+        "{group} 모두 완료",
 };
 
 export default ko;

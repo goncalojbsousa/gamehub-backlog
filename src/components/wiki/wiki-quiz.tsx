@@ -24,10 +24,17 @@ const FOCUS = 'focus-visible:outline focus-visible:outline-2 focus-visible:outli
 const MAIN = `inline-flex min-h-12 items-center justify-center rounded-lg bg-color_accent px-6 font-bold text-white transition hover:brightness-110 dark:text-background ${FOCUS}`;
 
 /**
- * "Chip đố bạn" (doc 118): the questions of one wiki page, one at a time, after the reading. No grade, no clock, nothing
- * saved or sent (rule P8): a wrong answer is crossed out and the reader picks again.
+ * "Chip đố bạn" (doc 118): the questions of one wiki page, one at a time, after the reading. No clock; a wrong answer is
+ * crossed out and the reader picks again. It saves and sends nothing itself: `onDone` gets the number answered right at
+ * the first pick, and only /chip/quiz passes `scoreLine` and keeps it (rule P8, doc 144).
  */
-export function WikiQuiz({ questions, copy, onDone }: { questions: WikiQuestion[]; copy: WikiQuizCopy; onDone?: () => void }) {
+export function WikiQuiz({ questions, copy, onDone, scoreLine }: {
+    questions: WikiQuestion[];
+    copy: WikiQuizCopy;
+    onDone?: (score: number) => void;
+    /** "{n}/{total}" line for the end screen; without it the quiz shows no score. */
+    scoreLine?: string;
+}) {
     /** -1: not started; questions.length: finished. */
     const [at, setAt] = useState(-1);
     const [tried, setTried] = useState<number[]>([]);
@@ -43,7 +50,7 @@ export function WikiQuiz({ questions, copy, onDone }: { questions: WikiQuestion[
         setTried([]);
         if (to === 0) setMissed([]);
         setAt(to);
-        if (to === questions.length) onDone?.();
+        if (to === questions.length) onDone?.(questions.length - missed.length);
     };
     const question = questions[at];
     const last = tried.at(-1);
@@ -66,7 +73,7 @@ export function WikiQuiz({ questions, copy, onDone }: { questions: WikiQuestion[
                 </div>
             </div>
 
-            {/* One bar per question: where the reader is, never how well they did. */}
+            {/* One bar per question: where the reader is. */}
             {question ? (
                 <div aria-hidden="true" className="mt-3 flex gap-1.5">
                     {questions.map((q, i) => (
@@ -116,6 +123,7 @@ export function WikiQuiz({ questions, copy, onDone }: { questions: WikiQuestion[
             ) : (
                 <>
                     <p ref={heading} tabIndex={-1} className="mt-3 text-lg font-bold text-color_text outline-none">{copy.done}</p>
+                    {scoreLine ? <p data-testid="quiz-score" className="mt-1 text-2xl font-bold text-color_text">{scoreLine.replace('{n}', String(questions.length - missed.length)).replace('{total}', String(questions.length))}</p> : null}
                     <p className="mt-1 text-[17px] text-color_text">{missed.length ? copy.review : copy.clean}</p>
                     {missed.length ? (
                         <ul className="mt-2 grid list-disc gap-1.5 ps-6 text-[17px] text-color_text">

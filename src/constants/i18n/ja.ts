@@ -6647,7 +6647,7 @@ const ja: Catalogue = {
     "seo.chipQuiz.title":
         "Chipが挑戦 — Game9Kの24/7クイズ",
     "seo.chipQuiz.description":
-        "毎日、Game9Kの手作りのゲームから「Chipが挑戦」のクイズセットがランダムに選ばれます。点数はなし、何度でも遊べます。",
+        "毎日、Game9Kの自作ゲームから「Chipからの問題」が1組選ばれます。得点とバッジ、何度でも挑戦できます。",
     "seo.chipStickers.title":
         "Chipのステッカー印刷 — ノートPC、携帯、箱でプレビュー",
     "seo.chipStickers.description":
@@ -7001,7 +7001,7 @@ const ja: Catalogue = {
     "chipQuiz.progress":
         "{total}個中{n}個のクイズをクリアしました",
     "chipQuiz.local":
-        "この端末にのみ保存されます。採点はありません。",
+        "スコアとバッジはこの端末に保存されます。平均と回数は匿名の合計です。",
     "chipQuiz.all":
         "すべて",
     "chipQuiz.other":
@@ -7011,7 +7011,7 @@ const ja: Catalogue = {
     "chipQuiz.questions":
         "{n}問",
     "chipQuiz.invite":
-        "このゲームについて何を知っているか試しましょう。何度でも選び直せます。",
+        "このゲームの知識を試しましょう。一回で正解すると得点です。",
     "chipQuiz.share":
         "クイズをシェア",
     "chipQuiz.copied":
@@ -7023,9 +7023,35 @@ const ja: Catalogue = {
     "seo.chipQuizGame.title":
         "{game}クイズ：Chipからの問題",
     "seo.chipQuizGame.description":
-        "Game9Kの{game}についての短い3問。採点なし、何度でも挑戦できます。",
+        "Game9Kの{game}についての短い3問。得点とバッジ、何度でも挑戦できます。",
     "owngame.g9k-hex-gems.title":
         "ヘックスジェム",
+    "chipQuiz.score":
+        "一回で正解：{n}/{total}",
+    "chipQuiz.everyone":
+        "みんなの平均：{avg}/{total} · 挑戦回数 {n}",
+    "chipQuiz.points":
+        "あなたのスコア",
+    "chipQuiz.badges":
+        "バッジ",
+    "chipQuiz.average":
+        "みんなの平均点",
+    "chipQuiz.attempts":
+        "挑戦回数",
+    "chipQuiz.earned":
+        "獲得済み",
+    "chipQuiz.badge.first":
+        "はじめてのクイズ",
+    "chipQuiz.badge.count":
+        "{n}個クリア",
+    "chipQuiz.badge.all":
+        "全クイズ制覇",
+    "chipQuiz.badge.perfect":
+        "全問正解1回",
+    "chipQuiz.badge.perfectMany":
+        "全問正解{n}回",
+    "chipQuiz.badge.group":
+        "{group}を全クリア",
 };
 
 export default ja;

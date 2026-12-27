@@ -4,8 +4,8 @@ import type { WikiQuestion } from '@/src/lib/wiki/types';
  * "Chip đố bạn" (doc 118) questions for our own games, in the two languages a
  * page is written in. One source for the whole feature: the game's wiki page,
  * its news article, its play page and the 24/7 daily quiz (src/lib/quiz/daily.ts)
- * all read from here, so they ask the same questions. Nothing is graded or sent
- * (rule P8): a wrong answer is crossed out and the reader picks again.
+ * all read from here, so they ask the same questions. A wrong answer is crossed out
+ * and the reader picks again. Only /chip/quiz keeps a score (rule P8, doc 144).
  */
 export interface GameQuiz {
     vi: WikiQuestion[];

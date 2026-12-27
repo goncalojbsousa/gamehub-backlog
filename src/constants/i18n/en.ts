@@ -6651,7 +6651,7 @@ const en: Catalogue = {
     "seo.chipQuiz.title":
         "Chip asks you — the 24/7 quiz of Game9K",
     "seo.chipQuiz.description":
-        "Each day one \"Chip asks you\" quiz is picked at random from Game9K's own-code games. No grades, and you can play it again as often as you like.",
+        "Each day one \"Chip asks you\" quiz is picked at random from Game9K's own-code games. Get a score, earn badges, and retry as often as you like.",
     "seo.chipStickers.title":
         "Chip's sticker printing — preview on Laptop, Phone, box",
     "seo.chipStickers.description":
@@ -7001,7 +7001,7 @@ const en: Catalogue = {
     "chipQuiz.progress":
         "You have finished {n} of {total} quizzes",
     "chipQuiz.local":
-        "Saved on this device only. No grades.",
+        "Your score and badges stay on this device. Averages and attempts are shared totals with no names.",
     "chipQuiz.all":
         "All",
     "chipQuiz.other":
@@ -7011,7 +7011,7 @@ const en: Catalogue = {
     "chipQuiz.questions":
         "{n} questions",
     "chipQuiz.invite":
-        "See what you know about this game. You can try as often as you like.",
+        "See what you know about this game. You score for answers right first time.",
     "chipQuiz.share":
         "Share this quiz",
     "chipQuiz.copied":
@@ -7023,9 +7023,35 @@ const en: Catalogue = {
     "seo.chipQuizGame.title":
         "{game} quiz: Chip asks you",
     "seo.chipQuizGame.description":
-        "Three short questions about {game} on Game9K. No grades, try as often as you like.",
+        "Three short questions about {game} on Game9K. Get a score, earn badges, retry as often as you like.",
     "owngame.g9k-hex-gems.title":
         "Hex Gems",
+    "chipQuiz.score":
+        "Right first time: {n}/{total}",
+    "chipQuiz.everyone":
+        "All players: average {avg}/{total} · {n} attempts",
+    "chipQuiz.points":
+        "Your score",
+    "chipQuiz.badges":
+        "Badges",
+    "chipQuiz.average":
+        "Average of all players",
+    "chipQuiz.attempts":
+        "Attempts",
+    "chipQuiz.earned":
+        "earned",
+    "chipQuiz.badge.first":
+        "First quiz finished",
+    "chipQuiz.badge.count":
+        "{n} quizzes finished",
+    "chipQuiz.badge.all":
+        "Every quiz finished",
+    "chipQuiz.badge.perfect":
+        "One perfect quiz",
+    "chipQuiz.badge.perfectMany":
+        "{n} perfect quizzes",
+    "chipQuiz.badge.group":
+        "All of {group}",
 };
 
 export default en;

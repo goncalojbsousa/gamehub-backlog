@@ -6647,7 +6647,7 @@ const pt: Catalogue = {
     "seo.chipQuiz.title":
         "Chip te desafia — perguntas do Game9K 24/7",
     "seo.chipQuiz.description":
-        "A cada dia, um conjunto de perguntas de \"Chip te desafia\" é escolhido aleatoriamente dos jogos feitos à mão do Game9K. Sem pontuação, jogue quantas vezes quiser.",
+        "Todos os dias um quiz \"Chip pergunta\" é sorteado entre os jogos próprios do Game9K. Pontue, ganhe medalhas e repita à vontade.",
     "seo.chipStickers.title":
         "A impressão de autocolantes do Chip — pré-visualização no portátil, no telemóvel e na caixa",
     "seo.chipStickers.description":
@@ -7001,7 +7001,7 @@ const pt: Catalogue = {
     "chipQuiz.progress":
         "Você terminou {n} de {total} quizzes",
     "chipQuiz.local":
-        "Guardado só neste aparelho. Sem notas.",
+        "Sua pontuação e medalhas ficam neste aparelho. Médias e tentativas são totais sem nomes.",
     "chipQuiz.all":
         "Todos",
     "chipQuiz.other":
@@ -7011,7 +7011,7 @@ const pt: Catalogue = {
     "chipQuiz.questions":
         "{n} perguntas",
     "chipQuiz.invite":
-        "Veja o que você sabe sobre este jogo. Tente quantas vezes quiser.",
+        "Veja o que você sabe sobre este jogo. Pontuam as respostas certas de primeira.",
     "chipQuiz.share":
         "Compartilhar quiz",
     "chipQuiz.copied":
@@ -7023,9 +7023,35 @@ const pt: Catalogue = {
     "seo.chipQuizGame.title":
         "Quiz de {game}: Chip pergunta",
     "seo.chipQuizGame.description":
-        "Três perguntas curtas sobre {game} no Game9K. Sem notas, tente à vontade.",
+        "Três perguntas curtas sobre {game} no Game9K. Pontue, ganhe medalhas e repita à vontade.",
     "owngame.g9k-hex-gems.title":
         "Gemas hexagonais",
+    "chipQuiz.score":
+        "Certas de primeira: {n}/{total}",
+    "chipQuiz.everyone":
+        "Todos os jogadores: média {avg}/{total} · tentativas: {n}",
+    "chipQuiz.points":
+        "Sua pontuação",
+    "chipQuiz.badges":
+        "Medalhas",
+    "chipQuiz.average":
+        "Média de todos",
+    "chipQuiz.attempts":
+        "Tentativas",
+    "chipQuiz.earned":
+        "conquistada",
+    "chipQuiz.badge.first":
+        "Primeiro quiz",
+    "chipQuiz.badge.count":
+        "{n} quizzes",
+    "chipQuiz.badge.all":
+        "Todos os quizzes",
+    "chipQuiz.badge.perfect":
+        "Um quiz perfeito",
+    "chipQuiz.badge.perfectMany":
+        "{n} quizzes perfeitos",
+    "chipQuiz.badge.group":
+        "Todo o grupo {group}",
 };
 
 export default pt;

@@ -6653,7 +6653,7 @@ const vi = {
     "seo.chipQuiz.title":
         "Chip đố bạn — câu đố 24/7 của Game9K",
     "seo.chipQuiz.description":
-        "Mỗi ngày một bộ câu đố \"Chip đố bạn\" được chọn ngẫu nhiên từ các game tự code của Game9K. Không chấm điểm, chơi lại bao nhiêu lần cũng được.",
+        "Mỗi ngày một bộ câu đố \"Chip đố bạn\" được chọn ngẫu nhiên từ các game tự code của Game9K. Chấm điểm, nhận huy hiệu, làm lại bao nhiêu lần cũng được.",
     "seo.chipStickers.title":
         "In sticker của Chip — xem trước trên Laptop, Điện Thoại, hộp",
     "seo.chipStickers.description":
@@ -7003,7 +7003,7 @@ const vi = {
     "chipQuiz.progress":
         "Bạn đã giải {n} trên {total} bộ câu đố",
     "chipQuiz.local":
-        "Chỉ lưu trên máy này, không chấm điểm.",
+        "Điểm và huy hiệu chỉ lưu trên máy này. Điểm trung bình và lượt làm tính chung, không ghi tên ai.",
     "chipQuiz.all":
         "Tất cả",
     "chipQuiz.other":
@@ -7013,7 +7013,7 @@ const vi = {
     "chipQuiz.questions":
         "{n} câu hỏi",
     "chipQuiz.invite":
-        "Thử xem bạn biết gì về game này. Chọn lại bao nhiêu lần cũng được.",
+        "Thử xem bạn biết gì về game này. Điểm tính câu đúng ngay lần chọn đầu.",
     "chipQuiz.share":
         "Chia sẻ câu đố",
     "chipQuiz.copied":
@@ -7025,9 +7025,35 @@ const vi = {
     "seo.chipQuizGame.title":
         "Câu đố về {game}: Chip đố bạn",
     "seo.chipQuizGame.description":
-        "Ba câu hỏi ngắn về game {game} trên Game9K. Không chấm điểm, chọn lại bao nhiêu lần cũng được.",
+        "Ba câu hỏi ngắn về game {game} trên Game9K. Chấm điểm, nhận huy hiệu, làm lại bao nhiêu lần cũng được.",
     "owngame.g9k-hex-gems.title":
         "Ngọc Lục Giác",
+    "chipQuiz.score":
+        "Đúng ngay lần đầu: {n}/{total} câu",
+    "chipQuiz.everyone":
+        "Mọi người: trung bình {avg}/{total} câu · {n} lượt làm",
+    "chipQuiz.points":
+        "Điểm số của bạn",
+    "chipQuiz.badges":
+        "Huy hiệu",
+    "chipQuiz.average":
+        "Điểm trung bình mọi người",
+    "chipQuiz.attempts":
+        "Lượt làm",
+    "chipQuiz.earned":
+        "đã nhận",
+    "chipQuiz.badge.first":
+        "Giải bộ đầu tiên",
+    "chipQuiz.badge.count":
+        "Giải {n} bộ",
+    "chipQuiz.badge.all":
+        "Giải cả kho",
+    "chipQuiz.badge.perfect":
+        "Một bộ đúng hết",
+    "chipQuiz.badge.perfectMany":
+        "{n} bộ đúng hết",
+    "chipQuiz.badge.group":
+        "Xong nhóm {group}",
 };
 
 export type TranslationKey = keyof typeof vi;
