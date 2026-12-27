@@ -3,6 +3,7 @@
  * docs/nghiep-vu/21-game-tu-lam-dot-2.md). Pure logic shared by the admin review
  * screen and its API route: no storage, no network.
  */
+import '@/src/lib/zod-jitless';
 import { z } from 'zod';
 
 /** Gate 1: a game passes at G ≥ 70. */

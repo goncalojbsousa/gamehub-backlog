@@ -1,7 +1,8 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/src/lib/prisma';
 import { requireAdmin } from '@/src/lib/admin/requireAdmin';
-import { ownGames } from '@/src/data/own-games';
+import { ownGames, OWN_GAME_SKILLS } from '@/src/data/own-games';
+import { OWN_GAME_DESCRIPTIONS_EN } from '@/src/data/own-games-en';
 
 /**
  * GET /api/admin/own-games/review — Admin › Game tự làm (admins only): the saved
@@ -18,7 +19,17 @@ export async function GET() {
             prisma.ownGameReview.findMany({ where: { gameSlug: { in: slugs } } }),
             prisma.gameCuration.findMany({ where: { gameSlug: { in: slugs } }, select: { gameSlug: true, shelf: true } }),
         ]);
+        // The game list comes from here, not from the catalogue in the browser bundle.
+        const games = ownGames.map((g) => ({
+            id: g.id,
+            title: g.title,
+            url: g.url,
+            image: g.image,
+            skills: OWN_GAME_SKILLS[g.id] ?? [],
+            englishLength: OWN_GAME_DESCRIPTIONS_EN[g.id]?.length ?? null,
+        }));
         return NextResponse.json({
+            games,
             reviews: rows.map((r) => ({
                 gameSlug: r.gameSlug,
                 gScore: r.gScore,

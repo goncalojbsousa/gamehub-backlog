@@ -6,8 +6,6 @@
  */
 
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
-import { ownGames, OWN_GAME_SKILLS } from '@/src/data/own-games';
-import { OWN_GAME_DESCRIPTIONS_EN } from '@/src/data/own-games-en';
 import {
     CHECK_IDS,
     EMPTY_REVIEW,
@@ -28,6 +26,16 @@ import { useOwnGamesReviewCopy, type OwnGamesReviewCopy } from './own-games-revi
 
 type LoadState = 'loading' | 'ready' | 'notMigrated' | 'error';
 type SaveState = 'idle' | 'saving' | 'saved' | 'error';
+
+/** One own game as the server sends it: catalogue facts only, no copy from the client bundle. */
+interface ApiGame {
+    id: string;
+    title: string;
+    url?: string;
+    image?: string;
+    skills: readonly (string | undefined)[];
+    englishLength: number | null;
+}
 
 interface ApiReview {
     gameSlug: string;
@@ -68,13 +76,12 @@ function parseNumber(text: string, min: number, max: number): number | null {
     return Math.min(max, Math.max(min, Math.round(n)));
 }
 
-function factsOf(id: string, url: string | undefined, image: string | undefined): GameFacts {
-    const en = OWN_GAME_DESCRIPTIONS_EN[id];
+function factsOf(g: ApiGame): GameFacts {
     return {
-        url,
-        image,
-        skills: OWN_GAME_SKILLS[id],
-        englishLength: en === undefined ? undefined : en.length,
+        url: g.url,
+        image: g.image,
+        skills: g.skills,
+        englishLength: g.englishLength ?? undefined,
     };
 }
 
@@ -131,7 +138,8 @@ function Check({ id, label, checked, onChange }: { id: string; label: string; ch
 export function OwnGamesReviewPanel() {
     const c = useOwnGamesReviewCopy();
     const [query, setQuery] = useState('');
-    const [selected, setSelected] = useState<string>(ownGames[0]?.id ?? '');
+    const [games, setGames] = useState<ApiGame[]>([]);
+    const [selected, setSelected] = useState<string>('');
     const [loadState, setLoadState] = useState<LoadState>('loading');
     const [saved, setSaved] = useState<Record<string, ReviewInput>>({});
     const [reviews, setReviews] = useState<Record<string, ReviewInput>>({});
@@ -146,7 +154,7 @@ export function OwnGamesReviewPanel() {
             .then(async (res) => {
                 if (res.status === 503) return 'notMigrated' as const;
                 if (!res.ok) throw new Error(String(res.status));
-                return (await res.json()) as { reviews: ApiReview[]; shelves: Record<string, string> };
+                return (await res.json()) as { games: ApiGame[]; reviews: ApiReview[]; shelves: Record<string, string> };
             })
             .then((data) => {
                 if (cancelled) return;
@@ -155,6 +163,8 @@ export function OwnGamesReviewPanel() {
                     return;
                 }
                 const loaded = Object.fromEntries(data.reviews.map((r) => [r.gameSlug, fromApi(r)]));
+                setGames(data.games);
+                setSelected((cur) => cur || data.games[0]?.id || '');
                 setSaved(loaded);
                 setReviews(loaded);
                 setShelves(data.shelves);
@@ -168,10 +178,10 @@ export function OwnGamesReviewPanel() {
 
     const list = useMemo(() => {
         const q = query.trim().toLowerCase();
-        return ownGames.filter((g) => !q || g.title.toLowerCase().includes(q) || g.id.toLowerCase().includes(q));
-    }, [query]);
+        return games.filter((g) => !q || g.title.toLowerCase().includes(q) || g.id.toLowerCase().includes(q));
+    }, [query, games]);
 
-    const current = ownGames.find((g) => g.id === selected) ?? null;
+    const current = games.find((g) => g.id === selected) ?? null;
     const review = (id: string): ReviewInput => reviews[id] ?? EMPTY_REVIEW;
     const patch = (id: string, p: Partial<ReviewInput>) =>
         setReviews((prev) => ({ ...prev, [id]: { ...(prev[id] ?? EMPTY_REVIEW), ...p } }));
@@ -226,7 +236,7 @@ export function OwnGamesReviewPanel() {
                     {list.length === 0 && <p className="text-sm text-color_text_sec">{c.noMatch}</p>}
                     <ul className="max-h-[70vh] space-y-1 overflow-y-auto pr-1">
                         {list.map((g) => {
-                            const done = passedCount(allGates(factsOf(g.id, g.url, g.image), review(g.id), today ?? '1970-01-01'));
+                            const done = passedCount(allGates(factsOf(g), review(g.id), today ?? '1970-01-01'));
                             const active = g.id === selected;
                             return (
                                 <li key={g.id}>
@@ -252,7 +262,7 @@ export function OwnGamesReviewPanel() {
                         key={current.id}
                         id={current.id}
                         title={current.title}
-                        facts={factsOf(current.id, current.url, current.image)}
+                        facts={factsOf(current)}
                         input={review(current.id)}
                         dirty={!sameReview(review(current.id), saved[current.id] ?? EMPTY_REVIEW)}
                         shelf={shelves[current.id] ?? null}
