@@ -1,6 +1,6 @@
 /**
  * Chip's menu (chủ dự án 20/12/2026, docs/nghiep-vu/61-menu-cua-chip.md): his
- * pages (how-far since 27/12/2026, doc 148; (the station since 22/12/2026, doc 75; the Christmas card since
+ * pages (how-far since 27/12/2026, doc 149; (the station since 22/12/2026, doc 75; the Christmas card since
  * 25/12/2026, doc 141), in the order of the tab bar on /chip/*, then two features that
  * open where the player already is instead of a page of their own.
  *

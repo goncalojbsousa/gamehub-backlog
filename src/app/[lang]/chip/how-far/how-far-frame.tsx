@@ -51,6 +51,7 @@ export function HowFarFrame() {
             allow="clipboard-write"
             // Arrow keys fly at once, without a first click inside the frame.
             ref={(el) => el?.focus()}
+            referrerPolicy="no-referrer"
             data-testid="how-far-app"
             className={`${BOX} border-0 bg-[#030a18]`}
         />

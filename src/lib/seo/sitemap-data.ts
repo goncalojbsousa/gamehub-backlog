@@ -39,7 +39,7 @@ async function pageEntries(file: SitemapFile, now: Date): Promise<SitemapEntry[]
         // Thiệp Giáng sinh (doc 141): tạm chỉ bản tiếng Việt, như bài viết — các ngôn ngữ khác theo sau.
         const pathsOnly = paths.filter((p) => p !== '/chip/holiday-card' && p !== '/chip/how-far' && !isPrivatePath(p));
         const holidayCard: SitemapEntry = { loc: absoluteUrl('/chip/holiday-card'), only: ['vi'] };
-        // "Xa là bao xa?" (doc 148): the journey is written in Vietnamese and English.
+        // "Xa là bao xa?" (doc 149): the journey is written in Vietnamese and English.
         const howFar: SitemapEntry = { loc: absoluteUrl('/chip/how-far'), only: ['vi', 'en'] };
         // The quiz hub and one page per quiz; questions are written in Vietnamese and English.
         const quizzes = ['/chip/quiz', ...quizGames().map((g) => quizPath(g.id))].map((p): SitemapEntry => ({ loc: absoluteUrl(p), only: ['vi', 'en'] }));
