@@ -1,5 +1,5 @@
 /**
- * Wording of "Tivi của Chip" (/chip/tv, docs/nghiep-vu/146-tivi-cua-chip.md). Vietnamese and English ship
+ * Wording of "Tivi của Chip" (/chip/tv, docs/nghiep-vu/148-tivi-cua-chip.md). Vietnamese and English ship
  * with the page; the other ten languages are in copy-locales/, loaded when chosen.
  */
 import { useLanguage } from '@/src/context/languageContext';

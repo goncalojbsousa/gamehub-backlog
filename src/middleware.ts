@@ -69,7 +69,7 @@ export function middleware(request: NextRequest, event: NextFetchEvent) {
   // These headers help protect against common web vulnerabilities
   // Game9K's own games (/g/) are played inside a frame of this site, and so is the studio
   // starter kit's sample (/kits/, framed by /studio/starter-kit; doc 72).
-  // /chip-tv/ is the cartoon set framed by /chip/tv (doc 146).
+  // /chip-tv/ is the cartoon set framed by /chip/tv (doc 148).
   const ownGame = pathname.startsWith('/g/') || pathname.startsWith('/kits/') || pathname.startsWith('/chip-tv/');
   response.headers.set('X-Frame-Options', ownGame ? 'SAMEORIGIN' : 'DENY'); // Prevents clickjacking attacks
   response.headers.set('X-Content-Type-Options', 'nosniff'); // Prevents MIME type sniffing

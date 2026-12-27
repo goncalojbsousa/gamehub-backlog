@@ -6,7 +6,7 @@ import { TvView } from './tv-view';
 
 export const generateMetadata = metadataFor((locale) => seoMetadata('chipTv', undefined, { locale }));
 
-/** Tivi của Chip (docs/nghiep-vu/146-tivi-cua-chip.md): a sentence becomes a cartoon starring Chip. */
+/** Tivi của Chip (docs/nghiep-vu/148-tivi-cua-chip.md): a sentence becomes a cartoon starring Chip. */
 export default function ChipTvPage() {
     return (
         <main className="relative min-h-screen bg-background pt-20 sm:pt-32 lg:pt-24">
