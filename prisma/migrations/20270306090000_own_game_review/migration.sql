@@ -29,7 +29,7 @@ CREATE TABLE "OwnGameReview" (
         'g3a', 'g3b', 'g3c', 'g3d',
         'g4a', 'g4b', 'g4c', 'g4d'
     ]::TEXT[]),
-    CONSTRAINT "OwnGameReview_updatedBy_fkey" FOREIGN KEY ("updatedById") REFERENCES "User"("id") ON DELETE SET NULL ON UPDATE CASCADE
+    CONSTRAINT "OwnGameReview_updatedById_fkey" FOREIGN KEY ("updatedById") REFERENCES "User"("id") ON DELETE SET NULL ON UPDATE CASCADE
 );
 
 CREATE INDEX "idx_own_game_review_updated_by" ON "OwnGameReview"("updatedById");
