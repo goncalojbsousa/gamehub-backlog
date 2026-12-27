@@ -112,7 +112,7 @@ Mỗi bước ghi rõ **ai làm**, **bằng chứng**, và **cổng dừng**. Ag
 ## 8. Việc phải xử trước khi làm game thứ hai
 
 1. ~~**Deploy đã, rồi mới nói tới kệ**~~ — **xong 27/12/2026**: chủ dự án đã deploy, game lên thật (số đo ở mục 7). Còn lại: bảng `OwnGameReview` đã áp migration `20270306090000` (checksum `f636a115…`) và **0 dòng**, nên tab Admin › Game tự làm đang trống; cổng 1 của hex-gems (G = 72) chưa được ghi vào đó.
-2. **Cho game tự làm một đường nhìn thật** (một PR nghiệp vụ riêng, không gắn vào PR game): thêm `added` vào các mục `own-games.ts`, hoặc mở kệ `fresh` cho own game theo `GameCuration.updatedAt`. Đây là luật kệ → chủ dự án chốt.
+2. ~~**Cho game tự làm một đường nhìn thật**~~ — **làm 27/12/2026** (mục 11.4): cả 61 entry trong `own-games.ts` có `added: 'YYYY-MM-DD'` lấy từ commit đầu tiên đưa game vào danh sách, `OwnGame.added` thành bắt buộc, test mới `tests/player/own-game-added.test.ts`. Chủ dự án chốt phương án "thêm `added`", **không** dùng `GameCuration.updatedAt` (ô đó đổi mỗi lần admin sửa shelf/tuổi nên không phải ngày lên kệ). Còn mở: thứ tự tie-break trên kệ `fresh` (mục 11.4).
 3. **Khai nguồn gốc theo doc 115**: điền `madeBy` + `madeByConfirmedAt` cho `g9k-hex-gems` (game chuyển từ mã nguồn mở, làm có trợ giúp AI). Hiện toàn kho mới 1/2235 dòng có `madeBy`.
 4. **Lưu điểm cổng 1** vào `GameCuration.panelScore` (đang null dù hồ sơ 146 ghi G = 72) để tái lập được quyết định.
 5. **Ảnh cổng 2 theo lệ kho**: phải có `tools/games/hex-gems-shots.mjs` (+ `-sim.mjs`) và `docs/nghiep-vu/anh/hex-gems/`; PR #495 mới có `tools/images/hex-gems-cover.mjs` và test mobile.
@@ -155,8 +155,8 @@ Cách làm: liệt kê 152 thư mục `prisma/migrations/*` trên `origin/main`,
 
 | Migration | Việc nó làm | Trạng thái DB thật | Xử lý |
 | --- | --- | --- | --- |
-| `20261223183000_own_game_music_hall` | `INSERT` một dòng `GameCuration` cho `g9k-music-hall`, `ON CONFLICT DO NOTHING` | **chưa chạy** (0 dòng). Game vẫn hiện trên kệ nhờ `catalogueRows()` — nhưng không có dòng riêng nên admin không sửa được shelf/tuổi của nó | An toàn, idempotent → nên áp + ghi lịch sử |
-| `20270302090000_wiki_game_share` | Mở rộng `ShareLink_kind_check` thêm `WIKI`, thêm `ShareLink_wiki_check` | **đã chạy nhưng không ghi lịch sử**: constraint có `WIKI`, `ShareLink_wiki_check` tồn tại, 1 liên kết WIKI đang sống | **Không chạy lại câu SQL**: `ADD CONSTRAINT` sẽ lỗi "already exists". Chỉ INSERT dòng lịch sử |
+| `20261223183000_own_game_music_hall` | `INSERT` một dòng `GameCuration` cho `g9k-music-hall`, `ON CONFLICT DO NOTHING` | **chưa chạy** (0 dòng). Game vẫn hiện trên kệ nhờ `catalogueRows()` — nhưng không có dòng riêng nên admin không sửa được shelf/tuổi của nó | ✅ Đã áp + ghi lịch sử (mục 11) |
+| `20270302090000_wiki_game_share` | Mở rộng `ShareLink_kind_check` thêm `WIKI`, thêm `ShareLink_wiki_check` | **đã chạy nhưng không ghi lịch sử**: constraint có `WIKI`, `ShareLink_wiki_check` tồn tại, 1 liên kết WIKI đang sống | ✅ Sửa file cho chạy lại vô hại, áp lại + ghi lịch sử checksum mới (mục 11) |
 | `20270215090000_own_game_chip_gloss_paint` | `INSERT` dòng `GameCuration` cho `g9k-chip-gloss-paint` | **đúng như file ghi**: đầu file có dòng "CHƯA ÁP"; game có `public/g/chip-gloss-paint/` nhưng **chưa có mặt trong `src/data/own-games.ts`** | Giữ nguyên, chờ game được duyệt |
 
 **Rủi ro thật:** nếu ai đó chạy `prisma migrate deploy` với DB production, cả ba migration trên sẽ được áp lại từ đầu. `wiki_game_share` sẽ **chết giữa chừng** ở câu `ALTER TABLE "ShareLink" ADD CONSTRAINT "ShareLink_wiki_check"` (ràng buộc đã tồn tại). Vì vậy phải ghi lại lịch sử cho nó trước, rồi mới để Prisma tự chạy.
@@ -165,3 +165,53 @@ Cách làm: liệt kê 152 thư mục `prisma/migrations/*` trên `origin/main`,
 `SELECT migration_name, checksum FROM "_prisma_migrations" WHERE migration_name = '<tên>';` (phải có đúng 1 dòng, checksum bằng SHA-256 của file),
 `SELECT count(*) FROM "<bảng mới>";`,
 và một phép kiểm đối tượng thật (`to_regclass` / `pg_constraint`) để chắc rằng áp thành công chứ không phải chỉ ghi lịch sử.
+
+## 11. Kết quả xử lý (27/12/2026): ba migration treo và kệ "Mới lên kệ"
+
+Chủ dự án quyết ba việc: ① áp `music_hall` kèm ghi lịch sử; ② sửa `wiki_game_share` cho chạy lại vô hại rồi áp lại, ghi lịch sử bằng checksum mới; ③ làm code cho kệ "Mới lên kệ" — **anh duyệt rồi mới merge**.
+
+### 11.1 `20261223183000_own_game_music_hall` — đã áp
+
+Chạy nguyên văn file trong một giao dịch, kèm một dòng `INSERT` vào `_prisma_migrations` với checksum `0825b5a5309178e8b2c838753886b8110592f5da0197967c436eb8fed8a6771e` (bằng đúng SHA-256 của file). Kiểm sau áp:
+
+- `GameCuration` có `g9k-music-hall` = `SHELF · REFLEX+MEMORY · DESC · hasResultSdk=true`;
+- `_prisma_migrations` có đúng 1 dòng tên này, tổng lịch sử 149 → 150.
+
+Từ giờ admin sửa được shelf/tuổi của Chip Hoà Nhạc trong bảng thay vì phụ thuộc `catalogueRows()`.
+
+### 11.2 `20270302090000_wiki_game_share` — sửa file cho idempotent trước, áp sau
+
+Được phép sửa vì file **chưa từng có dòng lịch sử**: không có checksum cũ nào để phá. Đây là ngoại lệ chủ dự án cho cho đúng hai file này, **không phải tiền lệ** cho migration đã áp.
+
+- Câu cuối `ALTER TABLE "ShareLink" ADD CONSTRAINT "ShareLink_wiki_check"` nay bọc trong `DO $$ ... IF NOT EXISTS (pg_constraint) ... END $$`. Hai khối `DO` phía trên (đọc và dựng lại `ShareLink_kind_check`) vốn đã vô hại khi chạy lại.
+- Đo lại hai đường: `npm run test:db` — 152 migration áp hết, `wiki-game-share.test.sql` pass; và chạy **riêng file này ba lần liên tiếp** trên cùng một DB PGlite — không lỗi, `ShareLink_wiki_check` vẫn đúng một ràng buộc, vẫn chặn dòng `WIKI` thiếu `gameSlug`.
+- Áp production một giao dịch, ghi lịch sử bằng checksum **mới** `90542a59812d7d3c0fd5b2efdcea4fb886029995bfd48d98b0293fc489ad036b`.
+- Kiểm sau áp: `ShareLink_wiki_check` = 1 dòng trong `pg_constraint`; `ShareLink_kind_check` còn nguyên 12 kind có `WIKI`; liên kết WIKI đang sống vẫn 1 dòng; `_prisma_migrations` = 151.
+- Hệ quả: rủi ro "chết giữa chừng" ghi ở mục 10 hết — `prisma migrate deploy` chạy lại migration này mà không lỗi.
+
+### 11.3 Còn lại đúng một migration chờ, và đó là điều nên vậy
+
+`20270215090000_own_game_chip_gloss_paint`: `Chip Sơn Móng` chưa có trong `src/data/own-games.ts` dù `public/g/chip-gloss-paint/` đã tồn tại. Áp bây giờ chỉ sinh một dòng `GameCuration` mồ côi. Đúng thứ tự của khung ở mục 3: đưa game vào danh sách (ảnh, mô tả, `added`) → test → rồi mới áp.
+
+### 11.4 Kệ "Mới lên kệ": cả 61 game tự làm đều thiếu ô `added`
+
+Chỗ hỏng, nguyên văn (`src/lib/shelves/home.ts`):
+
+```js
+const fresh = visible.filter((r) => now.getTime() - (onTrial(r) ? r.updatedAt.getTime() : added.get(r.gameSlug) ?? 0) <= FRESH_DAYS * 86_400_000);
+```
+
+`onTrial()` chỉ nhận game studio có shelf `TRIAL`; game của mình đi qua nhánh `added.get(...)`. Mà `own-games.ts` **không entry nào ghi `added`** (`PlayComboGame.added` là field tuỳ chọn) → `undefined ?? 0` → mốc 0 → "mới" giả → **không bao giờ vào kệ**. Cũng chính ô đó nuôi nhãn "Mới" trên ô game (`isNewGame`, `src/lib/shelves/shared.ts`).
+
+Chủ dự án chọn phương án thêm `added` thay vì mở kệ theo `GameCuration.updatedAt`: ô `updatedAt` đổi mỗi lần admin sửa shelf/tuổi, nên nó là "ngày sửa gần nhất", không phải "ngày lên kệ".
+
+Sửa: thêm `added: 'YYYY-MM-DD'` cho cả 61 entry, và đổi `OwnGame` thành **bắt buộc** có ô này để entry sau này thiếu là hỏng build. Ngày lấy từ commit đầu tiên đưa game vào danh sách — `git log --reverse --format=%ad --date=short -S"<id>" -- src/data` — **không** lấy từ tên migration, vì migration own game cố tình đặt mốc tương lai để giữ thứ tự (`20270303090000_own_game_robot_workshop` thật chạy giữa 12/2026). Phân bố thật: 5 game ngày 16/12, 11 game 17/12, …, 13 game 23/12, 10 game 24/12, 2 game 26/12, Ngọc Lục Giác 27/12. Test mới: `tests/player/own-game-added.test.ts` (4 test, trong đó một test đánh đúng chỗ hỏng cũ: `g9k-hex-gems` phải có mặt trong kệ `fresh`). Hai test còn lại canh rằng ngày survive tới catalogue và rằng game tự làm phải rớt khỏi kệ sau 30 ngày.
+
+Tác động đo được (đường catalogue offline, ngày 27/12/2026): kệ `fresh` từ 208 lên **264** game, trong đó **56** game tự làm. Năm entry ngày 16/12 vẫn không được coi là mới — `SELECTION_OPENED` chặn, đúng như thiết kế "đợt mở kệ là danh mục, không phải tin mới".
+
+**Việc còn treo, chờ chủ dự án quyết** (không làm trong PR này vì đụng công thức xếp hạng của mọi kệ): khi `q` và `trend` chưa về, `byBase` chia bằng nhau rồi tie-break bằng `catalogueRank` = **vị trí trong file danh mục**, mà game tự làm đứng đầu file → chúng chiếm **15/24 ô đầu** của kệ fresh, còn game mới nhất (`g9k-hex-gems`, entry cuối danh sách own games) lại rơi **sau** các game cũ hơn. Muốn "mới hơn thì lên trước" thì phải tính `fresh` cho mọi game trong cửa sổ 30 ngày chứ không chỉ game TRIAL — nên hỏi anh trước khi đổi.
+
+**Kiểm chứng.** `npm run test:db` (PGlite, không cần Prisma Client): 152 migration áp hết, toàn bộ test SQL pass, chạy hai lượt trước và sau khi sửa file wiki. 22 file test liên quan danh mục và kệ (`selection`, `shelves`, `own-games`, `own-game-gates`, `own-game-titles`, `home-spread`, `hex-gems`, `music-hall`, `two-players`, `retired-own-games`, `listing`, `tile-grid`, `curation`, `client-bundle`, `s5-home`, `age-ratings`, `removed-games`, `own-games-sdk`, `s10-own-games-batch2`, `play-ids`, `s12-play-page`, `share-preview`) cho kết quả **giống hệt nhau** khi chạy trên tree sạch (`git stash -u`) và tree đã sửa; `own-game-added.test.ts` mới 4/4 pass. Những file còn lại của `npm run test:player` fail vì sandbox không tải được engine Prisma (`binaries.prisma.sh` bị chặn mạng → `Cannot find module '.prisma/client/default'`): `updated-for-you` (14 fail), `wiki-share`, `about-live-count`, `home-dice-games` — fail y nguyên trên tree sạch, không do thay đổi này.
+
+**Ngày của bốn game (`g9k-o-an-quan`, `g9k-co-caro`, `g9k-co-vua-3d`, `g9k-gap-chuoi`) sớm hơn 1–2 ngày so với commit đưa file `public/g/…` hiện tại vào repo**: tên đường dẫn của bốn game này đổi sau ngày lên kệ. `added` lấy theo ngày entry vào `src/data/own-games.ts` — đó là moment game được kệ nhìn thấy.
+
