@@ -7052,6 +7052,12 @@ const it: Catalogue = {
         "{n} quiz perfetti",
     "chipQuiz.badge.group":
         "Tutto {group}",
+    "nav.chip.tv":
+        "TV",
+    "seo.chipTv.title":
+        "La TV di Chip: scrivi una frase, guarda il cartone",
+    "seo.chipTv.description":
+        "Scrivi una frase e Chip la recita come cartone su una vecchia TV. Il regista sei tu.",
 };
 
 export default it;

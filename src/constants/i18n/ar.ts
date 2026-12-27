@@ -7052,6 +7052,12 @@ const ar: Catalogue = {
         "{n} اختبارات بلا أخطاء",
     "chipQuiz.badge.group":
         "كل مجموعة {group}",
+    "nav.chip.tv":
+        "التلفاز",
+    "seo.chipTv.title":
+        "تلفاز Chip: اكتب جملة وشاهد الرسوم",
+    "seo.chipTv.description":
+        "اكتب جملة واحدة ليمثّلها Chip رسومًا متحركة على تلفاز قديم. أنت المخرج.",
 };
 
 export default ar;

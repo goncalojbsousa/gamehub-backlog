@@ -7052,6 +7052,12 @@ const zh: Catalogue = {
         "{n} 个测验全对",
     "chipQuiz.badge.group":
         "完成“{group}”全部",
+    "nav.chip.tv":
+        "电视",
+    "seo.chipTv.title":
+        "Chip 的电视：写一句话，看动画",
+    "seo.chipTv.description":
+        "写一句话，Chip 就会在老式电视上把它演成动画。你来当导演。最好用英语写。",
 };
 
 export default zh;
