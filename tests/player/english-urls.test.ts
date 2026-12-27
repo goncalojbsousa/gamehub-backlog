@@ -21,7 +21,7 @@ const APPROVED = new Set(
     education choices christmas claims contribution copy copyright create cron curation daily deputies docs error event events
     expert experts family feedback finder friends game games gamification gates gifts group growth guess health hearts
     in inbox insights invites join journey json lab launch launchpad leaderboard leave light link list locales log logo
-    love lunar me members memory messages mine name new nightly oauth openapi orbit parents pins planet planets plans
+    love lunar me members memory messages mine name new nightly oauth openapi orbit own parents pins planet planets plans
     picks play player playground presence privacy profile proxy push puzzle quality quiz random rank recap register report
     review roadmap rounds rules run search season security seen seo sharer session settings share shelves ship sign sitemap
     sitemaps skills sky soft sponsors stages steam story streaks studio studios submissions submit success support sync system
