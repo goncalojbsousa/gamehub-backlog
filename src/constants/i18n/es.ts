@@ -5221,7 +5221,9 @@ const es: Catalogue = {
     "tb.lab.open":
         "Laboratorio de órbitas",
     "manifesto.mission":
-        "Juntos, cuidar el mundo que se nos ha dado, y querernos unos a otros.",
+        "Juegos educativos para toda la familia: explora la ciencia con Chip.",
+    "manifesto.footer":
+        "Toda la familia juega y aprende junto con Chip.",
     "pmenu.tip.tools":
         "Casas, árboles, barcos, nubes… para colocar en el planeta del grupo",
     "pmenu.tip.view":
@@ -7058,6 +7060,12 @@ const es: Catalogue = {
         "{n} cuestionarios perfectos",
     "chipQuiz.badge.group":
         "Todo {group}",
+    "nav.chip.tv":
+        "Tele",
+    "seo.chipTv.title":
+        "La tele de Chip: escribe una frase y mira el dibujo",
+    "seo.chipTv.description":
+        "Escribe una frase y Chip la convierte en dibujos animados en una tele antigua. Tú diriges.",
 };
 
 export default es;

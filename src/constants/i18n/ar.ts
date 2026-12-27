@@ -5221,7 +5221,9 @@ const ar: Catalogue = {
     "tb.lab.open":
         "مختبر المدارات",
     "manifesto.mission":
-        "معًا نعتني بالعالم الذي وُهب للناس، ونحب بعضنا بعضًا.",
+        "ألعاب تعليمية تلعبها العائلة بأكملها معًا: اكتشفوا العلوم مع Chip.",
+    "manifesto.footer":
+        "تلعب العائلة بأكملها وتتعلَّم مع Chip.",
     "pmenu.tip.tools":
         "منازل وأشجار وقوارب وغيوم… لوضعها على كوكب المجموعة",
     "pmenu.tip.view":
@@ -7058,6 +7060,12 @@ const ar: Catalogue = {
         "{n} اختبارات بلا أخطاء",
     "chipQuiz.badge.group":
         "كل مجموعة {group}",
+    "nav.chip.tv":
+        "التلفاز",
+    "seo.chipTv.title":
+        "تلفاز Chip: اكتب جملة وشاهد الرسوم",
+    "seo.chipTv.description":
+        "اكتب جملة واحدة ليمثّلها Chip رسومًا متحركة على تلفاز قديم. أنت المخرج.",
 };
 
 export default ar;

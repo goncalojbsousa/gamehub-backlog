@@ -1,4 +1,4 @@
-# 148 · "Xa là bao xa?" — chuyến bay đúng tỉ lệ cùng Chip
+# 149 · "Xa là bao xa?" — chuyến bay đúng tỉ lệ cùng Chip
 
 Chủ dự án (27/12/2026): đưa trang hành trình vũ trụ vào Game9K như một phần của Chip.
 

@@ -5221,7 +5221,9 @@ const it: Catalogue = {
     "tb.lab.open":
         "Laboratorio delle orbite",
     "manifesto.mission":
-        "Insieme, prenderci cura del mondo che è stato donato alle persone, e volerci bene.",
+        "Giochi educativi da giocare in famiglia: esplora la scienza con Chip.",
+    "manifesto.footer":
+        "Tutta la famiglia gioca e impara insieme con Chip.",
     "pmenu.tip.tools":
         "Case, alberi, barche, nuvole… da mettere sul pianeta del gruppo",
     "pmenu.tip.view":
@@ -7058,6 +7060,12 @@ const it: Catalogue = {
         "{n} quiz perfetti",
     "chipQuiz.badge.group":
         "Tutto {group}",
+    "nav.chip.tv":
+        "TV",
+    "seo.chipTv.title":
+        "La TV di Chip: scrivi una frase, guarda il cartone",
+    "seo.chipTv.description":
+        "Scrivi una frase e Chip la recita come cartone su una vecchia TV. Il regista sei tu.",
 };
 
 export default it;

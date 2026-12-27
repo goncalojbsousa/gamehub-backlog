@@ -5221,7 +5221,9 @@ const zh: Catalogue = {
     "tb.lab.open":
         "轨道实验室",
     "manifesto.mission":
-        "携手爱护人类所获赠的世界，彼此相爱。",
+        "全家人一起玩的教育类游戏：和 Chip 一起探索科学。",
+    "manifesto.footer":
+        "全家人一起和 Chip 玩、一起学。",
     "pmenu.tip.tools":
         "房屋、树木、船、云……放到小组的星球上",
     "pmenu.tip.view":
@@ -7058,6 +7060,12 @@ const zh: Catalogue = {
         "{n} 个测验全对",
     "chipQuiz.badge.group":
         "完成“{group}”全部",
+    "nav.chip.tv":
+        "电视",
+    "seo.chipTv.title":
+        "Chip 的电视：写一句话，看动画",
+    "seo.chipTv.description":
+        "写一句话，Chip 就会在老式电视上把它演成动画。你来当导演。最好用英语写。",
 };
 
 export default zh;

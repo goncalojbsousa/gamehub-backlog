@@ -4,11 +4,11 @@ import { ChipTabs } from '@/src/components/chip/chip-tabs';
 import { langParam, metadataFor, seoMetadata } from '@/src/lib/seo/meta';
 import { HowFarFrame } from './how-far-frame';
 
-// The journey's words are Vietnamese and English (doc 148): hreflang lists those two.
+// The journey's words are Vietnamese and English (doc 149): hreflang lists those two.
 export const generateMetadata = metadataFor((locale) => seoMetadata('chipHowFar', undefined, { locale, only: ['vi', 'en'] }));
 
 /**
- * "Xa là bao xa?" (docs/nghiep-vu/148-xa-la-bao-xa.md): Chip's family flies from
+ * "Xa là bao xa?" (docs/nghiep-vu/149-xa-la-bao-xa.md): Chip's family flies from
  * Earth to the edge of the observable universe, distances to scale. A standalone
  * page in public/g/how-far/, framed like the holiday card.
  */

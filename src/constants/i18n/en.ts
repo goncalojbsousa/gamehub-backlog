@@ -5221,7 +5221,9 @@ const en: Catalogue = {
     "tb.lab.open":
         "Orbit lab",
     "manifesto.mission":
-        "Together, take care of the world people have been given, and love each other.",
+        "Educational games the whole family plays together: explore science with Chip.",
+    "manifesto.footer":
+        "The whole family plays and learns together with Chip.",
     "pmenu.tip.tools":
         "Homes, trees, boats, clouds… to place on the group's planet",
     "pmenu.tip.view":
@@ -7058,6 +7060,12 @@ const en: Catalogue = {
         "{n} perfect quizzes",
     "chipQuiz.badge.group":
         "All of {group}",
+    "nav.chip.tv":
+        "TV",
+    "seo.chipTv.title":
+        "Chip's TV: write a sentence, watch a cartoon",
+    "seo.chipTv.description":
+        "Write one sentence and Chip acts it out as a cartoon on a vintage TV. You are the director.",
 };
 
 export default en;

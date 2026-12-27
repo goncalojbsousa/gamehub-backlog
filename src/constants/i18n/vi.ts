@@ -5223,7 +5223,9 @@ const vi = {
     "tb.lab.open":
         "Phòng thí nghiệm quỹ đạo",
     "manifesto.mission":
-        "Chung tay chăm sóc thế giới con người được trao tặng, và thương yêu nhau.",
+        "Game giáo dục cho cả nhà chơi chung: cùng Chip khám phá khoa học.",
+    "manifesto.footer":
+        "Cả nhà cùng chơi, cùng học với Chip.",
     "pmenu.tip.tools":
         "Nhà, cây, thuyền, mây… để đặt lên hành tinh của nhóm",
     "pmenu.tip.view":
@@ -7060,6 +7062,12 @@ const vi = {
         "{n} bộ đúng hết",
     "chipQuiz.badge.group":
         "Xong nhóm {group}",
+    "nav.chip.tv":
+        "Tivi",
+    "seo.chipTv.title":
+        "Tivi của Chip: viết một câu, xem thành hoạt hình",
+    "seo.chipTv.description":
+        "Viết một câu, Chip diễn thành phim hoạt hình trên chiếc tivi cổ. Bạn là đạo diễn.",
 };
 
 export type TranslationKey = keyof typeof vi;

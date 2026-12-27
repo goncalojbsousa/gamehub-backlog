@@ -5221,7 +5221,9 @@ const ja: Catalogue = {
     "tb.lab.open":
         "軌道の実験室",
     "manifesto.mission":
-        "人に託されたこの世界を、みんなで大切にし、互いを思いやろう。",
+        "家族みんなで遊べる教育ゲーム：Chip と一緒に科学を探ろう。",
+    "manifesto.footer":
+        "家族みんなで Chip と一緒に遊び、学ぼう。",
     "pmenu.tip.tools":
         "家・木・船・雲などをグループの惑星に置く",
     "pmenu.tip.view":
@@ -7058,6 +7060,12 @@ const ja: Catalogue = {
         "全問正解{n}回",
     "chipQuiz.badge.group":
         "{group}を全クリア",
+    "nav.chip.tv":
+        "テレビ",
+    "seo.chipTv.title":
+        "Chipのテレビ：一文がアニメになる",
+    "seo.chipTv.description":
+        "一文を書くと、Chipがレトロなテレビでアニメにしてくれます。監督はあなたです。",
 };
 
 export default ja;

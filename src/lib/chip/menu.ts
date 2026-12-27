@@ -18,6 +18,7 @@ export const CHIP_PAGES = [
     { href: '/chip/holiday-card', label: 'nav.chip.holidayCard', icon: '🎄' },
     { href: '/chip/quiz', label: 'nav.chip.quiz', icon: '❓' },
     { href: '/chip/stickers', label: 'nav.chip.stickers', icon: '🏷️' },
+    { href: '/chip/tv', label: 'nav.chip.tv', icon: '📺' },
     { href: '/chip/how-far', label: 'nav.chip.howFar', icon: '🌌' },
 ] as const;
 
