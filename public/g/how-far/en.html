@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How far is far? · Chip</title>
+<meta name="robots" content="noindex">
+<style>
+:root{color-scheme:dark;--bg:#030a18;--ink:#eef1f8;--dim:#98a2b8;--faint:#5d6680;--acc:#FBBF24;--sky:#9fd3ff;--line:rgba(190,210,255,.16);--py:52%}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;transition:background-color 1.6s ease}
+h1,h2,.serif{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.01em}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#path{position:fixed;left:0;right:0;top:var(--py);height:1px;background:var(--line);pointer-events:none}
+#reticle{position:fixed;left:50%;top:calc(var(--py) - 9px);width:1px;height:19px;background:var(--acc);opacity:.7;pointer-events:none;z-index:5}
+#track{position:fixed;inset:0;overflow-x:auto;overflow-y:hidden;touch-action:pan-x;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior:contain}
+#track::-webkit-scrollbar{display:none}
+#world{position:relative;height:100%}
+.hero{position:absolute;left:0;top:0;height:100%;display:flex;flex-direction:column;justify-content:center;padding:var(--pt,0) 6vw var(--pb,0);z-index:3;max-width:min(720px,100vw)}
+.hero h1{font-size:calc(clamp(40px,8vw,92px)*var(--k,1));line-height:.98;margin:0 0 calc(18px*var(--k,1))}
+.hero h1 em{color:var(--sky)}
+.hero h1,.hero p,.hero .go{text-shadow:0 2px 18px rgba(2,6,16,.85),0 0 3px rgba(2,6,16,.6)}
+.hero p{font-size:calc(17px*var(--k,1));color:#d3ddf0;max-width:30em;margin:0 0 calc(12px*var(--k,1))}
+.hero .credit{margin:calc(24px*var(--k,1)) 0 0;font-size:13px;color:#a9b6cf}.hero .credit a{color:#e3ebf8;text-underline-offset:3px}.hero .credit a:hover{color:var(--acc)}
+.tch{display:none}@media (hover:none) and (pointer:coarse),(max-width:640px){.tch{display:inline}.dsk{display:none}}
+.hero .go{margin-top:calc(20px*var(--k,1));font-size:15px;color:var(--acc);display:flex;gap:10px;align-items:center}
+.hero .go i{display:inline-block;font-style:normal;animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(10px)}}
+</style>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div id="path" aria-hidden="true"></div>
+<div id="reticle" aria-hidden="true"><img src="/brand/chip-items/9kship.svg" alt=""></div>
+<div id="track" tabindex="0" aria-label="The universe at scale. Scroll sideways.">
+  <div id="world">
+    <section class="hero">
+      <div class="lock"><img src="/brand/chip-fox/chip-wave.svg" alt="Chip waving"><span>Hi! I’m Chip. The family is aboard the 9KShip. Let’s go!</span></div>
+      <h1>How far is <em>far</em>?</h1>
+      <p>Everything here is drawn at true scale. To start, one pixel is ten kilometres, and <span class="dsk">that curve of blue is the Earth.</span><span class="tch">this is the Earth at night.</span></p>
+      <p>Take a journey through everything we know, in about six minutes. The farther you go, the further back in time you’ll see.</p>
+      <div class="go"><span class="dsk">Scroll, swipe, or press the arrow keys</span><span class="tch">Swipe to travel</span> <i>→</i></div>
+      <p class="credit">Inspired by <a href="https://joshworth.com/dev/pixelspace/pixelspace_solarsystem.html" target="_blank" rel="noopener">If the Moon Were Only 1 Pixel</a> by Josh Worth.</p>
+    </section>
+  </div>
+</div>
+
+<style>
+.hud{position:fixed;z-index:10;pointer-events:none}
+.hud *{pointer-events:auto}
+#hl{top:16px;left:18px}
+#hl .sc{display:inline-block;font-size:13px;font-weight:600;color:#0b0b10;background:var(--acc);padding:3px 10px;border-radius:99px}
+#hr{top:12px;right:18px;text-align:right}
+#odo{font-family:Georgia,"Times New Roman",serif;font-size:clamp(28px,4.4vw,44px);line-height:1.05;font-variant-numeric:tabular-nums}
+#odo2{font-size:13px;color:var(--dim)}#odo2 b{font-weight:500;color:var(--ink)}
+#hb{left:0;right:0;bottom:14px;display:flex;flex-wrap:wrap;gap:10px 18px;justify-content:center;align-items:center;padding:0 12px}
+.pills,.auto{display:flex;gap:4px;background:color-mix(in srgb,var(--cb,#030a18) 72%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid color-mix(in srgb,var(--tint,#9fd3ff) 28%,transparent);transition:background-color 1.6s,border-color 1.6s;border-radius:99px;padding:4px}
+.pills button,.auto button{border:0;background:none;border-radius:99px;padding:8px 12px;min-height:36px;font-size:13px;color:var(--dim)}
+.pills button.on{background:color-mix(in srgb,var(--tint,#9fd3ff) 24%,transparent);color:var(--ink);transition:background-color 1.6s}
+.auto button.on{background:var(--acc);color:#0b0b10;font-weight:600}
+#msg{position:fixed;left:50%;bottom:72px;transform:translateX(-50%);z-index:10;font-size:14px;color:var(--ink);background:color-mix(in srgb,var(--cb,#030a18) 85%,transparent);border:1px solid var(--line);border-radius:12px;padding:8px 14px;max-width:min(92vw,520px);text-align:center;opacity:0;transition:opacity .4s;pointer-events:none}
+#msg.show{opacity:1}
+#prog{position:fixed;left:0;top:0;height:2px;background:var(--acc);z-index:11;width:0}
+@media(max-width:640px){.pills button{padding:8px 11px}.pills button,.auto button{min-height:44px}#hb{bottom:calc(10px + env(safe-area-inset-bottom));gap:8px}#hl{top:12px;left:14px}#hr{top:50px;left:14px;right:14px;text-align:left}#odo{font-size:28px}#odo2{font-size:12.5px}}@media(max-width:480px){#hr.zero{visibility:hidden}#odo{font-size:min(28px,8vw)}#odo,#odo2{white-space:nowrap}#hb{gap:6px}.auto button,.pills button{padding-inline:clamp(8px,3vw,12px)}}#msg{bottom:var(--bb,72px)!important}
+</style>
+<div id="prog"></div>
+<div class="hud" id="hl"><div class="sc" id="scale">1 pixel = 1 km</div></div>
+<div class="hud" id="hr"><div id="odo">0 km</div><div id="odo2">from Earth's surface</div></div>
+<div class="hud" id="hb">
+  <button id="mbar" aria-expanded="false" aria-controls="menu" aria-label="Chapters and autopilot"><span id="mname">Leaving Earth</span><span id="mmode"></span><svg width="22" height="22" viewBox="0 0 22 22" fill="currentColor" aria-hidden="true"><circle cx="4" cy="11" r="1.8"/><circle cx="11" cy="11" r="1.8"/><circle cx="18" cy="11" r="1.8"/></svg></button>
+  <div id="menu">
+    <nav class="pills" id="pills" aria-label="Chapters"></nav>
+    <div class="auto" role="group" aria-label="Autopilot">
+      <button data-m="cruise">Cruise</button><button data-m="warp">Warp</button><button data-m="light">Light speed</button>
+    </div>
+  </div>
+</div>
+<div id="msg" role="status"></div>
+
+<style>
+.o{position:absolute;top:var(--py);z-index:20}
+.b{position:absolute;border-radius:50%;transform:translate(-50%,-50%)}
+.earth canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:50%}
+.earth{overflow:hidden;background:radial-gradient(circle at 85% 40%,#2f7fc8 0,#123d72 30%,#061733 55%,#040d20 80%);box-shadow:0 0 40px 14px rgba(110,180,255,.35),0 0 0 10px rgba(90,160,255,.12)}
+.moon{background:#0d0d0f;box-shadow:0 0 60px rgba(220,215,200,.08)}
+.sat{position:absolute;width:8px;height:8px;background:var(--sky);transform:translate(-50%,-50%) rotate(45deg)}
+.craft{position:absolute;width:9px;height:9px;background:var(--acc);transform:translate(-50%,-50%) rotate(45deg);box-shadow:0 0 12px var(--acc)}
+.craft::after{content:"";position:absolute;inset:-8px;border:1px solid var(--acc);opacity:.6;animation:ping 2.4s ease-out infinite}
+@keyframes ping{to{inset:-22px;opacity:0}}
+.star{position:absolute;border-radius:50%;transform:translate(-50%,-50%)}
+.gal{position:absolute;border-radius:50%;transform:translate(-50%,-50%) rotate(-24deg);filter:blur(1.5px)}
+.vline{position:absolute;top:0;bottom:0;width:0;border-left:1px dashed rgba(255,207,90,.45)}
+.zone{position:absolute;top:max(18%,var(--tt,0px));height:68%;border-radius:4px}
+.zone.belt{overflow:visible}.bf{position:absolute;left:0;top:-10%;height:120%;overflow:visible}
+.zone.haze{background:linear-gradient(90deg,transparent,rgba(150,190,255,.07) 6%,rgba(150,190,255,.07))}
+.zone.wall{background:linear-gradient(90deg,transparent,rgba(255,150,90,.25) 40%,rgba(255,190,120,.55));}
+.zone .zl{position:absolute;top:8px;left:12px;font-size:13px;color:var(--dim);white-space:nowrap}
+.card{position:absolute;width:210px;background:color-mix(in srgb,var(--cb,#030a18) 78%,transparent);background-clip:content-box;border-radius:0 6px 6px 0;padding-right:6px;border-left:1px solid rgba(230,235,255,.35);padding-left:10px;font-size:13px;line-height:1.4}
+.card.up{bottom:calc(100% - var(--py));display:flex;flex-direction:column;justify-content:flex-start}
+.card.dn{top:var(--py)}.card.sd{border-left:0}.card.cmp span,.grp.cmp li span{display:none}.card.cmp:not(.grp){width:max-content!important}.grp.cmp ul{gap:0;margin-top:0}.grp.cmp>s{display:none}.card{max-width:calc(100vw - 16px)}
+.card:not(.grp):has(>.pt){display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:10px;align-items:start;width:256px}.card.up:not(.grp):has(>.pt){align-content:end}.pt{width:44px;height:44px;margin-top:2px}.pt[data-ring]{width:62px;height:44px}.card:not(.grp):has(>.pt[data-ring]){grid-template-columns:62px minmax(0,1fr);width:274px}.grp .pt{float:left;margin-right:10px}
+.card b{display:block;font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:22px;line-height:1.1;color:var(--ink)}
+.card s{display:block;text-decoration:none;color:var(--acc);font-size:12.5px;margin:2px 0 3px;font-variant-numeric:tabular-nums}
+.card span{color:var(--dim)}
+.grp{width:min(300px,calc(100vw - 20px))}.grp ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:7px}.grp li{display:grid;grid-template-columns:1fr auto;column-gap:10px}.grp i{font-style:normal;color:var(--ink);font-weight:500}.grp em{font-style:normal;color:var(--acc);font-variant-numeric:tabular-nums}.grp li span{grid-column:1/-1;font-size:12.5px}
+.card.big{border:0;padding:0;text-align:right;width:260px;transform:translateY(-50%);top:var(--py)}
+.note{position:absolute;width:min(440px,80vw);transform:translateX(-50%);font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:clamp(22px,2.6vw,30px);line-height:1.2;color:#c3cbe0;text-align:center}
+.note.t{top:max(13%,var(--tt,0px))}.note.bt{bottom:max(13%,var(--bb,0px))}
+.gate{position:absolute;top:0;height:100%;display:flex;flex-direction:column;justify-content:center;padding:var(--pt,0) 5vw var(--pb,0)}
+.gate>*{max-width:min(30em,90vw)!important}.gate .x{font-family:Georgia,"Times New Roman",serif;white-space:nowrap;font-size:calc(clamp(64px,11vw,150px)*var(--k,1));line-height:.9;color:var(--acc)}
+.gate h2{font-size:calc(clamp(34px,5vw,52px)*var(--k,1));line-height:1.05;margin:10px 0 14px}
+.gate p{font-size:calc(17px*var(--k,1));color:#c7d3ea;max-width:30em;margin:0 0 10px}
+.gate .k{font-size:14px;color:var(--dim)}
+.brk{position:absolute;top:calc(var(--py) - 34px);height:12px;border:1px solid var(--acc);border-bottom:0;min-width:2px}
+.brk em{position:absolute;bottom:18px;left:0;white-space:nowrap;font-size:12.5px;font-style:normal;color:var(--acc)}
+.end{position:absolute;top:0;height:100%;display:flex;flex-direction:column;justify-content:center;padding:var(--pt,0) 6vw var(--pb,0);background:radial-gradient(ellipse at 100% 50%,rgba(255,170,110,.55),rgba(190,90,60,.25) 30%,transparent 62%)}
+.end h2{font-size:calc(clamp(34px,6vw,72px)*var(--k,1));line-height:1;margin:0 0 calc(16px*var(--k,1))}
+.end p{font-size:calc(17px*var(--k,1));color:#d8dcea;max-width:30em;margin:0 0 calc(12px*var(--k,1))}.end.tight .xtra{display:none}
+.cta{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;margin-top:calc(18px*var(--k,1))}.end .pri{border:0;background:var(--acc);color:#120c04;font-weight:600;font-size:17px;border-radius:99px;padding:14px 26px;min-height:50px;box-shadow:0 0 40px rgba(255,190,90,.35)}.end .pri:hover{filter:brightness(1.07)}.end .sec{color:var(--ink);background:none;border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:13px 20px;text-decoration:none;font-size:15px}.end .sec:hover{border-color:var(--ink)}.sharemsg{min-height:22px;margin-top:10px;font-size:14px;color:var(--acc)}.end .back{margin-top:18px;align-self:flex-start;border:0;background:none;color:var(--dim);font-size:14px;padding:8px 0;min-height:44px}.end .back:hover{color:var(--ink)}
+@media(max-height:600px){.end .pri{min-height:44px!important;padding:9px 16px!important;font-size:15px!important}.end .sec{padding:9px 14px!important;font-size:14px;min-height:44px}.end .cta{gap:8px}.sharemsg{min-height:0!important;margin-top:4px!important}}
+@media(max-height:480px){#hl{top:8px!important}#hr{top:6px!important;left:auto!important;right:14px!important;text-align:right!important;visibility:visible!important}#odo{font-size:24px}#odo2{font-size:12px}#hb{bottom:6px;gap:6px 10px}.pills,.auto{padding:2px}
+.hero h1,.end h2{font-size:calc(38px*var(--k,1));margin-bottom:calc(10px*var(--k,1))}.hero>*{max-width:500px}.hero .go,.hero .credit{margin-top:calc(10px*var(--k,1))}.end h2 br{display:none}.end p{max-width:44em}
+.gate .x{font-size:calc(54px*var(--k,1))}.gate h2{font-size:calc(30px*var(--k,1));margin:4px 0 8px}.gate>*{max-width:min(620px,90vw)!important}.gate .k{display:none}.sharemsg{margin-top:4px}.cta{margin-top:8px}}
+</style>
+
+<style>
+#mbar{display:none}#menu{display:contents}
+@media(max-width:1040px),(max-height:480px){
+#hb{display:block;padding:0 14px;bottom:calc(12px + env(safe-area-inset-bottom))!important}
+#mbar{display:flex;align-items:center;gap:12px;width:100%;max-width:460px;margin:0 auto;min-height:52px;padding:0 22px;text-align:left;font-size:16px;border-radius:99px;border:1px solid color-mix(in srgb,var(--tint,#9fd3ff) 28%,transparent);background:color-mix(in srgb,var(--cb,#030a18) 78%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:border-color 1.6s}
+#mname{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#mmode{color:var(--acc);font-size:14px;white-space:nowrap}#mbar svg{flex:none;color:var(--dim)}
+#menu{display:none;position:absolute;left:14px;right:14px;bottom:calc(100% + 8px);max-width:460px;margin:0 auto;padding:8px;border-radius:30px;border:1px solid color-mix(in srgb,var(--tint,#9fd3ff) 28%,transparent);background:color-mix(in srgb,var(--cb,#030a18) 94%,#8fa8d8);box-shadow:0 12px 40px rgba(0,0,0,.5);max-height:calc(100vh - 90px);overflow-y:auto}
+#menu.open{display:block}
+#menu .pills{display:grid;grid-template-columns:minmax(0,1fr);gap:0}#menu .auto{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+#menu .pills,#menu .auto{background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border-width:0;border-radius:0}#menu .pills{padding:0}#menu .auto{padding:8px 0 0;border-top:1px solid var(--line)}
+#menu button{min-height:44px;padding:0 14px;border-radius:99px;font-size:16px;color:var(--ink)}#menu .pills button{text-align:left}#menu .auto button{font-size:15px;white-space:nowrap;padding:0 4px;background:rgba(255,255,255,.06)}#menu .auto button.on{background:var(--acc);color:#0b0b10}}
+@media(max-height:480px){#hb{bottom:8px!important}#mbar{min-height:44px;max-width:380px}#menu{max-width:520px}#menu .pills{grid-template-columns:repeat(2,minmax(0,1fr))}#menu button{min-height:40px}}
+</style>
+
+<style>
+#reticle{width:52px;height:58px;left:calc(50% - 26px);top:calc(var(--py) - 29px);background:none;opacity:1;z-index:25}
+#reticle img{width:100%;height:100%}
+.hero .lock{display:flex;align-items:center;gap:10px;margin-bottom:10px}.hero .lock img{width:calc(92px*var(--k,1));height:auto}
+.hero .lock span{background:#fff;color:#1e1b4b;border-radius:14px 14px 14px 4px;padding:8px 12px;font-size:14px;font-weight:500;max-width:17em}
+.guide{display:flex;gap:12px;align-items:center;margin:0 0 10px}.guide img{width:calc(64px*var(--k,1));height:calc(70px*var(--k,1));flex:none}
+.guide b{display:block;font-size:18px;color:var(--acc)}.guide span{font-size:14px;color:#c7d3ea}
+.note .by{display:flex;gap:6px;align-items:center;justify-content:center;font:600 13px system-ui,sans-serif;font-style:normal;color:var(--acc);margin-bottom:4px}
+.note .by img{width:40px;height:44px}
+</style>
+<script>
+{
+const AU=1.495978707e8, LY=9.4607e12, C=299792.458, MY=1e6*LY;
+const fmtN=(n,d=0)=>n.toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d});
+function fmtD(km){
+  if(km<1e6) return fmtN(Math.round(km))+' km';
+  if(km<1e9) return fmtN(km/1e6,1)+' million km';
+  if(km<3.5e11){const a=km/AU;return fmtN(a,a<10?2:a<100?1:0)+' AU'}
+  const ly=km/LY;
+  if(ly<1e6) return fmtN(ly,ly<10?2:ly<100?1:0)+' light-years';
+  if(ly<1e9) return fmtN(ly/1e6,ly<1e7?2:1)+' million light-years';
+  return fmtN(ly/1e9,1)+' billion light-years';
+}
+function fmtT(s){
+  if(s<1) return fmtN(s*1000,1)+' ms';
+  if(s<60) return fmtN(s,s<10?2:1)+' seconds';
+  if(s<3600) return fmtN(s/60,1)+' minutes';
+  if(s<86400) return fmtN(s/3600,1)+' hours';
+  const y=s/31557600;
+  if(y<1) return fmtN(s/86400,1)+' days';
+  if(y<1e6) return fmtN(y,y<10?2:0)+' years';
+  if(y<1e9) return fmtN(y/1e6,1)+' million years';
+  return fmtN(y/1e9,2)+' billion years';
+}
+/* how long ago the light arriving from here set out. Beyond the Milky Way space expands on the way, so distance (billions of light-years, today) is looked up in a table */
+const LOOK=[0.0,0.967,1.871,2.717,3.512,4.259,4.961,5.622,6.244,6.829,7.379,7.897,8.385,8.842,9.272,9.675,10.052,10.404,10.734,11.04,11.325,11.59,11.834,12.06,12.268,12.458,12.631,12.789,12.932,13.061,13.176,13.278,13.368,13.447,13.516,13.575,13.625,13.666,13.7,13.728,13.749,13.765,13.776,13.784,13.789,13.791,13.792];
+function lookback(c,km){
+  if(c.noLight){const g=Math.min(46,km/LY/1e9),i=Math.min(45,Math.floor(g));return (LOOK[i]+(LOOK[i+1]-LOOK[i])*(g-i))*1e9*31557600}
+  return Math.abs(km-(c.i===1||c.i===2?AU:0))/C;
+}
+function when(s){
+  const y=s/31557600;
+  if(y<1)return s<.0005?'right now':fmtT(s)+' ago';
+  if(y<10000){const d=new Date(),n=Math.floor(d.getFullYear()+d.getMonth()/12-y);return n>=1000?''+n:n>0?'AD '+n:(1-n)+' BC'}
+  if(y<1e6)return fmtN(Math.round(y/100)*100)+' years ago';
+  return y<1e9?fmtN(y/1e6,1)+' million years ago':fmtN(y/1e9,1)+' billion years ago';
+}
+const grad=(a,b)=>`radial-gradient(circle at 34% 34%,${a},${b} 72%)`;
+
+/* Tesla Roadster: distance from the Sun today, from its orbit (a, e, period; perihelion fitted to JPL-based positions of Nov-Dec 2026) */
+const CAR=(()=>{const a=1.3251,e=.2559,M=2*Math.PI*(Date.now()-1806555082448)/(557.165*864e5);let E=M;for(let i=0;i<30;i++)E=M+e*Math.sin(E);return a*(1-e*Math.cos(E))})();
+
+/* ---------- the universe ---------- */
+const CH=[
+{name:'Leaving Earth',lead:'grandpa',scale:10,grpT:'Low Earth orbit',unit:'1 pixel = 10 km',from:"from Earth's surface",bg:'#030a18',tint:'#6fb6ff',
+ objs:[
+  {d:-6371,t:'earth',s:12742},
+  {d:100,t:'sat',g:1,n:'Kármán line',note:'Where space begins.'},
+  {d:390,t:'sat',g:1,n:'Tiangong',note:'China’s space station.'},
+  {d:415,t:'sat',g:1,n:'International Space Station',note:'Crewed nonstop since 2000.'},
+  {d:520,t:'sat',g:1,n:'Hubble',note:'Up since 1990.'},
+  {d:550,t:'sat',g:1,n:'Starlink',note:'Thousands of satellites.'},
+  {d:20200,t:'sat',n:'GPS satellites',note:'Their clocks are corrected for relativity, or your map would drift ~10 km a day.'},
+  {d:35786,t:'sat',n:'Geostationary orbit',note:'One lap per day, so they hover over one spot. Weather and TV.'},
+  {d:378029,t:'body',k:'moon',s:3474,pk:1,n:'The Moon',dist:'384,400 km (centre to centre)',note:'Average distance. Its light takes 1.3 seconds to reach you.'},
+  {d:400171,t:'craft',n:'Apollo 13',dist:'400,171 km',note:'The human distance record from 1970 until April 2026.'},
+  {d:406771,t:'craft',n:'Artemis II',dist:'406,771 km',note:'April 6, 2026: the farthest any human has ever been from Earth.'},
+ ],
+ notes:[
+  {d:7000,who:'grandpa',x:'Almost everything we’ve ever launched lives in that thin shell. Every human who has ever lived, except 28 people, stayed inside it.',bt:1},
+  {d:12000,who:'grandma',x:'You’ve now travelled the width of the Earth.'},
+  {d:60000,x:'The Moon is still about 32,000 pixels away. Nothing in between but sunlight.'},
+  {d:100000,who:'dad',x:'Light got this far in a third of a second.'},
+  {d:150000,who:'mom',x:'Apollo crews took about three days to cross this gap.'},
+  {d:210000,who:'niece',x:'Roughly halfway. Still nothing.'},
+  {d:260000,who:'brotherInLaw',x:'Tired of scrolling? Autopilot is at the bottom of the screen.'},
+  {d:320000,who:'sister',x:'Every other planet in the solar system, lined up side by side, would just about fit between Earth and the Moon.'},
+  {d:392000,who:'mom',x:'Behind the far side of the Moon. Only two crews have ever been this far out.'},
+ ]},
+{name:'The planets',lead:'sister',scale:1e5,unit:'1 pixel = 100,000 km',from:'from the Sun',bg:'#0f0905',tint:'#ffb238',grpT:'Home',grpS:'Earth, the Moon and Webb, all within 15 pixels',
+ gate:{x:'×10,000',h:'Zoom out',p:['Each pixel is now 100,000 km. The Earth is a tenth of a pixel wide, and the whole first chapter — Earth to the Moon — fits in 4 pixels.','We’re restarting from the middle of the Sun.']},
+ objs:[
+  {d:0,t:'body',s:1392700,c:['#fff6d8','#ffb238'],glow:'0 0 60px 24px rgba(255,170,60,.45),0 0 200px 80px rgba(255,120,40,.15)',pk:11,n:'The Sun',dist:'14 pixels wide',note:'Holds 99.8% of all the mass in the solar system.'},
+  {d:6.9e6,t:'craft',n:'Parker Solar Probe',note:'Skims the Sun at ~690,000 km/h — the fastest thing we’ve ever built.'},
+  {d:57.9e6,t:'body',s:4879,c:['#c9c2b8','#6e665c'],pk:2,n:'Mercury'},
+  {d:108.2e6,t:'body',s:12104,c:['#f3e3b8','#b8925a'],pk:3,n:'Venus',note:'The hottest planet, though Mercury is closer.'},
+  {d:149.6e6,t:'body',g:1,s:12742,c:['#8fd0ff','#1f5fb0'],pk:0,n:'Earth',gd:'1 AU from the Sun',note:'You are here. Sunlight takes 8 min 20 s to arrive.'},
+  {d:149.6e6+384400,t:'sat',g:1,n:'The Moon',gd:'4 px from Earth',note:'All of chapter one fits in this gap.'},
+  {d:149.6e6+1.5e6,t:'craft',g:1,n:'James Webb Space Telescope',gd:'15 px from Earth',note:'Parked at L2, 1.5 million km out.'},
+  {d:CAR*AU,t:'sat',col:'#ff4338',n:'Tesla Roadster',dist:CAR.toFixed(2)+' AU, as of today',note:'Yes, really. Launched in 2018 with a mannequin at the wheel. It’s still driving, so this dot moves.'},
+  {d:227.9e6,t:'body',s:6779,c:['#ff9a6a','#a3401f'],pk:4,n:'Mars',note:'Curiosity and Perseverance are driving around down there.'},
+  {d:413.7e6,t:'body',s:940,c:['#bbb','#666'],pk:10,n:'Ceres',note:'The biggest asteroid. Dawn is still in orbit, silent since 2018.'},
+  {d:778.5e6,t:'body',s:139820,c:['#f2d7b0','#a8754b'],pk:5,n:'Jupiter',note:'Juno has orbited it since 2016.'},
+  {d:1433.5e6,t:'body',s:116460,c:['#f5e4b8','#b89a5e'],ring:1,pk:6,n:'Saturn',note:'Cassini dived into it in 2017 so it couldn’t contaminate the moons.'},
+  {d:2872.5e6,t:'body',s:50724,c:['#cdf4f5','#5fb3c0'],pk:7,n:'Uranus',note:'Visited exactly once: Voyager 2, 1986.'},
+  {d:4495.1e6,t:'body',s:49244,c:['#8fb5ff','#2e4fb8'],pk:8,n:'Neptune',note:'Also visited once, by Voyager 2 in 1989. Sunlight takes 4 hours to get here.'},
+ ],
+ zones:[{a:2.2*AU,b:3.2*AU,k:'belt',n:'Asteroid belt'}],
+ notes:[
+  {d:30e6,who:'sister',x:'Already hotter than any oven, and we haven’t reached the first planet.'},
+  {d:390e6,who:'sister',x:'Despite the movies, you could fly through the asteroid belt and never see one.',bt:1},
+  {d:550e6,who:'brother',x:'From here on out, the planets get very far apart.'},
+  {d:1100e6,who:'brother',x:'Saturn is nearly as far from Jupiter as Jupiter is from the Sun.'},
+  {d:2100e6,who:'brother',x:'Uranus is twice as far out as Saturn.'},
+  {d:3700e6,who:'dad',x:'A radio message from Earth takes about 4 hours to get out here.'},
+ ]},
+{name:'Leaving the Sun',lead:'chip',scale:1e7,unit:'1 pixel = 10 million km',from:'from the Sun',bg:'#04070f',tint:'#a9c8ff',
+ gate:{x:'×100',h:'Zoom out again',p:['Each pixel is now 10 million kilometres. Every planet in the last chapter fits in the first 450 pixels.','This is where our spacecraft are. All of them. And then there’s nothing.']},
+ objs:[
+  {d:149.6e6,t:'body',s:3e6,c:['#8fd0ff','#1f5fb0'],pk:0,n:'Earth',dist:'pixel 15'},
+  {d:4495.1e6,t:'body',s:3e6,c:['#8fb5ff','#2e4fb8'],pk:8,n:'Neptune'},
+  {d:5906e6,t:'body',s:2e6,c:['#e9d6c0','#8a6c52'],pk:9,n:'Pluto',note:'New Horizons flew past in 2015.'},
+  {d:44.6*AU,t:'sat',n:'Arrokoth',note:'The most distant object ever visited, on New Year’s Day 2019.'},
+  {d:66*AU,t:'craft',n:'New Horizons',dist:'~66 AU',note:'Woke up from a 321-day hibernation in June 2026, still working.'},
+  {d:94*AU,t:'line',n:'Termination shock',note:'Where the solar wind slams on the brakes.'},
+  {d:117*AU,t:'craft',n:'Pioneer 11',dist:'~117 AU (estimated)',note:'Silent since 1995.'},
+  {d:121*AU,t:'line',n:'Heliopause',note:'Edge of the Sun’s wind. Voyager 1 crossed it in 2012 — interstellar space.'},
+  {d:140*AU,t:'craft',n:'Pioneer 10',dist:'~140 AU (estimated)',note:'Silent since 2003, coasting toward Aldebaran.'},
+  {d:21.6e9,t:'craft',n:'Voyager 2',dist:'~21.6 billion km',note:'Will be one light-day from Earth in 2035.'},
+  {d:25.9e9,t:'craft',n:'Voyager 1',dist:'25.9 billion km · one light-day',note:'Nov 18, 2026: the first thing we’ve ever made that’s a full light-day away. Launched 1977.'},
+  {d:937*AU,t:'body',s:1.5e6,c:['#e8a08a','#7a3626'],pk:12,n:'Sedna (at its farthest)',note:'A dwarf planet whose orbit takes over 11,000 years.'},
+ ],
+ zones:[{a:30*AU,b:50*AU,k:'belt',icy:1,n:'Kuiper belt'},{a:2000*AU,b:2070*AU,k:'haze',n:'Oort cloud begins →'}],
+ notes:[
+  {d:35e9,who:'dad',x:'Everything humanity has ever built is now behind you.'},
+  {d:55e9,who:'dad',x:'It took Voyager 1 forty-nine years to get where you were a few seconds ago.',bt:1},
+  {d:90e9,x:'At this scale, light crawls along at 0.03 pixels per second.'},
+  {d:190e9,who:'grandma',x:'The Sun is still the brightest thing in the sky out here. Just a star now, though.'},
+  {d:250e9,who:'dad',x:'Voyager 1 should reach the Oort cloud in about 300 years.',bt:1},
+ ]},
+{name:'Nearby stars',lead:'chip',scale:0.01*LY,unit:'1 pixel = 0.01 light-years',from:'from the Sun',bg:'#05060c',tint:'#e8ecff',
+ gate:{x:'×9,461',h:'Light-years',p:['Each pixel is now a hundredth of a light-year (95 billion km). Voyager 1 — fifty years of flight — is a quarter of a pixel from the Sun.','Out here, distance is measured in how long light takes to cross it.']},
+ objs:[
+  {d:25.9e9,t:'craft',n:'Voyager 1',dist:'a quarter of a pixel',note:'Every probe, every satellite, every person — inside this one pixel.'},
+  {d:0.26*LY,t:'sat',n:'A head start',dist:'0.26 light-years',note:'Had Voyager 1 launched when the Great Pyramid was built, it would be about here now.'},
+  {d:4.24*LY,t:'star',r:7,c:'#ff8a5c',n:'Proxima Centauri',note:'The nearest star. At least one Earth-size planet in its habitable zone.'},
+  {d:4.37*LY,t:'star',r:10,c:'#fff3d6',n:'Alpha Centauri A & B',note:'A Sun-like pair. Visible from the southern hemisphere.'},
+  {d:5.96*LY,t:'star',r:6,c:'#ff7b55',n:"Barnard's Star"},
+  {d:8.6*LY,t:'star',r:12,c:'#cfe3ff',n:'Sirius',note:'The brightest star in our night sky.'},
+  {d:10.3*LY,t:'star',r:6,c:'#ff8a5c',n:'Ross 248',note:'Voyager 2 will pass about 1.7 light-years from it in ~40,000 years.'},
+  {d:11.9*LY,t:'star',r:8,c:'#ffe8b0',n:'Tau Ceti'},
+  {d:17.1*LY,t:'star',r:6,c:'#ff9a6a',n:'Gliese 445',note:'Voyager 1 will drift within 1.6 light-years of it, about 40,000 years from now.'},
+  {d:25*LY,t:'star',r:11,c:'#dbe9ff',n:'Vega'},
+  {d:36.7*LY,t:'star',r:11,c:'#ffb36b',n:'Arcturus'},
+  {d:40.7*LY,t:'star',r:6,c:'#ff6a4a',n:'TRAPPIST-1',note:'Seven Earth-size planets around one small star.'},
+  {d:52*LY,t:'craft',n:'Arecibo message',dist:'52 light-years',note:'Beamed into space in 1974. This is where it is now.'},
+  {d:65*LY,t:'star',r:12,c:'#ff9256',n:'Aldebaran',note:'Where Pioneer 10 is heading. ETA: about 2 million years.'},
+  {d:100*LY,t:'line',n:'Our radio bubble',note:'The earliest radio broadcasts are reaching about this far. Our broadcasts have only got about this far.'},
+  {d:444*LY,t:'gal',w:60,h:34,c:'rgba(170,200,255,.75)',n:'The Pleiades',note:'A young cluster of hot blue stars, the Seven Sisters.'},
+  {d:550*LY,t:'star',r:18,c:'#ff6b3d',n:'Betelgeuse',dist:'~550 light-years',note:'A red supergiant that will explode someday. Maybe tomorrow, maybe in 100,000 years.'},
+ ],
+ zones:[{a:0.0316*LY,b:1.5*LY,k:'haze',n:'Oort cloud'}],
+ notes:[
+  {d:30*LY,who:'mom',x:'The light from here left in the mid-1990s, when most people had never been online.'},
+  {d:150*LY,who:'mom',x:'Every pixel you scroll past is 95 billion km. Nothing is in most of them.'},
+  {d:250*LY,who:'grandpa',x:'Most of the stars you can see with your naked eye sit in this stretch.',bt:1},
+  {d:350*LY,who:'sister',x:'The light from here left in the 1670s, when Ole Rømer first showed that light has a speed.'},
+ ]},
+{name:'The Milky Way',lead:'chip',scale:100*LY,unit:'1 pixel = 100 light-years',from:'from the Sun',bg:'#0a0712',tint:'#ff9ec4',
+ gate:{x:'×10,000',h:'The galaxy',p:['Each pixel is now 100 light-years. All of the last chapter — 550 light-years — fits in under 6 pixels.','We live in a disc of a few hundred billion stars. Then comes the real emptiness.']},
+ objs:[
+  {d:550*LY,t:'star',r:4,c:'#ff6b3d',n:'Betelgeuse',dist:'5.5 pixels'},
+  {d:1344*LY,t:'gal',w:22,h:16,c:'rgba(255,130,170,.8)',n:'Orion Nebula',note:'A nursery where new stars are forming.'},
+  {d:6500*LY,t:'gal',w:14,h:10,c:'rgba(160,220,255,.85)',n:'Crab Nebula',note:'Leftovers of a supernova that people saw in 1054.'},
+  {d:22200*LY,t:'star',r:7,c:'#fff3d6',n:'M13',note:'The Arecibo message’s target. It arrives in about 22,000 years.'},
+  {d:26670*LY,t:'star',r:10,c:'#ffd27a',glow:'0 0 30px 10px rgba(255,200,120,.5)',n:'Sagittarius A*',note:'The black hole at the centre of the galaxy: 4 million times the Sun’s mass. We see it as it was in the last ice age.'},
+  {d:76000*LY,t:'line',n:'Far edge of the disc',dist:'~76,000 light-years',note:'The Milky Way ends. Beyond it, intergalactic space.'},
+  {d:160000*LY,t:'gal',w:40,h:24,c:'rgba(200,210,255,.7)',n:'Large Magellanic Cloud',note:'A small galaxy orbiting ours.'},
+  {d:200000*LY,t:'gal',w:26,h:16,c:'rgba(200,210,255,.6)',n:'Small Magellanic Cloud'},
+  {d:2.5e6*LY,t:'gal',w:120,h:40,c:'rgba(255,225,190,.8)',n:'Andromeda',note:'The nearest big galaxy, a trillion stars, heading toward us. Collision in ~4.5 billion years.'},
+ ],
+ zones:[{a:0,b:76000*LY,k:'haze',n:'The Milky Way'}],
+ notes:[
+  {d:115000*LY,who:'grandma',x:'The whole Milky Way fits in those first 760 pixels — and even a galaxy is mostly empty.',bt:1},
+  {d:300000*LY,who:'nephew',x:'Welcome to intergalactic space. It makes the gaps between stars look crowded.'},
+  {d:800000*LY,x:'Nothing. A few atoms per cubic metre.',bt:1},
+  {d:1.4e6*LY,who:'grandpa',x:'The light reaching us from Andromeda left before our species existed.'},
+  {d:2.0e6*LY,x:'Still going.',bt:1},
+ ]},
+{name:'Everything',lead:'chip',scale:MY,unit:'1 pixel = 1 million light-years',from:'from the Milky Way',bg:'#020204',tint:'#ff9a5c',noLight:1,
+ gate:{x:'×100,000',h:'The universe',p:['Each pixel is now a million light-years. The whole Milky Way is a tenth of a pixel; Andromeda is 2.5 pixels away.','One last stretch.']},
+ objs:[
+  {d:2.5e6*LY,t:'gal',w:8,h:4,c:'rgba(255,225,190,.9)',n:'Andromeda',dist:'2.5 pixels'},
+  {d:54e6*LY,t:'gal',w:26,h:16,c:'rgba(255,230,200,.7)',n:'Virgo Cluster',note:'Over a thousand galaxies.'},
+  {d:250e6*LY,t:'line',n:'Laniakea',dist:'~520 million light-years across',note:'Our supercluster, 100,000 galaxies all flowing toward the same spot.'},
+  {d:321e6*LY,t:'gal',w:30,h:20,c:'rgba(230,220,255,.6)',n:'Coma Cluster',note:'Where dark matter was first noticed, in 1933.'},
+  {d:1e9*LY,t:'gal',w:60,h:14,c:'rgba(200,210,255,.45)',n:'Sloan Great Wall',note:'One of the largest known structures: a sheet of galaxies over a billion light-years long.'},
+  {d:13.8e9*LY,t:'line',n:'13.8 billion light-years',note:'As far as light could travel since the Big Bang. Space kept stretching, though, so the edge is farther.'},
+  {d:34e9*LY,t:'craft',n:'JADES-GS-z14-0',dist:'~34 billion light-years (today)',note:'One of the most distant galaxies known. We see it as it was 300 million years after the Big Bang.'},
+ ],
+ zones:[{a:44.5e9*LY,b:46.5e9*LY,k:'wall',n:'Cosmic microwave background: the oldest light there is'}],
+ notes:[
+  {d:620e6*LY,x:'Galaxies come in clusters, clusters in filaments. In between: voids hundreds of millions of light-years wide.',bt:1},
+  {d:200e6*LY,who:'niece',x:'The light from here left while dinosaurs were alive.'},
+  {d:3e9*LY,who:'chip',x:'The light from here left when the only life on Earth was microbes.'},
+  {d:6e9*LY,who:'chip',x:'The light from here set out before the Earth existed.'},
+  {d:8e9*LY,x:'Every dot of the night sky beyond this point is a galaxy, not a star.',bt:1},
+  {d:20e9*LY,who:'chip',x:'We see these galaxies as they were, not as they are.'},
+  {d:28e9*LY,x:'Light leaving here today will never reach us. The universe is expanding too fast.',bt:1},
+ ]},
+];
+
+/* ---------- layout ---------- */
+const world=document.getElementById('world'),track=document.getElementById('track');
+let VW=innerWidth;
+let END_W=VW<900?VW:Math.max(900,VW);
+let X=0;
+CH.forEach((c,i)=>{
+  c.i=i;c.start=X;
+  c.introW=i===0?Math.round(Math.max(560,VW*.7)):Math.max(VW,VW<700?760:1100);
+  c.O=X+c.introW;
+  const ds=[...c.objs.map(o=>o.d),...(c.notes||[]).map(n=>n.d),...(c.zones||[]).map(z=>z.b)];
+  c.max=Math.max(...ds);
+  c.end=c.O+c.max/c.scale+(i===CH.length-1?0:1300);
+  X=c.end;
+});
+const endX=X;let TOTAL=X+END_W;
+world.style.width=TOTAL+'px';
+const px=(c,d)=>c.O+d/c.scale;
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+
+let h='';
+const famBy={grandpa:{file:'grandpa',n:'Grandpa Sồi'},grandma:{file:'grandma',n:'Grandma Mây'},dad:{file:'dad',n:'Dad Ốc'},mom:{file:'mom',n:'Mom Gió'},brotherInLaw:{file:'brother-in-law',n:'Khoai'},sister:{file:'sister',n:'Sister Na'},chip:{file:'chip',n:'Chip'},brother:{file:'brother',n:'Little brother Đậu'},niece:{file:'niece',n:'Little Tiêu'},nephew:{file:'nephew',n:'Little Mít'}};
+const face=id=>`/brand/chip-fox/family/${famBy[id].file}.svg`;
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function belt(w,icy){
+  const R=rng(Math.round(w)),pal=icy?['#cfdcef','#a7b7cf','#e6cdbd','#8fa3bf']:['#c3b49b','#8f8576','#ddd0ba','#a3907a','#6f665c'];
+  const n=Math.round(w*(icy?.55:.38));let c='';
+  for(let i=0;i<n;i++){
+    let u=R();if(R()>Math.pow(Math.sin(Math.PI*u),.7))u=R();
+    const g=(R()+R()+R()+R()-2)/2;const y=50+g*38;
+    const r=(.45+2.3*Math.pow(R(),5)).toFixed(2),o=(.3+.65*R()).toFixed(2);
+    c+=`<circle cx="${(u*w).toFixed(1)}" cy="${y.toFixed(1)}%" r="${r}" fill="${pal[(R()*pal.length)|0]}" opacity="${o}"/>`;
+  }
+  return `<svg class="bf" width="${w}" height="100%" aria-hidden="true">${c}</svg>`;
+}
+CH.forEach(c=>{
+  if(c.gate){
+    h+=`<section class="gate" style="left:${c.start}px;width:${c.introW}px"><div class="guide"><img src="${face(c.lead)}" alt=""><div><b>${famBy[c.lead].n}</b><span>leads this stretch</span></div></div><div class="x">${c.gate.x}</div><h2>${c.gate.h}</h2>${c.gate.p.map(p=>`<p>${p}</p>`).join('')}<div class="k">${c.unit} · chapter ${c.i+1} of ${CH.length}</div></section>`;
+  }
+  (c.zones||[]).forEach(z=>{
+    const a=px(c,z.a),w=Math.max(2,(z.b-z.a)/c.scale);
+    h+=`<div class="zone ${z.k}" style="left:${a}px;width:${w}px">${z.k==='belt'?belt(w,z.icy):''}<div class="zl">${z.n}</div></div>`;
+  });
+
+  c.objs.slice().sort((a,b)=>a.d-b.d).forEach(o=>{
+    const x=px(c,o.d);
+    let el='',r=0;
+    if(o.t==='earth'){const s=o.s/c.scale;h+=`<div class="o" style="left:${x}px;z-index:0"><div class="b earth" style="width:${s}px;height:${s}px"><canvas id="globe"></canvas></div></div>`;return}
+    if(o.t==='body'){
+      const s=Math.max(3,o.s/c.scale);r=s/2;
+      const bg=o.k==='moon'?'':`background:${grad(o.c[0],o.c[1])};`;
+      if(o.k==='moon'){el=`<div class="b moon" style="width:${s}px;height:${s}px"><canvas data-k="1" data-big="1" data-t="2.4" data-l="1" style="width:100%;height:100%;display:block"></canvas></div>`}
+      const sh=o.glow?`box-shadow:${o.glow};`:(s<8?'box-shadow:0 0 0 5px rgba(255,255,255,.06),0 0 10px rgba(255,255,255,.25);':'');
+      if(o.k!=='moon')el=`<div class="b ${o.k||''}" style="width:${s}px;height:${s}px;${bg}${sh}"></div>`;
+      if(o.ring) el+=`<div class="b" style="width:${s*2.3}px;height:${s*.55}px;border:2px solid rgba(230,210,160,.55);transform:translate(-50%,-50%) rotate(-12deg)"></div>`;
+    }
+    if(o.t==='sat') el=`<div class="sat"${o.col?` style="background:${o.col};box-shadow:0 0 12px ${o.col}"`:''}></div>`;
+    if(o.t==='craft') el='<div class="craft"></div>';
+    if(o.t==='star'){r=o.r;el=`<div class="star" style="width:${o.r}px;height:${o.r}px;background:${o.c};box-shadow:${o.glow||`0 0 ${o.r*1.6}px ${o.r/3}px ${o.c}`}"></div>`}
+    if(o.t==='gal'){r=o.h/2;el=`<div class="gal" style="width:${o.w}px;height:${o.h}px;background:radial-gradient(ellipse,#fff 0,${o.c} 30%,transparent 70%)"></div>`}
+    if(o.g){(c.grp=c.grp||[]).push(o);if(o.t==='sat')el='<div class="sat" style="width:5px;height:5px"></div>';h+=`<div class="o" style="left:${x}px">${el}</div>`;return}
+    const dist=o.dist||fmtD(o.d);
+    const pic=o.pk!=null&&o.t==='body'&&o.k!=='moon'?`<canvas class="pt" data-k="${o.pk}" data-s="44"${o.ring?' data-ring="1"':''}></canvas>`:'';
+    const body=`${pic}<div><b>${esc(o.n)}</b><s>${esc(dist)}</s>${o.note?`<span>${esc(o.note)}</span>`:''}</div>`;
+    if(o.t==='line'){
+      h+=`<div class="vline" style="left:${x}px"></div><div class="card lc" data-x="${x}" data-r="8" style="left:${x}px;border:0;padding-left:10px">${body}</div>`;
+      return;
+    }
+    if(r>300){
+      h+=`<div class="o" style="left:${x}px">${el}</div><div class="card big" style="left:${x-r-300}px"><b style="font-size:34px">${esc(o.n)}</b><s>${esc(dist)}</s><span>${esc(o.note||'')}</span></div>`;
+      return;
+    }
+    h+=`<div class="o" style="left:${x}px">${el}</div><div class="card" data-x="${x}" data-r="${Math.max(r,6)}" style="left:${x}px">${body}</div>`;
+  });
+  if(c.grp){const x0=px(c,c.grp[0].d);h+=`<div class="card grp" data-x="${x0}" data-r="6" style="left:${x0}px">${c.grp.find(o=>o.pk===0)?'<canvas class="pt gp" data-k="0" data-s="44" data-t="2.2"></canvas>':''}<b>${c.grpT}</b><s>${c.grpS||`All within ${fmtN(c.grp.at(-1).d/c.scale)} pixels of the ground`}</s><ul>${c.grp.map(o=>`<li><i>${esc(o.n)}</i><em>${esc(o.gd||fmtN(o.d)+' km')}</em><span>${esc(o.note)}</span></li>`).join('')}</ul></div>`}
+  (c.notes||[]).forEach(n=>{h+=`<div class="note ${n.bt?'bt':'t'}" style="left:${px(c,n.d)}px">${n.who?`<div class="by"><img src="${face(n.who)}" alt="">${famBy[n.who].n}</div>`:''}${n.x}</div>`});
+  if(c.i>1){
+    const p=CH[c.i-1],w=p.max/c.scale;
+    h+=`<div class="brk" style="left:${c.O}px;width:${Math.max(2,w)}px"><em>← the whole last chapter (${w<1?'under a pixel':fmtN(w)+' px'})</em></div>`;
+  }
+});
+const totalPx=46.5e9*LY;
+const screenLy=totalPx/10/96*0.0254/1000/LY;
+h+=`<section class="end" style="left:${endX}px;width:${END_W}px">
+<h2>The edge of what <br>we can ever see.</h2>
+<p>The observable universe is about 46.5 billion light-years in every direction. Beyond this, light has never had time to reach us.</p>
+<p>The glow here is the oldest light there is. It set out 13.8 billion years ago, before there were any stars.</p>
+<p>You crossed it in ${fmtN(Math.round(TOTAL))} pixels.</p>
+<p class="xtra">At chapter one’s scale — ten kilometres per pixel — this page would need a screen roughly ${fmtN(screenLy)} light-years wide.</p>
+<div class="cta"><button id="share" class="pri">Share the journey</button><button class="sec" id="home">Back to Earth</button></div><div class="sharemsg" id="sharemsg" role="status"></div></section>`;
+world.insertAdjacentHTML('beforeend',h);
+
+/* ---------- HUD ---------- */
+const $=id=>document.getElementById(id);
+$('pills').innerHTML=CH.map((c,i)=>`<button data-i="${i}" title="${esc(c.name)}">${esc(c.name)}</button>`).join('');
+const curCh=x=>{for(let i=CH.length-1;i>=0;i--)if(x>=CH[i].start)return CH[i];return CH[0]};
+let lastCh=-1,scrolled=0,prevSL=0;
+function hud(){
+  const sl=track.scrollLeft,x=sl+VW/2;
+  scrolled+=Math.abs(sl-prevSL);prevSL=sl;
+  const c=curCh(x);
+  if(c.i!==lastCh){
+    lastCh=c.i;document.body.style.backgroundColor=c.bg;document.body.style.setProperty('--cb',c.bg);document.body.style.setProperty('--tint',c.tint);
+    $('scale').textContent=c.unit;$('mname').textContent=c.name;$('odo2').dataset.f=c.from;
+    document.querySelectorAll('#pills button').forEach((b,i)=>b.classList.toggle('on',i===c.i));
+  }
+  let km=Math.max(0,(Math.min(x,c.end)-c.O)*c.scale);
+  if(x>=endX){km=46.5e9*LY}
+  $('odo').textContent=fmtD(km);$('hr').classList.toggle('zero',km<=0);
+  const nar=innerWidth<390,see=`you’re seeing ${when(lookback(c,km))}`;
+  $('odo2').innerHTML=km<=0?c.from:nar?`<b>${see}</b>`:`${c.from} · <b>${see}</b>`;
+  $('prog').style.width=(Math.min(1,Math.max(0,(x-c.start)/(c.end-c.start)))*100)+'%';
+}
+
+/* ---------- sky ---------- */
+const cv=$('sky'),cx=cv.getContext('2d');let W,H,stars=[];
+function sizeSky(){
+  const r=devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*r;cv.height=H*r;cx.setTransform(r,0,0,r,0,0);
+  stars=[];const n=Math.round(W*H/2600);
+  for(let i=0;i<n;i++){const z=Math.random();stars.push({x:Math.random()*W,y:Math.random()*H,r:z<.92?Math.random()*.9+.3:Math.random()*1.4+.9,a:Math.random()*.6+.25,f:z<.6?.004:z<.9?.012:.03})}
+}
+function drawSky(){
+  cx.clearRect(0,0,W,H);const sl=track.scrollLeft;
+  for(const s of stars){let x=(s.x-sl*s.f)%W;if(x<0)x+=W;cx.globalAlpha=s.a;cx.fillStyle='#e8eeff';cx.beginPath();cx.arc(x,s.y,s.r,0,6.283);cx.fill()}
+  cx.globalAlpha=1;
+}
+let raf=0;
+function onScroll(){if(raf)return;raf=requestAnimationFrame(()=>{raf=0;drawSky();hud()})}
+track.addEventListener('scroll',onScroll,{passive:true});
+
+/* ---------- input ---------- */
+track.addEventListener('wheel',e=>{
+  if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){e.preventDefault();stopAuto();track.scrollLeft+=e.deltaY*(e.deltaMode===1?40:e.deltaMode===2?VW:1)*1.4}
+  else if(Math.abs(e.deltaX)>2)stopAuto();
+},{passive:false});
+let tx0=0,ty0=0,py=0,ax=null,vy=0,coast=0,samp=[];
+function coastStep(){let t=performance.now();const step=n=>{const dt=Math.min(40,n-t);t=n;track.scrollLeft+=vy*dt;vy*=Math.pow(.955,dt/16.7);if(Math.abs(vy)>.03)coast=requestAnimationFrame(step);else coast=0};coast=requestAnimationFrame(step)}
+track.addEventListener('touchstart',e=>{const t=e.touches[0];tx0=t.clientX;ty0=py=t.clientY;ax=null;vy=0;samp=[];if(coast){cancelAnimationFrame(coast);coast=0}stopAuto()},{passive:true});
+track.addEventListener('touchmove',e=>{const t=e.touches[0];
+  if(ax===null){const dx=Math.abs(t.clientX-tx0),dy=Math.abs(t.clientY-ty0);if(dx<6&&dy<6)return;ax=dy>dx?'y':'x'}
+  if(ax!=='y')return;e.preventDefault();
+  const n=performance.now(),d=(py-t.clientY)*1.8;track.scrollLeft+=d;py=t.clientY;
+  samp.push([n,track.scrollLeft]);while(samp.length>2&&n-samp[0][0]>100)samp.shift()},{passive:false});
+track.addEventListener('touchend',()=>{
+  if(ax==='y'&&samp.length>1){const n=performance.now(),l=samp[samp.length-1],f=samp[0];
+    if(n-l[0]<150&&l[0]>f[0]){vy=(l[1]-f[1])/(l[0]-f[0]);if(Math.abs(vy)>.1)coastStep()}}
+  ax=null},{passive:true});
+addEventListener('keydown',e=>{
+  const k=e.key;if(k===' '&&e.target.closest&&e.target.closest('button,a'))return;if(['ArrowRight','ArrowLeft','PageDown','PageUp',' ','Home','End'].indexOf(k)<0)return;
+  e.preventDefault();stopAuto();
+  if(k==='Home')return void(track.scrollLeft=0);
+  if(k==='End')return void(track.scrollLeft=TOTAL);
+  const dir=(k==='ArrowLeft'||k==='PageUp'||(k===' '&&e.shiftKey))?-1:1;
+  track.scrollBy({left:dir*VW*(k.startsWith('Page')||k===' '?.9:.4),behavior:'smooth'});
+});
+$('pills').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;b.blur();stopAuto();track.scrollLeft=CH[+b.dataset.i].start});
+const SHARE_URL=location.origin+'/en/chip/how-far',SHARE_TXT='I just scrolled from the Earth to the edge of the observable universe, at true scale.';
+document.addEventListener('click',async e=>{
+  if(e.target.id==='home'){stopAuto();track.scrollLeft=0}
+  if(e.target.id==='share'){
+    const m=$('sharemsg');
+    try{await navigator.clipboard.writeText(SHARE_TXT+' '+SHARE_URL);m.textContent='Link copied — paste it anywhere.'}
+    catch(_){m.textContent=SHARE_URL}
+  }
+});
+
+/* ---------- phone menu ---------- */
+const openMenu=o=>{$('menu').classList.toggle('open',o);$('mbar').setAttribute('aria-expanded',o)};
+$('mbar').addEventListener('click',()=>openMenu(!$('menu').classList.contains('open')));
+$('menu').addEventListener('click',e=>{if(e.target.closest('button'))openMenu(false)});
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('#hb'))openMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')openMenu(false)});
+
+/* ---------- autopilot ---------- */
+let mode=null,pos=0,t0=0,msgT=0;
+const msg=(s)=>{const m=$('msg');m.textContent=s;m.classList.add('show');clearTimeout(msgT);msgT=setTimeout(()=>m.classList.remove('show'),5200)};
+function stopAuto(){if(!mode)return;mode=null;$('mmode').textContent='';document.querySelectorAll('.auto button').forEach(b=>b.classList.remove('on'))}
+function step(t){
+  if(!mode)return;
+  const dt=Math.min(.05,(t-t0)/1000);t0=t;
+  const x=pos+VW/2,c=curCh(x);
+  let v=mode==='cruise'?2200:mode==='warp'?24000:(x<c.O?2200:C/c.scale);
+  if(mode==='light'&&c.i!==step.ci&&x>=c.O){step.ci=c.i;const v2=C/c.scale;
+    msg(v2>=1?`At light speed: ${fmtN(v2)} pixels per second here.`:`At light speed you now move ${v2<.001?v2.toExponential(1):fmtN(v2,v2<.01?4:2)} pixels per second. Crossing this chapter would take ${fmtT(c.max/C)}. Try Warp.`)}
+  pos=Math.min(TOTAL-VW,pos+v*dt);track.scrollLeft=pos;
+  if(pos>=TOTAL-VW-1){stopAuto();return}
+  requestAnimationFrame(step);
+}
+document.querySelector('.auto').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;b.blur();
+  const m=b.dataset.m;
+  if(mode===m){stopAuto();return}
+  stopAuto();mode=m;b.classList.add('on');$('mmode').textContent=b.textContent;pos=track.scrollLeft;step.ci=-1;t0=performance.now();
+  if(m==='light'&&curCh(pos+VW/2).i===0)msg(`Light speed: ${fmtN(C/CH[0].scale)} pixels per second. The Moon is 1.3 seconds away.`);
+  requestAnimationFrame(step);
+});
+
+/* ---------- planets, drawn on the GPU (one shader for every body) ---------- */
+const PLANET_FS=`precision highp float;uniform vec2 R;uniform float t,K;uniform vec3 L;
+float h3(vec3 p){p=fract(p*.3183099+vec3(.71,.113,.419));p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+float vn(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);
+ return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),
+            mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}
+float fbm(vec3 p,int o){float a=.5,s=0.,n=0.;for(int i=0;i<6;i++){if(i>=o)break;s+=a*vn(p);n+=a;a*=.5;p*=2.03;}return s/n;}
+vec3 roty(vec3 b,float r){float c=cos(r),s=sin(r);return vec3(b.x*c+b.z*s,b.y,-b.x*s+b.z*c);}
+float crat(vec3 v){return 1.-.28*smoothstep(.72,.9,vn(v*22.))+.18*smoothstep(.93,.99,vn(v*45.));}
+void main(){
+ vec2 q=gl_FragCoord.xy/R*2.-1.;float r2=dot(q,q);
+ if(r2>1.){gl_FragColor=vec4(0);return;}
+ float nz=sqrt(1.-r2);vec3 n=vec3(q,nz);
+ float d=dot(n,normalize(L));
+ float tl=K<.5?.41:.2,ct=cos(tl),st=sin(tl);
+ vec3 b=vec3(n.x*ct+n.y*st,n.y*ct-n.x*st,n.z);
+ vec3 v=roty(b,t);
+ float df=smoothstep(-.1,.18,d),sh=.45+.75*max(d,0.);
+ vec3 c;float a=clamp((1.-sqrt(r2))*R.x*.5,0.,1.);
+ if(K<.5){ /* Earth */
+  float al=abs(asin(clamp(v.y,-1.,1.)))*57.2958;const float T=.555;
+  float wx=fbm(v*1.5+vec3(9,0,0),2)-.5;float h=fbm(v*1.9+vec3(wx*1.2,3.1,-wx),6);
+  float ice=al+(fbm(v*6.,3)-.5)*14.;float land=smoothstep(T-.0025,T+.0025,h);
+  vec3 oc=mix(vec3(8,42,98),vec3(28,118,170),smoothstep(T-.14,T,h))/255.;oc=mix(oc,vec3(.87,.87,.93),smoothstep(71.,74.,ice));
+  float m=fbm(v*3.+vec3(17,0,0),3),e=clamp((h-T)/.16,0.,1.);
+  float des=smoothstep(.52,.42,m)*smoothstep(8.,18.,al)*smoothstep(42.,30.,al);
+  vec3 lc=mix(mix(vec3(58,118,64),vec3(92,112,68),e),vec3(206,170,108),des)/255.;
+  lc=mix(lc,vec3(150,130,110)/255.,smoothstep(.75,1.,e));lc=mix(lc,vec3(.93,.93,.96),smoothstep(62.,66.,ice));
+  vec3 col=mix(oc,lc,land);vec3 vc=roty(b,t*1.15);
+  float cw=fbm(vc*2.+vec3(40,0,0),2);float ca=smoothstep(.5,.7,fbm(vc*vec3(3.2,5.,3.2)+vec3(cw*2.2,cw,0),6))*.9;
+  float city=0.;
+  if(land>0.&&df<1.)city=clamp((fbm(v*48.,2)-.64)*5.,0.,1.)*smoothstep(.5,.8,vn(v*160.))*(1.-des*.8)*(1.-smoothstep(56.,62.,ice))*land*.8;
+  vec3 dayc=mix(col*sh,vec3(sh),ca);
+  vec3 night=vec3(6,12,30)/255.+col*vec3(.05,.06,.12)+city*vec3(1.3,.92,.4)*(1.-ca*.8)+ca*vec3(14,18,30)/255.;
+  c=mix(night,dayc,df)+pow(1.-nz,2.6)*(.25+df*.9)*vec3(90,160,255)/255.;
+  gl_FragColor=vec4(c*a,a);return;
+ }
+ vec3 alb;float lat=v.y,atm=0.;vec3 atc=vec3(1);
+ float tb=fbm(v*vec3(3.,12.,3.),4);
+ if(K<1.5){ /* Moon */
+  float mar=smoothstep(.55,.63,fbm(v*1.3+5.,4));
+  alb=mix(vec3(.74,.72,.68),vec3(.38,.37,.36),mar)*(.8+.35*fbm(v*2.5,4))*crat(v);
+ }else if(K<2.5){ /* Mercury */
+  alb=vec3(.62,.57,.52)*(.72+.45*fbm(v*3.,4))*crat(v);
+ }else if(K<3.5){ /* Venus */
+  float w=fbm(v*vec3(2.,6.,2.),4);
+  alb=mix(vec3(.95,.86,.62),vec3(.8,.63,.4),fbm(vec3(v.x*2.,v.y*7.+w*2.5,v.z*2.),5));atm=.6;atc=vec3(1.,.85,.55);
+ }else if(K<4.5){ /* Mars */
+  alb=mix(vec3(.78,.38,.19),vec3(.46,.22,.13),smoothstep(.45,.6,fbm(v*2.2,5)))*(.85+.3*fbm(v*8.,3));
+  alb=mix(alb,vec3(.95,.93,.92),smoothstep(.86,.9,abs(v.y)+(fbm(v*5.,2)-.5)*.1));atm=.25;atc=vec3(1.,.6,.45);
+ }else if(K<5.5){ /* Jupiter */
+  float bd=sin(lat*19.+tb*3.2)*.5+.5;
+  alb=mix(vec3(.9,.82,.7),vec3(.66,.46,.32),bd);alb=mix(alb,vec3(.97,.95,.9),smoothstep(.75,.95,fbm(v*vec3(6.,20.,6.),3))*.5);
+  float sp=length(v-normalize(vec3(.55,-.36,.75)));alb=mix(alb,vec3(.78,.38,.24),smoothstep(.16,.09,sp));atm=.3;atc=vec3(1.,.9,.75);
+ }else if(K<6.5){ /* Saturn */
+  float bd=sin(lat*15.+tb*1.6)*.5+.5;alb=mix(vec3(.95,.87,.68),vec3(.8,.68,.48),bd);atm=.3;atc=vec3(1.,.92,.75);
+ }else if(K<7.5){ /* Uranus */
+  alb=mix(vec3(.66,.88,.9),vec3(.6,.82,.86),sin(lat*8.)*.5+.5);atm=.5;atc=vec3(.7,.95,1.);
+ }else if(K<8.5){ /* Neptune */
+  float bd=sin(lat*11.+tb*2.)*.5+.5;alb=mix(vec3(.27,.45,.9),vec3(.15,.27,.7),bd);
+  alb=mix(alb,vec3(.08,.12,.4),smoothstep(.14,.08,length(v-normalize(vec3(-.3,-.35,.88)))));
+  alb=mix(alb,vec3(.9,.95,1.),smoothstep(.7,.85,fbm(v*vec3(4.,16.,4.),3))*.4);atm=.5;atc=vec3(.55,.75,1.);
+ }else if(K<9.5){ /* Pluto */
+  alb=vec3(.78,.66,.54)*(.75+.4*fbm(v*3.,4));
+  alb=mix(alb,vec3(.42,.24,.16),smoothstep(.55,.62,fbm(v*2.+9.,4))*smoothstep(.5,.2,abs(v.y)));
+  alb=mix(alb,vec3(.96,.92,.84),smoothstep(.86,.92,dot(v,normalize(vec3(-.55,.15,.82)))+fbm(v*6.,2)*.08)*.85);
+ }else if(K<10.5){ /* Ceres */
+  alb=vec3(.46,.45,.44)*(.8+.35*fbm(v*3.,4))*crat(v);alb=mix(alb,vec3(1.),smoothstep(.08,.04,length(v-normalize(vec3(.2,.3,.93)))));
+ }else if(K<11.5){ /* Sun */
+  float g=fbm(v*14.,4);vec3 s=mix(vec3(1.,.55,.12),vec3(1.,.96,.75),g)*(.55+.45*pow(nz,.45));
+  gl_FragColor=vec4(s*a,a);return;
+ }else{ /* Sedna */
+  alb=vec3(.74,.36,.25)*(.75+.4*fbm(v*3.,4))*crat(v);
+ }
+ c=alb*(.03+1.05*max(d,0.))+pow(1.-nz,2.4)*atm*smoothstep(-.3,.4,d)*atc;
+ gl_FragColor=vec4(c*a,a);
+}`;
+function makeGL(cvs){
+  let gl;try{gl=cvs.getContext('webgl',{premultipliedAlpha:true,antialias:false,preserveDrawingBuffer:true})}catch(_){}
+  if(!gl)return null;
+  const sh=(ty,src)=>{const s=gl.createShader(ty);gl.shaderSource(s,src);gl.compileShader(s);return gl.getShaderParameter(s,gl.COMPILE_STATUS)?s:null};
+  const v=sh(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'),f=sh(gl.FRAGMENT_SHADER,PLANET_FS);if(!v||!f)return null;
+  const pr=gl.createProgram();gl.attachShader(pr,v);gl.attachShader(pr,f);gl.linkProgram(pr);
+  if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return null;
+  gl.useProgram(pr);
+  const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  const loc=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  const u={R:gl.getUniformLocation(pr,'R'),t:gl.getUniformLocation(pr,'t'),K:gl.getUniformLocation(pr,'K'),L:gl.getUniformLocation(pr,'L')};
+  return {gl,cvs,draw(w,k,t,L){if(cvs.width!==w){cvs.width=cvs.height=w}gl.viewport(0,0,w,w);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.uniform2f(u.R,w,w);gl.uniform1f(u.K,k);gl.uniform1f(u.t,t);gl.uniform3f(u.L,L[0],L[1],L[2]);gl.drawArrays(gl.TRIANGLES,0,3)}};
+}
+const EARTH_L=[.8,-.18,-.55],SUN_L=[-.8,.15,.58];
+function glGlobe(cvs){
+  const P=makeGL(cvs);if(!P)return false;
+  const small=innerWidth<700;let scale=Math.min(devicePixelRatio||1,small?1.25:2);
+  const W=()=>Math.round((cvs.clientWidth||1274)*scale);
+  let rot=1.2,last=0,vis=true,slow=0;
+  const draw=()=>P.draw(W(),0,rot,EARTH_L);
+  draw();
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.getElementById('track').addEventListener('scroll',e=>{vis=e.target.scrollLeft<CH[0].O+innerWidth},{passive:true});
+  function loop(now){
+    if(vis&&now-last>(small?50:33)){
+      const dt=Math.min(.1,(now-last)/1000);last=now;rot+=dt*2*Math.PI/180;
+      const t0=performance.now();draw();P.gl.finish();
+      if(performance.now()-t0>28&&++slow>4&&scale>.75){scale*=.75;slow=0}
+    }
+    requestAnimationFrame(loop);
+  }
+  if(!reduce)requestAnimationFrame(n=>{last=n;loop(n)});
+  return true;
+}
+function paintPortraits(){
+  const P=makeGL(document.createElement('canvas'));
+  const dpr=Math.min(devicePixelRatio||1,2);
+  document.querySelectorAll('canvas[data-k]').forEach(c=>{
+    const k=+c.dataset.k,css=c.clientWidth||+c.dataset.s||44,w=Math.round(css*dpr);
+    const ring=c.dataset.ring==='1',big=c.dataset.big==='1';
+    c.width=Math.round((ring?1.4:1)*w);c.height=w;
+    const g=c.getContext('2d');
+    if(!P){ // no WebGL: a simple shaded disc
+      g.fillStyle=c.dataset.c||'#999';g.beginPath();g.arc(c.width/2,w/2,w/2,0,7);g.fill();return;
+    }
+    const p=ring?Math.round(w*.62):w;P.draw(p,k,c.dataset.t?+c.dataset.t:.6,c.dataset.l?[.75,.25,.6]:big?EARTH_L:SUN_L);
+    const ox=(c.width-p)/2,oy=(w-p)/2;
+    const ringDraw=(front)=>{g.save();g.translate(c.width/2,w/2);g.rotate(-.2);g.beginPath();
+      if(front)g.rect(-c.width,0,c.width*2,c.width);else g.rect(-c.width,-c.width,c.width*2,c.width);g.clip();
+      for(let i=0;i<5;i++){g.strokeStyle=`rgba(${230-i*12},${210-i*14},${165-i*16},${.65-i*.08})`;g.lineWidth=p*.04;g.beginPath();g.ellipse(0,0,p*(.72+i*.08),p*(.16+i*.02),0,0,7);g.stroke()}
+      g.restore()};
+    if(ring)ringDraw(false);
+    g.drawImage(P.cvs,0,0,p,p,ox,oy,p,p);
+    if(ring)ringDraw(true);
+  });
+}
+
+/* ---------- fallback Earth without WebGL ---------- */
+{
+const cvs=document.getElementById('globe');
+if(cvs&&!glGlobe(cvs)){
+const N=Math.min(900,Math.round(cvs.clientWidth||760)),g=cvs.getContext('2d');cvs.width=N;cvs.height=N;
+const TW=1024,TH=512,PI=Math.PI;
+const hsh=(x,y,z)=>{let h=Math.imul(x,374761393)^Math.imul(y,668265263)^Math.imul(z,1440662683);h=Math.imul(h^(h>>>13),1274126177);h^=h>>>16;return (h&0xffff)/65535};
+const sm=t=>t*t*(3-2*t);
+const l3=(a,b,t)=>a+(b-a)*t;
+function vn(x,y,z){const xi=Math.floor(x),yi=Math.floor(y),zi=Math.floor(z),xf=sm(x-xi),yf=sm(y-yi),zf=sm(z-zi);
+  return l3(l3(l3(hsh(xi,yi,zi),hsh(xi+1,yi,zi),xf),l3(hsh(xi,yi+1,zi),hsh(xi+1,yi+1,zi),xf),yf),
+           l3(l3(hsh(xi,yi,zi+1),hsh(xi+1,yi,zi+1),xf),l3(hsh(xi,yi+1,zi+1),hsh(xi+1,yi+1,zi+1),xf),yf),zf)}
+function fbm(x,y,z,o){let a=.5,f=1,s=0,n=0;for(let i=0;i<o;i++){s+=a*vn(x*f,y*f,z*f);n+=a;a*=.5;f*=2.03}return s/n}
+const ss=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)};
+const DAY=new Uint8ClampedArray(TW*TH*3),CLD=new Uint8Array(TW*TH),CITY=new Uint8Array(TW*TH);
+const T=.555;
+for(let j=0;j<TH;j++){const lat=(.5-(j+.5)/TH)*PI,cl=Math.cos(lat),sl=Math.sin(lat),al=Math.abs(lat)*180/PI;
+ for(let i=0;i<TW;i++){const lo=(i+.5)/TW*2*PI,x=cl*Math.cos(lo),y=sl,z=cl*Math.sin(lo),k=j*TW+i;
+  const wx=fbm(x*1.5+9,y*1.5,z*1.5,2)-.5;
+  const h=fbm(x*1.9+wx*1.2,y*1.9+3.1,z*1.9-wx,5);
+  const ice=al+(fbm(x*6,y*6,z*6,2)-.5)*14;
+  let r,gg,b;
+  if(h>T){
+    const m=fbm(x*3+17,y*3,z*3,3),e=Math.min(1,(h-T)/.16);
+    const desert=ss(.52,.42,m)*ss(8,18,al)*ss(42,30,al);
+    r=l3(l3(58,92,e),206,desert);gg=l3(l3(118,112,e),170,desert);b=l3(l3(64,68,e),108,desert);
+    if(e>.75){const t=(e-.75)/.25;r=l3(r,150,t);gg=l3(gg,130,t);b=l3(b,110,t)}
+    if(ice>64){r=gg=236;b=244}
+    const c=fbm(x*48,y*48,z*48,2);if(c>.6&&ice<60)CITY[k]=Math.min(255,(c-.6)*900*(1-desert*.7));
+  }else{
+    const d=ss(T-.14,T,h);
+    r=l3(8,28,d);gg=l3(42,118,d);b=l3(98,170,d);
+    if(ice>72){r=gg=222;b=236}
+  }
+  DAY[k*3]=r;DAY[k*3+1]=gg;DAY[k*3+2]=b;
+  const cw=fbm(x*2+40,y*2,z*2,2);
+  const cv=fbm(x*3.2+cw*2.2,y*5+cw,z*3.2,5);
+  CLD[k]=255*ss(.5,.7,cv)*.9;
+ }}
+const R=N/2,tilt=.41,ct=Math.cos(tilt),st=Math.sin(tilt);
+let sx=.8,sy=-.18,sz=-.55;const sn=Math.hypot(sx,sy,sz);sx/=sn;sy/=sn;sz/=sn;
+const idx=[],LON=[],ROW=[],DAYF=[],SHD=[],RIM=[];
+for(let py=0;py<N;py++)for(let px=0;px<N;px++){
+  const nx=(px+.5-R)/R,ny=(R-py-.5)/R,q=nx*nx+ny*ny;if(q>1)continue;
+  const nz=Math.sqrt(1-q),d=nx*sx+ny*sy+nz*sz;
+  const y2=ny*ct-nx*st,x2=nx*ct+ny*st;
+  const lat=Math.asin(Math.max(-1,Math.min(1,y2))),lon=Math.atan2(x2,nz);
+  idx.push((py*N+px)*4);LON.push(lon/(2*PI)*TW);ROW.push(Math.min(TH-1,Math.floor((.5-lat/PI)*TH))*TW);
+  DAYF.push(ss(-.1,.18,d));SHD.push(.45+.75*Math.max(0,d));RIM.push(Math.pow(1-nz,2.6));
+}
+const img=g.createImageData(N,N),D=img.data,M=idx.length;
+let rot=0,last=0,vis=true;
+function draw(){
+  const o1=rot*TW,o2=rot*1.15*TW;
+  for(let n=0;n<M;n++){
+    const row=ROW[n];let u=(LON[n]+o1)%TW;if(u<0)u+=TW;let u2=(LON[n]+o2)%TW;if(u2<0)u2+=TW;
+    const k=row+(u|0),kc=row+(u2|0),p=k*3,df=DAYF[n],sh=SHD[n],ca=CLD[kc]/255;
+    let r=DAY[p]*sh,gg=DAY[p+1]*sh,b=DAY[p+2]*sh;
+    r=l3(r,255*sh,ca);gg=l3(gg,255*sh,ca);b=l3(b,255*sh,ca);
+    const city=CITY[k]*1.25*(1-ca*.8)*(1-df);
+    let nr=6+DAY[p]*.05+city,ng=12+DAY[p+1]*.06+city*.72,nb=30+DAY[p+2]*.12+city*.3;
+    nr+=ca*14;ng+=ca*18;nb+=ca*30;
+    const rim=RIM[n]*(.25+df*.9),i=idx[n];
+    D[i]=l3(nr,r,df)+rim*90;D[i+1]=l3(ng,gg,df)+rim*160;D[i+2]=l3(nb,b,df)+rim*255;D[i+3]=255;
+  }
+  g.putImageData(img,0,0);
+}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function loop(t){if(vis&&t-last>80){rot+=(t-last)/1000/180;last=t;draw()}requestAnimationFrame(loop)}
+draw();
+document.getElementById('track').addEventListener('scroll',e=>{vis=e.target.scrollLeft<CH[0].O+innerWidth},{passive:true});
+if(!reduce)requestAnimationFrame(t=>{last=t;loop(t)});
+}
+}
+
+/* ---------- fit the text panels between the top bar and the controls ---------- */
+function fitPanels(){
+  const W=innerWidth,H=innerHeight,st=document.body.style;
+  END_W=W<900?W:Math.max(900,W);TOTAL=endX+END_W;world.style.width=TOTAL+'px';
+  const pill=$('hl').getBoundingClientRect().bottom,hud=Math.max(pill,$('hr').getBoundingClientRect().bottom),low=H-$('hb').getBoundingClientRect().top;
+  st.setProperty('--tt',hud+10+'px');st.setProperty('--bb',low+10+'px');
+  document.querySelectorAll('.hero,.gate,.end').forEach(e=>{
+    const end=e.classList.contains('end');if(end){e.style.width=END_W+'px';e.classList.remove('tight')}
+    const t=(W<=480&&!end?pill:hud)+12,b=low+12,room=H-t-b;
+    e.style.setProperty('--pt',t+'px');e.style.setProperty('--pb',b+'px');
+    const tall=()=>{const k=[...e.children].map(c=>c.getBoundingClientRect()).filter(q=>q.height);return Math.max(...k.map(q=>q.bottom))-Math.min(...k.map(q=>q.top))};
+    let k=1;e.style.setProperty('--k',k);
+    if(end&&tall()>room)e.classList.add('tight');
+    while(tall()>room&&k>.77){k-=.04;e.style.setProperty('--k',k)}
+  });
+}
+
+/* ---------- label placement: every card finds a free spot ---------- */
+function layoutCards(){
+  fitPanels();
+  const vh=innerHeight,ly=vh*.52,sl=track.scrollLeft,obs=[];
+  const top=Math.max(96,Math.max($('hl').getBoundingClientRect().bottom,$('hr').getBoundingClientRect().bottom)+12),bot=Math.min(vh-74,$('hb').getBoundingClientRect().top-12);
+  const add=(b,p=8)=>obs.push({l:b.left+sl-p,r:b.right+sl+p,t:b.top-p,b:b.bottom+p});
+  document.querySelectorAll('.note,.zl,.brk,.brk em,.card.big,.b.moon,.gate>*,.hero>*,.end>*').forEach(e=>add(e.getBoundingClientRect()));
+  const cards=[...document.querySelectorAll('.card:not(.big)')];
+  cards.forEach(c=>{c.classList.remove('up','dn','sd','cmp');c.style.top='';c.style.left=c.dataset.x+'px';c.style.paddingTop=c.style.paddingBottom='0px';c.classList.add('dn')});
+  const dims=cards.map(c=>({c,x:+c.dataset.x,r:+c.dataset.r,w:c.offsetWidth,h:c.offsetHeight}));
+  dims.sort((a,b)=>a.x-b.x);
+  const hit=(q)=>{let a=0;for(const o of obs){if(o.r<q.l||o.l>q.r||o.b<q.t||o.t>q.b)continue;a+=(Math.min(o.r,q.r)-Math.max(o.l,q.l))*(Math.min(o.b,q.b)-Math.max(o.t,q.t))}return a};
+  const place=(d)=>{
+    const base=d.r+22;let best=null;
+    if(d.r>40){const q={l:d.x+d.r+18,r:d.x+d.r+18+d.w,t:ly-d.h/2,b:ly+d.h/2};if(q.t>=top&&q.b<=bot){const a=hit(q);best={s:'sd',off:0,q,a}}}
+    if(best&&best.a===0)return best;
+    for(let e=0;e<vh;e+=16){
+      const cands=[];
+      const upOff=base+e,upT=ly-upOff-d.h;if(upT>=top)cands.push({s:'up',off:upOff,q:{l:d.x,r:d.x+d.w,t:upT,b:ly-upOff}});
+      const dnOff=base+e,dnB=ly+dnOff+d.h;if(dnB<=bot)cands.push({s:'dn',off:dnOff,q:{l:d.x,r:d.x+d.w,t:ly+dnOff,b:dnB}});
+      if(!cands.length)break;
+      for(const k of cands){const a=hit(k.q);if(!best||a<best.a)best={...k,a};if(a===0)return best}
+    }
+    return best;
+  };
+  for(const d of dims){
+    d.c.classList.remove('cmp');
+    let best=place(d);
+    if((!best||best.a>0)&&d.c.querySelector('span')){d.c.classList.add('cmp');d.h=d.c.offsetHeight;d.w=d.c.offsetWidth;const b2=place(d);if(b2&&(!best||b2.a<best.a))best=b2;else if(best){d.c.classList.remove('cmp')}}
+    if(!best||best.a>0){ // make room: drop asides in the way, then slide sideways
+      const cand=best;
+      let ok=null;
+      for(let dx=0;dx<=420&&!ok;dx+=14){const x=d.x+dx;
+        for(const t of [ly-d.r-22-d.h,ly+d.r+22,top,bot-d.h,Math.max(top,Math.min(bot-d.h,ly-d.h/2))]){
+          if(t<top-1||t+d.h>bot+1)continue;
+          if(t<ly+d.r+4&&t+d.h>ly-d.r-4&&dx<(d.c.classList.contains('grp')?72:d.r+18))continue;
+          const q={l:x,r:x+d.w,t,b:t+d.h};if(hit(q)===0){ok={s:'sd',off:0,q,a:0,x};break}}}
+      if(ok)best=ok;else best=cand;
+    }
+    if(!best)best={s:'up',off:d.r+22,q:{l:d.x,r:d.x+d.w,t:ly-d.r-22-d.h,b:ly-d.r-22}};
+    d.c.classList.remove('dn');d.c.classList.add(best.s);
+    if(best.s==='sd'){d.c.style.left=best.q.l+'px';d.c.style.top=best.q.t+'px'}
+    else{d.c.style.left=d.x+'px';d.c.style.top='';d.c.style[best.s==='up'?'paddingBottom':'paddingTop']=best.off+'px'}
+    d.c.style.zIndex=Math.max(1,20-Math.round(best.off/40));
+    obs.push({l:best.q.l-8,r:best.q.r+8,t:best.q.t-8,b:best.q.b+8});
+  }
+}
+layoutCards();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layoutCards);
+let lt=0;addEventListener('resize',()=>{clearTimeout(lt);lt=setTimeout(layoutCards,150)});
+try{paintPortraits()}catch(_){}
+addEventListener('resize',()=>{sizeSky();drawSky();VW=innerWidth;hud()});
+sizeSky();drawSky();hud();
+const parked=()=>{const x=track.scrollLeft+VW/2;$('reticle').style.visibility=x>=endX||x<curCh(x).O?'hidden':''};
+track.addEventListener('scroll',parked,{passive:true});parked();
+}
+</script>
+</body>
+</html>

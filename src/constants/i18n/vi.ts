@@ -6646,6 +6646,8 @@ const vi = {
         "Chip đố bạn",
     "nav.chip.stickers":
         "In sticker",
+    "nav.chip.howFar":
+        "Xa là bao xa?",
     "seo.chipHolidayCard.title":
         "Thiệp Giáng sinh của Chip",
     "seo.chipHolidayCard.description":
@@ -6658,6 +6660,10 @@ const vi = {
         "In sticker của Chip — xem trước trên Laptop, Điện Thoại, hộp",
     "seo.chipStickers.description":
         "Chọn một hình trong kho vật phẩm của Chip và thả lên Laptop, Điện Thoại hay hộp để xem trước sticker trước khi in. Không mua, không tiêu điểm, chỉ xem trước.",
+    "seo.chipHowFar.title":
+        "Xa là bao xa? Cùng Chip bay ra rìa vũ trụ",
+    "seo.chipHowFar.description":
+        "Cuộn ngang cùng cáo Chip và cả nhà, từ Trái Đất qua các hành tinh, ngôi sao, thiên hà tới rìa vũ trụ quan sát được, khoảng cách vẽ đúng tỉ lệ. Miễn phí.",
     "chip.sticker.group.garage":
         "Garage",
     "chip.sticker.group.station":

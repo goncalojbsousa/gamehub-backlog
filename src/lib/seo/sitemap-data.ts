@@ -37,11 +37,13 @@ async function pageEntries(file: SitemapFile, now: Date): Promise<SitemapEntry[]
         // Bài Viết từ Chip: each article in the two languages it is written in, with its picture.
         const news = NEWS.map((n) => ({ loc: absoluteUrl(newsPath(n.slug)), lastmod: n.date.slice(0, 10), images: [absoluteUrl(newsCover(n))], only: NEWS_LOCALES }));
         // Thiệp Giáng sinh (doc 141): tạm chỉ bản tiếng Việt, như bài viết — các ngôn ngữ khác theo sau.
-        const pathsOnly = paths.filter((p) => p !== '/chip/holiday-card' && !isPrivatePath(p));
+        const pathsOnly = paths.filter((p) => p !== '/chip/holiday-card' && p !== '/chip/how-far' && !isPrivatePath(p));
         const holidayCard: SitemapEntry = { loc: absoluteUrl('/chip/holiday-card'), only: ['vi'] };
+        // "Xa là bao xa?" (doc 148): the journey is written in Vietnamese and English.
+        const howFar: SitemapEntry = { loc: absoluteUrl('/chip/how-far'), only: ['vi', 'en'] };
         // The quiz hub and one page per quiz; questions are written in Vietnamese and English.
         const quizzes = ['/chip/quiz', ...quizGames().map((g) => quizPath(g.id))].map((p): SitemapEntry => ({ loc: absoluteUrl(p), only: ['vi', 'en'] }));
-        return [...quizzes, ...pathsOnly.map((p): SitemapEntry => ({ loc: absoluteUrl(p) })), holidayCard, ...news, ...wikiSitemapEntries()];
+        return [...quizzes, ...pathsOnly.map((p): SitemapEntry => ({ loc: absoluteUrl(p) })), holidayCard, howFar, ...news, ...wikiSitemapEntries()];
     }
     const games = await indexableGames();
     if (file === 'categories') {

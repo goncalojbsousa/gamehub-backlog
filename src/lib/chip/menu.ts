@@ -1,6 +1,6 @@
 /**
  * Chip's menu (chủ dự án 20/12/2026, docs/nghiep-vu/61-menu-cua-chip.md): his
- * six pages (the station since 22/12/2026, doc 75; the Christmas card since
+ * pages (how-far since 27/12/2026, doc 148; (the station since 22/12/2026, doc 75; the Christmas card since
  * 25/12/2026, doc 141), in the order of the tab bar on /chip/*, then two features that
  * open where the player already is instead of a page of their own.
  *
@@ -18,6 +18,7 @@ export const CHIP_PAGES = [
     { href: '/chip/holiday-card', label: 'nav.chip.holidayCard', icon: '🎄' },
     { href: '/chip/quiz', label: 'nav.chip.quiz', icon: '❓' },
     { href: '/chip/stickers', label: 'nav.chip.stickers', icon: '🏷️' },
+    { href: '/chip/how-far', label: 'nav.chip.howFar', icon: '🌌' },
 ] as const;
 
 export type ChipPageHref = (typeof CHIP_PAGES)[number]['href'];

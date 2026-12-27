@@ -6644,6 +6644,8 @@ const ar: Catalogue = {
         "Chip يتحدّاك",
     "nav.chip.stickers":
         "طبع ملصقات",
+    "nav.chip.howFar":
+        "ما مدى البُعد؟",
     "seo.chipQuiz.title":
         "Chip يتحدّاك — ألغاز Game9K على مدار الساعة",
     "seo.chipQuiz.description":
@@ -6652,6 +6654,10 @@ const ar: Catalogue = {
         "طباعة ملصقات تشب — معاينة على الحاسوب المحمول والهاتف والصندوق",
     "seo.chipStickers.description":
         "اختر رسمًا من مخزون أغراض تشب وأفلته على الحاسوب المحمول أو الهاتف أو الصندوق لمشاهدة ملصق قبل الطباعة. لا شراء ولا نقاط، معاينة فقط.",
+    "seo.chipHowFar.title":
+        "ما مدى البُعد؟ حلّق مع Chip إلى حافة الكون",
+    "seo.chipHowFar.description":
+        "مرّر أفقيًا مع الثعلب Chip وعائلته من الأرض عبر الكواكب والنجوم والمجرات إلى حافة الكون المرصود، بمسافات مرسومة بمقياس حقيقي. مجانًا.",
     "chip.sticker.group.garage":
         "المرآب",
     "chip.sticker.group.station":

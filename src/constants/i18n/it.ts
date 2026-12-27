@@ -6644,6 +6644,8 @@ const it: Catalogue = {
         "Chip ti sfida",
     "nav.chip.stickers":
         "Stampa adesivi",
+    "nav.chip.howFar":
+        "Quanto è lontano?",
     "seo.chipQuiz.title":
         "Chip ti sfida — quiz Game9K 24/7",
     "seo.chipQuiz.description":
@@ -6652,6 +6654,10 @@ const it: Catalogue = {
         "La stampa degli adesivi di Chip — anteprima sul portatile, il telefono e la scatola",
     "seo.chipStickers.description":
         "Scegli un disegno dal inventario degli oggetti di Chip e lascialo sul portatile, sul telefono o sulla scatola per vedere un adesivo prima di stamparlo. Niente acquisti, niente punti, solo anteprima.",
+    "seo.chipHowFar.title":
+        "Quanto è lontano? Vola con Chip fino ai confini dell’universo",
+    "seo.chipHowFar.description":
+        "Scorri di lato con la volpe Chip e la sua famiglia, dalla Terra fino al limite dell’universo osservabile, con distanze in scala. Gratis.",
     "chip.sticker.group.garage":
         "Garage",
     "chip.sticker.group.station":

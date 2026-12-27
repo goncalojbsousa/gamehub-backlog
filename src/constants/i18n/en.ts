@@ -6644,6 +6644,8 @@ const en: Catalogue = {
         "Chip asks you",
     "nav.chip.stickers":
         "Print stickers",
+    "nav.chip.howFar":
+        "How far is far?",
     "seo.chipHolidayCard.title":
         "Chip's Christmas card",
     "seo.chipHolidayCard.description":
@@ -6656,6 +6658,10 @@ const en: Catalogue = {
         "Chip's sticker printing — preview on Laptop, Phone, box",
     "seo.chipStickers.description":
         "Pick a picture from Chip's item inventory and drop it on the Laptop, the Phone or the box to preview a sticker before printing. No buying, no points, just a preview.",
+    "seo.chipHowFar.title":
+        "How far is far? Fly to the edge of the universe with Chip",
+    "seo.chipHowFar.description":
+        "Scroll sideways with Chip the fox and family, from Earth past the planets, stars and galaxies to the edge of the observable universe, with distances drawn to scale. Free.",
     "chip.sticker.group.garage":
         "Garage",
     "chip.sticker.group.station":

@@ -6644,6 +6644,8 @@ const fr: Catalogue = {
         "Chip vous défie",
     "nav.chip.stickers":
         "Imprimer des autocollants",
+    "nav.chip.howFar":
+        "C’est loin comment ?",
     "seo.chipQuiz.title":
         "Chip vous défie — quizzes Game9K 24 h/24, 7 j/7",
     "seo.chipQuiz.description":
@@ -6652,6 +6654,10 @@ const fr: Catalogue = {
         "L'impression d'autocollants de Chip — aperçu sur l'ordinateur, le téléphone et la boîte",
     "seo.chipStickers.description":
         "Choisissez un dessin du stock d'objets de Chip et déposez-le sur l'ordinateur, le téléphone ou la boîte pour voir un autocollant avant de l'imprimer. Pas d'achat, pas de points, un aperçu seulement.",
+    "seo.chipHowFar.title":
+        "C’est loin comment ? Vole avec Chip jusqu’au bord de l’univers",
+    "seo.chipHowFar.description":
+        "Fais défiler avec le renard Chip et sa famille, de la Terre jusqu’au bord de l’univers observable, avec des distances à l’échelle. Gratuit.",
     "chip.sticker.group.garage":
         "Garage",
     "chip.sticker.group.station":

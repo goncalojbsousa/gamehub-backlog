@@ -6644,6 +6644,8 @@ const ko: Catalogue = {
         "Chip이 도전",
     "nav.chip.stickers":
         "스티커 인쇄",
+    "nav.chip.howFar":
+        "얼마나 멀어야 먼 걸까?",
     "seo.chipQuiz.title":
         "Chip이 도전 — Game9K 24/7 퀴즈",
     "seo.chipQuiz.description":
@@ -6652,6 +6654,10 @@ const ko: Catalogue = {
         "Chip의 스티커 인쇄 — 노트북, 휴대폰, 상자에서 미리보기",
     "seo.chipStickers.description":
         "Chip의 아이템 보관소에서 그림을 골라 노트북, 휴대폰 또는 상자 위에 놓아 인쇄 전에 스티커를 확인하세요. 구매 없음, 포인트 없음, 미리보기만.",
+    "seo.chipHowFar.title":
+        "얼마나 멀어야 먼 걸까? Chip과 우주 끝까지",
+    "seo.chipHowFar.description":
+        "여우 Chip 가족과 옆으로 스크롤하며 지구에서 행성, 별, 은하를 지나 관측 가능한 우주의 끝까지. 거리는 실제 비율입니다. 무료.",
     "chip.sticker.group.garage":
         "차고",
     "chip.sticker.group.station":

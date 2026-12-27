@@ -6644,6 +6644,8 @@ const hi: Catalogue = {
         "Chip आपको चुनौती देता है",
     "nav.chip.stickers":
         "स्टीकर प्रिंट करें",
+    "nav.chip.howFar":
+        "दूर कितना दूर है?",
     "seo.chipQuiz.title":
         "Chip आपको चुनौती देता है — Game9K 24/7 पहेलियाँ",
     "seo.chipQuiz.description":
@@ -6652,6 +6654,10 @@ const hi: Catalogue = {
         "Chip के स्टीकर कीप्रींट — लॅपटॉप, मोबाइल और बॉक्स पर पूर्वानुमान",
     "seo.chipStickers.description":
         "Chip के सामान संग्रह से कोई चित्र चुनें और लॅपटॉप, मोबाइल या बॉक्स पर छोड़ें чтобы स्टीकरप्रिंट से पहले पूर्वानुमान देखें। खरीदारी नहीं, कोई पॉइंट नहीं, केवल पूर्वानुमान।",
+    "seo.chipHowFar.title":
+        "दूर कितना दूर है? Chip के साथ ब्रह्मांड के किनारे तक",
+    "seo.chipHowFar.description":
+        "लोमड़ी Chip और उसके परिवार के साथ पृथ्वी से ग्रहों, तारों और आकाशगंगाओं को पार करते हुए दिखाई देने वाले ब्रह्मांड के किनारे तक, सही पैमाने पर। मुफ़्त।",
     "chip.sticker.group.garage":
         "गैरेज",
     "chip.sticker.group.station":

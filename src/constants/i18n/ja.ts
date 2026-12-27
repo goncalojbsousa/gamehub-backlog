@@ -6644,6 +6644,8 @@ const ja: Catalogue = {
         "Chipが挑戦",
     "nav.chip.stickers":
         "ステッカーを印刷",
+    "nav.chip.howFar":
+        "遠いってどれくらい？",
     "seo.chipQuiz.title":
         "Chipが挑戦 — Game9Kの24/7クイズ",
     "seo.chipQuiz.description":
@@ -6652,6 +6654,10 @@ const ja: Catalogue = {
         "Chipのステッカー印刷 — ノートPC、携帯、箱でプレビュー",
     "seo.chipStickers.description":
         "Chipのアイテム収集から絵を選び、ノートPC、携帯または箱の上に置いて、印刷前にステッカーを確認しましょう。購入なし、ポイントなし、プレビューのみ。",
+    "seo.chipHowFar.title":
+        "遠いってどれくらい？Chip と宇宙の果てへ",
+    "seo.chipHowFar.description":
+        "キツネの Chip と家族と一緒に横スクロール。地球から惑星、恒星、銀河を越え、観測できる宇宙の果てまで、距離は実際の比率です。無料。",
     "chip.sticker.group.garage":
         "ガレージ",
     "chip.sticker.group.station":

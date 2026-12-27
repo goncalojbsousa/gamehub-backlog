@@ -6644,6 +6644,8 @@ const zh: Catalogue = {
         "Chip 考考你",
     "nav.chip.stickers":
         "打印贴纸",
+    "nav.chip.howFar":
+        "到底有多远？",
     "seo.chipQuiz.title":
         "Chip 考考你 — Game9K 24/7 问答",
     "seo.chipQuiz.description":
@@ -6652,6 +6654,10 @@ const zh: Catalogue = {
         "Chip 的贴纸打印 — 在笔记本、手机、盒子上预览",
     "seo.chipStickers.description":
         "从 Chip 的物品库里选一张图，放到笔记本、手机或盒子上，在打印前预览贴纸。不购买、不花点数，仅预览。",
+    "seo.chipHowFar.title":
+        "到底有多远？和 Chip 一起飞向宇宙边缘",
+    "seo.chipHowFar.description":
+        "和小狐狸 Chip 一家一起横向滑动，从地球经过行星、恒星和星系，直到可观测宇宙的边缘，距离按真实比例绘制。免费。",
     "chip.sticker.group.garage":
         "车库",
     "chip.sticker.group.station":
