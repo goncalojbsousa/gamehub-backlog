@@ -1,0 +1,21 @@
+/* Ngọc Lục Giác. Đêm xanh, ngọc sáng, nút chính vàng. */
+:root { --deep: #1c2448; --paper: #f7f8ff; --card: #fff; --blue: #3f55c8; --gold: #ffc52e; --coral: #b8322b; --green: #1f7a45; --soft: #545c84; --line: rgba(28, 36, 72, .16); --pale: #e6e9fb; --accent: #ffc52e; }
+body { background: radial-gradient(ellipse at 50% 35%, #2b3b68, #141c38 55%, #090e20); user-select: none; -webkit-user-select: none; }
+#play { position: absolute; inset: 0; display: flex; flex-direction: column; padding: max(8px, env(safe-area-inset-top)) 8px max(8px, env(safe-area-inset-bottom)); gap: 6px; color: #fff; max-width: 1100px; margin: auto; }
+.bank { min-width: 150px; background: rgba(255, 255, 255, .95); color: var(--deep); } .bank span { color: var(--soft); }
+.goal { width: 100%; max-width: 520px; margin: 0 auto; } .meter { height: 10px; border-radius: 5px; background: #ffffff26; overflow: hidden; } .meter i { display: block; height: 100%; width: 0; background: #7ef6e4; transition: width .3s; }
+.goal p { display: flex; justify-content: space-between; margin: 4px 2px 0; font-size: 16px; line-height: 1.25; } .goal span { color: #ffe08a; }
+.area { position: relative; flex: 1; min-height: 0; }
+#scene { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+#scene:focus-visible { outline: 2px solid #8ff8eb; outline-offset: -2px; border-radius: 12px; }
+.slot { position: absolute; z-index: 1; min-width: 44px; min-height: 44px; padding: 0; border: 2px solid #6584b977; border-radius: 16px; background: transparent; touch-action: none; cursor: grab; }
+.slot[aria-pressed=true] { border-color: var(--gold); background: #ffc52e1c; } .slot:disabled { opacity: .35; cursor: default; }
+.tip { margin: 0; min-height: 38px; font-size: 15px; line-height: 1.3; text-align: center; color: #c9d4f5; text-wrap: balance; }
+.stages { display: grid; grid-template-columns: repeat(5, minmax(44px, 1fr)); gap: 8px; max-width: 400px; margin: 10px auto 0; } .stages button { min-height: 48px; border-radius: 14px; background: var(--pale); color: var(--deep); font: 800 19px/1 'Baloo 2', Jakarta, sans-serif; } .stages button.done { background: #cdf1dc; } .stages button.next { box-shadow: 0 0 0 3px var(--gold); } .stages button:disabled { opacity: .4; }
+.pic { display: block; width: 100%; height: 150px; margin: -4px 0 6px; }
+@media (max-height: 700px) { .pic { height: 96px; } }
+@media (max-height: 600px) { .pic { display: none; } }
+@media (min-width: 900px) and (min-height: 760px) { .pic { height: 230px; } }
+.veil.home { background: rgba(9, 14, 32, .35); }
+@media (max-height: 460px) { #play { gap: 2px; padding-top: 4px; padding-bottom: 4px; } .tip { min-height: 18px; font-size: 14px; } .round, .top .fx-sound { width: 44px; height: 44px; } .bank b { font-size: 19px; } .stages { grid-template-columns: repeat(10, minmax(44px, 1fr)); max-width: none; gap: 4px; } }
+@media (min-width: 900px) and (min-height: 620px) { .goal p { font-size: 19px; } .tip { font-size: 18px; } .bank b { font-size: 30px; } }

@@ -7024,6 +7024,8 @@ const ja: Catalogue = {
         "{game}クイズ：Chipからの問題",
     "seo.chipQuizGame.description":
         "Game9Kの{game}についての短い3問。採点なし、何度でも挑戦できます。",
+    "owngame.g9k-hex-gems.title":
+        "ヘックスジェム",
 };
 
 export default ja;

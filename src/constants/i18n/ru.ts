@@ -7024,6 +7024,8 @@ const ru: Catalogue = {
         "Викторина по игре {game}: вопросы от Chip",
     "seo.chipQuizGame.description":
         "Три коротких вопроса об игре {game} на Game9K. Без оценок, пробуйте сколько угодно.",
+    "owngame.g9k-hex-gems.title":
+        "Шестигранные самоцветы",
 };
 
 export default ru;

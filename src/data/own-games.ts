@@ -621,6 +621,15 @@ export const ownGames: OwnGame[] = [
         searchEn: 'City building village simulation strategy game, town planning, clean air.',
         category: 'puzzle',
     },
+    {
+        id: 'g9k-hex-gems',
+        title: 'Ngọc Lục Giác',
+        url: '/g/hex-gems/index.html',
+        image: '/g/covers/hex-gems.png',
+        description: 'Xếp khối ngọc lên bảng tổ ong, lấp kín một đường theo ba hướng để xoá. Mười chặng từ dễ đến khó, xoá liền nhiều lượt thì điểm nhân lên. Kéo thả hoặc chạm, không tính giờ, đủ 12 ngôn ngữ.',
+        searchEn: 'Hexa hexagon block puzzle, gem lines clear.',
+        category: 'puzzle',
+    },
 ];
 
 const OWN_IDS: ReadonlySet<string> = new Set(ownGames.map((g) => g.id));
@@ -691,4 +700,5 @@ export const OWN_GAME_SKILLS: Readonly<Record<string, readonly [string, string?]
     'g9k-color-lab': ['LOGIC', 'CREATIVITY'],
     'g9k-green-village': ['LOGIC', 'CREATIVITY'],
     'g9k-robot-workshop': ['MEMORY', 'CREATIVITY'],
+    'g9k-hex-gems': ['LOGIC'],
 };

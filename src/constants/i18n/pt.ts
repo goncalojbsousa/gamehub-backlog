@@ -7024,6 +7024,8 @@ const pt: Catalogue = {
         "Quiz de {game}: Chip pergunta",
     "seo.chipQuizGame.description":
         "Três perguntas curtas sobre {game} no Game9K. Sem notas, tente à vontade.",
+    "owngame.g9k-hex-gems.title":
+        "Gemas hexagonais",
 };
 
 export default pt;

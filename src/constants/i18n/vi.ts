@@ -7026,6 +7026,8 @@ const vi = {
         "Câu đố về {game}: Chip đố bạn",
     "seo.chipQuizGame.description":
         "Ba câu hỏi ngắn về game {game} trên Game9K. Không chấm điểm, chọn lại bao nhiêu lần cũng được.",
+    "owngame.g9k-hex-gems.title":
+        "Ngọc Lục Giác",
 };
 
 export type TranslationKey = keyof typeof vi;

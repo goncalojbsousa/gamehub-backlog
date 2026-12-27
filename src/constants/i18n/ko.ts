@@ -7024,6 +7024,8 @@ const ko: Catalogue = {
         "{game} 퀴즈: Chip의 질문",
     "seo.chipQuizGame.description":
         "Game9K의 {game}에 관한 짧은 세 문제. 점수 없이 몇 번이든 도전하세요.",
+    "owngame.g9k-hex-gems.title":
+        "육각 보석",
 };
 
 export default ko;

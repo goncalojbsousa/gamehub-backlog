@@ -7024,6 +7024,8 @@ const zh: Catalogue = {
         "{game}小测验：Chip 考考你",
     "seo.chipQuizGame.description":
         "关于 Game9K 游戏{game}的三道小题。不打分，可随意重试。",
+    "owngame.g9k-hex-gems.title":
+        "六角宝石",
 };
 
 export default zh;
