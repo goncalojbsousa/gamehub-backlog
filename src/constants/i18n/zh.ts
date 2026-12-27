@@ -6948,6 +6948,8 @@ const zh: Catalogue = {
         "Chip 的色彩实验室",
     "owngame.g9k-green-village.title":
         "Chip 建绿色村庄",
+    "owngame.g9k-hex-gems.title":
+        "六边形宝石",
     "today.title":
         "今日任务",
     "today.streakDays":

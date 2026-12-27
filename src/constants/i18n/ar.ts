@@ -6948,6 +6948,8 @@ const ar: Catalogue = {
         "مختبر الألوان مع Chip",
     "owngame.g9k-green-village.title":
         "Chip يبني قرية خضراء",
+    "owngame.g9k-hex-gems.title":
+        "جواهر الخلية السداسية",
     "today.title":
         "أهداف اليوم",
     "today.streakDays":

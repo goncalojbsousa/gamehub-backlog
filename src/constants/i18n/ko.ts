@@ -6948,6 +6948,8 @@ const ko: Catalogue = {
         "Chip의 색깔 실험실",
     "owngame.g9k-green-village.title":
         "Chip의 초록 마을 만들기",
+    "owngame.g9k-hex-gems.title":
+        "육각 보석",
     "today.title":
         "오늘의 목표",
     "today.streakDays":

@@ -69,6 +69,7 @@ export const OWN_GAME_DESCRIPTIONS_EN: Readonly<Record<string, string>> = {
     'g9k-chip-zoo': 'Chip hides in the crowd in five zoo areas, from the East African savanna to Antarctica. Find him as fast as you can; every find opens a card about a real animal, with its source. One shared zoo a day, and codes to challenge a friend to the same scenes.',
     'g9k-color-lab': 'Mix three lamps, then three inks, to match a target color in as few mixes as you can. See why adding lamps makes it brighter and adding ink makes it darker. A color set every day, codes for friends, and a mode that reads colors in words.',
     'g9k-green-village': 'Place homes, roads, trees, shops, workshops and bus stops on a map with a river and hills, then let 30 days go by. Plant trees to cool the homes, keep workshops away so the air stays clean, and add bus stops to thin the traffic. Twelve villages, plus one shared village every day.',
+    'g9k-hex-gems': 'Drag clusters of gems onto a honeycomb board. A line that fills up along any of three directions pops, and popping one right after another multiplies the score. Ten stages from easy to hard; run out of moves and the round stops.',
 };
 
 /** The game as a page in `locale` tells about it: an own game in English on `/en`, every other case as it is. */

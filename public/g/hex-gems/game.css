@@ -1,0 +1,5 @@
+/* Ngọc lục giác · kiểu riêng của game, nền và chữ chung ở shell.css. */
+.stage { flex-direction: column; }
+#board { display: block; touch-action: none; cursor: pointer; max-width: 100%; }
+.banner { position: absolute; left: 50%; top: 38%; transform: translate(-50%, -50%); padding: 10px 22px; border-radius: 999px; background: var(--panel); color: var(--ink); font-weight: 800; font-size: 20px; white-space: nowrap; box-shadow: 0 4px 18px rgba(0, 0, 0, .35); z-index: 4; }
+.next { position: absolute; left: 50%; top: 52%; transform: translateX(-50%); z-index: 4; }

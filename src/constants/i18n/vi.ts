@@ -6950,6 +6950,8 @@ const vi = {
         "Phòng màu của Chip",
     "owngame.g9k-green-village.title":
         "Chip Xây Làng Xanh",
+    "owngame.g9k-hex-gems.title":
+        "Ngọc lục giác",
     "today.title":
         "Nhiệm vụ hôm nay",
     "today.streakDays":

@@ -6948,6 +6948,8 @@ const hi: Catalogue = {
         "Chip की रंग प्रयोगशाला",
     "owngame.g9k-green-village.title":
         "Chip का हरा गाँव",
+    "owngame.g9k-hex-gems.title":
+        "षट्कोणीय मणियाँ",
     "today.title":
         "आज के लक्ष्य",
     "today.streakDays":

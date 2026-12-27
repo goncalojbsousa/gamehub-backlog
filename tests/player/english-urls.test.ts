@@ -60,6 +60,7 @@ const APPROVED = new Set(
     tide
     robot workshop
     green village
+    hex gems
     jam jams entries compute publish votes judges judging preview pairs
     starter kits html5 downloads host style
     nerve path levels

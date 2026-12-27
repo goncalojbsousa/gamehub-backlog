@@ -6948,6 +6948,8 @@ const ja: Catalogue = {
         "Chip の色の実験室",
     "owngame.g9k-green-village.title":
         "Chip の緑の村づくり",
+    "owngame.g9k-hex-gems.title":
+        "六角の宝石",
     "today.title":
         "今日のミッション",
     "today.streakDays":

@@ -6948,6 +6948,8 @@ const es: Catalogue = {
         "El laboratorio de color de Chip",
     "owngame.g9k-green-village.title":
         "Chip construye un pueblo verde",
+    "owngame.g9k-hex-gems.title":
+        "Gemas hexagonales",
     "today.title":
         "Metas de hoy",
     "today.streakDays":

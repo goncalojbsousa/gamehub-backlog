@@ -6948,6 +6948,8 @@ const ru: Catalogue = {
         "Цветная лаборатория Chip",
     "owngame.g9k-green-village.title":
         "Chip строит зелёную деревню",
+    "owngame.g9k-hex-gems.title":
+        "Гекса-самоцветы",
     "today.title":
         "Задания на сегодня",
     "today.streakDays":

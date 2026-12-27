@@ -69,6 +69,7 @@ model User {
   familyProfile           FamilyProfile? // Family opt-in state
   players                 Player[] // Phase 1: the account's primary player + guests merged into it
   curatedGames            GameCuration[]          @relation("GameCurationEditor")
+  ownGameReviews          OwnGameReview[]         @relation("OwnGameReviewEditor")
   dailyChallenges         DailyChallenge[]        @relation("DailyChallengeAuthor")
   studioMembers           StudioMember[] // E1: studios this adult belongs to (max 3)
   studioInvites           StudioInvite[]          @relation("StudioInviteCreator")
@@ -605,6 +606,22 @@ model GameCuration {
   updatedBy User? @relation("GameCurationEditor", fields: [updatedById], references: [id], onDelete: SetNull)
 
   @@index([updatedById], name: "idx_game_curation_updated_by")
+}
+
+// Admin › Game tự làm: kết quả duyệt năm cổng của một game tự làm (migration 20270306090000).
+model OwnGameReview {
+  gameSlug    String    @id @db.VarChar(64)
+  gScore      Int?      @db.SmallInt // cổng 1: điểm G 0–100
+  launchedOn  DateTime? @db.Date // cổng 5: ngày ra mắt, giờ Việt Nam
+  percentile  Int?      @db.SmallInt // cổng 5: phân vị E 0–100
+  fixedOnce   Boolean   @default(false)
+  checks      String[]  @default([]) // mục đã tick ở cổng 2–4
+  updatedAt   DateTime  @default(now()) @db.Timestamptz
+  updatedById String?   @db.Uuid
+
+  updatedBy User? @relation("OwnGameReviewEditor", fields: [updatedById], references: [id], onDelete: SetNull)
+
+  @@index([updatedById], name: "idx_own_game_review_updated_by")
 }
 
 // Nightly Q score (E3): Q = 0.35E + 0.15D + 0.15S + 0.15T + 0.10P + 0.10M.

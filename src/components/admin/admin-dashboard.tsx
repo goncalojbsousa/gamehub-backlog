@@ -10,20 +10,22 @@ import { SecuritySettings } from './security-settings';
 import { AuditLogs } from './audit-logs';
 import { GrowthStats } from './growth-stats';
 import { CurationPanel } from './curation-panel';
+import { OwnGamesReviewPanel } from './own-games-review-panel';
+import { useOwnGamesReviewCopy } from './own-games-review-copy';
 import { StudioPanel } from './studio-panel';
 import { FeedbackPanel } from './feedback-panel';
 import { MomentReportsPanel } from './moment-reports-panel';
 import { LinkHealthPanel } from './link-health-panel';
 import { useLinkHealthCopy } from './link-health-copy';
 import { useFeedbackCopy } from '@/src/app/[lang]/feedback/copy';
-import { FiUsers, FiFileText, FiFlag, FiBarChart2, FiLock, FiList, FiShare2, FiCheckSquare, FiPackage, FiAward, FiMessageSquare, FiHeart, FiLink } from 'react-icons/fi';
+import { FiUsers, FiFileText, FiFlag, FiBarChart2, FiLock, FiList, FiShare2, FiCheckSquare, FiPackage, FiAward, FiMessageSquare, FiHeart, FiLink, FiClipboard } from 'react-icons/fi';
 import Link from '@/src/components/locale-link';
 
 /**
  * TabType - Available admin dashboard tabs
  * Defines the different sections available in the admin dashboard
  */
-type TabType = 'curation' | 'studio' | 'links' | 'feedback' | 'moments' | 'users' | 'reviews' | 'reports' | 'stats' | 'growth' | 'security' | 'audit';
+type TabType = 'curation' | 'ownGames' | 'studio' | 'links' | 'feedback' | 'moments' | 'users' | 'reviews' | 'reports' | 'stats' | 'growth' | 'security' | 'audit';
 
 /**
  * AdminDashboard component - Main administrative interface
@@ -37,6 +39,7 @@ export const AdminDashboard: React.FC = () => {
   const { t } = useLanguage();
   const feedbackCopy = useFeedbackCopy();
   const linkCopy = useLinkHealthCopy();
+  const ownCopy = useOwnGamesReviewCopy();
 
   // State management for active tab and loading state
   const [activeTab, setActiveTab] = useState<TabType>('curation');
@@ -51,6 +54,8 @@ export const AdminDashboard: React.FC = () => {
   const tabs = [
     // E5: game review first - the daily job of an admin in phase 1.
     { id: 'curation', name: t('adm.tabCuration'), icon: <FiCheckSquare /> },
+    // Game tự làm: the five gates of an own game (front end only for now).
+    { id: 'ownGames', name: ownCopy.tab, icon: <FiClipboard /> },
     // E1: studio invites and the QA queue for games studios send.
     { id: 'studio', name: t('adm.tabStudio'), icon: <FiPackage /> },
     // Doc 33: games the nightly link check took off the shelves.
@@ -128,6 +133,7 @@ export const AdminDashboard: React.FC = () => {
         {activeTab === 'reports' && <ReportManagement />}
         {activeTab === 'stats' && <SystemStats />}
         {activeTab === 'curation' && <CurationPanel />}
+        {activeTab === 'ownGames' && <OwnGamesReviewPanel />}
         {activeTab === 'studio' && <StudioPanel />}
         {activeTab === 'growth' && <GrowthStats />}
         {activeTab === 'security' && <SecuritySettings />}
