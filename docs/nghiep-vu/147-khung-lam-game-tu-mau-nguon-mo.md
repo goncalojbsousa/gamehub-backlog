@@ -138,3 +138,30 @@ Mỗi bước ghi rõ **ai làm**, **bằng chứng**, và **cổng dừng**. Ag
 Suy ra: game tự làm tiếp theo **không nên là puzzle** (ngăn xếp đông nhất, chính là chỗ Ngọc Lục Giác đang kẹt), và nên nhắm ô thưa mà điều lệ cho phép → **memory** (8 game) hoặc một trò Việt Nam mà Poki/CrazyGames không có (như Ô ăn quan, Cờ caro đã làm). Shooter bị loại vì điều lệ cấm bắn giết.
 
 **Quy tắc cân bằng:** thêm game nhanh hơn kéo người chơi thì kệ chỉ chật thêm. Mỗi đợt làm game nên đi kèm một việc kéo người chơi (SEO/chia sẻ/mùa lễ) — xem `docs/nghiep-vu/96-chia-se-va-seo.md`.
+
+## 10. Kiểm kê migration (đọc `main` + đối chiếu Supabase `dqvyocmurgutmcksexts`, 27/12/2026)
+
+Cách làm: liệt kê 152 thư mục `prisma/migrations/*` trên `origin/main`, tính SHA-256 từng `migration.sql` (đúng cách Prisma tính checksum), rồi đối chiếu bảng `_prisma_migrations` bằng truy vấn chỉ đọc.
+
+| Chỉ số | Giá trị |
+| --- | --- |
+| File migration trên `main` | 152 (không file nào thiếu `migration.sql`) |
+| Dòng trong `_prisma_migrations` | 149 — `finished_at IS NULL`: 0, `rolled_back_at`: 0 |
+| Dòng có tên không có trên `main` | 0 |
+| Checksum khớp file (mẫu 12 dòng mới nhất) | 12/12 khớp |
+| `20270306090000_own_game_review` | **đã áp**, checksum `f636a115cdaec23cec677b08deaec9a593f33e969021028f87330c6011b5276b` |
+
+**Ba migration trên `main` chưa có trong lịch sử**, và trạng thái thật khác nhau:
+
+| Migration | Việc nó làm | Trạng thái DB thật | Xử lý |
+| --- | --- | --- | --- |
+| `20261223183000_own_game_music_hall` | `INSERT` một dòng `GameCuration` cho `g9k-music-hall`, `ON CONFLICT DO NOTHING` | **chưa chạy** (0 dòng). Game vẫn hiện trên kệ nhờ `catalogueRows()` — nhưng không có dòng riêng nên admin không sửa được shelf/tuổi của nó | An toàn, idempotent → nên áp + ghi lịch sử |
+| `20270302090000_wiki_game_share` | Mở rộng `ShareLink_kind_check` thêm `WIKI`, thêm `ShareLink_wiki_check` | **đã chạy nhưng không ghi lịch sử**: constraint có `WIKI`, `ShareLink_wiki_check` tồn tại, 1 liên kết WIKI đang sống | **Không chạy lại câu SQL**: `ADD CONSTRAINT` sẽ lỗi "already exists". Chỉ INSERT dòng lịch sử |
+| `20270215090000_own_game_chip_gloss_paint` | `INSERT` dòng `GameCuration` cho `g9k-chip-gloss-paint` | **đúng như file ghi**: đầu file có dòng "CHƯA ÁP"; game có `public/g/chip-gloss-paint/` nhưng **chưa có mặt trong `src/data/own-games.ts`** | Giữ nguyên, chờ game được duyệt |
+
+**Rủi ro thật:** nếu ai đó chạy `prisma migrate deploy` với DB production, cả ba migration trên sẽ được áp lại từ đầu. `wiki_game_share` sẽ **chết giữa chừng** ở câu `ALTER TABLE "ShareLink" ADD CONSTRAINT "ShareLink_wiki_check"` (ràng buộc đã tồn tại). Vì vậy phải ghi lại lịch sử cho nó trước, rồi mới để Prisma tự chạy.
+
+**Quy trình bổ sung cho khung ở mục 3 (bước 7):** sau khi áp migration, chạy ba câu và dán kết quả vào hồ sơ nghiệp vụ —
+`SELECT migration_name, checksum FROM "_prisma_migrations" WHERE migration_name = '<tên>';` (phải có đúng 1 dòng, checksum bằng SHA-256 của file),
+`SELECT count(*) FROM "<bảng mới>";`,
+và một phép kiểm đối tượng thật (`to_regclass` / `pg_constraint`) để chắc rằng áp thành công chứ không phải chỉ ghi lịch sử.
