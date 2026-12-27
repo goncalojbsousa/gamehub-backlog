@@ -18,4 +18,4 @@ Người chơi viết một câu, Chip diễn thành phim hoạt hình trên chi
 
 ## Nguồn và giấy phép
 
-Phát triển từ "Direct Your Own Cartoon" của Janelle Ghanem, giấy phép MIT (`public/chip-tv/license.txt`, ghi công ở chân tivi). three.js: MIT. Mô hình tivi và bàn: tên tệp trùng mô hình CC0 của Poly Haven, **chưa kiểm chứng**.
+Phát triển từ "Direct Your Own Cartoon" của Janelle Ghanem, giấy phép MIT (giữ bản quyền trong `public/chip-tv/license.txt` và đầu `index.html` vì MIT bắt buộc; chủ dự án bỏ dòng ghi công hiện trên trang ngày 28/12/2026). three.js: MIT. Mô hình tivi và bàn: tên tệp trùng mô hình CC0 của Poly Haven, **chưa kiểm chứng**.

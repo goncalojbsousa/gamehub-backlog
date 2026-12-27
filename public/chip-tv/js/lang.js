@@ -23,5 +23,4 @@
   $('.ideas span').textContent = 'Try:';
   const ideas = ['a shark eats pizza on the moon', 'grandma chases a giant donut', 'a sleepy robot loves a cactus'];
   document.querySelectorAll('.ideas button').forEach((b, i) => { b.textContent = ideas[i]; });
-  $('#credit').textContent = 'Original code: Janelle Ghanem';
 })();
