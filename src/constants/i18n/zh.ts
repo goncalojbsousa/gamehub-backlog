@@ -5221,7 +5221,9 @@ const zh: Catalogue = {
     "tb.lab.open":
         "轨道实验室",
     "manifesto.mission":
-        "携手爱护人类所获赠的世界，彼此相爱。",
+        "全家人一起玩的教育类游戏：和 Chip 一起探索科学。",
+    "manifesto.footer":
+        "全家人一起和 Chip 玩、一起学。",
     "pmenu.tip.tools":
         "房屋、树木、船、云……放到小组的星球上",
     "pmenu.tip.view":

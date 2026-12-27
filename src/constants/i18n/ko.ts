@@ -5221,7 +5221,9 @@ const ko: Catalogue = {
     "tb.lab.open":
         "궤도 실험실",
     "manifesto.mission":
-        "사람에게 주어진 세상을 함께 돌보고, 서로 사랑해요.",
+        "가족이 함께 즐기는 교육 게임: Chip과 함께 과학을 탐구해요.",
+    "manifesto.footer":
+        "가족 모두가 Chip과 함께 놀고, 함께 배워요.",
     "pmenu.tip.tools":
         "집, 나무, 배, 구름… 그룹 행성에 놓기",
     "pmenu.tip.view":

@@ -5221,7 +5221,9 @@ const pt: Catalogue = {
     "tb.lab.open":
         "Laboratório de órbitas",
     "manifesto.mission":
-        "Juntos, cuidar do mundo que foi dado às pessoas, e amar uns aos outros.",
+        "Jogos educativos para a família toda jogar junta: explore a ciência com o Chip.",
+    "manifesto.footer":
+        "Toda a família joga e aprende junto com o Chip.",
     "pmenu.tip.tools":
         "Casas, árvores, barcos, nuvens… para colocar no planeta do grupo",
     "pmenu.tip.view":
