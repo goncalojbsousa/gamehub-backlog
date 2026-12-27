@@ -21,6 +21,14 @@ const ko: StickerCopy = {
     empty: '아직 스티커를 인쇄하지 않았습니다. 위에서 그림을 고르고 사물을 탭하세요.',
     hint: '드래그로 둘러보고, Ctrl + 휠로 확대합니다.',
     loading: 'Chip이 스티커 미리보기를 열고 있습니다…',
+    studio: {
+        tapObject: "{target}을(를) 눌러 붙이세요. 마우스로 끌어도 됩니다.",
+        adjust: "스티커를 끌어 옮기세요. 아래에서 크기와 방향을 바꿉니다.",
+        center: "가운데에 붙이기",
+        size: "너비 {n} mm",
+        turnLeft: "왼쪽으로 돌리기",
+        turnRight: "오른쪽으로 돌리기",
+    },
     print: {
         open: "A4 인쇄 / 미리보기",
         close: "닫기",

@@ -21,6 +21,14 @@ const zh: StickerCopy = {
     empty: '还没有打印贴纸。在上方选一张图，然后点击物体。',
     hint: '拖动可环视，Ctrl + 滚轮可缩放。',
     loading: 'Chip 正在打开贴纸预览…',
+    studio: {
+        tapObject: "点一下{target}贴上。用鼠标也可以拖过去。",
+        adjust: "拖动贴纸可移动，下面可调大小和旋转。",
+        center: "贴在中间",
+        size: "宽 {n} mm",
+        turnLeft: "向左转",
+        turnRight: "向右转",
+    },
     print: {
         open: "A4 打印 / 预览",
         close: "关闭",

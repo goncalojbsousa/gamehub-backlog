@@ -21,6 +21,14 @@ const pt: StickerCopy = {
     empty: 'Ainda não há autocolante impresso. Escolha um desenho acima e toque num objeto.',
     hint: 'Arraste para olhar, Ctrl + roda para aproximar.',
     loading: 'O Chip está a abrir a pré-visualização dos autocolantes…',
+    studio: {
+        tapObject: "Toque em {target} para colar. Com o mouse dá para arrastar.",
+        adjust: "Arraste o adesivo para mover. Tamanho e giro abaixo.",
+        center: "Colar no meio",
+        size: "{n} mm de largura",
+        turnLeft: "Girar à esquerda",
+        turnRight: "Girar à direita",
+    },
     print: {
         open: "Imprimir A4 / Pré-visualização",
         close: "Fechar",

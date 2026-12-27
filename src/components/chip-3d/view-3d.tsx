@@ -10,7 +10,7 @@ const Stage = dynamic(() => import('./stages').then((m) => m.Stage), { ssr: fals
 export function View3D({ layout, width, children }: { layout: Layout; width: string; children: ReactNode }) {
     const [on, setOn] = useState(false);
     const [failed, setFailed] = useState(false);
-    // Printing stickers only works in 3D, so that page opens there; 2D stays the server-rendered fallback.
+    // The sticker page opens in 3D; its 2D tab is the flat sticker table and the server-rendered view.
     useEffect(() => {
         if (layout === 'sticker') setOn(true);
     }, [layout]);

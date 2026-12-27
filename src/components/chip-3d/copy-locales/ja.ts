@@ -21,6 +21,14 @@ const ja: StickerCopy = {
     empty: 'まだステッカーは印刷されていません。上で絵を選び、物体をタップしてください。',
     hint: 'ドラッグで見回し、Ctrl + ホイールで拡大縮小。',
     loading: 'Chip がステッカーのプレビューを開いています…',
+    studio: {
+        tapObject: "{target}をタップして貼ります。マウスならドラッグもできます。",
+        adjust: "ステッカーはドラッグで移動。下で大きさと向きを調整。",
+        center: "まんなかに貼る",
+        size: "幅 {n} mm",
+        turnLeft: "左に回す",
+        turnRight: "右に回す",
+    },
     print: {
         open: "A4印刷 / プレビュー",
         close: "閉じる",

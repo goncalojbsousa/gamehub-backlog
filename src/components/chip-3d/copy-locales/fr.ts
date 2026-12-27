@@ -21,6 +21,14 @@ const fr: StickerCopy = {
     empty: 'Aucun autocollant imprimé. Choisissez un dessin ci-dessus et touchez un objet.',
     hint: 'Faites glisser pour regarder, Ctrl + molette pour zoomer.',
     loading: 'Chip ouvre l\'aperçu des autocollants…',
+    studio: {
+        tapObject: "Touche : {target}, pour le coller. À la souris, tu peux aussi le glisser.",
+        adjust: "Glisse le sticker pour le déplacer. Taille et rotation en dessous.",
+        center: "Coller au milieu",
+        size: "{n} mm de large",
+        turnLeft: "Tourner à gauche",
+        turnRight: "Tourner à droite",
+    },
     print: {
         open: "Imprimer A4 / Aperçu",
         close: "Fermer",
