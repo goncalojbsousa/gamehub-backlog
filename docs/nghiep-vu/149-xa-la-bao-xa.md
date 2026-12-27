@@ -20,6 +20,10 @@ Chủ dự án (27/12/2026): đưa trang hành trình vũ trụ vào Game9K như
 - Không có kho đồ, điểm, mở khoá hay lưu tiến độ. Garage và Trạm 9KShip chỉ tính từ tiến độ thật của người chơi (tài liệu 44, 75).
 - Không database, không đăng nhập.
 
+## Ngoại lệ
+
+- Biểu tượng ngắm dùng hình `/brand/chip-items/9kship.svg`. Chủ dự án cho phép ngày 28/12/2026 vì đây là chuyến bay để xem, không phải game. Ngoại lệ chỉ áp cho đúng hình này trên trang này (`tests/player/my-chip.test.ts`).
+
 ## Nguồn
 
 - Ý tưởng cuộn ngang đúng tỉ lệ phỏng theo "If the Moon Were Only 1 Pixel" của Josh Worth (ghi công ngay trên trang).

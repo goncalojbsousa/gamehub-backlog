@@ -19,7 +19,11 @@ test('what is worn, back to front, as picture files only', () => {
 
 test('no game file asks for or draws the Garage items, and the page has no answer for one', () => {
     for (const f of readdirSync(path.join(ROOT, 'public/g'), { recursive: true }) as string[]) {
-        if (/\.(js|html|css)$/.test(f) && !f.startsWith('vendor')) assert.doesNotMatch(read(`public/g/${f}`), /['"`(]\/brand\/chip-items|chipLoadout|chip_look|G9K\.chip\b/, f);
+        if (!/\.(js|html|css)$/.test(f) || f.startsWith('vendor')) continue;
+        let text = read(`public/g/${f}`);
+        // One exception (owner, 28/12/2026): "Xa là bao xa?" is a journey to look at, not a game; its aiming mark is the plain 9KShip.
+        if (/^how-far[\\/]/.test(f)) text = text.replaceAll('"/brand/chip-items/9kship.svg"', '""');
+        assert.doesNotMatch(text, /['"`(]\/brand\/chip-items|chipLoadout|chip_look|G9K\.chip\b/, f);
     }
     assert.equal(parseSdkMessage({ type: 'g9k:chip' }, 'https://game9k.com', ['https://game9k.com']), null);
     for (const f of ['src/components/play/use-play-session.ts', 'src/lib/player/playSession.ts', 'src/app/[lang]/play/[id]/play-game-frame.tsx']) assert.doesNotMatch(read(f), /chip-items|chipLoadout|loadout/i, f);
