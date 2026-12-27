@@ -22,6 +22,7 @@ export const SITEMAP_PAGES = [
     '/chip/bakery',
     '/chip/holiday-card',
     '/chip/tv',
+    '/chip/how-far',
     '/events',
     '/events/christmas-season',
     '/leaderboard',

@@ -7,7 +7,7 @@
  *    9KShip in the corner), no new page;
  *  - the words in all 12 languages, "Chip" in Latin letters;
  *  - light: the dropdown and the menu panel are import()ed, never in a page's first load;
- *  - the tab bar sits on the ten Chip pages.
+ *  - the tab bar sits on the eleven Chip pages.
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -22,7 +22,7 @@ const LOCALES = ['vi', 'en', 'zh', 'es', 'hi', 'ar', 'fr', 'pt', 'ru', 'ja', 'ko
 
 test('Chip is a main menu entry, current on every page under /chip and nowhere else', () => {
     assert.ok(NAV_ITEMS.some((i) => i.href === '/chip'));
-    for (const p of ['/chip', '/chip/home', '/chip/garage', '/chip/station', '/chip/family', '/chip/bakery', '/chip/holiday-card', '/chip/quiz', '/chip/stickers', '/chip/tv']) assert.equal(activeNav(p), '/chip', p);
+    for (const p of ['/chip', '/chip/home', '/chip/garage', '/chip/station', '/chip/family', '/chip/bakery', '/chip/holiday-card', '/chip/quiz', '/chip/stickers', '/chip/tv', '/chip/how-far']) assert.equal(activeNav(p), '/chip', p);
     assert.equal(activeNav('/family'), '/family', '/family is the family hub, not Họ nhà Cún');
     assert.equal(activeNav('/chipper'), null);
     assert.equal(chipPageOf('/chip'), '/chip');
@@ -31,13 +31,14 @@ test('Chip is a main menu entry, current on every page under /chip and nowhere e
     assert.equal(chipPageOf('/chip/holiday-card'), '/chip/holiday-card');
     assert.equal(chipPageOf('/chip/quiz'), '/chip/quiz');
     assert.equal(chipPageOf('/chip/stickers'), '/chip/stickers');
+    assert.equal(chipPageOf('/chip/how-far'), '/chip/how-far');
     assert.equal(chipPageOf('/family'), null);
 });
 
-test('the entries: ten Chip pages with English paths, then the two features', () => {
+test('the entries: eleven Chip pages with English paths, then the two features', () => {
     assert.deepEqual(
         CHIP_PAGES.map((p) => p.href),
-        ['/chip', '/chip/home', '/chip/garage', '/chip/station', '/chip/family', '/chip/bakery', '/chip/holiday-card', '/chip/quiz', '/chip/stickers', '/chip/tv'],
+        ['/chip', '/chip/home', '/chip/garage', '/chip/station', '/chip/family', '/chip/bakery', '/chip/holiday-card', '/chip/quiz', '/chip/stickers', '/chip/tv', '/chip/how-far'],
     );
     for (const p of CHIP_PAGES) assert.match(p.href, /^\/chip(\/[a-z-]+)?$/);
     assert.deepEqual(
@@ -101,7 +102,7 @@ test('keyboard and ARIA of the dropdown', () => {
     assert.match(panel, /min-h-12/);
 });
 
-test('the tab bar is on the ten Chip pages', () => {
+test('the tab bar is on the eleven Chip pages', () => {
     for (const p of CHIP_PAGES) {
         const page = read(`src/app/[lang]${p.href}/page.tsx`);
         assert.match(page, new RegExp(`<ChipTabs current="${p.href}"`), p.href);

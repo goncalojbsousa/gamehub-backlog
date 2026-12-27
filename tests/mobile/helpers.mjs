@@ -55,6 +55,7 @@ export const PAGES = [
     '/chip/bakery',
     // Thiệp Giáng sinh 3D của Chip (doc 141): the framed card app, no sideways scroll.
     '/chip/holiday-card',
+    '/chip/how-far',
     // Bài Viết từ Chip (doc 94): the list and one article.
     '/news',
     '/news/molecule-lab-guide',

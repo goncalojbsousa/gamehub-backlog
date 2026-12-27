@@ -58,6 +58,7 @@ const APPROVED = new Set(
     pea garden scene design plan models sprites
     breeder color lab hex gems
     tide
+    how far
     robot workshop
     green village
     jam jams entries compute publish votes judges judging preview pairs

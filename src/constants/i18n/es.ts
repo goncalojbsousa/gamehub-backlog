@@ -6646,6 +6646,8 @@ const es: Catalogue = {
         "Chip te reta",
     "nav.chip.stickers":
         "Imprimir pegatinas",
+    "nav.chip.howFar":
+        "¿Qué tan lejos es lejos?",
     "seo.chipQuiz.title":
         "Chip te reta — preguntas de Game9K 24/7",
     "seo.chipQuiz.description":
@@ -6654,6 +6656,10 @@ const es: Catalogue = {
         "Impresión de pegatinas de Chip — vista previa en el portátil, el teléfono y la caja",
     "seo.chipStickers.description":
         "Elige un dibujo del inventario de objetos de Chip y suéltalo sobre el portátil, el teléfono o la caja para ver una pegatina antes de imprimirla. Sin comprar, sin puntos, solo vista previa.",
+    "seo.chipHowFar.title":
+        "¿Qué tan lejos es lejos? Vuela con Chip al borde del universo",
+    "seo.chipHowFar.description":
+        "Desliza de lado con el zorro Chip y su familia, desde la Tierra hasta el borde del universo observable, con distancias a escala. Gratis.",
     "chip.sticker.group.garage":
         "Garaje",
     "chip.sticker.group.station":
