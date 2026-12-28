@@ -38,7 +38,7 @@
     }
 
     // ─── Picture ───
-    var on = false, round = false, job = null, clip = null;
+    var on = false, round = false, job = null, clip = null, take = 0; // take: which round a clip belongs to
     try { on = localStorage.getItem(KEY) === '1'; } catch (e) { /* storage refused */ }
     var small = document.createElement('canvas'), pen = small.getContext('2d');
     function source() {
@@ -75,7 +75,7 @@
         var stream = small.captureStream(FPS), sound = null;
         try { sound = soundTrack(); } catch (e) { /* a silent clip */ }
         if (sound) stream.addTrack(sound);
-        var j = job = { stream: stream, before: null, at: 0, drawn: 0 };
+        var j = job = { stream: stream, before: null, at: 0, drawn: 0, take: take };
         j.seg = segment(j);
         dot.hidden = false;
         requestAnimationFrame(function step(now) {
@@ -101,7 +101,7 @@
         if (j.seg.rec.state !== 'inactive') j.seg.rec.stop();
         last.done.then(function (got) {
             j.stream.getVideoTracks().forEach(function (t) { t.stop(); });
-            if (!keep || !got.parts.length) return;
+            if (!keep || j.take !== take || !got.parts.length) return;
             var kind = type.split(';')[0];
             clip = new File(got.parts, 'chip-' + found[1] + (kind === 'video/mp4' ? '.mp4' : '.webm'), { type: kind });
             show();
@@ -120,7 +120,8 @@
     var toggle = button(function () {
         on = !on;
         try { localStorage.setItem(KEY, on ? '1' : '0'); } catch (e) { /* kept for this visit */ }
-        if (!on) end(false); else { try { soundTrack(); } catch (e) { /* a silent clip */ } if (round) begin(); }
+        // switched off mid-round: what is on tape can be saved at once, however short
+        if (!on) end(true); else { try { soundTrack(); } catch (e) { /* a silent clip */ } if (round) begin(); }
         show();
     });
     var save = button(function () {
@@ -146,7 +147,7 @@
         toggle.setAttribute('aria-pressed', String(on));
         save.textContent = tr('⬇ Lưu video', '⬇ Save video');
         dare.textContent = tr('🔗 Thách bạn', '🔗 Challenge');
-        save.hidden = dare.hidden = !clip || round;
+        save.hidden = dare.hidden = !clip || !!job;
         tell();
     }
 
@@ -157,7 +158,7 @@
     function tell() { if (mounted && window.parent !== window) window.parent.postMessage({ type: 'g9k:clip' }, location.origin); }
     window.G9KClip = {
         state: function () {
-            return { on: on, file: round ? null : clip, link: link, toggleLabel: toggle.textContent, saveLabel: save.textContent };
+            return { on: on, file: job ? null : clip, link: link, toggleLabel: toggle.textContent, saveLabel: save.textContent };
         },
         toggle: function () { toggle.onclick(); }
     };
@@ -165,7 +166,7 @@
     var roundStart = G9K.roundStart, roundEnd = G9K.roundEnd;
     G9K.roundStart = function () {
         var result = roundStart.apply(G9K, arguments);
-        end(false); round = true; clip = null;
+        end(false); round = true; clip = null; take++;
         show();
         // the menu closes in the same click: start once the board is drawn
         setTimeout(function () { if (round) begin(); }, 120);
