@@ -34,7 +34,8 @@ export interface FrameSandbox {
 
 export function frameSandbox(gameUrl: string, pageOrigin: string, own: boolean): FrameSandbox {
     const keep = { sandbox: `${BASE_SANDBOX} allow-same-origin`, opaque: false };
-    if (own) return keep;
+    // Our own games may also hand the player a file they asked to keep (the clip of a round, public/g/clip.js).
+    if (own) return { sandbox: `${keep.sandbox} allow-downloads`, opaque: false };
     let url: URL;
     try {
         url = new URL(gameUrl, pageOrigin);

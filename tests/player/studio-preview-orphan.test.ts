@@ -31,7 +31,8 @@ test('G3: the preview frame is the shelf frame (sandbox, features, referrer) at 
     assert.ok(own.opaque);
     assert.doesNotMatch(own.sandbox, /allow-same-origin/);
     const play = read('src/app/[lang]/play/[id]/play-game-frame.tsx');
-    assert.ok(play.includes(`allow="${PLAY_FRAME_ALLOW}"`), 'play page frame features changed: update PLAY_FRAME_ALLOW');
+    // Own games add web-share for their round video; every other game gets exactly the preview's features.
+    assert.ok(play.includes(`allow={own ? '${PLAY_FRAME_ALLOW}; web-share' : '${PLAY_FRAME_ALLOW}'}`), 'play page frame features changed: update PLAY_FRAME_ALLOW');
     assert.match(play, /frameSandbox\(game\.url/);
     // The tester page uses the same frame now (it used to keep allow-same-origin for every link).
     const inspector = read('src/app/[lang]/playground/test-game/inspector-view.tsx');

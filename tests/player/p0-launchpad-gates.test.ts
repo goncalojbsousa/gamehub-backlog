@@ -7,6 +7,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
+import { join } from 'node:path';
 import {
     DEFAULT_RETENTION, MIN_SOFT_LAUNCH_DAYS, MIN_SOFT_LAUNCH_PLAYS, canExpand, daysBetween, failingMetrics, retentionFor, sampleState, thresholdsFor, type Metrics,
 } from '../../src/lib/expert/rules';
@@ -216,7 +217,7 @@ test('the submission refuses a game served from Game9K itself', async () => {
 test('frame sandbox: allow-same-origin only where it cannot reach Game9K', () => {
     const page = 'https://game9khub.vercel.app';
     const same = `${BASE_SANDBOX} allow-same-origin`;
-    assert.deepEqual(frameSandbox('/g/snow-plow/', page, true), { sandbox: same, opaque: false });
+    assert.deepEqual(frameSandbox('/g/snow-plow/', page, true), { sandbox: `${same} allow-downloads`, opaque: false });
     assert.deepEqual(frameSandbox('https://html5.gamemonetize.co/abc/', page, false), { sandbox: same, opaque: false });
     for (const url of ['/g/rogue.html', 'https://game9khub.vercel.app/x', 'https://game9khub-git-dev.vercel.app/x', 'http://localhost:3000/x']) {
         const pageOrigin = url.startsWith('http://localhost') ? 'http://localhost:3000' : page;
@@ -267,4 +268,12 @@ test('rules page is public and linked from the studio guide and the submit form'
     // A verdict is written to the thread in the same transaction as the status.
     const admin = readFileSync('src/app/api/admin/studio/submissions/[id]/route.ts', 'utf8');
     assert.match(admin, /submissionMessage\.create\([^)]*kind: 'VERDICT'/);
+});
+
+test('round videos: the three chosen games load the recorder, which starts off and records no camera or mic', () => {
+    const read = (path: string) => readFileSync(join(process.cwd(), path), 'utf8');
+    for (const slug of ['chip-runner', 'chip-garden-design', 'organ-tank']) assert.match(read(`public/g/${slug}/index.html`), /<script src="\.\.\/clip\.js"><\/script>/, slug);
+    const code = read('public/g/clip.js');
+    assert.doesNotMatch(code, /getUserMedia|getDisplayMedia|fetch\(|XMLHttpRequest|sendBeacon/);
+    assert.match(code, /localStorage\.getItem\(KEY\) === '1'/);
 });

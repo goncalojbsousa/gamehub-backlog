@@ -698,7 +698,7 @@ export default function PlayGameFrame({ game, own, ownControls = null, suggestio
                                     title={game.title}
                                     onLoad={onLoad}
                                     // EMB-1: no motion sensors (device fingerprinting) and no address of ours for another site.
-                                    allow="autoplay; fullscreen; gamepad"
+                                    allow={own ? 'autoplay; fullscreen; gamepad; web-share' : 'autoplay; fullscreen; gamepad'}
                                     allowFullScreen
                                     referrerPolicy={own ? 'strict-origin-when-cross-origin' : 'no-referrer'}
                                     sandbox={sandbox.sandbox}

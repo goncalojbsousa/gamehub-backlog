@@ -1,0 +1,11 @@
+# 151 · Quay video ván chơi
+
+Chủ dự án chọn ngày 28/12/2026: Chip Khám Phá Cơ Thể, Chip thiết kế vườn, Chip Và Xe Tăng Tí Hon.
+
+- Người chơi tự bật "🎬 Quay video" ở màn đầu (mặc định tắt). Đang quay có chấm đỏ ở góc.
+- Giữ đoạn cuối ván, khoảng 6 đến 15 giây. Lúc bảng chọn, thẻ hay tab ẩn thì tạm dừng.
+- Chỉ ghi hình trên canvas và tiếng của game, ngay trên máy. Không camera, không micro, không tải lên, không tự đăng, không thưởng khi chia sẻ.
+- Video có dòng địa chỉ game. Màn kết quả có "Lưu video" và "Thách bạn" (gửi link game).
+- Mã dùng chung: `public/g/clip.js`. Khung chạy game tự làm được thêm `allow-downloads` và `web-share`.
+- Chỉ làm được với game tự làm; game nhúng từ nơi khác không ghi hình được.
+- Chưa thử trên iPhone và Android thật, chưa đo độ giật trên máy yếu.
