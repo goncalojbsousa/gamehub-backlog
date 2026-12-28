@@ -93,11 +93,11 @@
         });
     }
     /** Stops, keeping the last stretch: the current one, or the one before when this one has only just begun. */
-    function end(keep) {
+    function end(keep, forceCurrent) {
         var j = job;
         if (!j) return;
         job = null; dot.hidden = true;
-        var last = j.before && j.seg.ran < SHORTEST ? j.before : j.seg;
+        var last = !forceCurrent && j.before && j.seg.ran < SHORTEST ? j.before : j.seg;
         if (j.seg.rec.state !== 'inactive') j.seg.rec.stop();
         last.done.then(function (got) {
             j.stream.getVideoTracks().forEach(function (t) { t.stop(); });
@@ -121,7 +121,7 @@
         on = !on;
         try { localStorage.setItem(KEY, on ? '1' : '0'); } catch (e) { /* kept for this visit */ }
         // switched off mid-round: what is on tape can be saved at once, however short
-        if (!on) end(true); else { try { soundTrack(); } catch (e) { /* a silent clip */ } if (round) begin(); }
+        if (!on) end(true, true); else { try { soundTrack(); } catch (e) { /* a silent clip */ } begin(); }
         show();
     });
     var save = button(function () {
@@ -166,10 +166,16 @@
     var roundStart = G9K.roundStart, roundEnd = G9K.roundEnd;
     G9K.roundStart = function () {
         var result = roundStart.apply(G9K, arguments);
-        end(false); round = true; clip = null; take++;
+        round = true; clip = null; take++;
+        if (job && on) {
+            // already recording since the player clicked Record: keep it rolling into the round
+            job.take = take;
+        } else {
+            end(false);
+            // the menu closes in the same click: start once the board is drawn
+            setTimeout(function () { if (round) begin(); }, 120);
+        }
         show();
-        // the menu closes in the same click: start once the board is drawn
-        setTimeout(function () { if (round) begin(); }, 120);
         return result;
     };
     G9K.roundEnd = function () {
