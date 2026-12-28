@@ -18,6 +18,11 @@ const vi = {
     shipSub: "Thân tàu và nước sơn",
     carSub: "Xe và nước sơn",
     stationSub: "Chơi game để sửa trạm",
+    tabMap: "Bản đồ",
+    tabChest: "Rương",
+    stamps: "Bộ tem",
+    passed: "Đã qua",
+    nextChest: "Rương tiếp theo",
 };
 
 const en: typeof vi = {
@@ -36,6 +41,11 @@ const en: typeof vi = {
     shipSub: "Hull and paint",
     carSub: "Car and paint",
     stationSub: "Play games to mend the station",
+    tabMap: "Map",
+    tabChest: "Chest",
+    stamps: "Stamps",
+    passed: "Passed",
+    nextChest: "Next chest",
 };
 
 export type JourneyMapCopy = typeof vi;

@@ -16,6 +16,11 @@ const copy: JourneyMapCopy = {
     shipSub: "Coque et peinture",
     carSub: "Voiture et peinture",
     stationSub: "Jouez pour réparer la station",
+    tabMap: "Carte",
+    tabChest: "Coffre",
+    stamps: "Timbres",
+    passed: "Franchi",
+    nextChest: "Prochain coffre",
 };
 
 export default copy;
