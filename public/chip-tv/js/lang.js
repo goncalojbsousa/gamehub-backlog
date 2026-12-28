@@ -21,6 +21,9 @@
   $('#who').placeholder = 'your name';
   $('#go').textContent = 'Film it';
   $('.ideas span').textContent = 'Try:';
+  for (const [id, text] of [['use-cards', '🃏 Build with cards to send'], ['send', '🔗 Send film'], ['qr', 'QR code'], ['save', 'Save video'], ['keep', '⬇ Download / share video'], ['film-cards', 'Film the cards'], ['use-typing', 'Type a sentence']]) $('#' + id).textContent = text;
+  $('#qr-dialog').setAttribute('aria-label', 'QR code of the film');
+  $('#qr-dialog button').textContent = 'Close';
   const ideas = ['a shark eats pizza on the moon', 'grandma chases a giant donut', 'a sleepy robot loves a cactus'];
-  document.querySelectorAll('.ideas button').forEach((b, i) => { b.textContent = ideas[i]; });
+  document.querySelectorAll('.ideas button:not(#use-cards)').forEach((b, i) => { b.textContent = ideas[i]; });
 })();

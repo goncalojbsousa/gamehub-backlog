@@ -248,6 +248,7 @@
     sc.fillStyle = hb; sc.fillRect(0, y - 70, PW, 140);
     sc.fillStyle = `rgba(255,255,255,${(Math.random() * 0.025).toFixed(3)})`; sc.fillRect(0, 0, PW, PH);
     sc.fillStyle = FX.vig; sc.fillRect(0, 0, PW, PH);
+    if (tv.recording) { sc.save(); sc.textAlign = 'right'; sc.textBaseline = 'top'; sc.font = `34px ${FACE}`; sc.lineWidth = 6; sc.strokeStyle = 'rgba(0,0,0,.7)'; sc.strokeText('game9k.com/chip/tv', PW - 28, 24); sc.fillStyle = '#ffd27a'; sc.fillText('game9k.com/chip/tv', PW - 28, 24); sc.restore(); }
   }
   // captions: white on black boxes, the words it drew picked out in gold, wrapped to two lines
   function subtitles(segs) {
@@ -375,11 +376,11 @@
 
   function creditLines(c) {
     const { stars, places, sounds } = cast(c);
-    const L = [{ t: L('Hết', 'The End'), s: 92, f: SERIF, h: 120 }, { t: c.title, s: 44, f: SERIF, h: 130 }];
-    const role = (r, names) => { if (!names.length) return; L.push({ t: r, s: 24, f: SANS, a: 0.7, h: 44 }); names.forEach((n, i) => L.push({ t: n, s: 40, f: SERIF, h: i === names.length - 1 ? 96 : 52 })); };
+    const out = [{ t: L('Hết', 'The End'), s: 92, f: SERIF, h: 120 }, { t: c.title, s: 44, f: SERIF, h: 130 }];
+    const role = (r, names) => { if (!names.length) return; out.push({ t: r, s: 24, f: SANS, a: 0.7, h: 44 }); names.forEach((n, i) => out.push({ t: n, s: 40, f: SERIF, h: i === names.length - 1 ? 96 : 52 })); };
     role(L('Đạo diễn', 'Directed by'), [c.by]); role(L('Diễn viên', 'Starring'), ['Chip', ...stars.filter((n) => !Chip.isName(n))]); role(L('Bối cảnh', 'Location'), places); role(L('Tiếng động', 'Sounds'), sounds); role(L('Linh vật', 'Mascot'), ['Chip · Game9K']);
-    L.push({ t: L('Chơi vui, nghỉ đúng giờ nhé!', 'Have fun, and take a break on time!') + ' · game9k.com', s: 22, f: SANS, a: 0.6, h: 40 });
-    return L;
+    out.push({ t: L('Chơi vui, nghỉ đúng giờ nhé!', 'Have fun, and take a break on time!') + ' · game9k.com', s: 22, f: SANS, a: 0.6, h: 40 });
+    return out;
   }
 
   async function reel(c, run) {
@@ -404,9 +405,11 @@
     hush();
     const run = ++R; tv.mode = null;
     $('again').hidden = true; toTV();
-    if (!(await reel(c, run))) return;
+    $('share').hidden = !c.card;
+    if (!(await reel(c, run))) return false;
     tv.mode = null; $('cap').textContent = L('Xem lại, hoặc viết câu chuyện mới.', 'Replay it, or type a new one.');
     $('again').hidden = false;
+    return true;
   }
 
   function toTV() {
@@ -431,17 +434,22 @@
       await S.wait(1);
     }
   }
-  TVScreen.ready = startDemo;
-  setTimeout(startDemo, 12000);   // in case the set never reports in
+  // a film someone sent (#f=who.does.what.where) plays instead of the demo
+  const sent = (location.hash.match(/^#f=([a-z.]+)$/) || [])[1];
+  const first = Cards.pick(sent) ? () => { if (!started) draw(Cards.sentence(sent), sent); } : startDemo;
+  TVScreen.ready = first;
+  setTimeout(first, 12000);   // in case the set never reports in
 
 
-  function draw(text) {
+  function draw(text, card) {
     demo = false; started = true; tv.mode = null;
     store.set($('who').value.trim());
     unlocked = true; soundOn();
-    const c = scriptFor(text);
+    const c = card ? Cards.seeded(card, () => scriptFor(text)) : scriptFor(text);
     c.title = nice(text);
-    c.by = director();
+    // a card film can be sent and saved, so it carries no typed text, not even the director's name
+    c.card = card || null;
+    c.by = card ? L('Bạn', 'You') : director();
     last = c;
     show(c);
   }
@@ -452,8 +460,72 @@
     if (!t) { $('q').focus(); $('q').animate([{ transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'none' }], { duration: 250 }); return; }
     draw(t);
   };
-  for (const b of document.querySelectorAll('.ideas button')) b.onclick = () => { $('q').value = b.textContent; draw(b.textContent); };
-  $('again').onclick = () => { if (!last) return; last.by = director(); show(last); };
+  for (const b of document.querySelectorAll('.ideas button:not(#use-cards)')) b.onclick = () => { $('q').value = b.textContent; draw(b.textContent); };
+  $('again').onclick = () => { if (!last) return; if (!last.card) last.by = director(); show(last); };
+
+  // ---------------------------------------------------------------- cards: build, send, QR, save
+  const selects = Cards.SETS.map(([vi, en, list], i) => {
+    const s = document.createElement('select');
+    s.setAttribute('aria-label', L(vi, en));
+    for (const [id, a, b] of list) s.add(new Option(L(a, b), id));
+    const chosen = Cards.pick(sent);
+    if (chosen) s.value = chosen[i][0];
+    $('picks').appendChild(s);
+    return s;
+  });
+  const code = () => selects.map((s) => s.value).join('.');
+  const mode = (cards) => { $('cards').hidden = !cards; $('typing').hidden = cards; };
+  $('use-cards').onclick = () => mode(true);
+  $('use-typing').onclick = () => mode(false);
+  $('film-cards').onclick = () => draw(Cards.sentence(code()), code());
+  if (Cards.pick(sent)) mode(true);
+
+  const link = () => { const lang = new URLSearchParams(location.search).get('lang') || 'vi'; return `${location.origin}${lang === 'vi' ? '' : '/' + lang}/chip/tv#f=${last.card}`; };
+  const note = (t) => { $('note').textContent = t; };
+  $('send').onclick = async () => {
+    const url = link();
+    try {
+      if (navigator.share) await navigator.share({ title: last.title, url });
+      else { await navigator.clipboard.writeText(url); note(L('Đã chép link. Dán vào tin nhắn để gửi.', 'Link copied. Paste it into a message.')); }
+    } catch (e) { if (!e || e.name !== 'AbortError') note(url); }
+  };
+  $('qr').onclick = () => {
+    const q = qrcode(0, 'M'); q.addData(link()); q.make();
+    $('qr-box').innerHTML = q.createSvgTag({ cellSize: 6, margin: 4, scalable: true });
+    $('qr-dialog').showModal();
+  };
+
+  // Save: play the film again from the start while recording the picture and the sound, on this device only.
+  const TYPE = window.MediaRecorder && scr.captureStream && ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm'].find((t) => MediaRecorder.isTypeSupported(t));
+  $('save').hidden = !TYPE;
+  let file = null;
+  $('save').onclick = async () => {
+    if (tv.recording) return;
+    unlocked = true; soundOn();
+    const film = last, stream = scr.captureStream(30), track = Sfx.streamTrack();
+    if (track) stream.addTrack(track);
+    const rec = new MediaRecorder(stream, { mimeType: TYPE, videoBitsPerSecond: 2000000 }), parts = [];
+    rec.ondataavailable = (e) => { if (e.data.size) parts.push(e.data); };
+    const stopped = new Promise((r) => { rec.onstop = r; });
+    tv.recording = true; $('save').disabled = true; $('keep').hidden = true;
+    note(L('Đang quay, giữ màn hình này mở đến hết phim…', 'Recording, keep this screen open until the film ends…'));
+    rec.start(1000);
+    const whole = await show(film);
+    rec.stop(); await stopped;
+    tv.recording = false; $('save').disabled = false;
+    stream.getVideoTracks().forEach((t) => t.stop());
+    if (!whole) { note(''); return; }
+    const type = TYPE.split(';')[0];
+    file = new File(parts, `chip-tv.${type === 'video/mp4' ? 'mp4' : 'webm'}`, { type });
+    note(L('Quay xong.', 'Your film is ready.')); $('keep').hidden = false;
+  };
+  $('keep').onclick = async () => {
+    try {
+      if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file] }); return; }
+    } catch (e) { if (e && e.name === 'AbortError') return; }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  };
 
   function sync() {
     for (const [id, v] of [['vol', tv.vol], ['tint', tv.sat]]) {

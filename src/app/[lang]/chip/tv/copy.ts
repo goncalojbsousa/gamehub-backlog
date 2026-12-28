@@ -9,6 +9,8 @@ const vi = {
     title: "Tivi của Chip",
     lead: "Viết một câu, Chip diễn thành phim hoạt hình trên chiếc tivi cổ. Bạn là đạo diễn.",
     start: "Bật tivi",
+    gift: "Có người gửi bạn một phim của Chip.",
+    watch: "Xem phim",
     note: "Nặng khoảng 4 MB, chỉ tải khi bạn bấm. Câu chuyện không được gửi đi đâu.",
 };
 
@@ -16,6 +18,8 @@ const en: typeof vi = {
     title: "Chip's TV",
     lead: "Write one sentence and Chip acts it out as a cartoon on a vintage TV. You are the director.",
     start: "Turn on the TV",
+    gift: "Someone sent you a film starring Chip.",
+    watch: "Watch the film",
     note: "About 4 MB, loaded only when you press. Your story is not sent anywhere.",
 };
 
