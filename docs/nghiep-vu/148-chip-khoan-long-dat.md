@@ -25,3 +25,9 @@ Thạch anh, thạch cao, hematit, canxit, pirit, mica, vàng: mỗi loại mộ
 - Cổng 2: chưa so ảnh cạnh game đào mỏ hàng đầu trên Poki/CrazyGames.
 - Cổng 4: đo trên điện thoại thật.
 - Áp migration `20270307090000_own_game_chip_drill` lên Supabase sau khi chủ dự án duyệt.
+
+## Chủ dự án duyệt (28/12/2026)
+
+- Duyệt đưa lên kệ dù cổng 1 chưa chấm được điểm G và cổng 2 chưa so ảnh. Đây là ngoại lệ cho riêng game này, skill không đổi.
+- Đồng ý áp migration `20270307090000_own_game_chip_drill` lên Supabase và merge.
+- Kiểm chứng kiến thức khoáng vật (P7) làm sau; tới lúc đó game chưa gắn nhãn "Đã kiểm chứng kiến thức".
