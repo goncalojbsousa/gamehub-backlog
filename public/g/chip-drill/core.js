@@ -1,5 +1,5 @@
 /**
- * Chip Khoan Lòng Đất · luật chơi, không đụng tới DOM. Mã của Game9K: docs/nghiep-vu/148-chip-khoan-long-dat.md.
+ * Chip Khoan Lòng Đất · luật chơi, không đụng tới DOM. Mã của Game9K: docs/nghiep-vu/150-chip-khoan-long-dat.md.
  * Bản đồ sinh từ số hạt cố định: cùng một hầm thì ai cũng gặp đúng một bản đồ (không may rủi, Thách bạn công bằng).
  */
 (function (root) {

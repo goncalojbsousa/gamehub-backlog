@@ -4,7 +4,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { isOwnGame, OWN_GAME_SKILLS, ownGames } from '../../src/data/own-games';
 
-// Chip Khoan Lòng Đất: luật, bản đồ cố định, chữ, tệp. docs/nghiep-vu/148-chip-khoan-long-dat.md
+// Chip Khoan Lòng Đất: luật, bản đồ cố định, chữ, tệp. docs/nghiep-vu/150-chip-khoan-long-dat.md
 const ID = 'g9k-chip-drill', DIR = 'public/g/chip-drill/';
 const CODES = ['vi', 'en', 'zh', 'es', 'hi', 'ar', 'fr', 'pt', 'ru', 'ja', 'ko', 'it'];
 const C = createRequire(import.meta.url)('../../' + DIR + 'core.js');

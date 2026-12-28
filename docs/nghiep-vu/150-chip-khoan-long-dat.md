@@ -1,4 +1,4 @@
-# 148 · Chip Khoan Lòng Đất (g9k-chip-drill)
+# 150 · Chip Khoan Lòng Đất (g9k-chip-drill)
 
 Ngày 28/12/2026. Chủ dự án muốn đưa DOKI DELVE! (RUN.world) vào kho; không tìm thấy mã nguồn hay giấy phép công khai, nên chọn làm một game đào mỏ riêng. Không chép mã, hình, tên hay màn chơi của DOKI DELVE!.
 

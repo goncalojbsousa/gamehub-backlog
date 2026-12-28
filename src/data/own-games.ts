@@ -56,7 +56,7 @@ export interface OwnGame extends PlayComboGame {
  * 'g9k-chip-taxi-puzzle' in 20270121100000_own_game_chip_taxi_puzzle (docs/nghiep-vu/60-chip-taxi-xep-xe.md),
  * 'g9k-forest-reveal' and 'g9k-grid-reveal' in 20270122100000_own_games_reveal (docs/nghiep-vu/65-game-to-hien-hinh.md),
  * 'g9k-pond-drop' in 20261222140000_own_game_pond_drop (docs/nghiep-vu/74-pond-drop.md),
- * 'g9k-chip-drill' in 20270307090000_own_game_chip_drill (docs/nghiep-vu/148-chip-khoan-long-dat.md),
+ * 'g9k-chip-drill' in 20270307090000_own_game_chip_drill (docs/nghiep-vu/150-chip-khoan-long-dat.md),
  * 'g9k-animal-cell' in 20270301090000_own_game_animal_cell,
  * 'g9k-leaf-cell' in 20270122140100_own_game_leaf_cell (docs/nghiep-vu/82-leaf-cell.md),
  * 'g9k-molecule-lab' in 20270122140000_own_game_molecule_lab (docs/nghiep-vu/81-molecule-lab.md),
