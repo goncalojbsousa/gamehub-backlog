@@ -8,6 +8,7 @@
  */
 
 import Link from '@/src/components/locale-link';
+import { ClipControls } from '@/src/components/play/clip-controls';
 import { useEffect, useState } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
 import { useOptionalPlayer } from '@/src/context/playerContext';
@@ -68,6 +69,7 @@ export function OwnGameStrip({ gameSlug, roundKey, lowerIsBetter, onChallenge, s
                     {t('result.challenge')}
                 </button>
             ) : null}
+            <ClipControls />
             {guest ? (
                 <Link
                     href={signInHref}
