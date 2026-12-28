@@ -51,7 +51,7 @@ export function JourneyMap() {
 
             {/* The painting stays readable on a phone: it scrolls sideways inside its own box. */}
             <div className="mt-3 overflow-x-auto rounded-lg" dir="ltr">
-                <div role="group" aria-label={c.mapLabel} className="relative aspect-[1520/900] w-full min-w-[1000px]">
+                <div role="group" aria-label={c.mapLabel} className="relative aspect-[1520/900] w-full min-w-[960px] lg:min-w-0">
                     <img src="/brand/journey/map-2d.webp" alt="" width={1520} height={900} loading="lazy" className="h-full w-full" />
                     {LEVEL_FLOORS.map((floor, i) => {
                         const n = i + 1;
@@ -63,8 +63,8 @@ export function JourneyMap() {
                                 onClick={() => setPicked(n)}
                                 aria-pressed={n === level}
                                 aria-current={n === current ? 'step' : undefined}
-                                style={{ left: `${x / 15.2}%`, top: `${y / 9}%` }}
-                                className={`absolute min-h-11 w-[10%] -translate-x-1/2 -translate-y-1/2 rounded-lg border-2 px-1 py-0.5 text-center leading-tight text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-white ${n === level ? 'border-white bg-slate-900' : 'border-amber-300 bg-slate-900/95'}`}
+                                style={{ left: `${x / 15.2}%`, top: `${(y - 20) / 9}%` }}
+                                className={`absolute min-h-11 w-max -translate-x-1/2 whitespace-nowrap rounded-lg border-2 px-1 py-0.5 text-center leading-tight text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-white ${n === level ? 'border-white bg-slate-900' : 'border-amber-300 bg-slate-900/95'}`}
                             >
                                 <span className="block text-[11px] font-bold">{rewards(n).length > 0 ? (n <= current ? '🔓 ' : '🎁 ') : ''}{t(levelTitleKey(n))}</span>
                                 <span className="block text-[10px] text-amber-200">{t('level.from', { xp: floor.toLocaleString(locale) })}</span>
