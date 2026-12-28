@@ -1,0 +1,3 @@
+Chip Khoan Lòng Đất: mã và hình do Game9K tự viết (giấy phép của kho, LICENSE.txt).
+Không chép mã, hình, tên hay màn chơi của game nào khác.
+Font: SIL OFL 1.1, xem ../chip-courier/fonts/licenses.txt.

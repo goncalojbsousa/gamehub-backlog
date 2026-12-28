@@ -364,5 +364,11 @@
         "webgl": false,
         "fps": 52,
         "slow": 2
+    },
+    "g9k-chip-drill": {
+        "kb": 108,
+        "webgl": false,
+        "fps": 34,
+        "slow": 9
     }
 }

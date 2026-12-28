@@ -7066,6 +7066,8 @@ const hi: Catalogue = {
         "Chip का टीवी: एक वाक्य लिखें, कार्टून देखें",
     "seo.chipTv.description":
         "एक वाक्य लिखें और Chip उसे पुराने टीवी पर कार्टून बनाकर दिखाएगा। निर्देशक आप हैं।",
+    "owngame.g9k-chip-drill.title":
+        "Chip की गहरी ड्रिल",
 };
 
 export default hi;

@@ -7066,6 +7066,8 @@ const it: Catalogue = {
         "La TV di Chip: scrivi una frase, guarda il cartone",
     "seo.chipTv.description":
         "Scrivi una frase e Chip la recita come cartone su una vecchia TV. Il regista sei tu.",
+    "owngame.g9k-chip-drill.title":
+        "Chip trivella",
 };
 
 export default it;

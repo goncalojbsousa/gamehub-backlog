@@ -64,6 +64,7 @@ const APPROVED = new Set(
     jam jams entries compute publish votes judges judging preview pairs
     starter kits html5 downloads host style
     nerve path levels
+    drill
     heart beat music
     command car blocks computing
     made

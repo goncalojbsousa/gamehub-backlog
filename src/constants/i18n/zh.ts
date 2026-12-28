@@ -7066,6 +7066,8 @@ const zh: Catalogue = {
         "Chip 的电视：写一句话，看动画",
     "seo.chipTv.description":
         "写一句话，Chip 就会在老式电视上把它演成动画。你来当导演。最好用英语写。",
+    "owngame.g9k-chip-drill.title":
+        "Chip 地心钻探",
 };
 
 export default zh;

@@ -7066,6 +7066,8 @@ const ru: Catalogue = {
         "Телевизор Chip: напишите фразу, смотрите мультик",
     "seo.chipTv.description":
         "Напишите одно предложение, и Chip разыграет его мультфильмом на старом телевизоре. Вы режиссёр.",
+    "owngame.g9k-chip-drill.title":
+        "Бур Chip",
 };
 
 export default ru;
