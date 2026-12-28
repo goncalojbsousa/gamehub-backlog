@@ -7066,6 +7066,8 @@ const pt: Catalogue = {
         "A TV do Chip: escreva uma frase, veja o desenho",
     "seo.chipTv.description":
         "Escreva uma frase e o Chip a transforma em desenho numa TV antiga. A direção é sua.",
+    "owngame.g9k-chip-drill.title":
+        "Chip na perfuração",
 };
 
 export default pt;

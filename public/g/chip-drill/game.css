@@ -1,0 +1,20 @@
+/* Chip Khoan Lòng Đất. Hang tối ấm, khoáng vật sáng, nút chính vàng. */
+:root { --deep: #2a1d45; --paper: #fdf9f2; --card: #fff; --blue: #4a3fb0; --gold: #ffc52e; --coral: #b8322b; --green: #1f7a45; --soft: #675a80; --line: rgba(42, 29, 69, .16); --pale: #efe8fa; --accent: #ffc52e; }
+body { background: radial-gradient(ellipse at 50% 30%, #3b2a5e, #221738 55%, #120c20); user-select: none; -webkit-user-select: none; }
+#play { position: absolute; inset: 0; display: flex; flex-direction: column; padding: max(8px, env(safe-area-inset-top)) 8px max(8px, env(safe-area-inset-bottom)); gap: 6px; color: #fff; max-width: 560px; margin: auto; }
+.bank { min-width: 150px; background: rgba(255, 255, 255, .95); color: var(--deep); } .bank span { color: var(--soft); }
+.gauges .meter { height: 10px; border-radius: 5px; background: #ffffff26; overflow: hidden; } .meter i { display: block; height: 100%; width: 100%; background: #7ef6a4; transition: width .2s; } .meter i.low { background: #ff7a6b; }
+.gauges p { display: flex; justify-content: space-between; gap: 6px; margin: 4px 2px 0; font-size: 15px; font-variant-numeric: tabular-nums; }
+.area { position: relative; flex: 1; min-height: 0; }
+#scene { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+#scene:focus-visible { outline: 2px solid #8ff8eb; outline-offset: -2px; border-radius: 12px; }
+.tip { margin: 0; min-height: 38px; font-size: 15px; line-height: 1.3; text-align: center; color: #d9cff5; text-wrap: balance; }
+.end { align-self: center; min-height: 44px; padding: 6px 22px; border-radius: 22px; background: #ffffff1f; color: #fff; }
+.shafts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; max-width: 420px; margin: 8px auto 0; } .shafts button { min-height: 48px; border-radius: 14px; background: var(--pale); color: var(--deep); font-size: 15px; padding: 4px; } .shafts button[aria-pressed=true] { box-shadow: 0 0 0 3px var(--gold); }
+.shop { display: grid; gap: 8px; margin: 10px auto 0; max-width: 420px; } .shop .plain { width: 100%; } .shop .plain:disabled { opacity: .45; cursor: default; }
+.pic { display: block; width: 100%; height: 140px; margin: -4px 0 6px; }
+@media (max-height: 700px) { .pic { height: 92px; } }
+@media (max-height: 600px) { .pic { display: none; } .tip { min-height: 18px; font-size: 14px; } }
+.veil.home { background: rgba(18, 12, 32, .35); }
+@media (max-height: 460px) { #play { max-width: 900px; display: grid; grid-template-columns: 220px 1fr; grid-template-rows: auto auto 1fr auto; column-gap: 10px; } .top, .gauges, .tip, .end { grid-column: 1; } .area { grid-column: 2; grid-row: 1 / 5; } .round, .top .fx-sound { width: 44px; height: 44px; } .bank { min-width: 0; padding: 3px 8px; } .bank b { font-size: 19px; } .gauges p { flex-wrap: wrap; } }
+.sheet .fx-sound { position: static; display: block; width: 46px; height: 46px; margin: 10px auto 0; }

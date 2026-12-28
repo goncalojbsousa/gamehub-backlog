@@ -7068,6 +7068,8 @@ const vi = {
         "Tivi của Chip: viết một câu, xem thành hoạt hình",
     "seo.chipTv.description":
         "Viết một câu, Chip diễn thành phim hoạt hình trên chiếc tivi cổ. Bạn là đạo diễn.",
+    "owngame.g9k-chip-drill.title":
+        "Chip Khoan Lòng Đất",
 };
 
 export type TranslationKey = keyof typeof vi;

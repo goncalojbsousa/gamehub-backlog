@@ -56,6 +56,7 @@ export interface OwnGame extends PlayComboGame {
  * 'g9k-chip-taxi-puzzle' in 20270121100000_own_game_chip_taxi_puzzle (docs/nghiep-vu/60-chip-taxi-xep-xe.md),
  * 'g9k-forest-reveal' and 'g9k-grid-reveal' in 20270122100000_own_games_reveal (docs/nghiep-vu/65-game-to-hien-hinh.md),
  * 'g9k-pond-drop' in 20261222140000_own_game_pond_drop (docs/nghiep-vu/74-pond-drop.md),
+ * 'g9k-chip-drill' in 20270307090000_own_game_chip_drill (docs/nghiep-vu/150-chip-khoan-long-dat.md),
  * 'g9k-animal-cell' in 20270301090000_own_game_animal_cell,
  * 'g9k-leaf-cell' in 20270122140100_own_game_leaf_cell (docs/nghiep-vu/82-leaf-cell.md),
  * 'g9k-molecule-lab' in 20270122140000_own_game_molecule_lab (docs/nghiep-vu/81-molecule-lab.md),
@@ -705,6 +706,16 @@ export const ownGames: OwnGame[] = [
         category: 'puzzle',
         added: '2026-12-27',
     },
+    {
+        id: 'g9k-chip-drill',
+        title: 'Chip Khoan Lòng Đất',
+        url: '/g/chip-drill/index.html',
+        image: '/g/covers/chip-drill.png',
+        description: 'Lái xe khoan của Chip xuống 120 mét qua sáu tầng đất đá, nhặt khoáng vật có thật, tính đường đi để còn đủ pin tới trạm, bán khoáng và nâng cấp mũi khoan. Ba hầm cố định, không may rủi.',
+        searchEn: 'Mining and digging game.',
+        category: 'arcade',
+        added: '2026-12-28',
+    },
 ];
 
 const OWN_IDS: ReadonlySet<string> = new Set(ownGames.map((g) => g.id));
@@ -776,4 +787,5 @@ export const OWN_GAME_SKILLS: Readonly<Record<string, readonly [string, string?]
     'g9k-green-village': ['LOGIC', 'CREATIVITY'],
     'g9k-robot-workshop': ['MEMORY', 'CREATIVITY'],
     'g9k-hex-gems': ['LOGIC'],
+    'g9k-chip-drill': ['LOGIC', 'MATH'],
 };

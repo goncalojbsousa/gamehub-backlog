@@ -7066,6 +7066,8 @@ const ar: Catalogue = {
         "تلفاز Chip: اكتب جملة وشاهد الرسوم",
     "seo.chipTv.description":
         "اكتب جملة واحدة ليمثّلها Chip رسومًا متحركة على تلفاز قديم. أنت المخرج.",
+    "owngame.g9k-chip-drill.title":
+        "حفّار Chip العميق",
 };
 
 export default ar;

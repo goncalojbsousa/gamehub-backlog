@@ -7066,6 +7066,8 @@ const en: Catalogue = {
         "Chip's TV: write a sentence, watch a cartoon",
     "seo.chipTv.description":
         "Write one sentence and Chip acts it out as a cartoon on a vintage TV. You are the director.",
+    "owngame.g9k-chip-drill.title":
+        "Chip's Deep Drill",
 };
 
 export default en;

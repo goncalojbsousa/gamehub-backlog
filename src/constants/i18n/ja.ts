@@ -7066,6 +7066,8 @@ const ja: Catalogue = {
         "Chipのテレビ：一文がアニメになる",
     "seo.chipTv.description":
         "一文を書くと、Chipがレトロなテレビでアニメにしてくれます。監督はあなたです。",
+    "owngame.g9k-chip-drill.title":
+        "Chipの地底ドリル",
 };
 
 export default ja;

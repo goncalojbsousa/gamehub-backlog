@@ -7066,6 +7066,8 @@ const fr: Catalogue = {
         "La télé de Chip : une phrase, un dessin animé",
     "seo.chipTv.description":
         "Écris une phrase et Chip la joue en dessin animé sur une vieille télé. C'est toi qui réalises.",
+    "owngame.g9k-chip-drill.title":
+        "Chip foreur",
 };
 
 export default fr;

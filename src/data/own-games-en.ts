@@ -70,6 +70,7 @@ export const OWN_GAME_DESCRIPTIONS_EN: Readonly<Record<string, string>> = {
     'g9k-color-lab': 'Mix three lamps, then three inks, to match a target color in as few mixes as you can. See why adding lamps makes it brighter and adding ink makes it darker. A color set every day, codes for friends, and a mode that reads colors in words.',
     'g9k-green-village': 'Place homes, roads, trees, shops, workshops and bus stops on a map with a river and hills, then let 30 days go by. Plant trees to cool the homes, keep workshops away so the air stays clean, and add bus stops to thin the traffic. Twelve villages, plus one shared village every day.',
     'g9k-hex-gems': 'Set gem blocks on a honeycomb board and fill a line in any of three directions to clear it. Ten stages from gentle to hard, streaks multiply your score. Drag or tap, no timer, in 12 languages.',
+    'g9k-chip-drill': 'Drive Chip’s drill 120 metres down through six layers of rock, collect real minerals, plan your route so the battery lasts to the next station, then sell and upgrade. Three fixed mine shafts, nothing left to luck.',
 };
 
 /** The game as a page in `locale` tells about it: an own game in English on `/en`, every other case as it is. */
