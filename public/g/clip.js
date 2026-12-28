@@ -1,0 +1,176 @@
+/**
+ * Save the end of a round as a short video (docs/nghiep-vu/151-quay-video-van-choi.md).
+ * The player turns it on; off by default, so it costs nothing otherwise. Only the game's canvas
+ * and sound are recorded, on this device: no camera, no microphone, nothing uploaded, nothing
+ * posted for them. Load it after g9k.js and before the game's own sound script.
+ */
+(function () {
+    'use strict';
+    var SEGMENT = 15000, SHORTEST = 6000, WIDTH = 540, FPS = 24, KEY = 'g9k-clip';
+    var found = location.pathname.match(/\/g\/([a-z0-9-]+)/);
+    if (!found || !window.MediaRecorder || !window.G9K || !HTMLCanvasElement.prototype.captureStream) return;
+    var type = ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp8,opus', 'video/webm'].filter(function (t) { return MediaRecorder.isTypeSupported(t); })[0];
+    if (!type) return;
+    var link = 'https://game9k.com/play/g9k-' + found[1];
+    function tr(vi, en) { return document.documentElement.lang === 'vi' ? vi : en; }
+
+    // ─── Sound: every node the game plugs into its speakers is also plugged into a tap ───
+    var taps = [], mixer = null, mixed = null, connect = window.AudioNode && AudioNode.prototype.connect;
+    function hear(tap) { if (mixer && !tap.heard) { tap.heard = true; mixer.createMediaStreamSource(tap.out.stream).connect(mixed); } }
+    if (connect) AudioNode.prototype.connect = function (to) {
+        var result = connect.apply(this, arguments);
+        try {
+            var ctx = this.context;
+            if (ctx !== mixer && to === ctx.destination && ctx.createMediaStreamDestination) {
+                var tap = taps.filter(function (t) { return t.ctx === ctx; })[0];
+                if (!tap) { tap = { ctx: ctx, out: ctx.createMediaStreamDestination() }; taps.push(tap); hear(tap); }
+                connect.call(this, tap.out);
+            }
+        } catch (e) { /* the game still sounds */ }
+        return result;
+    };
+    function soundTrack() {
+        var Audio = window.AudioContext || window.webkitAudioContext;
+        if (!Audio || !connect) return null;
+        if (!mixer) { mixer = new Audio(); mixed = mixer.createMediaStreamDestination(); taps.forEach(hear); }
+        if (mixer.state === 'suspended') mixer.resume();
+        return mixed.stream.getAudioTracks()[0];
+    }
+
+    // ─── Picture ───
+    var on = false, round = false, job = null, clip = null;
+    try { on = localStorage.getItem(KEY) === '1'; } catch (e) { /* storage refused */ }
+    var small = document.createElement('canvas'), pen = small.getContext('2d');
+    function source() {
+        var all = document.querySelectorAll('canvas#deep, canvas#flat, canvas#view');
+        for (var i = 0; i < all.length; i++) if (!all[i].hidden && all[i].width > 2 && all[i].offsetParent !== null) return all[i];
+        return null;
+    }
+    function covered() { var v = document.getElementById('veil'); return document.hidden || (v && !v.hidden); }
+    function size(from) {
+        var w = Math.min(WIDTH, from.width), h = Math.round(from.height * w / from.width);
+        small.width = w - (w % 2); small.height = h - (h % 2);
+    }
+    function paint(from) {
+        pen.drawImage(from, 0, 0, small.width, small.height);
+        pen.font = 'bold 14px system-ui, sans-serif'; pen.textAlign = 'right'; pen.textBaseline = 'bottom';
+        pen.lineWidth = 3; pen.strokeStyle = 'rgba(0,0,0,.65)'; pen.fillStyle = '#ffd84a';
+        var mark = link.slice(8);
+        pen.strokeText(mark, small.width - 8, small.height - 8); pen.fillText(mark, small.width - 8, small.height - 8);
+    }
+    function segment(j) {
+        var parts = [], rec = new MediaRecorder(j.stream, { mimeType: type, videoBitsPerSecond: 1500000 });
+        var seg = { rec: rec, ran: 0 };
+        seg.done = new Promise(function (resolve) {
+            rec.ondataavailable = function (e) { if (e.data.size) parts.push(e.data); };
+            rec.onstop = function () { resolve({ parts: parts, ran: seg.ran }); };
+        });
+        rec.start(1000);
+        return seg;
+    }
+    function begin() {
+        var from = source();
+        if (job || !on || !from) return;
+        size(from); paint(from);
+        var stream = small.captureStream(FPS), sound = null;
+        try { sound = soundTrack(); } catch (e) { /* a silent clip */ }
+        if (sound) stream.addTrack(sound);
+        var j = job = { stream: stream, before: null, at: 0, drawn: 0 };
+        j.seg = segment(j);
+        dot.hidden = false;
+        requestAnimationFrame(function step(now) {
+            if (job !== j) return;
+            requestAnimationFrame(step);
+            var dt = j.at ? Math.min(100, now - j.at) : 0, rec = j.seg.rec;
+            j.at = now;
+            // menus, cards and a hidden tab are not part of the clip
+            if (covered()) { if (rec.state === 'recording') rec.pause(); return; }
+            if (rec.state === 'paused') rec.resume();
+            var view = source();
+            if (view && now - j.drawn >= 1000 / FPS - 4) { j.drawn = now; paint(view); }
+            j.seg.ran += dt;
+            if (j.seg.ran >= SEGMENT) { j.before = j.seg; j.before.rec.stop(); j.seg = segment(j); }
+        });
+    }
+    /** Stops, keeping the last stretch: the current one, or the one before when this one has only just begun. */
+    function end(keep) {
+        var j = job;
+        if (!j) return;
+        job = null; dot.hidden = true;
+        var last = j.before && j.seg.ran < SHORTEST ? j.before : j.seg;
+        if (j.seg.rec.state !== 'inactive') j.seg.rec.stop();
+        last.done.then(function (got) {
+            j.stream.getVideoTracks().forEach(function (t) { t.stop(); });
+            if (!keep || !got.parts.length) return;
+            var kind = type.split(';')[0];
+            clip = new File(got.parts, 'chip-' + found[1] + (kind === 'video/mp4' ? '.mp4' : '.webm'), { type: kind });
+            show();
+        });
+    }
+
+    // ─── The bar under the menus ───
+    var style = document.createElement('style');
+    style.textContent = '.g9kClip{position:fixed;left:50%;transform:translateX(-50%);bottom:max(8px,env(safe-area-inset-bottom));z-index:20;display:flex;flex-wrap:wrap;justify-content:center;gap:5px;width:max-content;max-width:96vw}' +
+        '.g9kClip button{font:700 13px system-ui,sans-serif;min-height:44px;padding:0 10px;white-space:nowrap;border-radius:999px;border:2px solid #fff;background:#241a4d;color:#fff;cursor:pointer}' +
+        '.g9kClip[hidden],.g9kClip button[hidden]{display:none}body.g9kClipOn .veil{padding-bottom:68px}@media(min-width:900px){body.g9kClipOn .veil .sheet{max-height:calc(100vh - 90px)!important}}' +
+        '.g9kRec{position:fixed;left:8px;bottom:8px;z-index:9;width:10px;height:10px;border-radius:50%;background:#ff3b5c;pointer-events:none}.g9kRec[hidden]{display:none}';
+    var bar = document.createElement('div'), dot = document.createElement('i');
+    bar.className = 'g9kClip'; bar.hidden = true; dot.className = 'g9kRec'; dot.hidden = true;
+    function button(press) { var b = document.createElement('button'); b.type = 'button'; b.onclick = press; bar.appendChild(b); return b; }
+    var toggle = button(function () {
+        on = !on;
+        try { localStorage.setItem(KEY, on ? '1' : '0'); } catch (e) { /* kept for this visit */ }
+        if (!on) end(false); else { try { soundTrack(); } catch (e) { /* a silent clip */ } if (round) begin(); }
+        show();
+    });
+    var save = button(function () {
+        var file = clip;
+        function download() {
+            var a = document.createElement('a');
+            a.href = URL.createObjectURL(file); a.download = file.name; a.click();
+            setTimeout(function () { URL.revokeObjectURL(a.href); }, 60000);
+        }
+        if (navigator.canShare && navigator.canShare({ files: [file] })) navigator.share({ files: [file], text: link }).catch(function (e) { if (!e || e.name !== 'AbortError') download(); });
+        else download();
+    });
+    var dare = button(function () {
+        function copy() { if (navigator.clipboard) navigator.clipboard.writeText(link).then(function () { dare.textContent = tr('Đã chép link', 'Link copied'); }, function () { dare.textContent = link; }); else dare.textContent = link; }
+        if (navigator.share) navigator.share({ url: link }).catch(function (e) { if (!e || e.name !== 'AbortError') copy(); });
+        else copy();
+    });
+    function show() {
+        var veil = document.getElementById('veil'), menu = !!veil && !veil.hidden;
+        bar.hidden = !menu;
+        document.body.classList.toggle('g9kClipOn', menu);
+        toggle.textContent = on ? tr('🎬 Đang bật quay', '🎬 Recording on') : tr('🎬 Quay video', '🎬 Record');
+        toggle.setAttribute('aria-pressed', String(on));
+        save.textContent = tr('⬇ Lưu video', '⬇ Save video');
+        dare.textContent = tr('🔗 Thách bạn', '🔗 Challenge');
+        save.hidden = dare.hidden = !clip || round;
+    }
+
+    var roundStart = G9K.roundStart, roundEnd = G9K.roundEnd;
+    G9K.roundStart = function () {
+        var result = roundStart.apply(G9K, arguments);
+        end(false); round = true; clip = null;
+        // the menu closes in the same click: start once the board is drawn
+        setTimeout(function () { if (round) begin(); }, 120);
+        return result;
+    };
+    G9K.roundEnd = function () {
+        var result = roundEnd.apply(G9K, arguments);
+        round = false;
+        // a moment more, for the last hit on screen
+        setTimeout(function () { if (!round) end(true); }, 250);
+        return result;
+    };
+
+    function mount() {
+        var veil = document.getElementById('veil');
+        if (!veil) return;
+        document.head.appendChild(style); document.body.appendChild(bar); document.body.appendChild(dot);
+        new MutationObserver(show).observe(veil, { attributes: true, attributeFilter: ['hidden'], childList: true });
+        show();
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
+})();
