@@ -12,6 +12,7 @@ import { ProgressPanel } from '@/src/components/progress/progress-panel';
 import { TodayPanel } from '@/src/components/progress/today-panel';
 import { BadgesPanel } from '@/src/components/progress/badges-panel';
 import { MyGroupBadges } from './group-badges/badges-view';
+import { JourneyMap } from './journey-map/journey-map';
 
 const PassportInvite = dynamic(() => import('@/src/components/year-passport/invite'), { ssr: false });
 
@@ -123,6 +124,7 @@ export default function GamificationView() {
 
           <div className="space-y-8">
             {/* Level, XP, streak and badges: guests too (spec B4). */}
+            <JourneyMap />
             <TodayPanel />
             <PassportInvite />
             <BadgesPanel />
