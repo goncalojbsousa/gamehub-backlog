@@ -27,3 +27,4 @@ Phát triển từ "Direct Your Own Cartoon" của Janelle Ghanem, giấy phép 
 - Chỉ phim ghép thẻ mới gửi và lưu được. Câu gõ tự do chỉ xem một mình.
 - Sửa lỗi: phim đứng ở chữ "Hết" vì biến `L` trong phần chạy chữ che mất hàm dịch `L()`.
 - Chưa thử trên iPhone và Android thật.
+- Phim ghép thẻ làm ngắn để gửi và đăng: câu của người chơi, một nhịp kết, một thẻ "Hết" (không chạy chữ cuối phim), diễn nhanh gấp đôi. Phim gõ tự do giữ nguyên.

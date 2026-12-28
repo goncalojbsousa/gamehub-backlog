@@ -60,7 +60,7 @@
     adjs: ['giant', 'tiny', 'sparkly', 'silly', 'spooky', 'fuzzy', 'wobbly', 'rainbow'],
     guests: ['dinosaur', 'robot', 'unicorn', 'banana', 'duck', 'penguin', 'dragon', 'octopus', 'pineapple', 'helicopter', 'train', 'snail'],
   };
-  function more(q) {
+  function more(q, short) {
     if (!q || !q.words || q.story === '[sound:s1]') return q;
     const words = Object.assign({}, q.words);
     const used = new Set(Object.values(words).map((w) => Lex.stems(String(w).toLowerCase())[0]));
@@ -69,7 +69,7 @@
     let n = 0; const put = (v) => { const k = 'x' + (++n); words[k] = v; return k; };
     const star = q.story.match(/\[(name|noun):(\w+)\]/);
     const beats = [];
-    if (star) {
+    if (star && !short) {
       const who = star[1] === 'name' ? `{${star[2]}}` : `the {${star[2]}}`;
       const Who = who[0] === 't' ? 'T' + who.slice(1) : who;
       const pool = [
@@ -101,19 +101,21 @@
     ];
     return { words, beats };
   }
-  function scriptFor(text) {
+  // short: a card film, which gets sent and saved, keeps the sentence plus one closing beat
+  function scriptFor(text, short) {
     Vi.on = Vi.isVietnamese(text);
-    if (!Vi.on) return build(more(quick(text)));
+    if (!Vi.on) return build(more(quick(text), short));
     const en = Vi.toEnglish(text) || 'Chip waves';
     const q = quick(en);
     const first = !q.words || q.story === '[sound:s1]' ? { words: { v0: 'wave' }, story: 'Chip [verb:v0]' } : q;
     const m = moreVi(first);
+    if (short) m.beats = m.beats.slice(-1);
     const c = build(Object.assign({}, first, { words: m.words, story: first.story.replace(/[.!?]?$/, '.') + ' ' + m.beats.map((b) => b[0]).join(' ') }));
     // nơi chốn lấy thẳng từ câu tiếng Việt (kể cả tên hai chữ)
     const where = Vi.segment(text.split(/\s+/).map((w) => w.replace(/^[^\p{L}]+|[^\p{L}]+$/gu, '')).filter(Boolean)).find((s) => s.type === 'p');
     if (where) c.story.place = Lex.place(where.en).key || c.story.place;
-    const own = c.story.steps.length - 4; // 3 nhịp thêm = 4 câu
-    c.caps = [...Array(Math.max(1, own)).fill(text), m.beats[0][1], m.beats[1][1], m.beats[1][1], m.beats[2][1]];
+    const own = c.story.steps.length - (short ? 1 : 4); // đủ: 3 nhịp thêm = 4 câu; ngắn: 1 câu
+    c.caps = [...Array(Math.max(1, own)).fill(text), ...(short ? [m.beats[0][1]] : [m.beats[0][1], m.beats[1][1], m.beats[1][1], m.beats[2][1]])];
     return c;
   }
 
@@ -215,6 +217,12 @@
         text(L('Game9K giới thiệu', 'Game9K presents'), PH * 0.3, 30, SANS, a * 0.8);
         text(m.title, PH * 0.5, 70, SERIF, a);
         text(L('đạo diễn: ', 'directed by ') + m.by, PH * 0.7, 32, SANS, a * 0.85);
+      } else if (m.k === 'end') {
+        sc.fillRect(0, 0, PW, PH);
+        sc.fillStyle = '#efe6d2';
+        text(L('Hết', 'The End'), PH * 0.34, 92, SERIF);
+        text(m.title, PH * 0.56, 34, SERIF, 0.9);
+        text(L('Chơi vui, nghỉ đúng giờ nhé!', 'Have fun, and take a break on time!'), PH * 0.74, 24, SANS, 0.7);
       } else if (m.k === 'roll') {
         sc.fillRect(0, 0, PW, PH);
         let y = PH + 40 - (now - m.t0) * 0.1;
@@ -384,6 +392,7 @@
   }
 
   async function reel(c, run) {
+    S.speedMul = c.card ? 2 : 1;   // card films are short enough to post
     tv.sub = null; $('cap').textContent = c.title + L(', đạo diễn ', ', directed by ') + c.by;
     tv.mode = { k: 'card', t0: performance.now(), title: c.title, by: c.by };
     Sfx.play('music');
@@ -392,6 +401,8 @@
     if (!(await film(c, run))) return false;
     await S.wait(0.8); if (run !== R) return false;
     tv.sub = null; $('cap').textContent = L('Hết', 'The End');
+    // a card film ends on one still card instead of rolling credits
+    if (c.card) { tv.mode = { k: 'end', title: c.title }; await sleep(3000); if (run !== R) { hush(); return false; } hush(); return true; }
     const m = { k: 'roll', t0: performance.now(), lines: creditLines(c), done: false };
     tv.mode = m;
     if (Sfx.on) Sfx.music.start(0.22);
@@ -445,7 +456,7 @@
     demo = false; started = true; tv.mode = null;
     store.set($('who').value.trim());
     unlocked = true; soundOn();
-    const c = card ? Cards.seeded(card, () => scriptFor(text)) : scriptFor(text);
+    const c = card ? Cards.seeded(card, () => scriptFor(text, true)) : scriptFor(text);
     c.title = nice(text);
     // a card film can be sent and saved, so it carries no typed text, not even the director's name
     c.card = card || null;
