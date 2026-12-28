@@ -9,6 +9,12 @@ export function TvView() {
     const { c, locale } = useTvCopy();
     const [on, setOn] = useState(false);
     const box = useRef<HTMLDivElement>(null);
+    // A shared film arrives as #f=who.does.what.where: card ids only, checked again inside the set.
+    const [film, setFilm] = useState('');
+    useEffect(() => {
+        const found = window.location.hash.match(/^#f=[a-z]+(\.[a-z]+){3}$/);
+        if (found) setFilm(found[0]);
+    }, []);
     // Bring the whole set on screen, so the controls under it are not below the fold on a phone.
     useEffect(() => {
         if (on) box.current?.scrollIntoView({ block: 'start' });
@@ -20,9 +26,9 @@ export function TvView() {
             <div ref={box} className="mt-3 scroll-mt-20 h-[min(78svh,760px)] min-h-[420px] overflow-hidden rounded-2xl border border-border_detail bg-[#1e1b4b]">
                 {on ? (
                     <iframe
-                        src={`/chip-tv/index.html?lang=${locale}`}
+                        src={`/chip-tv/index.html?lang=${locale}${film}`}
                         title={c.title}
-                        allow="autoplay"
+                        allow="autoplay; clipboard-write; web-share"
                         referrerPolicy="no-referrer"
                         className="h-full w-full border-0"
                         data-testid="chip-tv-frame"
@@ -30,12 +36,13 @@ export function TvView() {
                 ) : (
                     <div className="flex h-full flex-col items-center justify-center gap-4 px-4 text-center">
                         <Mascot size={128} mood="vui" />
+                        {film && <p className="text-base font-semibold text-white">🎁 {c.gift}</p>}
                         <button
                             type="button"
                             onClick={() => setOn(true)}
                             className="min-h-12 rounded-full bg-color_accent px-8 text-base font-semibold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent dark:text-background"
                         >
-                            📺 {c.start}
+                            📺 {film ? c.watch : c.start}
                         </button>
                         <p className="max-w-md text-sm text-indigo-100">{c.note}</p>
                     </div>

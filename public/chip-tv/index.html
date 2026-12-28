@@ -95,6 +95,21 @@ form{display:grid;grid-template-columns:minmax(0,1fr) 200px auto;gap:10px;margin
 .ideas button:hover{color:#fff;border-color:#f0b84f;background:rgba(240,184,79,.14)}
 @media(max-width:760px){form{grid-template-columns:minmax(0,1fr) auto}#q{grid-column:1 / -1}.ideas{justify-content:flex-start}}
 @media(max-width:600px){#room .title{top:52px;font-size:28px}#q,#who{min-height:52px}#q{font-size:23px}#go{min-height:52px;font-size:26px}}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin:0 0 8px}
+.row[hidden],#cards[hidden]{display:none}
+.row button,#qr-dialog button{font:400 21px/1 var(--tv);letter-spacing:.03em;color:var(--cream);background:#1c1c20;border:1.5px solid rgba(255,255,255,.22);border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer}
+.row button[hidden]{display:none}
+.row button:disabled{opacity:.5}
+#film-cards{background:#2563EB;border-color:#60a5fa;color:#fff}
+#note{flex-basis:100%;margin:0;text-align:center;font-size:14px;color:var(--gold);overflow-wrap:anywhere}
+#note:empty{display:none}
+#picks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 8px}
+@media(max-width:600px){#picks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#picks select{width:100%;min-height:48px;font:400 19px var(--tv);color:#f4eedd;background:#0f0f11;border:1.5px solid #34343a;border-radius:12px;padding:0 10px}
+#qr-dialog{border:0;border-radius:16px;padding:16px;background:#fff;text-align:center;width:min(86vw,320px)}
+#qr-dialog::backdrop{background:rgba(0,0,0,.7)}
+#qr-box svg{display:block;width:100%;height:auto}
+#qr-dialog button{margin-top:8px;color:#fff}
 </style>
 </head>
 <body>
@@ -108,17 +123,32 @@ form{display:grid;grid-template-columns:minmax(0,1fr) 200px auto;gap:10px;margin
 </section>
 <canvas id="stage" aria-hidden="true"></canvas>
 <div class="band">
+  <div id="share" class="row" hidden>
+    <button id="send" type="button">🔗 Gửi phim</button>
+    <button id="qr" type="button">Mã QR</button>
+    <button id="save" type="button">Lưu video</button>
+    <button id="keep" type="button" hidden>⬇ Tải / chia sẻ video</button>
+    <p id="note" role="status"></p>
+  </div>
+  <div id="cards" hidden>
+    <div id="picks"></div>
+    <div class="row"><button id="film-cards" type="button">Quay phim thẻ</button><button id="use-typing" type="button">Gõ câu khác</button></div>
+  </div>
+  <div id="typing">
   <form id="f">
     <input id="q" maxlength="200" autocomplete="off" placeholder="Chip nhảy múa trên mặt trăng" aria-label="Câu chuyện của bạn">
     <label class="who"><span>Đạo diễn</span><input id="who" maxlength="40" autocomplete="name" placeholder="tên của bạn"></label>
     <button id="go" type="submit">Quay phim</button>
   </form>
   <div class="ideas">
+    <button id="use-cards" type="button">🃏 Ghép thẻ để gửi</button>
     <span>Thử nhé:</span>
     <button type="button">Một con cá mập ăn pizza trên mặt trăng</button>
     <button type="button">Bà ngoại đuổi theo bánh donut khổng lồ</button>
     <button type="button">Người máy buồn ngủ yêu cây xương rồng</button>
   </div>
+  </div>
+  <dialog id="qr-dialog" aria-label="Mã QR của phim"><div id="qr-box"></div><form method="dialog"><button>Đóng</button></form></dialog>
   <p class="brand">Chip · Game9K</p>
 </div>
 <script src="js/lang.js"></script>
@@ -134,6 +164,8 @@ form{display:grid;grid-template-columns:minmax(0,1fr) 200px auto;gap:10px;margin
 <script src="js/viet.js"></script>
 <script src="js/types.js"></script>
 <script src="js/safe.js"></script>
+<script src="js/cards.js"></script>
+<script src="lib/qr-code.js"></script>
 <script src="js/simple.js"></script>
 <script src="lib/three.min.js"></script>
 <script src="lib/gltf-loader.js"></script>
