@@ -147,12 +147,26 @@
         save.textContent = tr('⬇ Lưu video', '⬇ Save video');
         dare.textContent = tr('🔗 Thách bạn', '🔗 Challenge');
         save.hidden = dare.hidden = !clip || round;
+        tell();
     }
+
+    // ─── The same two buttons on the Game9K page, under the frame (src/components/play/clip-controls.tsx) ───
+    // Our own games share the page's origin: it reads the state here and saves the file itself,
+    // because sharing a file needs a tap on the page that shares it.
+    var mounted = false;
+    function tell() { if (mounted && window.parent !== window) window.parent.postMessage({ type: 'g9k:clip' }, location.origin); }
+    window.G9KClip = {
+        state: function () {
+            return { on: on, file: round ? null : clip, link: link, toggleLabel: toggle.textContent, saveLabel: save.textContent };
+        },
+        toggle: function () { toggle.onclick(); }
+    };
 
     var roundStart = G9K.roundStart, roundEnd = G9K.roundEnd;
     G9K.roundStart = function () {
         var result = roundStart.apply(G9K, arguments);
         end(false); round = true; clip = null;
+        show();
         // the menu closes in the same click: start once the board is drawn
         setTimeout(function () { if (round) begin(); }, 120);
         return result;
@@ -170,6 +184,7 @@
         if (!veil) return;
         document.head.appendChild(style); document.body.appendChild(bar); document.body.appendChild(dot);
         new MutationObserver(show).observe(veil, { attributes: true, attributeFilter: ['hidden'], childList: true });
+        mounted = true;
         show();
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
