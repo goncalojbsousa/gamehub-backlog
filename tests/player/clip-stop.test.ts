@@ -11,7 +11,7 @@ import vm from 'node:vm';
 type FakeCanvas = Record<string, any>;
 
 /** Runs public/g/clip.js against a stand-in recorder and page. */
-function load(initialOn = '1', page: { canvases?: FakeCanvas[]; dataId?: string; pathname?: string; loads?: number } = {}) {
+function load(initialOn = '1', page: { canvases?: FakeCanvas[]; dataId?: string; slug?: string; pathname?: string; loads?: number } = {}) {
     const saved: Array<{ href: string; download: string }> = [];
     // the game's sound: fx.js-style — every voice wires itself straight to ctx.destination
     const audioSeen: { sources: number; added: unknown[] } = { sources: 0, added: [] };
@@ -80,7 +80,7 @@ function load(initialOn = '1', page: { canvases?: FakeCanvas[]; dataId?: string;
         requestAnimationFrame: (cb: (t: number) => void) => (rafQ.push(cb), rafQ.length),
         document: {
             body, head: element(), readyState: 'complete', documentElement: { lang: 'vi' },
-            currentScript: page.dataId ? { getAttribute: (n: string) => (n === 'data-id' ? page.dataId : null) } : undefined,
+            currentScript: page.dataId ? { getAttribute: (n: string) => (n === 'data-id' ? page.dataId : n === 'data-slug' ? (page as { slug?: string }).slug ?? null : null) } : undefined,
             createElement: (tag: string) => {
                 if (tag === 'canvas') { const c = makeCanvas(); made.push(c); return c; }
                 if (tag === 'a') {
@@ -356,6 +356,17 @@ test('round videos: the clip follows the board when the game resizes it mid-roun
     board.width = 720; board.height = 1024; // the game's fit() turned the board portrait mid-round
     w.pump(2);
     assert.equal(small.height, 768, 'the clip must keep the board in proportion — not squeeze portrait into the old landscape');
+});
+
+test('round videos: the challenge link follows the public address, the file keeps the stored id', async () => {
+    const w = load('0', { dataId: 'g9k-ran-san-moi', slug: 'g9k-snake' });
+    assert.equal(w.G9KClip.state().link, 'https://game9k.com/play/g9k-snake', 'the site hands out /play/g9k-snake (doc 46) — the link must not bounce through a 301');
+    w.addCanvas();
+    w.G9KClip.toggle(); // on — begin right away
+    await wait();
+    w.G9KClip.toggle(); // off — the clip is ready
+    await wait();
+    assert.equal(w.G9KClip.state().file?.name, 'chip-ran-san-moi.mp4', 'the saved file keeps the name the player knows');
 });
 
 test('round videos: the file never says chip-chip — a shelf id that starts with chip- keeps one chip-', async () => {
