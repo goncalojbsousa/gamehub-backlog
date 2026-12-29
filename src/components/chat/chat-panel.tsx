@@ -67,7 +67,9 @@ export function ChatPanel({ open, onClose, chipNew = false }: { open: boolean; o
 
     // Doc 152: the skill starter follows the player's own play. Asked only while
     // the chat is open and still empty; on any failure it stays Logic.
-    const empty = messages.length === 0;
+    // Not "empty" until the saved chat is read, or a chat with history would ask too.
+    const [loaded, setLoaded] = useState(false);
+    const empty = loaded && messages.length === 0;
     useEffect(() => {
         setWeakest(null);
         if (!open || !empty || !identity || identity.ephemeral || (identity.kind === 'guest' && !identity.registered)) return;
@@ -88,6 +90,7 @@ export function ChatPanel({ open, onClose, chipNew = false }: { open: boolean; o
         const saved = load();
         nextId.current = saved.reduce((max, m) => Math.max(max, m.id), 0) + 1;
         setMessages(saved);
+        setLoaded(true);
     }, []);
 
     useEffect(() => {
