@@ -16,6 +16,11 @@ const copy: JourneyMapCopy = {
     shipSub: "船体と塗装",
     carSub: "車と塗装",
     stationSub: "遊んでステーションを修理",
+    tabMap: "マップ",
+    tabChest: "宝箱",
+    stamps: "切手",
+    passed: "クリア済み",
+    nextChest: "次の宝箱",
 };
 
 export default copy;

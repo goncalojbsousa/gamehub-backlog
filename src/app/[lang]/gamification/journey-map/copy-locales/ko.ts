@@ -16,6 +16,11 @@ const copy: JourneyMapCopy = {
     shipSub: "선체와 도색",
     carSub: "자동차와 도색",
     stationSub: "게임으로 정거장 고치기",
+    tabMap: "지도",
+    tabChest: "상자",
+    stamps: "우표",
+    passed: "통과",
+    nextChest: "다음 상자",
 };
 
 export default copy;

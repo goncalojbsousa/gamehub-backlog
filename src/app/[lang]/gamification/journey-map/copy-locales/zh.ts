@@ -16,6 +16,11 @@ const copy: JourneyMapCopy = {
     shipSub: "船体与涂装",
     carSub: "车辆与涂装",
     stationSub: "玩游戏来修复空间站",
+    tabMap: "地图",
+    tabChest: "宝箱",
+    stamps: "邮票",
+    passed: "已通过",
+    nextChest: "下一个宝箱",
 };
 
 export default copy;

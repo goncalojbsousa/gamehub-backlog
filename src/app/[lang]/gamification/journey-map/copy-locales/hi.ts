@@ -16,6 +16,11 @@ const copy: JourneyMapCopy = {
     shipSub: "ढाँचा और रंग",
     carSub: "गाड़ी और रंग",
     stationSub: "स्टेशन ठीक करने के लिए खेलें",
+    tabMap: "मानचित्र",
+    tabChest: "संदूक",
+    stamps: "टिकट",
+    passed: "पार किया",
+    nextChest: "अगला संदूक",
 };
 
 export default copy;

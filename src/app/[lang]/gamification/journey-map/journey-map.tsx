@@ -16,6 +16,7 @@ import { PIECES, garageItemsAt } from '@/src/lib/chip/station';
 import { useGarageCopy } from '../../chip/garage/copy';
 import { useStationCopy } from '../../chip/station/copy';
 import { useJourneyMapCopy } from './copy';
+import { JourneyMobile } from './journey-mobile';
 
 /** Plaque centres on public/brand/journey/map-2d.webp (1520 × 900). */
 const SPOTS = [[124, 554], [283, 498], [427, 451], [576, 391], [762, 395], [939, 362], [1107, 320], [1259, 264], [1405, 189]] as const;
@@ -33,7 +34,8 @@ export function JourneyMap() {
     const garage = useGarageCopy();
     const station = useStationCopy();
     const player = useOptionalPlayer();
-    const current = levelProgress(player?.progress?.totalXp ?? 0).level;
+    const xp = player?.progress?.totalXp ?? 0;
+    const current = levelProgress(xp).level;
     const [picked, setPicked] = useState<number | null>(null);
     const level = picked ?? current;
 
@@ -49,9 +51,15 @@ export function JourneyMap() {
             <h2 id="journey-map-title" className="text-lg font-semibold text-color_text">{c.title}</h2>
             <p className="mt-1 text-sm text-color_text_sec">{c.lead}</p>
 
+            <div className="lg:hidden">
+                <JourneyMobile c={c} current={current} xp={xp} rewards={rewards} />
+            </div>
+
+            <div className="hidden lg:block">
+
             {/* The painting stays readable on a phone: it scrolls sideways inside its own box. */}
             <div className="mt-3 overflow-x-auto rounded-lg" dir="ltr">
-                <div role="group" aria-label={c.mapLabel} className="relative aspect-[1520/900] w-full min-w-[960px] lg:min-w-0">
+                <div role="group" aria-label={c.mapLabel} className="relative aspect-[1520/900] w-full">
                     <img src="/brand/journey/map-2d.webp" alt="" width={1520} height={900} loading="lazy" className="h-full w-full" />
                     {LEVEL_FLOORS.map((floor, i) => {
                         const n = i + 1;
@@ -84,6 +92,8 @@ export function JourneyMap() {
                     {shown.length > 0 ? ` · ${level <= current ? c.got : c.locked}` : ''}
                 </p>
                 <p className="mt-1">{shown.length > 0 ? `🎁 ${shown.join(' · ')}` : c.none}</p>
+            </div>
+
             </div>
 
             <nav aria-label={c.title} className="mt-3 grid grid-cols-2 gap-2 lg:grid-cols-4">
