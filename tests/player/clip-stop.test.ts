@@ -23,12 +23,6 @@ function load(initialOn = '1', page: { canvases?: FakeCanvas[]; dataId?: string;
         ...over,
     });
     const canvases: FakeCanvas[] = page.canvases ?? [makeCanvas()];
-    for (const c of canvases) {
-        c.captureStream = c.captureStream ?? (() => ({ addTrack() {}, getVideoTracks: () => [track] }));
-        c.getContext = c.getContext ?? (() => new Proxy({}, { get: () => () => {} }));
-        const plain = c.captureStream.bind(c);
-        c.captureStream = () => (captured.push(c), plain());
-    }
     let starts = 0;
     class MediaRecorder {
         static isTypeSupported = () => true;
@@ -176,5 +170,24 @@ test('round videos: saving hands the file straight to the device — no share sh
     assert.ok(a, 'the file is handed over');
     assert.equal(a.download, 'chip-chip-runner.mp4', 'the anchor carries the download name');
     assert.match(a.href, /^blob:/, 'an object URL, not a share call');
+});
+
+test('round videos: saving before anything is recorded stays quiet', () => {
+    const w = load('0');
+    w.G9KClip.save(); // nothing recorded yet: no crash, nothing handed over
+    assert.equal(w.saved().length, 0);
+});
+
+test('round videos: a round view that shows up late still gets recorded', async () => {
+    const canvases: FakeCanvas[] = [];
+    const w = load('0', { canvases });
+    w.G9KClip.toggle(); // on at home, nothing to record yet
+    assert.equal(w.starts(), 0);
+    w.G9K.roundStart(); // the round opens; its board appears after the first look
+    await new Promise((r) => setTimeout(r, 200));
+    assert.equal(w.starts(), 0, 'the board is not up yet');
+    canvases.push({ id: 'scene', 'data-g9k-clip': '' as string, width: 800, height: 450 });
+    await new Promise((r) => setTimeout(r, 700));
+    assert.equal(w.starts(), 1, 'the recorder looks again instead of giving up after one tick');
 });
 
