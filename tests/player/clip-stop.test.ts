@@ -63,7 +63,7 @@ function load(initialOn = '1', page: { canvases?: FakeCanvas[]; dataId?: string;
         resume() { if (this.state === 'paused') this.state = 'recording'; }
     }
     // the game's sound rides the same harness: clip.js taps any node the game wires to its speakers
-    const window: Record<string, any> = { MediaRecorder, G9K: { roundStart() {}, roundEnd() {} }, addEventListener() {}, starts: () => starts, drawn: () => drawn, saved: () => saved, audioSeen: () => audioSeen, __appended: () => appended };
+    const window: Record<string, any> = { MediaRecorder, G9K: { roundStart() {}, roundEnd() {} }, addEventListener() {}, starts: () => starts, drawn: () => drawn, saved: () => saved, audioSeen: () => audioSeen, __appended: () => appended, addCanvas: () => canvases.push(makeCanvas()) };
     window.parent = window;
     window.AudioContext = FakeAudioContext;
     window.AudioNode = FakeAudioNode;
@@ -320,6 +320,17 @@ test('round videos: hiding the tab pauses the tape the moment it hides', async (
     assert.equal(w.recState(), 'paused', 'doc 151: a hidden tab pauses the tape — rAF cannot do it, the event must');
     w.showTab();
     assert.equal(w.recState(), 'recording', 'rolling again when the tab returns');
+});
+
+test('round videos: a round that begins while the tab is hidden starts paused — no frozen stretch', () => {
+    const w = load('0', { canvases: [] });
+    w.G9KClip.toggle(); // on — no board yet, so begin() waits for one
+    w.hideTab(); // the player wanders off before the board is built
+    w.addCanvas(); // the game's own timers still build the board while the tab is hidden
+    w.G9K.roundStart(); // the round-start retry finds the board and begins — under the hidden tab
+    assert.equal(w.recState(), 'paused', 'the tape must not sit recording one frozen frame while nobody watches');
+    w.showTab();
+    assert.equal(w.recState(), 'recording', 'rolling the moment the player returns');
 });
 
 test('round videos: the saved file follows the shelf id, not the internal file name', async () => {
