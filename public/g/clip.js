@@ -18,8 +18,9 @@
     var type = ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp8,opus', 'video/webm'].filter(function (t) { return MediaRecorder.isTypeSupported(t); })[0];
     if (!type) return;
     if (window.G9KClip) return; // the page already carries a recorder: a pasted-twice tag adds nothing
-    var named = document.currentScript && document.currentScript.getAttribute('data-id');
-    var link = 'https://game9k.com/play/' + (named || 'g9k-' + found[1]);
+    var tag = document.currentScript, named = tag && tag.getAttribute('data-id');
+    // the link is the public address (data-slug, doc 46), never the stored id behind a 301
+    var link = 'https://game9k.com/play/' + ((tag && tag.getAttribute('data-slug')) || named || 'g9k-' + found[1]);
     function tr(vi, en) { return document.documentElement.lang === 'vi' ? vi : en; }
 
     // ─── Sound: every node the game plugs into its speakers is also plugged into a tap ───
@@ -171,9 +172,7 @@
         tell();
     }
 
-    // ─── The same two buttons on the Game9K page, under the frame (src/components/play/clip-controls.tsx) ───
-    // Our own games share the page's origin: the page reads the state here and toggles and saves
-    // through these calls, so one implementation serves both bars.
+    // ─── The page's own two buttons read this state (src/components/play/clip-controls.tsx) ───
     var mounted = false;
     function tell() { if (mounted && window.parent !== window) window.parent.postMessage({ type: 'g9k:clip' }, location.origin); }
     window.G9KClip = {
@@ -193,8 +192,7 @@
             job.take = take;
         } else {
             end(false);
-            // the menu or the round view shuts in the same click: start once the board is drawn,
-            // and look again for a moment if the view is still a click away
+            // the menu shuts in the same click: start once the board is drawn, retry a moment if not
             var tries = 0;
             (function soon() {
                 if (!round || job || !on) return;

@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import vm from 'node:vm';
+import { playPath } from '../../src/data/play-path';
 
 /**
  * Plays the round recorder against every own game's real page: the real g9k.js and clip.js run
@@ -115,8 +116,9 @@ function pageDom(page: string) {
     }
     for (const r of RUNTIME[page] ?? []) boards.push({ id: '', label: r.label, marker: !!r.marker, hidden: false, w: 800, h: 450 });
     const dataId = /<script src="(?:\.\.\/)?clip\.js"[^>]*data-id="([^"]+)"/.exec(raw)?.[1] ?? null;
+    const dataSlug = /<script src="(?:\.\.\/)?clip\.js"[^>]*data-slug="([^"]+)"/.exec(raw)?.[1] ?? null;
     const clipTag = raw.match(/<script src="((?:\.\.\/)?clip\.js)"[^>]*><\/script>/)?.[1] ?? '';
-    return { raw, html, boards, dataId, clipTag };
+    return { raw, html, boards, dataId, dataSlug, clipTag };
 }
 
 /** Runs g9k.js + clip.js the way the framed game would live them. */
@@ -190,7 +192,7 @@ function harness(page: string, dom: ReturnType<typeof pageDom>) {
     document.currentScript = { src: 'https://game9k.com/g/g9k.js', hasAttribute: () => false };
     vm.runInContext(G9K, context);
     context.G9K = window.G9K; // clip.js reads the bare global as the page would see it
-    document.currentScript = { src: dom.clipTag, getAttribute: (n: string) => (n === 'data-id' ? dom.dataId : null) };
+    document.currentScript = { src: dom.clipTag, getAttribute: (n: string) => (n === 'data-id' ? dom.dataId : n === 'data-slug' ? dom.dataSlug : null) };
     vm.runInContext(CLIP, context);
     const pump = (frames: number) => { for (let i = 0; i < frames; i++) { const cbs = raf; raf = []; now += 100; for (const cb of cbs) cb(now); } };
     return { w: window, pump, drawn, recs, saved, starts: () => starts, slug, veil: () => veil };
@@ -236,7 +238,10 @@ test('round videos: every canvas game records its own board, and only that board
         h.w.G9K.roundEnd();
         await new Promise((r) => setTimeout(r, 350));
         const link = h.w.G9KClip.state().link;
-        assert.equal(link, 'https://game9k.com/play/' + (dom.dataId ?? 'g9k-' + slug(page)), `${page}: the challenge link is the shelf page`);
+        // the challenge link is the address the site itself hands out (play-path, doc 46):
+        // /play/g9k-snake, never the stored id that bounces through a permanent 301
+        const pub = dom.dataId ? playPath(dom.dataId).slice(6) : 'g9k-' + slug(page);
+        assert.equal(link, 'https://game9k.com/play/' + pub, `${page}: the challenge link is the shelf page`);
         const file = h.w.G9KClip.state().file;
         // the file carries the shelf id too: snake.html saves chip-ran-san-moi — and keeps one
         // chip- prefix only, so chip-drill saves chip-drill.mp4, never chip-chip-drill
