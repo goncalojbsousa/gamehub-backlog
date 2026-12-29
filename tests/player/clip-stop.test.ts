@@ -13,13 +13,28 @@ type FakeCanvas = Record<string, any>;
 /** Runs public/g/clip.js against a stand-in recorder and page. */
 function load(initialOn = '1', page: { canvases?: FakeCanvas[]; dataId?: string; pathname?: string } = {}) {
     const saved: Array<{ href: string; download: string }> = [];
+    // the game's sound: fx.js-style — every voice wires itself straight to ctx.destination
+    const audioSeen: { sources: number; added: unknown[] } = { sources: 0, added: [] };
+    const audioTrack = { kind: 'audio', stop() {} };
+    class FakeAudioNode {
+        context: any;
+        constructor(ctx?: any) { this.context = ctx; }
+        connect(to: any) { return to; }
+    }
+    class FakeAudioContext {
+        state = 'running';
+        destination = new FakeAudioNode();
+        createMediaStreamDestination() { return { stream: { getAudioTracks: () => [audioTrack] } }; }
+        createMediaStreamSource() { audioSeen.sources++; return new FakeAudioNode(); }
+        resume() {}
+    }
     const element = () => ({ style: {}, classList: { toggle() {} }, appendChild() {}, setAttribute() {}, textContent: '', hidden: false, click() {} });
     const track = { stop() {} };
     const drawn: FakeCanvas[] = [];
     const makeCanvas = (over: Partial<FakeCanvas> = {}): FakeCanvas => ({
         width: 960, height: 540, hidden: false, offsetParent: {}, id: '', 'data-g9k-clip': undefined,
         getContext: () => new Proxy({}, { get: (t, prop) => (prop === 'drawImage' ? (src: unknown) => drawn.push(src as FakeCanvas) : () => {}) }),
-        captureStream: () => ({ addTrack() {}, getVideoTracks: () => [track] }),
+        captureStream: () => ({ addTrack: (t: unknown) => audioSeen.added.push(t), getVideoTracks: () => [track] }),
         ...over,
     });
     const canvases: FakeCanvas[] = page.canvases ?? [makeCanvas()];
@@ -41,10 +56,15 @@ function load(initialOn = '1', page: { canvases?: FakeCanvas[]; dataId?: string;
             this.onstop?.();
         }
     }
-    const window: Record<string, any> = { MediaRecorder, G9K: { roundStart() {}, roundEnd() {} }, addEventListener() {}, starts: () => starts, drawn: () => drawn, saved: () => saved };
+    // the game's sound rides the same harness: clip.js taps any node the game wires to its speakers
+    const window: Record<string, any> = { MediaRecorder, G9K: { roundStart() {}, roundEnd() {} }, addEventListener() {}, starts: () => starts, drawn: () => drawn, saved: () => saved, audioSeen: () => audioSeen };
     window.parent = window;
+    window.AudioContext = FakeAudioContext;
+    window.AudioNode = FakeAudioNode;
+    window.gameAudio = () => { const ctx = new FakeAudioContext(); const g = new FakeAudioNode(ctx); g.connect(ctx.destination); return g; };
     vm.runInNewContext(readFileSync(join(process.cwd(), 'public/g/clip.js'), 'utf8'), {
         window, G9K: window.G9K, MediaRecorder, File, Blob, URL,
+        AudioContext: FakeAudioContext, AudioNode: FakeAudioNode,
         HTMLCanvasElement: { prototype: { captureStream() {} } },
         location: { pathname: page.pathname ?? '/g/chip-runner/index.html' },
         localStorage: { getItem: () => initialOn, setItem() {} },
@@ -233,3 +253,30 @@ test('round videos: stopping well into a fresh tape keeps that freshest stretch'
     assert.equal(await file.text(), 'tape-1', 'the newest long stretch wins');
 });
 
+
+test('round videos: the game sound rides along — the speakers are tapped onto the tape', () => {
+    const w = load('0');
+    w.gameAudio(); // the game wires a voice straight to ctx.destination (the fx.js way)
+    w.G9KClip.toggle(); // on
+    assert.equal(w.starts(), 1);
+    assert.equal(w.audioSeen().sources, 1, 'the game speakers are tapped into the mixer');
+    assert.equal(w.audioSeen().added.length, 1, 'the sound track joins the recorded stream');
+    assert.equal(w.audioSeen().added[0].kind, 'audio');
+});
+
+test('round videos: round after round leaves one clip each, the newest wins', async () => {
+    const w = load(); // the recorder stays on for the whole session
+    w.G9K.roundStart(); // round 1
+    await wait();
+    w.G9K.roundEnd();
+    await new Promise((r) => setTimeout(r, 350));
+    assert.equal(w.starts(), 1);
+    assert.equal(await w.G9KClip.state().file.text(), 'tape-0', 'round 1 leaves its clip');
+    w.G9K.roundStart(); // round 2, straight after the result card
+    assert.equal(w.G9KClip.state().file, null, 'a new round starts clean');
+    await wait();
+    assert.equal(w.starts(), 2, 'round 2 records again');
+    w.G9K.roundEnd();
+    await new Promise((r) => setTimeout(r, 350));
+    assert.equal(await w.G9KClip.state().file.text(), 'tape-1', 'round 2 leaves its own clip');
+});
