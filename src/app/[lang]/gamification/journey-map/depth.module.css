@@ -1,0 +1,12 @@
+/* Light 3D for the journey map: the painting tilts, milestones and Chip stand above it. */
+.on div[dir='ltr'] { perspective: 1400px; padding: 8px 3% 20px; }
+.on [role='group'] { transform-style: preserve-3d; transform-origin: 50% 60%; transform: rotateX(calc(14deg + var(--rx, 0deg))) rotateY(var(--ry, 0deg)); transition: transform 0.15s ease-out; touch-action: pan-y; }
+.on [role='group'] > button { transform: translateZ(36px); }
+.on [role='group'] > div { transform: translateZ(70px); }
+.on ol { perspective: 900px; touch-action: pan-y; }
+.on ol > li > button { transform: rotateX(calc(10deg + var(--rx, 0deg))) rotateY(var(--ry, 0deg)); transition: transform 0.15s ease-out; box-shadow: 0 14px 18px -8px rgb(0 0 0 / 0.5); }
+
+@media (prefers-reduced-motion: reduce) {
+    .on [role='group'], .on ol > li > button { transform: none; transition: none; }
+    .on [role='group'] > button, .on [role='group'] > div { transform: none; }
+}

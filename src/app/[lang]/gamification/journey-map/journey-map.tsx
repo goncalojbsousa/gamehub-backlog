@@ -17,6 +17,7 @@ import { useGarageCopy } from '../../chip/garage/copy';
 import { useStationCopy } from '../../chip/station/copy';
 import { useJourneyMapCopy } from './copy';
 import { JourneyMobile } from './journey-mobile';
+import { Depth } from './depth';
 
 /** Plaque centres on public/brand/journey/map-2d.webp (1520 × 900). */
 const SPOTS = [[124, 554], [283, 498], [427, 451], [576, 391], [762, 395], [939, 362], [1107, 320], [1259, 264], [1405, 189]] as const;
@@ -51,6 +52,7 @@ export function JourneyMap() {
             <h2 id="journey-map-title" className="text-lg font-semibold text-color_text">{c.title}</h2>
             <p className="mt-1 text-sm text-color_text_sec">{c.lead}</p>
 
+            <Depth>
             <div className="lg:hidden">
                 <JourneyMobile c={c} current={current} xp={xp} rewards={rewards} />
             </div>
@@ -95,6 +97,7 @@ export function JourneyMap() {
             </div>
 
             </div>
+            </Depth>
 
             <nav aria-label={c.title} className="mt-3 grid grid-cols-2 gap-2 lg:grid-cols-4">
                 {MENUS.map(([title, sub, href]) => (
