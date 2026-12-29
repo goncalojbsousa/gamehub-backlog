@@ -95,7 +95,7 @@
         // ─── Bản 3D ──────────────────────────────────────────────────────────
         function solid(T) {
             var c = document.createElement('canvas'); c.setAttribute('aria-hidden', 'true'); c.setAttribute('data-g9k-clip', ''); // the 3D board is the round video's picture, as the flat one is
-            var r = new T.WebGLRenderer({ canvas: c, antialias: true, alpha: true, powerPreference: 'high-performance' }), scene = new T.Scene(), eye = new T.PerspectiveCamera(FOV, 1, 0.1, 100), group = new T.Group(), meshes = {}, slow = 0, seen = 0;
+            var r = new T.WebGLRenderer({ canvas: c, antialias: true, alpha: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' }) // draws only while moving: keep the buffer so the round recorder (clip.js) always reads a picture, scene = new T.Scene(), eye = new T.PerspectiveCamera(FOV, 1, 0.1, 100), group = new T.Group(), meshes = {}, slow = 0, seen = 0;
             r.outputEncoding = T.sRGBEncoding; r.shadowMap.enabled = true; r.shadowMap.type = T.PCFSoftShadowMap; scene.add(group); scene.add(new T.HemisphereLight(0xf4faff, 0xb99f7c, 0.68));
             var sun = new T.DirectionalLight(0xfff0d2, 0.62); sun.position.set(SUN[0] * 8, SUN[1] * 8, SUN[2] * 8); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); sun.shadow.bias = -0.002; sun.shadow.normalBias = 0.02; var q = sun.shadow.camera; q.left = q.bottom = -2.9; q.right = q.top = 2.9; q.near = 1; q.far = 16; scene.add(sun);
             c.addEventListener('webglcontextlost', function (e) { e.preventDefault(); c.remove(); gl = null; me.mode = '2d'; flat.style.display = ''; resize(); });
