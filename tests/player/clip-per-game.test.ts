@@ -238,15 +238,17 @@ test('round videos: every canvas game records its own board, and only that board
         const link = h.w.G9KClip.state().link;
         assert.equal(link, 'https://game9k.com/play/' + (dom.dataId ?? 'g9k-' + slug(page)), `${page}: the challenge link is the shelf page`);
         const file = h.w.G9KClip.state().file;
+        // the file carries the shelf id too: snake.html saves chip-ran-san-moi, the name the player knows
+        const base = dom.dataId ? dom.dataId.replace(/^g9k-/, '') : slug(page);
         assert.ok(file, `${page}: a clip is ready after the round`);
-        assert.equal(file.name, 'chip-' + slug(page) + '.mp4', `${page}: the file is named after the game`);
+        assert.equal(file.name, 'chip-' + base + '.mp4', `${page}: the file is named after the game`);
         assert.ok(file.size > 0, `${page}: the clip is not empty`);
 
         // saving means downloading: the anchor carries the game's own file name, never a share sheet
         h.w.G9KClip.save();
         const a = h.saved[0];
         assert.ok(a, `${page}: saving hands the file over`);
-        assert.equal(a.download, 'chip-' + slug(page) + '.mp4', `${page}: the saved file keeps the game's name`);
+        assert.equal(a.download, 'chip-' + base + '.mp4', `${page}: the saved file keeps the game's name`);
         assert.match(a.href, /^blob:/, `${page}: an object URL, not a share call`);
     }
 });

@@ -39,6 +39,8 @@ function load(initialOn = '1', page: { canvases?: FakeCanvas[]; dataId?: string;
         captureStream: () => ({ addTrack: (t: unknown) => audioSeen.added.push(t), getVideoTracks: () => [track] }),
         ...over,
     });
+    const docListeners: Record<string, Array<() => void>> = {};
+    const docState = { hidden: false };
     const canvases: FakeCanvas[] = page.canvases ?? [makeCanvas()];
     let starts = 0;
     let now = 0;
@@ -57,6 +59,8 @@ function load(initialOn = '1', page: { canvases?: FakeCanvas[]; dataId?: string;
             this.ondataavailable?.({ data: new Blob(['tape-' + recs.indexOf(this)]) });
             this.onstop?.();
         }
+        pause() { if (this.state === 'recording') this.state = 'paused'; }
+        resume() { if (this.state === 'paused') this.state = 'recording'; }
     }
     // the game's sound rides the same harness: clip.js taps any node the game wires to its speakers
     const window: Record<string, any> = { MediaRecorder, G9K: { roundStart() {}, roundEnd() {} }, addEventListener() {}, starts: () => starts, drawn: () => drawn, saved: () => saved, audioSeen: () => audioSeen, __appended: () => appended };
@@ -74,7 +78,7 @@ function load(initialOn = '1', page: { canvases?: FakeCanvas[]; dataId?: string;
         navigator: {}, setTimeout,
         requestAnimationFrame: (cb: (t: number) => void) => (rafQ.push(cb), rafQ.length),
         document: {
-            body, head: element(), readyState: 'complete', hidden: false, documentElement: { lang: 'vi' },
+            body, head: element(), readyState: 'complete', documentElement: { lang: 'vi' },
             currentScript: page.dataId ? { getAttribute: (n: string) => (n === 'data-id' ? page.dataId : null) } : undefined,
             createElement: (tag: string) => {
                 if (tag === 'canvas') return makeCanvas();
@@ -90,6 +94,8 @@ function load(initialOn = '1', page: { canvases?: FakeCanvas[]; dataId?: string;
                     p === 'canvas' || (p.startsWith('canvas#') && c.id === p.slice(7)) || (p === 'canvas[data-g9k-clip]' && c['data-g9k-clip'] !== undefined)));
             },
             getElementById: () => null,
+            get hidden() { return docState.hidden; },
+            addEventListener(type: string, fn: () => void) { (docListeners[type] ||= []).push(fn); },
         },
     };
     for (let i = 0; i < (page.loads ?? 1); i++) vm.runInNewContext(script, sandbox, { filename: 'clip.js#' + i });
@@ -101,6 +107,9 @@ function load(initialOn = '1', page: { canvases?: FakeCanvas[]; dataId?: string;
             for (const cb of cbs) cb(now);
         }
     };
+    (window as any).hideTab = () => { docState.hidden = true; (docListeners.visibilitychange ?? []).forEach((f) => f()); };
+    (window as any).showTab = () => { docState.hidden = false; (docListeners.visibilitychange ?? []).forEach((f) => f()); };
+    (window as any).recState = () => recs.at(-1)?.state;
     return window;
 }
 
@@ -300,4 +309,26 @@ test('round videos: a 3D board that replaces the 2D one is what gets recorded', 
     const w = load('0', { canvases: [flat, solid3d] });
     w.G9KClip.toggle();
     assert.equal(w.drawn()[0], solid3d, 'the 3D board is the picture, not the hidden flat twin');
+});
+
+test('round videos: hiding the tab pauses the tape the moment it hides', async () => {
+    const w = load();
+    w.G9K.roundStart();
+    await wait();
+    assert.equal(w.recState(), 'recording');
+    w.hideTab();
+    assert.equal(w.recState(), 'paused', 'doc 151: a hidden tab pauses the tape — rAF cannot do it, the event must');
+    w.showTab();
+    assert.equal(w.recState(), 'recording', 'rolling again when the tab returns');
+});
+
+test('round videos: the saved file follows the shelf id, not the internal file name', async () => {
+    const w = load('0', { dataId: 'g9k-ran-san-moi', pathname: '/g/snake.html' });
+    w.G9K.roundStart();
+    await wait();
+    w.G9KClip.toggle(); // on
+    await wait();
+    w.G9KClip.toggle(); // off — the clip is ready
+    await wait();
+    assert.equal(w.G9KClip.state().file?.name, 'chip-ran-san-moi.mp4', 'snake.html is g9k-ran-san-moi on the shelf — so is the file');
 });
