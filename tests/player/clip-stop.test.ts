@@ -11,7 +11,7 @@ import vm from 'node:vm';
 type FakeCanvas = Record<string, any>;
 
 /** Runs public/g/clip.js against a stand-in recorder and page. */
-function load(initialOn = '1', page: { canvases?: FakeCanvas[]; dataId?: string; pathname?: string } = {}) {
+function load(initialOn = '1', page: { canvases?: FakeCanvas[]; dataId?: string; pathname?: string; loads?: number } = {}) {
     const saved: Array<{ href: string; download: string }> = [];
     // the game's sound: fx.js-style — every voice wires itself straight to ctx.destination
     const audioSeen: { sources: number; added: unknown[] } = { sources: 0, added: [] };
@@ -29,6 +29,8 @@ function load(initialOn = '1', page: { canvases?: FakeCanvas[]; dataId?: string;
         resume() {}
     }
     const element = () => ({ style: {}, classList: { toggle() {} }, appendChild() {}, setAttribute() {}, textContent: '', hidden: false, click() {} });
+    const appended: Array<{ className?: string }> = [];
+    const body = { ...element(), appendChild(el: { className?: string }) { appended.push(el); } };
     const track = { stop() {} };
     const drawn: FakeCanvas[] = [];
     const makeCanvas = (over: Partial<FakeCanvas> = {}): FakeCanvas => ({
@@ -57,12 +59,13 @@ function load(initialOn = '1', page: { canvases?: FakeCanvas[]; dataId?: string;
         }
     }
     // the game's sound rides the same harness: clip.js taps any node the game wires to its speakers
-    const window: Record<string, any> = { MediaRecorder, G9K: { roundStart() {}, roundEnd() {} }, addEventListener() {}, starts: () => starts, drawn: () => drawn, saved: () => saved, audioSeen: () => audioSeen };
+    const window: Record<string, any> = { MediaRecorder, G9K: { roundStart() {}, roundEnd() {} }, addEventListener() {}, starts: () => starts, drawn: () => drawn, saved: () => saved, audioSeen: () => audioSeen, __appended: () => appended };
     window.parent = window;
     window.AudioContext = FakeAudioContext;
     window.AudioNode = FakeAudioNode;
     window.gameAudio = () => { const ctx = new FakeAudioContext(); const g = new FakeAudioNode(ctx); g.connect(ctx.destination); return g; };
-    vm.runInNewContext(readFileSync(join(process.cwd(), 'public/g/clip.js'), 'utf8'), {
+    const script = readFileSync(join(process.cwd(), 'public/g/clip.js'), 'utf8');
+    const sandbox: Record<string, unknown> = {
         window, G9K: window.G9K, MediaRecorder, File, Blob, URL,
         AudioContext: FakeAudioContext, AudioNode: FakeAudioNode,
         HTMLCanvasElement: { prototype: { captureStream() {} } },
@@ -71,7 +74,7 @@ function load(initialOn = '1', page: { canvases?: FakeCanvas[]; dataId?: string;
         navigator: {}, setTimeout,
         requestAnimationFrame: (cb: (t: number) => void) => (rafQ.push(cb), rafQ.length),
         document: {
-            body: element(), head: element(), readyState: 'complete', hidden: false, documentElement: { lang: 'vi' },
+            body, head: element(), readyState: 'complete', hidden: false, documentElement: { lang: 'vi' },
             currentScript: page.dataId ? { getAttribute: (n: string) => (n === 'data-id' ? page.dataId : null) } : undefined,
             createElement: (tag: string) => {
                 if (tag === 'canvas') return makeCanvas();
@@ -88,7 +91,8 @@ function load(initialOn = '1', page: { canvases?: FakeCanvas[]; dataId?: string;
             },
             getElementById: () => null,
         },
-    });
+    };
+    for (let i = 0; i < (page.loads ?? 1); i++) vm.runInNewContext(script, sandbox, { filename: 'clip.js#' + i });
     /** Advances the recording loop n frames of 100 ms — 150 frames turn the 15-second tape. */
     (window as any).pump = (n: number) => {
         for (let i = 0; i < n; i++) {
@@ -279,4 +283,12 @@ test('round videos: round after round leaves one clip each, the newest wins', as
     w.G9K.roundEnd();
     await new Promise((r) => setTimeout(r, 350));
     assert.equal(await w.G9KClip.state().file.text(), 'tape-1', 'round 2 leaves its own clip');
+});
+
+test('round videos: a page that carries the recorder tag twice still gets one recorder', () => {
+    const w = load('0', { loads: 2 }); // the tag pasted twice must not stack bars or tapes
+    const bars = w.__appended().filter((el: { className?: string }) => el.className === 'g9kClip');
+    assert.equal(bars.length, 1, 'one button bar, however many tags the page carries');
+    w.G9KClip.toggle(); // on
+    assert.equal(w.starts(), 1, 'one tape rolls, not one per copy');
 });
