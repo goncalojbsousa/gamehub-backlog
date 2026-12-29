@@ -13,6 +13,10 @@ import vm from 'node:vm';
 const CLIP = readFileSync(join(process.cwd(), 'public/g/clip.js'), 'utf8');
 const G9K = readFileSync(join(process.cwd(), 'public/g/g9k.js'), 'utf8');
 
+// node's URL has no blob methods; clip.js needs both when it saves a clip
+(URL as any).createObjectURL = () => 'blob:g9k-test';
+(URL as any).revokeObjectURL = () => {};
+
 type Board = { id: string; label: string; marker: boolean; hidden: boolean; w: number; h: number };
 
 /** Games whose board canvas is created by their own code at run time, not in the page HTML. */
@@ -120,7 +124,8 @@ function harness(page: string, dom: ReturnType<typeof pageDom>) {
     const slug = page.replace(/\/index\.html$/, '').replace(/\.html$/, '');
     const drawn: Board[] = [];
     const recs: Array<Record<string, any>> = [];
-    const element = () => ({ style: {}, classList: { toggle() {}, add() {} }, appendChild() {}, setAttribute() {}, textContent: '', hidden: true, type: '' });
+    const saved: Array<{ href: string; download: string }> = [];
+    const element = () => ({ style: {}, classList: { toggle() {}, add() {} }, appendChild() {}, setAttribute() {}, textContent: '', hidden: true, type: '', click() {} });
     const makeBoard = (b: Board) => ({
         id: b.id, label: b.label, hidden: b.hidden, offsetParent: b.hidden ? null : {}, width: b.w, height: b.h,
         getContext: () => new Proxy({}, { get: (t, p) => (p === 'drawImage' ? (src: unknown) => drawn.push(src as Board) : () => {}) }),
@@ -156,9 +161,14 @@ function harness(page: string, dom: ReturnType<typeof pageDom>) {
         body: element(),
         head: element(),
         currentScript: null as unknown,
-        createElement: (tag: string) => (tag === 'canvas'
-            ? makeBoard({ id: '', label: 'small', marker: false, hidden: false, w: 540, h: 300 })
-            : element()),
+        createElement: (tag: string) => {
+            if (tag === 'canvas') return makeBoard({ id: '', label: 'small', marker: false, hidden: false, w: 540, h: 300 });
+            if (tag === 'a') {
+                const a: any = { href: '', download: '', click() { saved.push({ href: a.href, download: a.download }); } };
+                return a;
+            }
+            return element();
+        },
         querySelectorAll,
         getElementById: (id: string) => (id === 'veil' ? veil : null),
         addEventListener() {},
@@ -183,7 +193,7 @@ function harness(page: string, dom: ReturnType<typeof pageDom>) {
     document.currentScript = { src: dom.clipTag, getAttribute: (n: string) => (n === 'data-id' ? dom.dataId : null) };
     vm.runInContext(CLIP, context);
     const pump = (frames: number) => { for (let i = 0; i < frames; i++) { const cbs = raf; raf = []; now += 100; for (const cb of cbs) cb(now); } };
-    return { w: window, pump, drawn, recs, starts: () => starts, slug, veil: () => veil };
+    return { w: window, pump, drawn, recs, saved, starts: () => starts, slug, veil: () => veil };
 }
 
 const PAGES = Object.keys(EXPECT);
@@ -231,6 +241,13 @@ test('round videos: every canvas game records its own board, and only that board
         assert.ok(file, `${page}: a clip is ready after the round`);
         assert.equal(file.name, 'chip-' + slug(page) + '.mp4', `${page}: the file is named after the game`);
         assert.ok(file.size > 0, `${page}: the clip is not empty`);
+
+        // saving means downloading: the anchor carries the game's own file name, never a share sheet
+        h.w.G9KClip.save();
+        const a = h.saved[0];
+        assert.ok(a, `${page}: saving hands the file over`);
+        assert.equal(a.download, 'chip-' + slug(page) + '.mp4', `${page}: the saved file keeps the game's name`);
+        assert.match(a.href, /^blob:/, `${page}: an object URL, not a share call`);
     }
 });
 

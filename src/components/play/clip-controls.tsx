@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react';
 interface Clip {
     state: () => { on: boolean; file: File | null; link: string; toggleLabel: string; saveLabel: string };
     toggle: () => void;
+    save: () => void;
 }
 
 const BUTTON =
@@ -44,23 +45,9 @@ export function ClipControls() {
 
     if (!view) return null;
 
-    const save = () => {
-        const { file, link } = view;
-        if (!file) return;
-        const download = () => {
-            const a = document.createElement('a');
-            a.href = URL.createObjectURL(file);
-            a.download = file.name;
-            a.click();
-            setTimeout(() => URL.revokeObjectURL(a.href), 60000);
-        };
-        if (navigator.canShare?.({ files: [file] })) {
-            navigator.share({ files: [file], text: link }).catch((e: Error) => {
-                if (e.name !== 'AbortError') download();
-            });
-        } else download();
-    };
-
+    // "Lưu video" hands the file straight to the device: the game owns the download (one
+    // implementation for both bars, the a[download] way recorders save). Sharing the file
+    // afterwards is the player's own step; "Thách bạn" shares the game's link.
     return (
         <>
             <button
@@ -72,7 +59,13 @@ export function ClipControls() {
             >
                 {view.toggleLabel}
             </button>
-            <button type="button" data-testid="clip-save" disabled={!view.file} onClick={save} className={`${BUTTON} border-border_detail text-color_text enabled:hover:bg-color_hover`}>
+            <button
+                type="button"
+                data-testid="clip-save"
+                disabled={!view.file}
+                onClick={() => recorder()?.save()}
+                className={`${BUTTON} border-border_detail text-color_text enabled:hover:bg-color_hover`}
+            >
                 {view.saveLabel}
             </button>
         </>

@@ -4,11 +4,16 @@ import { join } from 'node:path';
 import test from 'node:test';
 import vm from 'node:vm';
 
+// node's URL has no blob methods; clip.js needs both when it saves a clip
+(URL as any).createObjectURL = () => 'blob:g9k-test';
+(URL as any).revokeObjectURL = () => {};
+
 type FakeCanvas = Record<string, any>;
 
 /** Runs public/g/clip.js against a stand-in recorder and page. */
 function load(initialOn = '1', page: { canvases?: FakeCanvas[]; dataId?: string; pathname?: string } = {}) {
-    const element = () => ({ style: {}, classList: { toggle() {} }, appendChild() {}, setAttribute() {}, textContent: '', hidden: false });
+    const saved: Array<{ href: string; download: string }> = [];
+    const element = () => ({ style: {}, classList: { toggle() {} }, appendChild() {}, setAttribute() {}, textContent: '', hidden: false, click() {} });
     const track = { stop() {} };
     const drawn: FakeCanvas[] = [];
     const makeCanvas = (over: Partial<FakeCanvas> = {}): FakeCanvas => ({
@@ -33,10 +38,10 @@ function load(initialOn = '1', page: { canvases?: FakeCanvas[]; dataId?: string;
         start() { this.state = 'recording'; starts++; }
         stop() { this.state = 'inactive'; this.ondataavailable?.({ data: new Blob(['x']) }); this.onstop?.(); }
     }
-    const window: Record<string, any> = { MediaRecorder, G9K: { roundStart() {}, roundEnd() {} }, addEventListener() {}, starts: () => starts, drawn: () => drawn };
+    const window: Record<string, any> = { MediaRecorder, G9K: { roundStart() {}, roundEnd() {} }, addEventListener() {}, starts: () => starts, drawn: () => drawn, saved: () => saved };
     window.parent = window;
     vm.runInNewContext(readFileSync(join(process.cwd(), 'public/g/clip.js'), 'utf8'), {
-        window, G9K: window.G9K, MediaRecorder, File, Blob,
+        window, G9K: window.G9K, MediaRecorder, File, Blob, URL,
         HTMLCanvasElement: { prototype: { captureStream() {} } },
         location: { pathname: page.pathname ?? '/g/chip-runner/index.html' },
         localStorage: { getItem: () => initialOn, setItem() {} },
@@ -44,7 +49,14 @@ function load(initialOn = '1', page: { canvases?: FakeCanvas[]; dataId?: string;
         document: {
             body: element(), head: element(), readyState: 'complete', hidden: false, documentElement: { lang: 'vi' },
             currentScript: page.dataId ? { getAttribute: (n: string) => (n === 'data-id' ? page.dataId : null) } : undefined,
-            createElement: (tag: string) => (tag === 'canvas' ? makeCanvas() : element()),
+            createElement: (tag: string) => {
+                if (tag === 'canvas') return makeCanvas();
+                if (tag === 'a') {
+                    const a: any = { href: '', download: '', click() { saved.push({ href: a.href, download: a.download }); } };
+                    return a;
+                }
+                return element();
+            },
             querySelectorAll: (sel: string) => {
                 const parts = sel.split(',').map((s) => s.trim());
                 return canvases.filter((c) => parts.some((p) =>
@@ -151,5 +163,18 @@ test('round videos: turning on before the board exists starts when the round app
     round.G9K.roundStart(); // the game shows the round view within the 120 ms grace
     await new Promise((r) => setTimeout(r, 250));
     assert.equal(round.starts(), 1, 'the tape starts once the round view is up');
+});
+
+test('round videos: saving hands the file straight to the device — no share sheet', async () => {
+    const w = load();
+    w.G9K.roundStart();
+    await wait();
+    w.G9KClip.toggle(); // off → the clip is ready
+    await wait();
+    w.G9KClip.save();
+    const a = w.saved()[0];
+    assert.ok(a, 'the file is handed over');
+    assert.equal(a.download, 'chip-chip-runner.mp4', 'the anchor carries the download name');
+    assert.match(a.href, /^blob:/, 'an object URL, not a share call');
 });
 
