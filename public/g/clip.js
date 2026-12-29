@@ -141,6 +141,7 @@
         show();
     });
     var save = button(function () {
+        if (!clip) return;
         // "Lưu" means save: the file goes straight to the device — the a[download] way every
         // open-source recorder saves (RecordRTC's invokeSaveAsDialog, FileSaver's saveAs).
         // Sending it on is the player's own next step; Thách bạn below shares the link.
@@ -187,8 +188,14 @@
             job.take = take;
         } else {
             end(false);
-            // the menu closes in the same click: start once the board is drawn
-            setTimeout(function () { if (round) begin(); }, 120);
+            // the menu or the round view shuts in the same click: start once the board is drawn,
+            // and look again for a moment if the view is still a click away
+            var tries = 0;
+            (function soon() {
+                if (!round || job || !on) return;
+                if (source()) begin();
+                else if (++tries < 6) setTimeout(soon, tries < 3 ? 120 : 350);
+            })();
         }
         show();
         return result;
