@@ -123,7 +123,7 @@ test('round videos: switching off mid-round leaves a short clip ready to save', 
     w.G9KClip.toggle(); // off
     await wait();
     assert.equal(w.G9KClip.state().on, false);
-    assert.equal(w.G9KClip.state().file?.name, 'chip-chip-runner.mp4');
+    assert.equal(w.G9KClip.state().file?.name, 'chip-runner.mp4');
     w.G9K.roundEnd();
     await new Promise((r) => setTimeout(r, 300));
     assert.ok(w.G9KClip.state().file, 'the round ending does not take it away');
@@ -139,7 +139,7 @@ test('round videos: turning on before a round starts recording right away', asyn
     assert.equal(w.starts(), 1, 'recording starts immediately on click');
     w.G9KClip.toggle(); // off
     await wait();
-    assert.equal(w.G9KClip.state().file?.name, 'chip-chip-runner.mp4');
+    assert.equal(w.G9KClip.state().file?.name, 'chip-runner.mp4');
 });
 
 test('round videos: a recording started before the round keeps rolling into it', async () => {
@@ -151,7 +151,7 @@ test('round videos: a recording started before the round keeps rolling into it',
     assert.equal(w.starts(), 1, 'does not stop and restart the recording on roundStart');
     w.G9KClip.toggle(); // off mid-round
     await wait();
-    assert.equal(w.G9KClip.state().file?.name, 'chip-chip-runner.mp4');
+    assert.equal(w.G9KClip.state().file?.name, 'chip-runner.mp4');
 });
 
 test('round videos: a game canvas under any name is recorded — the biggest one in view', async () => {
@@ -219,7 +219,7 @@ test('round videos: saving hands the file straight to the device — no share sh
     w.G9KClip.save();
     const a = w.saved()[0];
     assert.ok(a, 'the file is handed over');
-    assert.equal(a.download, 'chip-chip-runner.mp4', 'the anchor carries the download name');
+    assert.equal(a.download, 'chip-runner.mp4', 'the anchor carries the download name');
     assert.match(a.href, /^blob:/, 'an object URL, not a share call');
 });
 
@@ -331,4 +331,26 @@ test('round videos: the saved file follows the shelf id, not the internal file n
     w.G9KClip.toggle(); // off — the clip is ready
     await wait();
     assert.equal(w.G9KClip.state().file?.name, 'chip-ran-san-moi.mp4', 'snake.html is g9k-ran-san-moi on the shelf — so is the file');
+});
+
+test('round videos: the file never says chip-chip — a shelf id that starts with chip- keeps one chip-', async () => {
+    const w = load('0', { dataId: 'g9k-chip-drill', pathname: '/g/chip-drill/index.html' });
+    w.G9K.roundStart();
+    await wait();
+    w.G9KClip.toggle(); // on
+    await wait();
+    w.G9KClip.toggle(); // off — the clip is ready
+    await wait();
+    assert.equal(w.G9KClip.state().file?.name, 'chip-drill.mp4', 'the player knows Chip Khoan — the file must not read chip-chip-drill');
+});
+
+test('round videos: a folder-style page without data-id still keeps one chip- in the file name', async () => {
+    const w = load('0', { pathname: '/g/chip-gloss-paint/' });
+    w.G9K.roundStart();
+    await wait();
+    w.G9KClip.toggle(); // on
+    await wait();
+    w.G9KClip.toggle(); // off — the clip is ready
+    await wait();
+    assert.equal(w.G9KClip.state().file?.name, 'chip-gloss-paint.mp4', 'found[1] is chip-gloss-paint — the chip- prefix must not double');
 });

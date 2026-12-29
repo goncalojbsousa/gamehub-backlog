@@ -6,7 +6,8 @@
  *
  * Every own game carries it: <script src="../clip.js" data-id="g9k-ran-san-moi"></script>.
  * `data-id` names the play page (/play/g9k-…) when the game file's name differs from the shelf id
- * (snake.html is g9k-ran-san-moi); without it the file's own name is used. The board is found on
+ * (snake.html is g9k-ran-san-moi); the saved file keeps one chip- prefix (chip-drill saves
+ * chip-drill.mp4, never chip-chip-). The board is found on
  * canvas#deep, #flat, #view, any canvas marked data-g9k-clip, or the biggest canvas in view —
  * so a game only needs its own drawing code, no extra plumbing.
  */
@@ -121,7 +122,7 @@
             j.stream.getVideoTracks().forEach(function (t) { t.stop(); });
             if (!keep || j.take !== take || !got.parts.length) return;
             var kind = type.split(';')[0];
-            clip = new File(got.parts, 'chip-' + (named ? named.replace(/^g9k-/, '') : found[1]) + (kind === 'video/mp4' ? '.mp4' : '.webm'), { type: kind });
+            clip = new File(got.parts, 'chip-' + (named ? named.replace(/^g9k-/, '') : found[1]).replace(/^chip-/, '') + (kind === 'video/mp4' ? '.mp4' : '.webm'), { type: kind });
             show();
         });
     }
@@ -146,7 +147,6 @@
         if (!clip) return;
         // "Lưu" means save: the file goes straight to the device — the a[download] way every
         // open-source recorder saves (RecordRTC's invokeSaveAsDialog, FileSaver's saveAs).
-        // Sending it on is the player's own next step; Thách bạn below shares the link.
         var a = document.createElement('a');
         a.href = URL.createObjectURL(clip); a.download = clip.name; a.click();
         setTimeout(function () { URL.revokeObjectURL(a.href); }, 60000);

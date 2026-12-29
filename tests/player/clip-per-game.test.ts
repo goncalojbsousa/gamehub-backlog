@@ -238,8 +238,9 @@ test('round videos: every canvas game records its own board, and only that board
         const link = h.w.G9KClip.state().link;
         assert.equal(link, 'https://game9k.com/play/' + (dom.dataId ?? 'g9k-' + slug(page)), `${page}: the challenge link is the shelf page`);
         const file = h.w.G9KClip.state().file;
-        // the file carries the shelf id too: snake.html saves chip-ran-san-moi, the name the player knows
-        const base = dom.dataId ? dom.dataId.replace(/^g9k-/, '') : slug(page);
+        // the file carries the shelf id too: snake.html saves chip-ran-san-moi — and keeps one
+        // chip- prefix only, so chip-drill saves chip-drill.mp4, never chip-chip-drill
+        const base = (dom.dataId ? dom.dataId.replace(/^g9k-/, '') : slug(page)).replace(/^chip-/, '');
         assert.ok(file, `${page}: a clip is ready after the round`);
         assert.equal(file.name, 'chip-' + base + '.mp4', `${page}: the file is named after the game`);
         assert.ok(file.size > 0, `${page}: the clip is not empty`);
