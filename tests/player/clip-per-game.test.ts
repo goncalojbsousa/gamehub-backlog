@@ -256,6 +256,16 @@ test('round videos: every canvas game records its own board, and only that board
         assert.ok(a, `${page}: saving hands the file over`);
         assert.equal(a.download, 'chip-' + base + '.mp4', `${page}: the saved file keeps the game's name`);
         assert.match(a.href, /^blob:/, `${page}: an object URL, not a share call`);
+
+        // the next round sweeps the old clip away: Save dims until the new one lands
+        h.w.G9K.roundStart();
+        h.pump(2);
+        assert.equal(h.w.G9KClip.state().file, null, `${page}: a new round clears the old clip`);
+        h.w.G9K.roundEnd();
+        await new Promise((r) => setTimeout(r, 350));
+        const again = h.w.G9KClip.state().file;
+        assert.ok(again, `${page}: the second round leaves a clip too`);
+        assert.equal(again.name, 'chip-' + base + '.mp4', `${page}: same name every round`);
     }
 });
 
