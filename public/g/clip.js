@@ -121,7 +121,7 @@
             j.stream.getVideoTracks().forEach(function (t) { t.stop(); });
             if (!keep || j.take !== take || !got.parts.length) return;
             var kind = type.split(';')[0];
-            clip = new File(got.parts, 'chip-' + found[1] + (kind === 'video/mp4' ? '.mp4' : '.webm'), { type: kind });
+            clip = new File(got.parts, 'chip-' + (named ? named.replace(/^g9k-/, '') : found[1]) + (kind === 'video/mp4' ? '.mp4' : '.webm'), { type: kind });
             show();
         });
     }
@@ -209,6 +209,10 @@
         setTimeout(function () { if (!round) end(true); }, 250);
         return result;
     };
+
+    document.addEventListener('visibilitychange', function () {
+        if (job) { var r = job.seg.rec, h = document.hidden; if (h ? r.state === 'recording' : r.state === 'paused') h ? r.pause() : r.resume(); }
+    });
 
     function mount() {
         document.head.appendChild(style); document.body.appendChild(bar); document.body.appendChild(dot);
