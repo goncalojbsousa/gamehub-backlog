@@ -6,8 +6,7 @@
  *
  * Every own game carries it: <script src="../clip.js" data-id="g9k-ran-san-moi"></script>.
  * `data-id` names the play page (/play/g9k-…) when the game file's name differs from the shelf id
- * (snake.html is g9k-ran-san-moi); the saved file keeps one chip- prefix (chip-drill saves
- * chip-drill.mp4, never chip-chip-). The board is found on
+ * (snake.html is g9k-ran-san-moi), one chip- prefix. The board is found on
  * canvas#deep, #flat, #view, any canvas marked data-g9k-clip, or the biggest canvas in view —
  * so a game only needs its own drawing code, no extra plumbing.
  */
@@ -95,6 +94,7 @@
         if (sound) stream.addTrack(sound);
         var j = job = { stream: stream, before: null, at: 0, drawn: 0, take: take };
         j.seg = segment(j);
+        if (document.hidden) j.seg.rec.pause(); // begun hidden: pause until the tab shows
         dot.hidden = false;
         requestAnimationFrame(function step(now) {
             if (job !== j) return;
