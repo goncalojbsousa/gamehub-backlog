@@ -3,6 +3,12 @@
  * The player turns it on; off by default, so it costs nothing otherwise. Only the game's canvas
  * and sound are recorded, on this device: no camera, no microphone, nothing uploaded, nothing
  * posted for them. Load it after g9k.js and before the game's own sound script.
+ *
+ * Every own game carries it: <script src="../clip.js" data-id="g9k-ran-san-moi"></script>.
+ * `data-id` names the play page (/play/g9k-…) when the game file's name differs from the shelf id
+ * (snake.html is g9k-ran-san-moi); without it the file's own name is used. The board is found on
+ * canvas#deep, #flat, #view, any canvas marked data-g9k-clip, or the biggest canvas in view —
+ * so a game only needs its own drawing code, no extra plumbing.
  */
 (function () {
     'use strict';
@@ -11,7 +17,8 @@
     if (!found || !window.MediaRecorder || !window.G9K || !HTMLCanvasElement.prototype.captureStream) return;
     var type = ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp8,opus', 'video/webm'].filter(function (t) { return MediaRecorder.isTypeSupported(t); })[0];
     if (!type) return;
-    var link = 'https://game9k.com/play/g9k-' + found[1];
+    var named = document.currentScript && document.currentScript.getAttribute('data-id');
+    var link = 'https://game9k.com/play/' + (named || 'g9k-' + found[1]);
     function tr(vi, en) { return document.documentElement.lang === 'vi' ? vi : en; }
 
     // ─── Sound: every node the game plugs into its speakers is also plugged into a tap ───
@@ -41,10 +48,15 @@
     var on = false, round = false, job = null, clip = null, take = 0; // take: which round a clip belongs to
     try { on = localStorage.getItem(KEY) === '1'; } catch (e) { /* storage refused */ }
     var small = document.createElement('canvas'), pen = small.getContext('2d');
+    function fits(c) { return !c.hidden && c.width > 2 && c.offsetParent !== null; }
     function source() {
-        var all = document.querySelectorAll('canvas#deep, canvas#flat, canvas#view');
-        for (var i = 0; i < all.length; i++) if (!all[i].hidden && all[i].width > 2 && all[i].offsetParent !== null) return all[i];
-        return null;
+        var all = document.querySelectorAll('canvas[data-g9k-clip], canvas#deep, canvas#flat, canvas#view');
+        for (var i = 0; i < all.length; i++) if (fits(all[i])) return all[i];
+        // Games paint the round on a canvas under any name: take the biggest one in view.
+        all = document.querySelectorAll('canvas');
+        var best = null;
+        for (i = 0; i < all.length; i++) if (fits(all[i]) && (!best || all[i].width * all[i].height > best.width * best.height)) best = all[i];
+        return best;
     }
     function covered() { var v = document.getElementById('veil'); return document.hidden || (v && !v.hidden); }
     function size(from) {
@@ -187,10 +199,10 @@
     };
 
     function mount() {
-        var veil = document.getElementById('veil');
-        if (!veil) return;
         document.head.appendChild(style); document.body.appendChild(bar); document.body.appendChild(dot);
-        new MutationObserver(show).observe(veil, { attributes: true, attributeFilter: ['hidden'], childList: true });
+        var veil = document.getElementById('veil');
+        // Games with the shared menu pause the tape while it is open; the rest keep the buttons on the page only.
+        if (veil) new MutationObserver(show).observe(veil, { attributes: true, attributeFilter: ['hidden'], childList: true });
         mounted = true;
         show();
     }

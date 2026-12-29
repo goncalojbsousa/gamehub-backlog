@@ -47,7 +47,7 @@ test('rounds go through g9k.js: one start, one end with a number', () => {
     assert.match(page, /<html lang="vi">/);
     assert.match(page, /name="viewport" content="width=device-width, initial-scale=1/);
     const scripts = [...page.matchAll(/<script src="([^"]+)"/g)].map((m) => m[1]);
-    assert.deepEqual(scripts, ['g9k.js', 'shell.js', 'fx.js', 'snow-duel.js']);
+    assert.deepEqual(scripts, ['g9k.js', 'shell.js', 'fx.js', 'clip.js', 'snow-duel.js']);
     const js = read(SCRIPT);
     assert.equal((js.match(/Round\(\{/g) ?? []).length, 1);
     // round.end only in finish(), which runs once per match (round.playing() guards it).

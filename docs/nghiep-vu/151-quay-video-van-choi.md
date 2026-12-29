@@ -10,4 +10,7 @@ Chủ dự án chọn ngày 28/12/2026: Chip Khám Phá Cơ Thể, Chip thiết 
 - Video có dòng địa chỉ game. Màn kết quả có "Lưu video" và "Thách bạn" (gửi link game).
 - Mã dùng chung: `public/g/clip.js`. Khung chạy game tự làm được thêm `allow-downloads` và `web-share`.
 - Chỉ làm được với game tự làm; game nhúng từ nơi khác không ghi hình được.
+- Áp cho mọi game nhà làm vẽ canvas, trọn bộ 62 game trên kệ từ 28/12/2026 (ba game đầu có nút trong game ở bảng chọn `veil` giữ nguyên; game còn lại bấm nút ở trang chơi, chấm đỏ vẫn hiện). Trang game khai mã trên kệ bằng `data-id` trên thẻ `<script src="../clip.js">` để "Thách bạn" đúng địa chỉ, ví dụ `snake.html` là `g9k-ran-san-moi`. clip.js tự tìm canvas: `#deep`, `#flat`, `#view`, canvas có `data-g9k-clip`, hoặc canvas lớn nhất đang hiện, nên game chỉ cần vẽ như thường.
+- 12 game nhà làm vẽ bàn bằng DOM, không có canvas để ghi nên chưa quay được: Lật thẻ trí nhớ, Tính nhẩm 60 giây, Ghép số 2048, Chạm nhanh, Sudoku 4 mức, Xếp 5 bi cùng màu, Dò mìn, Nối số 1→25, Chip Đoán Con Gì, Chip Tìm Đồ Bằng Tiếng Anh, Chip tập gọi tên gia phả 18 đời, Xưởng Lắp Robot. Khi game nào vẽ lên canvas thì thêm thẻ clip.js cho game đó (test nhắc: `tests/player/clip-everywhere.test.ts`). Trang Chip mùa lễ và Chip đi bao xa không có lượt chơi nên chưa gắn.
+- Chip Sơn Móng (chưa lên kệ, tài liệu 137) đã có recorder sẵn để lên kệ là dùng ngay.
 - Chưa thử trên iPhone và Android thật, chưa đo độ giật trên máy yếu.

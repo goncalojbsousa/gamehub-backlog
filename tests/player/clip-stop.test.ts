@@ -4,11 +4,26 @@ import { join } from 'node:path';
 import test from 'node:test';
 import vm from 'node:vm';
 
+type FakeCanvas = Record<string, any>;
+
 /** Runs public/g/clip.js against a stand-in recorder and page. */
-function load(initialOn = '1') {
+function load(initialOn = '1', page: { canvases?: FakeCanvas[]; dataId?: string; pathname?: string } = {}) {
     const element = () => ({ style: {}, classList: { toggle() {} }, appendChild() {}, setAttribute() {}, textContent: '', hidden: false });
     const track = { stop() {} };
-    const canvas = { width: 960, height: 540, hidden: false, offsetParent: {}, getContext: () => new Proxy({}, { get: () => () => {} }), captureStream: () => ({ addTrack() {}, getVideoTracks: () => [track] }) };
+    const drawn: FakeCanvas[] = [];
+    const makeCanvas = (over: Partial<FakeCanvas> = {}): FakeCanvas => ({
+        width: 960, height: 540, hidden: false, offsetParent: {}, id: '', 'data-g9k-clip': undefined,
+        getContext: () => new Proxy({}, { get: (t, prop) => (prop === 'drawImage' ? (src: unknown) => drawn.push(src as FakeCanvas) : () => {}) }),
+        captureStream: () => ({ addTrack() {}, getVideoTracks: () => [track] }),
+        ...over,
+    });
+    const canvases: FakeCanvas[] = page.canvases ?? [makeCanvas()];
+    for (const c of canvases) {
+        c.captureStream = c.captureStream ?? (() => ({ addTrack() {}, getVideoTracks: () => [track] }));
+        c.getContext = c.getContext ?? (() => new Proxy({}, { get: () => () => {} }));
+        const plain = c.captureStream.bind(c);
+        c.captureStream = () => (captured.push(c), plain());
+    }
     let starts = 0;
     class MediaRecorder {
         static isTypeSupported = () => true;
@@ -18,15 +33,23 @@ function load(initialOn = '1') {
         start() { this.state = 'recording'; starts++; }
         stop() { this.state = 'inactive'; this.ondataavailable?.({ data: new Blob(['x']) }); this.onstop?.(); }
     }
-    const window: Record<string, any> = { MediaRecorder, G9K: { roundStart() {}, roundEnd() {} }, addEventListener() {}, starts: () => starts };
+    const window: Record<string, any> = { MediaRecorder, G9K: { roundStart() {}, roundEnd() {} }, addEventListener() {}, starts: () => starts, drawn: () => drawn };
     window.parent = window;
     vm.runInNewContext(readFileSync(join(process.cwd(), 'public/g/clip.js'), 'utf8'), {
         window, G9K: window.G9K, MediaRecorder, File, Blob,
         HTMLCanvasElement: { prototype: { captureStream() {} } },
-        location: { pathname: '/g/chip-runner/index.html' },
+        location: { pathname: page.pathname ?? '/g/chip-runner/index.html' },
         localStorage: { getItem: () => initialOn, setItem() {} },
         navigator: {}, setTimeout, requestAnimationFrame() {},
-        document: { body: element(), head: element(), readyState: 'complete', hidden: false, documentElement: { lang: 'vi' }, createElement: (tag: string) => (tag === 'canvas' ? canvas : element()), querySelectorAll: () => [canvas], getElementById: () => null },
+        document: {
+            body: element(), head: element(), readyState: 'complete', hidden: false, documentElement: { lang: 'vi' },
+            currentScript: page.dataId ? { getAttribute: (n: string) => (n === 'data-id' ? page.dataId : null) } : undefined,
+            createElement: (tag: string) => (tag === 'canvas' ? makeCanvas() : element()),
+            querySelectorAll: (sel: string) => (sel.includes('#') || sel.includes('[')
+                ? canvases.filter((c) => (c['data-g9k-clip'] !== undefined && sel.includes('data-g9k-clip')) || (c.id && sel.includes('#' + c.id)))
+                : canvases),
+            getElementById: () => null,
+        },
     });
     return window;
 }
@@ -70,4 +93,28 @@ test('round videos: a recording started before the round keeps rolling into it',
     w.G9KClip.toggle(); // off mid-round
     await wait();
     assert.equal(w.G9KClip.state().file?.name, 'chip-chip-runner.mp4');
+});
+
+test('round videos: a game canvas under any name is recorded — the biggest one in view', async () => {
+    const big = { width: 1280, height: 720 };
+    const w = load('0', { canvases: [{ id: 'mini', width: 120, height: 90 }, big, { id: 'away', width: 900, height: 500, hidden: true }] });
+    w.G9KClip.toggle(); // on
+    assert.equal(w.starts(), 1, 'recording starts without any known canvas id');
+    assert.equal(w.drawn()[0], big, 'the biggest visible canvas is the board');
+});
+
+test('round videos: a canvas marked data-g9k-clip wins over a bigger one', async () => {
+    const backdrop = { width: 2000, height: 1000 };
+    const board = { 'data-g9k-clip': '' as string, width: 640, height: 400 };
+    const w = load('0', { canvases: [backdrop, board] });
+    w.G9KClip.toggle();
+    assert.equal(w.starts(), 1);
+    assert.equal(w.drawn()[0], board, 'the marked board is recorded, not the backdrop');
+});
+
+test('round videos: the challenge link follows the shelf id given by data-id', () => {
+    const snake = load('0', { dataId: 'g9k-ran-san-moi', pathname: '/g/snake.html' });
+    assert.equal(snake.G9KClip.state().link, 'https://game9k.com/play/g9k-ran-san-moi', 'snake.html is g9k-ran-san-moi on the shelf');
+    const plain = load('0', { pathname: '/g/chip-runner/index.html' });
+    assert.equal(plain.G9KClip.state().link, 'https://game9k.com/play/g9k-chip-runner');
 });

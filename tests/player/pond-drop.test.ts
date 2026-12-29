@@ -54,13 +54,13 @@ test('one migration: shelf, all ages, score SDK, higher is better', () => {
 test('the SDK loads first and everything with its fonts is far under 1 MB', () => {
     const page = read(FILES[0]);
     const scripts = [...page.matchAll(/<script src="([^"]+)"/g)].map((m) => m[1]);
-    assert.deepEqual(scripts, ['../g9k.js', '../shell.js', '../fx.js', '../news-page.js', 'core.js', 'text.js', 'art.js', 'life.js', 'lab.js', 'game.js']);
+    assert.deepEqual(scripts, ['../g9k.js', '../shell.js', '../fx.js', '../clip.js', '../news-page.js', 'core.js', 'text.js', 'art.js', 'life.js', 'lab.js', 'game.js']);
     const fonts = [...read(DIR + 'game.css').matchAll(/url\(([^)]+)\)/g)].map((m) => m[1]);
     assert.equal(fonts.length, 6);
     const all = ['index.html', 'game.css', '../shell.css', '../news-page.css', ...scripts, ...fonts].map((f) => DIR + f);
     const raw = all.reduce((n, f) => n + statSync(f).size, 0), gz = all.reduce((n, f) => n + gzipSync(readFileSync(f)).length, 0);
-    assert.ok(raw < 380_000, `${raw} bytes`);
-    assert.ok(gz < 160_000, `${gz} bytes gzip`);
+    assert.ok(raw < 395_000, `${raw} bytes (the round recorder, clip.js, is part of the load)`);
+    assert.ok(gz < 170_000, `${gz} bytes gzip (the round recorder, clip.js, is part of the load)`);
 });
 
 test('no network, no outside address, nothing for sale, no lucky draw, no borrowed names', () => {

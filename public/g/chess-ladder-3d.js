@@ -29,6 +29,7 @@
         var o = opts || {}, coarse = !!o.coarse, reduce = !!o.reduce;
         var canvas = document.createElement('canvas');
         canvas.className = 'board3d';
+        canvas.setAttribute('data-g9k-clip', ''); // the board, not the room backdrop, is what the round video keeps
         var renderer;
         try {
             renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
