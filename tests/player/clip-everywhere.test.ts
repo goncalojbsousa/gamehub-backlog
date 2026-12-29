@@ -70,6 +70,21 @@ test('round videos: every own game on the shelf that paints a canvas carries the
     }
 });
 
+test('round videos: runtime 3D boards carry the marker, in source and in the built bundle', () => {
+    // these boards are created at run time: chess 2D/3D, snow-plow's world, chip-spot-the-mistake's
+    // solid view, chip-courier's world. The marker keeps them the recorded picture (doc 151).
+    const marks: Array<[string, string]> = [
+        ['public/g/chess-board-2d.js', "setAttribute('data-g9k-clip', ''"],
+        ['public/g/chess-3d-scene.js', "setAttribute('data-g9k-clip', ''"],
+        ['public/g/chess-ladder-3d.js', "setAttribute('data-g9k-clip', ''"],
+        ['public/g/snow-plow.js', "setAttribute('data-g9k-clip', ''"],
+        ['public/g/chip-spot-the-mistake/view.js', "setAttribute('data-g9k-clip', ''"],
+        ['games/chip-courier/src/components/GameCanvas.tsx', "setAttribute('data-g9k-clip', ''"],
+        ['public/g/chip-courier/game.js', 'setAttribute("data-g9k-clip","")'],
+    ];
+    for (const [f, mark] of marks) assert.match(read(f), new RegExp(mark.replace(/[()']/g, (c) => '\\' + c)), `${f} marks its runtime board`);
+});
+
 test('round videos: the self-coded trial and the source of the built game carry the recorder too', () => {
     // chip-gloss-paint: not on the shelf yet (docs/nghiep-vu/137), plays rounds on canvas#view
     const trial = read('public/g/chip-gloss-paint/index.html');

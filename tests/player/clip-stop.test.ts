@@ -292,3 +292,12 @@ test('round videos: a page that carries the recorder tag twice still gets one re
     w.G9KClip.toggle(); // on
     assert.equal(w.starts(), 1, 'one tape rolls, not one per copy');
 });
+
+test('round videos: a 3D board that replaces the 2D one is what gets recorded', () => {
+    // chip-spot-the-mistake's swap: the flat canvas is only display:none'd, the 3D canvas joins marked
+    const flat = { id: 'flat', width: 900, height: 500, hidden: true, offsetParent: null };
+    const solid3d = { id: 'gl3d', 'data-g9k-clip': '' as string, width: 900, height: 500 };
+    const w = load('0', { canvases: [flat, solid3d] });
+    w.G9KClip.toggle();
+    assert.equal(w.drawn()[0], solid3d, 'the 3D board is the picture, not the hidden flat twin');
+});

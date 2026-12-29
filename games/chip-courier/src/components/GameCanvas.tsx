@@ -336,6 +336,7 @@ export function GameCanvas({
     const initH = Math.max(240, initRect.height || window.innerHeight);
     renderer.setSize(initW, initH);
     renderer.domElement.setAttribute('data-testid', 'game-canvas');
+    renderer.domElement.setAttribute('data-g9k-clip', ''); // the 3D world is the round video's picture
     renderer.domElement.tabIndex = 0;
     renderer.domElement.className = 'block w-full h-full outline-none';
     container.appendChild(renderer.domElement);
