@@ -155,6 +155,24 @@ test('round videos: a recording started before the round keeps rolling into it',
     assert.equal(w.G9KClip.state().file?.name, 'chip-runner.mp4');
 });
 
+test('round videos: a restart within the quarter-second grace keeps the rolling tape alive', async () => {
+    const w = load('0');
+    w.addCanvas();
+    w.G9KClip.toggle(); // on — the tape rolls before any round
+    await wait();
+    w.G9K.roundEnd(); // starts the 250ms grace
+    w.G9K.roundStart(); // the player hits Chơi lại at once: the tape is kept for the new round
+    await new Promise((r) => setTimeout(r, 300)); // the pending end fires inside this window
+    w.pump(2);
+    assert.equal(w.recState(), 'recording', 'the grace must not end the tape the new round kept');
+    assert.equal(w.starts(), 1, 'one continuous tape across the quick restart');
+    w.G9K.roundEnd(); // round 2 ends for real
+    await new Promise((r) => setTimeout(r, 300));
+    const file = w.G9KClip.state().file;
+    assert.ok(file, 'round 2 leaves its clip');
+    assert.equal(file.name, 'chip-runner.mp4');
+});
+
 test('round videos: a game canvas under any name is recorded — the biggest one in view', async () => {
     const big = { width: 1280, height: 720 };
     const w = load('0', { canvases: [{ id: 'mini', width: 120, height: 90 }, big, { id: 'away', width: 900, height: 500, hidden: true }] });
