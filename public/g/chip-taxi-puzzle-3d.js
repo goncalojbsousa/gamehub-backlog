@@ -26,9 +26,10 @@
         canvas.tabIndex = 0;
         canvas.setAttribute('role', 'application');
         canvas.setAttribute('aria-label', document.getElementById('board').getAttribute('aria-label') || '');
+        canvas.setAttribute('data-g9k-clip', ''); // the 3D yard, not the 2D board behind it, is what the round video keeps while it is up
         box.appendChild(canvas);
         var coarse = matchMedia('(pointer: coarse)').matches;
-        var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+        var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' }); // the board draws on demand: keep the buffer so the round recorder (clip.js) always reads a picture
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, coarse ? 1.6 : 2));
         renderer.outputEncoding = THREE.sRGBEncoding;
         renderer.toneMapping = THREE.ACESFilmicToneMapping;

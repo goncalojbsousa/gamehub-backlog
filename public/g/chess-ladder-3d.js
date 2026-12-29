@@ -32,7 +32,7 @@
         canvas.setAttribute('data-g9k-clip', ''); // the board, not the room backdrop, is what the round video keeps
         var renderer;
         try {
-            renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+            renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' }); // the loop draws only while something moves: keep the buffer so the round recorder (clip.js) always reads a picture
         } catch (e) { return null; }
         if (!renderer.getContext()) return null;
         host.appendChild(canvas);

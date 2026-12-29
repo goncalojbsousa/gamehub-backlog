@@ -79,10 +79,24 @@ test('round videos: runtime 3D boards carry the marker, in source and in the bui
         ['public/g/chess-ladder-3d.js', "setAttribute('data-g9k-clip', ''"],
         ['public/g/snow-plow.js', "setAttribute('data-g9k-clip', ''"],
         ['public/g/chip-spot-the-mistake/view.js', "setAttribute('data-g9k-clip', ''"],
+        ['public/g/chip-taxi-puzzle-3d.js', "setAttribute('data-g9k-clip', ''"],
+        ['public/g/chain-fold.js', "setAttribute('data-g9k-clip', ''"],
         ['games/chip-courier/src/components/GameCanvas.tsx', "setAttribute('data-g9k-clip', ''"],
         ['public/g/chip-courier/game.js', 'setAttribute("data-g9k-clip","")'],
     ];
     for (const [f, mark] of marks) assert.match(read(f), new RegExp(mark.replace(/[()']/g, (c) => '\\' + c)), `${f} marks its runtime board`);
+});
+
+test('round videos: boards that draw on demand keep their buffer, so the tape never goes blank', () => {
+    // chess 3D, taxi 3D and spot-the-mistake render only while something moves; without
+    // preserveDrawingBuffer the recorder would read a cleared buffer whenever the game idles.
+    const keepers: Array<[string, RegExp]> = [
+        ['public/g/chess-3d-scene.js', /preserveDrawingBuffer: true/],
+        ['public/g/chess-ladder-3d.js', /preserveDrawingBuffer: true/],
+        ['public/g/chip-taxi-puzzle-3d.js', /preserveDrawingBuffer: true/],
+        ['public/g/chip-spot-the-mistake/view.js', /preserveDrawingBuffer: true/],
+    ];
+    for (const [f, re] of keepers) assert.match(read(f), re, `${f} keeps its drawing buffer for the recorder`);
 });
 
 test('round videos: the self-coded trial and the source of the built game carry the recorder too', () => {

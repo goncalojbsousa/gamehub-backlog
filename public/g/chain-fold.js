@@ -532,6 +532,7 @@
         var renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
         renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1));
         renderer.setSize(box.clientWidth, box.clientHeight);
+        renderer.domElement.setAttribute('data-g9k-clip', ''); // the molecule in 3D, not the 2D chain behind it, is what the round video keeps while it is up
         box.insertBefore(renderer.domElement, box.firstChild);
         var scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(40, box.clientWidth / box.clientHeight, 0.1, 500);
         scene.add(new THREE.HemisphereLight(0xcfe8ff, 0x0b1d3a, 0.9));
