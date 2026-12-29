@@ -45,9 +45,11 @@ function load(initialOn = '1', page: { canvases?: FakeCanvas[]; dataId?: string;
             body: element(), head: element(), readyState: 'complete', hidden: false, documentElement: { lang: 'vi' },
             currentScript: page.dataId ? { getAttribute: (n: string) => (n === 'data-id' ? page.dataId : null) } : undefined,
             createElement: (tag: string) => (tag === 'canvas' ? makeCanvas() : element()),
-            querySelectorAll: (sel: string) => (sel.includes('#') || sel.includes('[')
-                ? canvases.filter((c) => (c['data-g9k-clip'] !== undefined && sel.includes('data-g9k-clip')) || (c.id && sel.includes('#' + c.id)))
-                : canvases),
+            querySelectorAll: (sel: string) => {
+                const parts = sel.split(',').map((s) => s.trim());
+                return canvases.filter((c) => parts.some((p) =>
+                    p === 'canvas' || (p.startsWith('canvas#') && c.id === p.slice(7)) || (p === 'canvas[data-g9k-clip]' && c['data-g9k-clip'] !== undefined)));
+            },
             getElementById: () => null,
         },
     });
@@ -118,3 +120,36 @@ test('round videos: the challenge link follows the shelf id given by data-id', (
     const plain = load('0', { pathname: '/g/chip-runner/index.html' });
     assert.equal(plain.G9KClip.state().link, 'https://game9k.com/play/g9k-chip-runner');
 });
+
+test('round videos: in a stack of full-size layers the marked play surface wins', () => {
+    const sky = { id: 'sky', width: 960, height: 540 };
+    const land = { id: 'land', width: 960, height: 540 };
+    const view = { id: 'view', 'data-g9k-clip': '' as string, width: 960, height: 540 };
+    const w = load('0', { canvases: [sky, land, view] });
+    w.G9KClip.toggle();
+    assert.equal(w.drawn()[0], view, 'the video shows the game, not the backdrop the page also paints');
+});
+
+test('round videos: among the shared names the shown layer is kept — a hidden twin loses', () => {
+    const deep = { id: 'deep', width: 800, height: 500 };
+    const flat = { id: 'flat', width: 800, height: 500 };
+    const three = load('0', { canvases: [deep, flat] });
+    three.G9KClip.toggle();
+    assert.equal(three.drawn()[0], deep, 'both shown: the first shared name in the page wins');
+    const two = load('0', { canvases: [{ id: 'deep', width: 800, height: 500, hidden: true }, flat] });
+    two.G9KClip.toggle();
+    assert.equal(two.drawn()[0], flat, 'a hidden twin is skipped');
+});
+
+test('round videos: turning on before the board exists starts when the round appears', async () => {
+    // nerve-path plays on canvases inside a view the game unhides at round start
+    const empty = load('0', { canvases: [] });
+    empty.G9KClip.toggle(); // the home view has nothing to record yet
+    assert.equal(empty.starts(), 0, 'nothing to record, nothing starts');
+    const round = load('0', { canvases: [{ id: 'scene', 'data-g9k-clip': '' as string, width: 800, height: 450 }] });
+    round.G9KClip.toggle();
+    round.G9K.roundStart(); // the game shows the round view within the 120 ms grace
+    await new Promise((r) => setTimeout(r, 250));
+    assert.equal(round.starts(), 1, 'the tape starts once the round view is up');
+});
+

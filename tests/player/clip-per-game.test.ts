@@ -1,0 +1,239 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { test } from 'node:test';
+import vm from 'node:vm';
+
+/**
+ * Plays the round recorder against every own game's real page: the real g9k.js and clip.js run
+ * on a DOM built from that page's own HTML (its canvases, their hidden states, its veil), with
+ * the game's own drawing replaced by a stand-in. Each game's recorded canvas is pinned by name,
+ * so a backdrop layer can never quietly become the video (doc 151-quay-video-van-choi.md).
+ */
+const CLIP = readFileSync(join(process.cwd(), 'public/g/clip.js'), 'utf8');
+const G9K = readFileSync(join(process.cwd(), 'public/g/g9k.js'), 'utf8');
+
+type Board = { id: string; label: string; marker: boolean; hidden: boolean; w: number; h: number };
+
+/** Games whose board canvas is created by their own code at run time, not in the page HTML. */
+const RUNTIME: Record<string, Array<{ label: string; marker?: boolean }>> = {
+    'snow-plow.html': [{ label: 'game-canvas', marker: true }],
+    'chess-3d.html': [{ label: 'board3d', marker: true }],
+    'chess-ladder.html': [{ label: 'board3d', marker: true }],
+    'chip-courier/index.html': [{ label: 'game-canvas' }],
+    'chip-spot-the-mistake/index.html': [{ label: 'flat' }],
+};
+
+/** The canvas each page's round video must show, pinned by name. */
+const EXPECT: Record<string, string> = {
+    'snow-plow.html': 'game-canvas',
+    'snow-duel.html': 'cv',
+    'snow-maze.html': 'cv',
+    'tower-stack.html': 'cv',
+    'star-raid.html': 'view',
+    'mandarin-square-capturing.html': 'cv',
+    'gomoku.html': 'board',
+    'chess-3d.html': 'board3d',
+    'chess-ladder.html': 'board3d',
+    'snake.html': 'board',
+    'chain-fold.html': 'board',
+    'chip-taxi-puzzle.html': 'board',
+    'forest-reveal.html': 'board',
+    'grid-reveal.html': 'board',
+    'chip-courier/index.html': 'game-canvas',
+    'pond-drop/index.html': 'drop',
+    'animal-cell/index.html': 'view',
+    'leaf-cell/index.html': 'cell',
+    'molecule-lab/index.html': 'stage',
+    'nerve-path/index.html': 'scene',
+    'heart-beat/index.html': 'scene',
+    'rice-field/index.html': 'field',
+    'pea-garden/index.html': 'scene',
+    'meal-journey/index.html': 'body',
+    'carbon-chain/index.html': 'view',
+    'immune-team/index.html': 'view',
+    'organ-tank/index.html': 'view',
+    'light-city/index.html': 'view',
+    'cell-patrol/index.html': 'view',
+    'river-detective/index.html': 'land',
+    'chip-runner/index.html': 'view',
+    'command-car/index.html': 'scene',
+    'fair-slice/index.html': 'board',
+    'music-hall/index.html': 'view',
+    'winter-bells/index.html': 'view',
+    'earth-pin/index.html': 'map',
+    'bridge-builder/index.html': 'view',
+    'orbit-launch/index.html': 'view',
+    'time-train/index.html': 'land',
+    'rice-breeder/index.html': 'land',
+    'chip-spot-the-mistake/index.html': 'flat',
+    'chip-spine-disc/index.html': 'scene',
+    'chip-tallest-tower/index.html': 'view',
+    'tide-maze/index.html': 'view',
+    // the shared names, first shown: the page opens in the 2D plan (deep starts hidden), 3D swaps the twin
+    'chip-garden-design/index.html': 'flat',
+    'chip-zoo/index.html': 'view',
+    'color-lab/index.html': 'scene',
+    'green-village/index.html': 'view',
+    'hex-gems/index.html': 'scene',
+    'chip-drill/index.html': 'scene',
+    'chip-gloss-paint/index.html': 'view',
+};
+
+/** Reads the page's own HTML: its canvases (with hidden ancestors) and whether the shared veil is there. */
+function pageDom(page: string) {
+    const raw = readFileSync(join(process.cwd(), 'public/g', page), 'utf8');
+    const html = raw.replace(/<!--[\s\S]*?-->/g, '');
+    const VOID = new Set(['br', 'img', 'meta', 'link', 'input', 'hr', 'source', 'wbr', 'area', 'base', 'col', 'embed', 'track', 'param']);
+    const stack: boolean[] = [];
+    const boards: Board[] = [];
+    let m: RegExpExecArray | null;
+    const tagRe = /<\/?([a-zA-Z][a-zA-Z0-9-]*)\b([^>]*)>/g;
+    const hasAttr = (attrs: string, name: string) => attrs.split(/\s+/).some((t) => t === name || t.startsWith(name + '='));
+    while ((m = tagRe.exec(html))) {
+        const tag = m[1].toLowerCase(), attrs = m[2] ?? '', whole = m[0];
+        if (whole.startsWith('</')) { stack.pop(); continue; }
+        // a hidden <main> or #play is the game's own home/round switch: the harness plays mid-round, where it is shown
+        const id = /id="([^"]+)"/.exec(attrs)?.[1] ?? '';
+        const hidden = hasAttr(attrs, 'hidden') && tag !== 'main' && id !== 'play';
+        if (tag === 'canvas') {
+            const id = /id="([^"]+)"/.exec(attrs)?.[1] ?? '';
+            boards.push({
+                id,
+                label: id || 'canvas' + (boards.length + 1),
+                marker: hasAttr(attrs, 'data-g9k-clip'),
+                hidden: hidden || stack.some(Boolean),
+                w: Number(/width="(\d+)"/.exec(attrs)?.[1]) || 300,
+                h: Number(/height="(\d+)"/.exec(attrs)?.[1]) || 150,
+            });
+        }
+        if (!/\/>$/.test(whole) && !VOID.has(tag)) stack.push(hidden);
+    }
+    for (const r of RUNTIME[page] ?? []) boards.push({ id: '', label: r.label, marker: !!r.marker, hidden: false, w: 800, h: 450 });
+    const dataId = /<script src="(?:\.\.\/)?clip\.js"[^>]*data-id="([^"]+)"/.exec(raw)?.[1] ?? null;
+    const clipTag = raw.match(/<script src="((?:\.\.\/)?clip\.js)"[^>]*><\/script>/)?.[1] ?? '';
+    return { raw, html, boards, dataId, clipTag };
+}
+
+/** Runs g9k.js + clip.js the way the framed game would live them. */
+function harness(page: string, dom: ReturnType<typeof pageDom>) {
+    const slug = page.replace(/\/index\.html$/, '').replace(/\.html$/, '');
+    const drawn: Board[] = [];
+    const recs: Array<Record<string, any>> = [];
+    const element = () => ({ style: {}, classList: { toggle() {}, add() {} }, appendChild() {}, setAttribute() {}, textContent: '', hidden: true, type: '' });
+    const makeBoard = (b: Board) => ({
+        id: b.id, label: b.label, hidden: b.hidden, offsetParent: b.hidden ? null : {}, width: b.w, height: b.h,
+        getContext: () => new Proxy({}, { get: (t, p) => (p === 'drawImage' ? (src: unknown) => drawn.push(src as Board) : () => {}) }),
+        captureStream: () => ({ addTrack() {}, getVideoTracks: () => [{ stop() {} }] }),
+    });
+    const live = dom.boards.map(makeBoard);
+    const veil = dom.html.includes('id="veil"') ? element() : null;
+    if (veil) veil.hidden = true;
+    let now = 0;
+    let raf: Array<(t: number) => void> = [];
+    let starts = 0;
+    class MediaRecorder {
+        static isTypeSupported = () => true;
+        state = 'inactive';
+        ondataavailable?: (e: { data: Blob }) => void;
+        onstop?: () => void;
+        start() { this.state = 'recording'; starts++; recs.push(this); }
+        stop() { if (this.state === 'inactive') return; this.state = 'inactive'; this.ondataavailable?.({ data: new Blob(['x']) }); this.onstop?.(); }
+        pause() { if (this.state === 'recording') this.state = 'paused'; }
+        resume() { if (this.state === 'paused') this.state = 'recording'; }
+    }
+    const querySelectorAll = (sel: string) => {
+        const parts = sel.split(',').map((s) => s.trim());
+        return live.filter((c, i) => parts.some((p) =>
+            p === 'canvas' || (p.startsWith('canvas#') && dom.boards[i].id === p.slice(7)) || (p === 'canvas[data-g9k-clip]' && dom.boards[i].marker)));
+    };
+    const window: Record<string, any> = { parent: { postMessage() {} } };
+    window.window = window;
+    window.MediaRecorder = MediaRecorder;
+    const document = {
+        readyState: 'complete', hidden: false,
+        documentElement: { lang: 'vi' },
+        body: element(),
+        head: element(),
+        currentScript: null as unknown,
+        createElement: (tag: string) => (tag === 'canvas'
+            ? makeBoard({ id: '', label: 'small', marker: false, hidden: false, w: 540, h: 300 })
+            : element()),
+        querySelectorAll,
+        getElementById: (id: string) => (id === 'veil' ? veil : null),
+        addEventListener() {},
+        cookie: '',
+    };
+    const context = vm.createContext({
+        window,
+        navigator: { language: 'vi' },
+        location: { pathname: '/g/' + page, origin: 'https://game9k.com', ancestorOrigins: ['https://game9k.com'] },
+        document,
+        console: { warn() {} },
+        URL, Date, Blob, File, MediaRecorder,
+        HTMLCanvasElement: { prototype: { captureStream() {} } },
+        localStorage: { getItem: () => '0', setItem() {} },
+        requestAnimationFrame: (cb: (t: number) => void) => (raf.push(cb), raf.length),
+        setTimeout, clearTimeout,
+        MutationObserver: class { observe() {} },
+    });
+    document.currentScript = { src: 'https://game9k.com/g/g9k.js', hasAttribute: () => false };
+    vm.runInContext(G9K, context);
+    context.G9K = window.G9K; // clip.js reads the bare global as the page would see it
+    document.currentScript = { src: dom.clipTag, getAttribute: (n: string) => (n === 'data-id' ? dom.dataId : null) };
+    vm.runInContext(CLIP, context);
+    const pump = (frames: number) => { for (let i = 0; i < frames; i++) { const cbs = raf; raf = []; now += 100; for (const cb of cbs) cb(now); } };
+    return { w: window, pump, drawn, recs, starts: () => starts, slug, veil: () => veil };
+}
+
+const PAGES = Object.keys(EXPECT);
+
+test('round videos: every canvas game records its own board, and only that board', async () => {
+    assert.ok(PAGES.length >= 51, `the harness covers ${PAGES.length} pages`);
+    for (const page of PAGES) {
+        const dom = pageDom(page);
+        // the tag is on the page exactly once, really on the page (not inside a comment), after the SDK
+        const rawTags = dom.raw.match(/<script src="(?:\.\.\/)?clip\.js"/g)?.length ?? 0;
+        assert.equal(rawTags, 1, `${page}: exactly one clip.js tag`);
+        assert.match(dom.clipTag, /clip\.js$/, `${page}: the tag points at public/g/clip.js`);
+        const scripts = [...dom.html.matchAll(/<script src="([^"]+)"/g)].map((s) => s[1]);
+        assert.ok(scripts.indexOf('g9k.js') >= 0 || scripts.indexOf('../g9k.js') >= 0, `${page}: SDK first`);
+        assert.ok(scripts.findIndex((s) => s.endsWith('clip.js')) > scripts.findIndex((s) => s.endsWith('g9k.js')), `${page}: clip.js after the SDK`);
+        if (dom.dataId) assert.match(dom.dataId, /^g9k-[a-z0-9-]+$/, `${page}: shelf id shaped right`);
+
+        const h = harness(page, dom);
+        assert.ok(h.w.G9KClip, `${page}: the recorder is there`);
+        assert.equal(h.w.G9KClip.state().on, false, `${page}: off by default`);
+        h.w.G9KClip.toggle(); // the player turns it on
+        assert.equal(h.starts(), 1, `${page}: the tape starts the moment it is turned on`);
+        h.pump(2);
+        assert.equal(h.drawn[0]?.label, EXPECT[page], `${page}: the video shows the ${EXPECT[page]} canvas, got ${h.drawn[0]?.label}`);
+
+        // the shared menu pauses the tape; games without one keep rolling
+        const veil = h.veil();
+        if (veil) {
+            veil.hidden = false;
+            h.pump(1);
+            assert.equal(h.recs.at(-1)?.state, 'paused', `${page}: paused while the menu is open`);
+            veil.hidden = true;
+            h.pump(1);
+            assert.equal(h.recs.at(-1)?.state, 'recording', `${page}: rolling again when the menu shuts`);
+        }
+
+        h.w.G9K.roundStart(); // the round begins with the tape already rolling
+        h.pump(2);
+        assert.equal(h.starts(), 1, `${page}: the round does not restart the tape`);
+        h.w.G9K.roundEnd();
+        await new Promise((r) => setTimeout(r, 350));
+        const link = h.w.G9KClip.state().link;
+        assert.equal(link, 'https://game9k.com/play/' + (dom.dataId ?? 'g9k-' + slug(page)), `${page}: the challenge link is the shelf page`);
+        const file = h.w.G9KClip.state().file;
+        assert.ok(file, `${page}: a clip is ready after the round`);
+        assert.equal(file.name, 'chip-' + slug(page) + '.mp4', `${page}: the file is named after the game`);
+        assert.ok(file.size > 0, `${page}: the clip is not empty`);
+    }
+});
+
+function slug(page: string) {
+    return page.replace(/\/index\.html$/, '').replace(/\.html$/, '');
+}

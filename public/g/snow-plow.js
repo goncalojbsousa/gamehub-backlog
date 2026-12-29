@@ -1064,6 +1064,7 @@
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.setPixelRatio(isSoftwareGl ? 1 : QUALITY.dpr);
     renderer.domElement.id = 'game-canvas';
+    renderer.domElement.setAttribute('data-g9k-clip', ''); // the 3D world, not the HUD around it, is what the round video keeps
     document.body.insertBefore(renderer.domElement, document.body.firstChild);
 
     document.body.style.background = PLANET_THEMES[0].skyBg;
