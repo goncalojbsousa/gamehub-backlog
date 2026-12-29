@@ -92,6 +92,8 @@ function pageDom(page: string) {
     const VOID = new Set(['br', 'img', 'meta', 'link', 'input', 'hr', 'source', 'wbr', 'area', 'base', 'col', 'embed', 'track', 'param']);
     const stack: boolean[] = [];
     const boards: Board[] = [];
+    const overlays: Array<{ id: string; className: string; role: string; hidden: boolean }> = [];
+    const overlayIds = new Set(['card', 'pause', 'sheet', 'levels', 'end', 'promo', 'done', 'result']);
     let m: RegExpExecArray | null;
     const tagRe = /<\/?([a-zA-Z][a-zA-Z0-9-]*)\b([^>]*)>/g;
     const hasAttr = (attrs: string, name: string) => attrs.split(/\s+/).some((t) => t === name || t.startsWith(name + '='));
@@ -101,13 +103,17 @@ function pageDom(page: string) {
         // a hidden <main> or #play is the game's own home/round switch: the harness plays mid-round, where it is shown
         const id = /id="([^"]+)"/.exec(attrs)?.[1] ?? '';
         const hidden = hasAttr(attrs, 'hidden') && tag !== 'main' && id !== 'play';
+        const effectiveHidden = hidden || stack.some(Boolean);
+        const className = /class="([^"]*)"/.exec(attrs)?.[1] ?? '';
+        const role = /role="([^"]+)"/.exec(attrs)?.[1] ?? '';
+        if (overlayIds.has(id) || /(?:^|\s)cover(?:\s|$)/.test(className)) overlays.push({ id, className, role, hidden: effectiveHidden });
         if (tag === 'canvas') {
             const id = /id="([^"]+)"/.exec(attrs)?.[1] ?? '';
             boards.push({
                 id,
                 label: id || 'canvas' + (boards.length + 1),
                 marker: hasAttr(attrs, 'data-g9k-clip'),
-                hidden: hidden || stack.some(Boolean),
+                hidden: effectiveHidden,
                 w: Number(/width="(\d+)"/.exec(attrs)?.[1]) || 300,
                 h: Number(/height="(\d+)"/.exec(attrs)?.[1]) || 150,
             });
@@ -118,7 +124,7 @@ function pageDom(page: string) {
     const dataId = /<script src="(?:\.\.\/)?clip\.js"[^>]*data-id="([^"]+)"/.exec(raw)?.[1] ?? null;
     const dataSlug = /<script src="(?:\.\.\/)?clip\.js"[^>]*data-slug="([^"]+)"/.exec(raw)?.[1] ?? null;
     const clipTag = raw.match(/<script src="((?:\.\.\/)?clip\.js)"[^>]*><\/script>/)?.[1] ?? '';
-    return { raw, html, boards, dataId, dataSlug, clipTag };
+    return { raw, html, boards, overlays, dataId, dataSlug, clipTag };
 }
 
 /** Runs g9k.js + clip.js the way the framed game would live them. */
@@ -134,6 +140,16 @@ function harness(page: string, dom: ReturnType<typeof pageDom>) {
         captureStream: () => ({ addTrack() {}, getVideoTracks: () => [{ stop() {} }] }),
     });
     const live = dom.boards.map(makeBoard);
+    const overlays: Array<Record<string, any>> = dom.overlays.map((o) => {
+        const e: Record<string, any> = { ...element(), id: o.id, className: o.className, role: o.role, hidden: o.hidden };
+        e.getClientRects = () => e.hidden || e.display === 'none' ? [] : [{}];
+        return e;
+    });
+    if (!overlays.some((o) => String(o.className).split(/\s+/).includes('cover'))) {
+        const cover: Record<string, any> = { ...element(), id: 'cover', className: 'cover', role: '', hidden: true };
+        cover.getClientRects = () => cover.hidden ? [] : [{}];
+        overlays.push(cover);
+    }
     const veil = dom.html.includes('id="veil"') ? element() : null;
     if (veil) veil.hidden = true;
     let now = 0;
@@ -151,6 +167,12 @@ function harness(page: string, dom: ReturnType<typeof pageDom>) {
     }
     const querySelectorAll = (sel: string) => {
         const parts = sel.split(',').map((s) => s.trim());
+        if (parts.some((p) => !p.startsWith('canvas'))) {
+            return overlays.filter((o) => parts.some((p) =>
+                (p === '[role=dialog]' && o.role === 'dialog') ||
+                (p.startsWith('#') && o.id === p.slice(1)) ||
+                (p.startsWith('.') && String(o.className || '').split(/\s+/).includes(p.slice(1)))));
+        }
         return live.filter((c, i) => parts.some((p) =>
             p === 'canvas' || (p.startsWith('canvas#') && dom.boards[i].id === p.slice(7)) || (p === 'canvas[data-g9k-clip]' && dom.boards[i].marker)));
     };
@@ -173,7 +195,7 @@ function harness(page: string, dom: ReturnType<typeof pageDom>) {
             return element();
         },
         querySelectorAll,
-        getElementById: (id: string) => (id === 'veil' ? veil : null),
+        getElementById: (id: string) => (id === 'veil' ? veil : overlays.find((o) => o.id === id) ?? null),
         addEventListener(type: string, fn: () => void) { (docListeners[type] ||= []).push(fn); },
         cookie: '',
     };
@@ -185,6 +207,7 @@ function harness(page: string, dom: ReturnType<typeof pageDom>) {
         console: { warn() {} },
         URL, Date, Blob, File, MediaRecorder,
         HTMLCanvasElement: { prototype: { captureStream() {} } },
+        getComputedStyle: (e: { visibility?: string; display?: string; style?: { display?: string } }) => ({ display: e.display || e.style?.display || 'block', visibility: e.visibility || 'visible' }),
         localStorage: { getItem: () => '0', setItem() {} },
         requestAnimationFrame: (cb: (t: number) => void) => (raf.push(cb), raf.length),
         setTimeout, clearTimeout,
@@ -198,6 +221,7 @@ function harness(page: string, dom: ReturnType<typeof pageDom>) {
     const pump = (frames: number) => { for (let i = 0; i < frames; i++) { const cbs = raf; raf = []; now += 100; for (const cb of cbs) cb(now); } };
     return {
         w: window, pump, drawn, recs, saved, starts: () => starts, slug, veil: () => veil,
+        overlay: (id: string) => overlays.find((o) => o.id === id),
         hideTab: () => { document.hidden = true; (docListeners.visibilitychange ?? []).forEach((f) => f()); },
         showTab: () => { document.hidden = false; (docListeners.visibilitychange ?? []).forEach((f) => f()); },
     };
@@ -304,6 +328,27 @@ test('round videos: returning from a hidden tab with the menu still open stays p
     veil.hidden = true;
     h.pump(1);
     assert.equal(h.recs.at(-1)?.state, 'recording', `${page}: both menu and tab are clear, so recording resumes`);
+});
+
+test('round videos: real-page cards, pause screens and dialogs pause the tape', () => {
+    const cases = [
+        ['chip-zoo/index.html', 'card'],
+        ['chip-spot-the-mistake/index.html', 'card'],
+        ['star-raid.html', 'pause'],
+        ['chain-fold.html', 'levels'],
+        ['snow-maze.html', 'done'],
+    ] as const;
+    for (const [page, id] of cases) {
+        const h = harness(page, pageDom(page));
+        const overlay = h.overlay(id);
+        assert.ok(overlay, `${page}: ${id} is in the page DOM`);
+        overlay.hidden = false;
+        h.w.G9KClip.toggle();
+        assert.equal(h.recs.at(-1)?.state, 'paused', `${page}: ${id} pauses the recording`);
+        overlay.hidden = true;
+        h.pump(1);
+        assert.equal(h.recs.at(-1)?.state, 'recording', `${page}: closing ${id} rolls again`);
+    }
 });
 
 function slug(page: string) {

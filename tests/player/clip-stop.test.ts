@@ -61,6 +61,7 @@ function load(initialOn = '1', page: { canvases?: FakeCanvas[]; dataId?: string;
     const docListeners: Record<string, Array<() => void>> = {};
     const docState = { hidden: false };
     const canvases: FakeCanvas[] = page.canvases ?? [makeCanvas()];
+    const overlays: FakeCanvas[] = [];
     const made: FakeCanvas[] = [];
     let starts = 0;
     let now = 0;
@@ -83,7 +84,11 @@ function load(initialOn = '1', page: { canvases?: FakeCanvas[]; dataId?: string;
         resume() { if (this.state === 'paused') this.state = 'recording'; }
     }
     // the game's sound rides the same harness: clip.js taps any node the game wires to its speakers
-    const window: Record<string, any> = { MediaRecorder, G9K: { roundStart() {}, roundEnd() {} }, addEventListener() {}, starts: () => starts, drawn: () => drawn, saved: () => saved, audioSeen: () => audioSeen, __appended: () => appended, made: () => made, addCanvas: () => { const c = makeCanvas(); canvases.push(c); return c; } };
+    const window: Record<string, any> = { MediaRecorder, G9K: { roundStart() {}, roundEnd() {} }, addEventListener() {}, starts: () => starts, drawn: () => drawn, saved: () => saved, audioSeen: () => audioSeen, __appended: () => appended, made: () => made, addCanvas: () => { const c = makeCanvas(); canvases.push(c); return c; },
+        addOverlay: (over: Partial<FakeCanvas> = {}) => {
+            const o: FakeCanvas = { ...element(), id: '', className: '', role: '', hidden: false, getClientRects: () => o.hidden || o.display === 'none' ? [] : [{}], ...over };
+            overlays.push(o); return o;
+        } };
     window.parent = window;
     window.AudioContext = FakeAudioContext;
     window.AudioNode = FakeAudioNode;
@@ -92,6 +97,7 @@ function load(initialOn = '1', page: { canvases?: FakeCanvas[]; dataId?: string;
     const sandbox: Record<string, unknown> = {
         window, G9K: window.G9K, MediaRecorder, File, Blob, URL,
         AudioContext: FakeAudioContext, AudioNode: FakeAudioNode,
+        getComputedStyle: (e: FakeCanvas) => ({ display: e.display || e.style?.display || 'block', visibility: e.visibility || 'visible' }),
         HTMLCanvasElement: { prototype: { captureStream() {} } },
         location: { pathname: page.pathname ?? '/g/chip-runner/index.html' },
         localStorage: { getItem: () => initialOn, setItem() {} },
@@ -110,10 +116,16 @@ function load(initialOn = '1', page: { canvases?: FakeCanvas[]; dataId?: string;
             },
             querySelectorAll: (sel: string) => {
                 const parts = sel.split(',').map((s) => s.trim());
+                if (parts.some((p) => !p.startsWith('canvas'))) {
+                    return overlays.filter((o) => parts.some((p) =>
+                        (p === '[role=dialog]' && o.role === 'dialog') ||
+                        (p.startsWith('#') && o.id === p.slice(1)) ||
+                        (p.startsWith('.') && String(o.className || '').split(/\s+/).includes(p.slice(1)))));
+                }
                 return canvases.filter((c) => parts.some((p) =>
                     p === 'canvas' || (p.startsWith('canvas#') && c.id === p.slice(7)) || (p === 'canvas[data-g9k-clip]' && c['data-g9k-clip'] !== undefined)));
             },
-            getElementById: () => null,
+            getElementById: (id: string) => overlays.find((o) => o.id === id) ?? null,
             get hidden() { return docState.hidden; },
             addEventListener(type: string, fn: () => void) { (docListeners[type] ||= []).push(fn); },
         },
@@ -198,6 +210,14 @@ test('round videos: a game canvas under any name is recorded — the biggest one
     w.G9KClip.toggle(); // on
     assert.equal(w.starts(), 1, 'recording starts without any known canvas id');
     assert.equal(w.drawn()[0], big, 'the biggest visible canvas is the board');
+});
+
+test('round videos: the fixed effects canvas is not mistaken for the board', () => {
+    const fx = { id: 'fx', width: 1920, height: 1080, offsetParent: null };
+    const board = { id: 'board', width: 800, height: 450 };
+    const w = load('0', { canvases: [fx, board] });
+    w.G9KClip.toggle();
+    assert.equal(w.drawn()[0], board, 'the fixed fx.js layer stays out of the picture');
 });
 
 test('round videos: a canvas marked data-g9k-clip wins over a bigger one', async () => {
@@ -363,6 +383,26 @@ test('round videos: a 3D board that replaces the 2D one is what gets recorded', 
     assert.equal(w.drawn()[0], solid3d, 'the 3D board is the picture, not the hidden flat twin');
 });
 
+test('round videos: an active tape follows a runtime canvas replacement into the next round', async () => {
+    const w = load('0', { canvases: [] });
+    const flat = w.addCanvas();
+    flat.id = 'flat'; flat.width = 900; flat.height = 500;
+    w.G9KClip.toggle();
+    w.pump(2);
+    const solid = w.addCanvas();
+    solid.id = 'gl3d'; solid['data-g9k-clip'] = ''; solid.width = 800; solid.height = 450;
+    flat.hidden = true; flat.offsetParent = null;
+    w.pump(2);
+    assert.equal(w.drawn().at(-1), solid, 'the replacement board is drawn without restarting the tape');
+    assert.equal(w.starts(), 1);
+    w.G9K.roundStart();
+    w.pump(2);
+    assert.equal(w.starts(), 1, 'roundStart keeps the active tape');
+    w.G9K.roundEnd();
+    await new Promise((r) => setTimeout(r, 300));
+    assert.ok(w.G9KClip.state().file, 'roundEnd leaves a saveable clip');
+});
+
 test('round videos: hiding the tab pauses the tape the moment it hides', async () => {
     const w = load();
     w.G9K.roundStart();
@@ -440,4 +480,62 @@ test('round videos: a folder-style page without data-id still keeps one chip- in
     w.G9KClip.toggle(); // off — the clip is ready
     await wait();
     assert.equal(w.G9KClip.state().file?.name, 'chip-gloss-paint.mp4', 'found[1] is chip-gloss-paint — the chip- prefix must not double');
+});
+
+test('round videos: game covers, cards, pause screens and dialogs keep the tape paused', () => {
+    const cases = [
+        { id: 'cover', className: 'cover' },
+        { id: 'card', className: 'card' },
+        { id: 'pause', className: 'pause' },
+        { id: 'pilot-select', className: 'char-select-overlay' },
+        { id: 'dialog', role: 'dialog' },
+    ];
+    for (const over of cases) {
+        const w = load('0');
+        const overlay = w.addOverlay(over);
+        w.G9KClip.toggle();
+        assert.equal(w.recState(), 'paused', `${over.id}: a visible game overlay is not part of the round`);
+        overlay.hidden = true;
+        w.pump(1);
+        assert.equal(w.recState(), 'recording', `${over.id}: hiding the overlay rolls the tape again`);
+        overlay.hidden = false;
+        w.pump(1);
+        assert.equal(w.recState(), 'paused', `${over.id}: showing it pauses again`);
+    }
+});
+
+test('round videos: HUD cards and canvas labels do not pause the tape', () => {
+    const w = load('0');
+    w.addOverlay({ id: 'bonusCard', className: 'card' });
+    w.addOverlay({ id: 'overlay', className: 'labels' });
+    w.G9KClip.toggle();
+    assert.equal(w.recState(), 'recording', 'only actual covers, not every card or canvas label');
+});
+
+test('round videos: overlays hidden by CSS or layout do not pause the round', () => {
+    for (const hidden of [{ visibility: 'hidden' }, { style: { display: 'none' } }]) {
+        const w = load('0');
+        const overlay = w.addOverlay({ id: 'dialog', role: 'dialog', ...hidden });
+        w.G9KClip.toggle();
+        assert.equal(w.recState(), 'recording', 'a CSS-hidden dialog is closed, not a menu');
+        if (hidden.visibility) overlay.visibility = 'visible';
+        else overlay.style.display = 'block';
+        w.pump(1);
+        assert.equal(w.recState(), 'paused', 'the same dialog pauses once it is visible');
+    }
+    const w = load('0');
+    const veil = w.addOverlay({ id: 'veil', visibility: 'hidden' });
+    w.G9KClip.toggle();
+    assert.equal(w.recState(), 'recording', 'a CSS-hidden shared veil does not pause either');
+    veil.visibility = 'visible';
+    w.pump(1);
+    assert.equal(w.recState(), 'paused', 'the shared veil pauses when it is really shown');
+
+    const laidOut = load('0');
+    const noBox = laidOut.addOverlay({ id: 'dialog', role: 'dialog', getClientRects: () => [] });
+    laidOut.G9KClip.toggle();
+    assert.equal(laidOut.recState(), 'recording', 'an overlay with no layout box is not visible');
+    noBox.getClientRects = () => [{}];
+    laidOut.pump(1);
+    assert.equal(laidOut.recState(), 'paused', 'the same overlay pauses when it gets a box');
 });

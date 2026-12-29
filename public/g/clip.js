@@ -1,9 +1,4 @@
-/**
- * Save the end of a round as a short video (docs/nghiep-vu/151-quay-video-van-choi.md).
- * Opt-in; canvas + game sound only, on this device. Load after g9k.js and before the game's sound script.
- * data-id names the saved file; data-slug is the public challenge link. The board is a marked canvas,
- * #deep/#flat/#view, or the biggest visible canvas.
- */
+/** Round video (doc 151): opt-in, canvas + game sound only; load after g9k.js, before game sound. */
 (function () {
     'use strict';
     var SEGMENT = 15000, SHORTEST = 6000, WIDTH = 540, FPS = 24, KEY = 'g9k-clip';
@@ -11,13 +6,13 @@
     if (!found || !window.MediaRecorder || !window.G9K || !HTMLCanvasElement.prototype.captureStream) return;
     var type = ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp8,opus', 'video/webm'].filter(function (t) { return MediaRecorder.isTypeSupported(t); })[0];
     if (!type) return;
-    if (window.G9KClip) return; // the page already carries a recorder: a pasted-twice tag adds nothing
+    if (window.G9KClip) return; // duplicate tag: keep the first
     var tag = document.currentScript, named = tag && tag.getAttribute('data-id');
-    // the link is the public address (data-slug, doc 46), never the stored id behind a 301
+    // public challenge link, not the stored id
     var link = 'https://game9k.com/play/' + ((tag && tag.getAttribute('data-slug')) || named || 'g9k-' + found[1]);
     function tr(vi, en) { return document.documentElement.lang === 'vi' ? vi : en; }
 
-    // ─── Sound: every node the game plugs into its speakers is also plugged into a tap ───
+    // Sound: tap every game voice
     var taps = [], mixer = null, mixed = null, connect = window.AudioNode && AudioNode.prototype.connect;
     function hear(tap) { if (mixer && !tap.heard) { tap.heard = true; mixer.createMediaStreamSource(tap.out.stream).connect(mixed); } }
     if (connect) AudioNode.prototype.connect = function (to) {
@@ -34,7 +29,7 @@
     };
     function hush() {
         try {
-            // keep the tap's audio track alive when the game is silent; gain 0, so it is inaudible
+            // silent source keeps a quiet tape alive
             var s = mixer.createConstantSource ? mixer.createConstantSource() : mixer.createOscillator(), g;
             if (s.offset) s.offset.value = 0; else { g = mixer.createGain(); g.gain.value = 0; s.connect(g); }
             (s.offset ? s : g).connect(mixed); s.start();
@@ -49,24 +44,38 @@
     }
 
     // ─── Picture ───
-    var on = false, round = false, job = null, clip = null, take = 0; // take: which round a clip belongs to
+    var on = false, round = false, job = null, clip = null, take = 0;
     try { on = localStorage.getItem(KEY) === '1'; } catch (e) { /* storage refused */ }
     var small = document.createElement('canvas'), pen = small.getContext('2d');
     function fits(c) { return !c.hidden && c.width > 2 && c.offsetParent !== null; }
     function source() {
-        // 1. a canvas the game marked as its board wins, whatever the page paints behind it
+        // marked board, shared names, then the biggest visible canvas
         var marked = document.querySelectorAll('canvas[data-g9k-clip]');
         for (var i = 0; i < marked.length; i++) if (fits(marked[i])) return marked[i];
-        // 2. the shared board names, first one shown (chip-garden-design hides the twin layer)
         var named = document.querySelectorAll('canvas#deep, canvas#flat, canvas#view');
         for (i = 0; i < named.length; i++) if (fits(named[i])) return named[i];
-        // 3. games paint the round on a canvas under any name: take the biggest one in view.
         var all = document.querySelectorAll('canvas');
         var best = null;
         for (i = 0; i < all.length; i++) if (fits(all[i]) && (!best || all[i].width * all[i].height > best.width * best.height)) best = all[i];
         return best;
     }
-    function covered() { var v = document.getElementById('veil'); return document.hidden || (v && !v.hidden); }
+    function shown(e) {
+        if (e.hidden || e.getClientRects && !e.getClientRects().length) return false;
+        if (typeof getComputedStyle === 'function') {
+            var s = getComputedStyle(e);
+            if (s.display === 'none' || /hidden|collapse/.test(s.visibility)) return false;
+        }
+        return true;
+    }
+    function covered() {
+        if (document.hidden) return true;
+        var v = document.getElementById('veil');
+        if (v && shown(v)) return true;
+        // visible covers, cards, pause screens and dialogs
+        var a = document.querySelectorAll('.cover,#card,#pause,#sheet,#levels,#end,#promo,#done,#result,.char-select-overlay,[role=dialog]');
+        for (var i = 0; i < a.length; i++) if (shown(a[i])) return true;
+        return false;
+    }
     function size(from) {
         var w = Math.min(WIDTH, from.width), h = Math.round(from.height * w / from.width);
         small.width = w - (w % 2); small.height = h - (h % 2);
@@ -97,14 +106,14 @@
         if (sound) stream.addTrack(sound);
         var j = job = { stream: stream, before: null, at: 0, drawn: 0, take: take, w: from.width, h: from.height };
         j.seg = segment(j);
-        if (covered()) j.seg.rec.pause(); // a menu or a hidden tab: pause until both are clear
+        if (covered()) j.seg.rec.pause(); // paused under a cover or hidden tab
         dot.hidden = false;
         requestAnimationFrame(function step(now) {
             if (job !== j) return;
             requestAnimationFrame(step);
             var dt = j.at ? Math.min(100, now - j.at) : 0, rec = j.seg.rec;
             j.at = now;
-            // menus, cards and a hidden tab are not part of the clip
+            // covers and hidden tabs are not recorded
             if (covered()) { if (rec.state === 'recording') rec.pause(); return; }
             if (rec.state === 'paused') rec.resume();
             var view = source();
@@ -117,12 +126,11 @@
             if (j.seg.ran >= SEGMENT) { j.before = j.seg; j.before.rec.stop(); j.seg = segment(j); }
         });
     }
-    /** Stops, keeping the last stretch: the current one, or the fuller one before when this one has only just begun. */
+    /** Keep the last full stretch. */
     function end(keep) {
         var j = job;
         if (!j) return;
         job = null; dot.hidden = true;
-        // a fresh tape never beats the full stretch before it
         var last = j.before && j.seg.ran < SHORTEST ? j.before : j.seg;
         if (j.seg.rec.state !== 'inactive') j.seg.rec.stop();
         last.done.then(function (got) {
@@ -146,13 +154,13 @@
     var toggle = button(function () {
         on = !on;
         try { localStorage.setItem(KEY, on ? '1' : '0'); } catch (e) { /* kept for this visit */ }
-        // switched off mid-round: what is on tape can be saved at once, however short
+        // off mid-round: save what is on tape
         if (!on) end(true); else { try { soundTrack(); } catch (e) { /* a silent clip */ } begin(); }
         show();
     });
     var save = button(function () {
         if (!clip) return;
-        // "Lưu" means save: straight to the device, the a[download] way recorders save.
+        // Lưu: download directly
         var a = document.createElement('a');
         a.href = URL.createObjectURL(clip); a.download = clip.name; a.click();
         setTimeout(function () { URL.revokeObjectURL(a.href); }, 60000);
@@ -174,7 +182,7 @@
         tell();
     }
 
-    // ─── The page's own two buttons read this state (src/components/play/clip-controls.tsx) ───
+    // outer play-page buttons read this state
     var mounted = false;
     function tell() { if (mounted && window.parent !== window) window.parent.postMessage({ type: 'g9k:clip' }, location.origin); }
     window.G9KClip = {
@@ -190,11 +198,11 @@
         var result = roundStart.apply(G9K, arguments);
         round = true; clip = null; take++;
         if (job && on) {
-            // already recording since the player clicked Record: keep it rolling into the round
+            // keep a tape already rolling
             job.take = take;
         } else {
             end(false);
-            // the menu shuts in the same click: start once the board is drawn, retry a moment if not
+            // start when the board appears
             var tries = 0;
             (function soon() {
                 if (!round || job || !on) return;
@@ -208,7 +216,7 @@
     G9K.roundEnd = function () {
         var result = roundEnd.apply(G9K, arguments);
         round = false;
-        // a moment more, for the last hit on screen
+        // allow the last hit
         setTimeout(function () { if (!round) end(true); }, 250);
         return result;
     };
