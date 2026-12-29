@@ -1,14 +1,8 @@
 /**
  * Save the end of a round as a short video (docs/nghiep-vu/151-quay-video-van-choi.md).
- * The player turns it on; off by default, so it costs nothing otherwise. Only the game's canvas
- * and sound are recorded, on this device: no camera, no microphone, nothing uploaded, nothing
- * posted for them. Load it after g9k.js and before the game's own sound script.
- *
- * Every own game carries it: <script src="../clip.js" data-id="g9k-ran-san-moi"></script>.
- * `data-id` names the play page (/play/g9k-…) when the game file's name differs from the shelf id
- * (snake.html is g9k-ran-san-moi), one chip- prefix. The board is found on
- * canvas#deep, #flat, #view, any canvas marked data-g9k-clip, or the biggest canvas in view —
- * so a game only needs its own drawing code, no extra plumbing.
+ * Opt-in; canvas + game sound only, on this device. Load after g9k.js and before the game's sound script.
+ * data-id names the saved file; data-slug is the public challenge link. The board is a marked canvas,
+ * #deep/#flat/#view, or the biggest visible canvas.
  */
 (function () {
     'use strict';
@@ -38,10 +32,18 @@
         } catch (e) { /* the game still sounds */ }
         return result;
     };
+    function hush() {
+        try {
+            // keep the tap's audio track alive when the game is silent; gain 0, so it is inaudible
+            var s = mixer.createConstantSource ? mixer.createConstantSource() : mixer.createOscillator(), g;
+            if (s.offset) s.offset.value = 0; else { g = mixer.createGain(); g.gain.value = 0; s.connect(g); }
+            (s.offset ? s : g).connect(mixed); s.start();
+        } catch (e) { /* the game's sound still rides along */ }
+    }
     function soundTrack() {
         var Audio = window.AudioContext || window.webkitAudioContext;
         if (!Audio || !connect) return null;
-        if (!mixer) { mixer = new Audio(); mixed = mixer.createMediaStreamDestination(); taps.forEach(hear); }
+        if (!mixer) { mixer = new Audio(); mixed = mixer.createMediaStreamDestination(); hush(); taps.forEach(hear); }
         if (mixer.state === 'suspended') mixer.resume();
         return mixed.stream.getAudioTracks()[0];
     }
