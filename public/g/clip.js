@@ -108,12 +108,13 @@
             if (j.seg.ran >= SEGMENT) { j.before = j.seg; j.before.rec.stop(); j.seg = segment(j); }
         });
     }
-    /** Stops, keeping the last stretch: the current one, or the one before when this one has only just begun. */
-    function end(keep, forceCurrent) {
+    /** Stops, keeping the last stretch: the current one, or the fuller one before when this one has only just begun. */
+    function end(keep) {
         var j = job;
         if (!j) return;
         job = null; dot.hidden = true;
-        var last = !forceCurrent && j.before && j.seg.ran < SHORTEST ? j.before : j.seg;
+        // a fresh tape of a beat or two never beats the full stretch before it — whatever way the tape stopped
+        var last = j.before && j.seg.ran < SHORTEST ? j.before : j.seg;
         if (j.seg.rec.state !== 'inactive') j.seg.rec.stop();
         last.done.then(function (got) {
             j.stream.getVideoTracks().forEach(function (t) { t.stop(); });
@@ -137,7 +138,7 @@
         on = !on;
         try { localStorage.setItem(KEY, on ? '1' : '0'); } catch (e) { /* kept for this visit */ }
         // switched off mid-round: what is on tape can be saved at once, however short
-        if (!on) end(true, true); else { try { soundTrack(); } catch (e) { /* a silent clip */ } begin(); }
+        if (!on) end(true); else { try { soundTrack(); } catch (e) { /* a silent clip */ } begin(); }
         show();
     });
     var save = button(function () {

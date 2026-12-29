@@ -24,13 +24,22 @@ function load(initialOn = '1', page: { canvases?: FakeCanvas[]; dataId?: string;
     });
     const canvases: FakeCanvas[] = page.canvases ?? [makeCanvas()];
     let starts = 0;
+    let now = 0;
+    const rafQ: Array<(t: number) => void> = [];
+    const recs: Array<{ state: string; ondataavailable?: (e: { data: Blob }) => void; onstop?: () => void }> = [];
     class MediaRecorder {
         static isTypeSupported = () => true;
         state = 'inactive';
         ondataavailable?: (e: { data: Blob }) => void;
         onstop?: () => void;
-        start() { this.state = 'recording'; starts++; }
-        stop() { this.state = 'inactive'; this.ondataavailable?.({ data: new Blob(['x']) }); this.onstop?.(); }
+        start() { this.state = 'recording'; starts++; recs.push(this); }
+        stop() {
+            if (this.state === 'inactive') return;
+            this.state = 'inactive';
+            // a stopped recorder flushes what it holds: one chunk, tagged with which tape it came from
+            this.ondataavailable?.({ data: new Blob(['tape-' + recs.indexOf(this)]) });
+            this.onstop?.();
+        }
     }
     const window: Record<string, any> = { MediaRecorder, G9K: { roundStart() {}, roundEnd() {} }, addEventListener() {}, starts: () => starts, drawn: () => drawn, saved: () => saved };
     window.parent = window;
@@ -39,7 +48,8 @@ function load(initialOn = '1', page: { canvases?: FakeCanvas[]; dataId?: string;
         HTMLCanvasElement: { prototype: { captureStream() {} } },
         location: { pathname: page.pathname ?? '/g/chip-runner/index.html' },
         localStorage: { getItem: () => initialOn, setItem() {} },
-        navigator: {}, setTimeout, requestAnimationFrame() {},
+        navigator: {}, setTimeout,
+        requestAnimationFrame: (cb: (t: number) => void) => (rafQ.push(cb), rafQ.length),
         document: {
             body: element(), head: element(), readyState: 'complete', hidden: false, documentElement: { lang: 'vi' },
             currentScript: page.dataId ? { getAttribute: (n: string) => (n === 'data-id' ? page.dataId : null) } : undefined,
@@ -59,6 +69,14 @@ function load(initialOn = '1', page: { canvases?: FakeCanvas[]; dataId?: string;
             getElementById: () => null,
         },
     });
+    /** Advances the recording loop n frames of 100 ms — 150 frames turn the 15-second tape. */
+    (window as any).pump = (n: number) => {
+        for (let i = 0; i < n; i++) {
+            now += 100;
+            const cbs = rafQ.splice(0);
+            for (const cb of cbs) cb(now);
+        }
+    };
     return window;
 }
 
@@ -189,5 +207,29 @@ test('round videos: a round view that shows up late still gets recorded', async 
     canvases.push({ id: 'scene', 'data-g9k-clip': '' as string, width: 800, height: 450 });
     await new Promise((r) => setTimeout(r, 700));
     assert.equal(w.starts(), 1, 'the recorder looks again instead of giving up after one tick');
+});
+
+test('round videos: stopping right after the 15-second tape turn keeps the full stretch', async () => {
+    const w = load();
+    w.G9K.roundStart();
+    await wait();
+    w.pump(152); // 15.2 seconds: the tape has turned, the new one holds barely a beat
+    w.G9KClip.toggle(); // the player stops here
+    await wait();
+    const file = w.G9KClip.state().file;
+    assert.ok(file, 'a clip is ready');
+    assert.equal(await file.text(), 'tape-0', 'the 15-second stretch is saved, not the beat-old stub');
+});
+
+test('round videos: stopping well into a fresh tape keeps that freshest stretch', async () => {
+    const w = load();
+    w.G9K.roundStart();
+    await wait();
+    w.pump(252); // 25.2 seconds: one turn, the current tape holds ten full seconds
+    w.G9KClip.toggle();
+    await wait();
+    const file = w.G9KClip.state().file;
+    assert.ok(file);
+    assert.equal(await file.text(), 'tape-1', 'the newest long stretch wins');
 });
 
