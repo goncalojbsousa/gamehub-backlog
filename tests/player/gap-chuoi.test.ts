@@ -77,7 +77,7 @@ test('the page loads the SDK first, the game last, and three.js only on demand',
     assert.match(page, /<html lang="vi">/);
     assert.match(page, /name="viewport" content="width=device-width, initial-scale=1/);
     const scripts = [...page.matchAll(/<script src="([^"]+)"/g)].map((m) => m[1]);
-    assert.deepEqual(scripts, ['g9k.js', 'shell.js', 'fx.js', 'chain-fold-core.js', 'chain-fold.js']);
+    assert.deepEqual(scripts, ['g9k.js', 'shell.js', 'fx.js', 'clip.js', 'chain-fold-core.js', 'chain-fold.js']);
     assert.doesNotMatch(page, /three/i);
     const js = read(UI);
     assert.match(js, /s\.src = 'vendor\/three-r128\.min\.js'/);
@@ -85,7 +85,7 @@ test('the page loads the SDK first, the game last, and three.js only on demand',
     // First load (page, its scripts and stylesheet) far under 1 MB.
     const first = [PAGE, 'public/g/shell.css', ...scripts.map((s) => `public/g/${s}`)].reduce((n, f) => n + statSync(f).size, 0);
     assert.ok(first < 1_000_000, `${first} bytes`);
-    assert.ok(first < 120_000, `${first} bytes: keep the 2D game light`);
+    assert.ok(first < 134_000, `${first} bytes: keep the 2D game light (the round recorder, clip.js, is part of the load)`);
 });
 
 test('every round sends exactly one round_end, with a number when it counts', () => {

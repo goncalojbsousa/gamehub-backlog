@@ -10,3 +10,9 @@ test('round videos: the same buttons are outside the game, and the in-game ones 
     assert.match(read('public/g/clip.js'), /className = 'g9kClip'/);
     assert.match(read('src/components/play/own-game-strip.tsx'), /<ClipControls \/>/);
 });
+
+test('round videos: the recorder mounts on every own game, with or without the shared menu', () => {
+    const clip = read('public/g/clip.js');
+    assert.match(clip, /mounted = true/, 'mounting never bails, so the page strip stays in step on games without a veil');
+    assert.match(clip, /data-id/, 'the shelf id for the challenge link travels on the script tag');
+});

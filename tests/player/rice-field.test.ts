@@ -48,7 +48,7 @@ test('one migration: shelf, all ages, score SDK, higher is better', () => {
 
 test('the SDK loads first and everything with its fonts is far under 1 MB', () => {
     const scripts = [...read(FILES[0]).matchAll(/<script src="([^"]+)"/g)].map((m) => m[1]);
-    assert.deepEqual(scripts, ['../g9k.js', '../shell.js', '../fx.js', 'core.js', 'text.js', 'art.js', 'lens.js', 'game.js']);
+    assert.deepEqual(scripts, ['../g9k.js', '../shell.js', '../fx.js', '../clip.js', 'core.js', 'text.js', 'art.js', 'lens.js', 'game.js']);
     const fonts = [...read(DIR + 'game.css').matchAll(/url\(([^)]+)\)/g)].map((m) => m[1]);
     const all = ['index.html', 'game.css', '../shell.css', ...scripts, ...fonts].map((f) => DIR + f);
     assert.ok(all.reduce((n, f) => n + statSync(f).size, 0) < 330_000);

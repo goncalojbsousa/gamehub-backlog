@@ -29,7 +29,7 @@ test('the page loads only files from this site, in order: g9k.js, three.js, the 
     const html = read('public/g/snow-plow.html');
     const scripts = [...html.matchAll(/<script src="([^"]+)"/g)].map((m) => m[1]);
     // realtime-config.js: a few lines of settings (the co-op switch); it makes no request.
-    assert.deepEqual(scripts, ['g9k.js', 'realtime-config.js', 'vendor/three-r128.min.js', 'snow-plow.js']);
+    assert.deepEqual(scripts, ['g9k.js', 'clip.js', 'realtime-config.js', 'vendor/three-r128.min.js', 'snow-plow.js']);
     assert.match(html, /<link rel="preload" href="vendor\/three-r128\.min\.js" as="script"/);
     assert.match(html, /<html lang="vi">/);
     for (const f of FILES) {

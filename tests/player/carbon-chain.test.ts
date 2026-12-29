@@ -42,7 +42,7 @@ test('in the catalogue with page, cover, skills, controls and 12 names', () => {
 
 test('the SDK loads first and everything with its fonts is far under 1 MB', () => {
     const scripts = [...read(FILES[0]).matchAll(/<script src="([^"]+)"/g)].map((m) => m[1]);
-    assert.deepEqual(scripts, ['../g9k.js', '../shell.js', '../fx.js', '../number-text.js', 'core.js', 'text.js', 'art.js', 'scene.js', 'game.js']);
+    assert.deepEqual(scripts, ['../g9k.js', '../shell.js', '../fx.js', '../clip.js', '../number-text.js', 'core.js', 'text.js', 'art.js', 'scene.js', 'game.js']);
     const fonts = [...read(DIR + 'game.css').matchAll(/url\(([^)]+)\)/g)].map((m) => m[1]); assert.equal(fonts.length, 6);
     const all = ['index.html', 'game.css', '../shell.css', ...scripts, ...fonts].map((f) => DIR + f);
     assert.ok(all.reduce((n, f) => n + statSync(f).size, 0) < 330_000); assert.ok(all.reduce((n, f) => n + gzipSync(readFileSync(f)).length, 0) < 150_000);

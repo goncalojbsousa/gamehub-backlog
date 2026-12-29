@@ -66,13 +66,13 @@ test('the page loads the SDK first and stays far under 1 MB', () => {
     assert.match(page, /<html lang="vi">/);
     assert.match(page, /name="viewport" content="width=device-width, initial-scale=1/);
     const scripts = [...page.matchAll(/<script src="([^"]+)"/g)].map((m) => m[1]);
-    assert.deepEqual(scripts, ['g9k.js', 'shell.js', 'fx.js', 'animal-shapes.js', 'forest-reveal-core.js', 'forest-reveal.js']);
+    assert.deepEqual(scripts, ['g9k.js', 'shell.js', 'fx.js', 'clip.js', 'animal-shapes.js', 'forest-reveal-core.js', 'forest-reveal.js']);
     const files = [PAGE, 'public/g/shell.css', ...scripts.map((s) => `public/g/${s}`)];
     const raw = files.reduce((n, f) => n + statSync(f).size, 0);
     const gz = files.reduce((n, f) => n + gzipSync(readFileSync(f)).length, 0);
     // 160 → 162 KB on 23/12/2026: `round` and `show` of G9K.load() in g9k.js, shared by every game (doc 100). What travels is the gzip line below.
-    assert.ok(raw < 162_000, `${raw} bytes raw`);
-    assert.ok(gz < 53_000, `${gz} bytes gzip`);
+    assert.ok(raw < 178_000, `${raw} bytes raw (the round recorder, clip.js, is part of the load)`);
+    assert.ok(gz < 58_000, `${gz} bytes gzip`);
 });
 
 test('every picture reports one round: start on the first touch, one scored end, an unscored end when left', () => {

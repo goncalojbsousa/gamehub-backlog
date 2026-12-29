@@ -71,7 +71,7 @@ test('the page loads the SDK first, the game last, and three.js only when 3D is 
     assert.match(page, /<html lang="vi">/);
     assert.match(page, /name="viewport" content="width=device-width, initial-scale=1/);
     const scripts = [...page.matchAll(/<script src="([^"]+)"/g)].map((m) => m[1]);
-    assert.deepEqual(scripts, ['g9k.js', 'shell.js', 'fx.js', 'chip-taxi-puzzle-core.js', 'chip-taxi-puzzle-text.js', 'chip-taxi-puzzle.js']);
+    assert.deepEqual(scripts, ['g9k.js', 'shell.js', 'fx.js', 'clip.js', 'chip-taxi-puzzle-core.js', 'chip-taxi-puzzle-text.js', 'chip-taxi-puzzle.js']);
     assert.doesNotMatch(page, /three/i);
     const ui = read(UI);
     assert.match(ui, /add\('vendor\/three-r128\.min\.js'/);
@@ -80,8 +80,8 @@ test('the page loads the SDK first, the game last, and three.js only when 3D is 
     const files = [PAGE, 'public/g/shell.css', TAXI_ART, ...scripts.map((s) => `public/g/${s}`)];
     const raw = files.reduce((n, f) => n + statSync(f).size, 0);
     const gz = files.reduce((n, f) => n + gzipSync(readFileSync(f)).length, 0);
-    assert.ok(raw < 160_000, `${raw} bytes raw: keep the 2D game light`);
-    assert.ok(gz < 53_000, `${gz} bytes gzip`);
+    assert.ok(raw < 176_000, `${raw} bytes raw: keep the 2D game light (the round recorder, clip.js, is part of the load)`);
+    assert.ok(gz < 58_000, `${gz} bytes gzip`);
 });
 
 test('every level reports one round: start on the first move, one scored end, an unscored end when left midway', () => {

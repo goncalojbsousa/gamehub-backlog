@@ -100,12 +100,12 @@ test('Chip Tranh Ô Số is in the catalogue with page, cover, skill, controls a
 
 test('the page loads the SDK first and stays far under 1 MB', () => {
     const scripts = [...read(PAGE).matchAll(/<script src="([^"]+)"/g)].map((m) => m[1]);
-    assert.deepEqual(scripts, ['g9k.js', 'shell.js', 'fx.js', 'animal-shapes.js', 'grid-reveal-core.js', 'grid-reveal.js']);
+    assert.deepEqual(scripts, ['g9k.js', 'shell.js', 'fx.js', 'clip.js', 'animal-shapes.js', 'grid-reveal-core.js', 'grid-reveal.js']);
     const files = [PAGE, 'public/g/shell.css', ...scripts.map((s) => `public/g/${s}`)];
     const raw = files.reduce((n, f) => n + statSync(f).size, 0);
     const gz = files.reduce((n, f) => n + gzipSync(readFileSync(f)).length, 0);
-    assert.ok(raw < 150_000, `${raw} bytes raw`);
-    assert.ok(gz < 50_000, `${gz} bytes gzip`);
+    assert.ok(raw < 156_000, `${raw} bytes raw (the round recorder, clip.js, is part of the load)`);
+    assert.ok(gz < 55_000, `${gz} bytes gzip`);
 });
 
 test('every puzzle reports one round: start on the first move, one scored end, an unscored end when left', () => {

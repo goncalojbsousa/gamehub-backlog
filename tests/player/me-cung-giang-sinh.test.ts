@@ -70,9 +70,9 @@ test('light: shared files only, first load far under 1 MB, no pictures to fetch'
     const page = read(PAGE);
     assert.match(page, /<html lang="vi">/);
     const scripts = [...page.matchAll(/<script src="([^"]+)"/g)].map((m) => m[1]);
-    assert.deepEqual(scripts, ['g9k.js', 'shell.js', 'fx.js', 'snow-maze-core.js', 'snow-maze.js']);
+    assert.deepEqual(scripts, ['g9k.js', 'shell.js', 'fx.js', 'clip.js', 'snow-maze-core.js', 'snow-maze.js']);
     const first = [PAGE, 'public/g/shell.css', ...scripts.map((s) => `public/g/${s}`)].reduce((n, f) => n + statSync(f).size, 0);
-    assert.ok(first < 150_000, `${first} bytes`);
+    assert.ok(first < 165_000, `${first} bytes (the round recorder, clip.js, is part of the load)`);
     for (const f of [PAGE, UI]) assert.doesNotMatch(read(f), /\.(png|jpe?g|webp|gif|mp3|ogg|woff2?)\b/i, f);
     // Draws only while a round is on, and stops with the tab.
     const js = read(UI);

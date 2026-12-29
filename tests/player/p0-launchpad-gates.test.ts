@@ -270,9 +270,9 @@ test('rules page is public and linked from the studio guide and the submit form'
     assert.match(admin, /submissionMessage\.create\([^)]*kind: 'VERDICT'/);
 });
 
-test('round videos: the three chosen games load the recorder, which starts off and records no camera or mic', () => {
+test('round videos: own games load the recorder (every canvas game now, doc 151), which starts off and records no camera or mic', () => {
     const read = (path: string) => readFileSync(join(process.cwd(), path), 'utf8');
-    for (const slug of ['chip-runner', 'chip-garden-design', 'organ-tank']) assert.match(read(`public/g/${slug}/index.html`), /<script src="\.\.\/clip\.js"><\/script>/, slug);
+    for (const slug of ['chip-runner', 'chip-garden-design', 'organ-tank']) assert.match(read(`public/g/${slug}/index.html`), /<script src="\.\.\/clip\.js"[^>]*data-id="g9k-[a-z0-9-]+"><\/script>/, slug);
     const code = read('public/g/clip.js');
     assert.doesNotMatch(code, /getUserMedia|getDisplayMedia|fetch\(|XMLHttpRequest|sendBeacon/);
     assert.match(code, /localStorage\.getItem\(KEY\) === '1'/);
