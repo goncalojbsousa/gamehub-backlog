@@ -50,10 +50,14 @@
     var small = document.createElement('canvas'), pen = small.getContext('2d');
     function fits(c) { return !c.hidden && c.width > 2 && c.offsetParent !== null; }
     function source() {
-        var all = document.querySelectorAll('canvas[data-g9k-clip], canvas#deep, canvas#flat, canvas#view');
-        for (var i = 0; i < all.length; i++) if (fits(all[i])) return all[i];
-        // Games paint the round on a canvas under any name: take the biggest one in view.
-        all = document.querySelectorAll('canvas');
+        // 1. a canvas the game marked as its board wins, whatever the page paints behind it
+        var marked = document.querySelectorAll('canvas[data-g9k-clip]');
+        for (var i = 0; i < marked.length; i++) if (fits(marked[i])) return marked[i];
+        // 2. the shared board names, first one shown (chip-garden-design hides the twin layer)
+        var named = document.querySelectorAll('canvas#deep, canvas#flat, canvas#view');
+        for (i = 0; i < named.length; i++) if (fits(named[i])) return named[i];
+        // 3. games paint the round on a canvas under any name: take the biggest one in view.
+        var all = document.querySelectorAll('canvas');
         var best = null;
         for (i = 0; i < all.length; i++) if (fits(all[i]) && (!best || all[i].width * all[i].height > best.width * best.height)) best = all[i];
         return best;

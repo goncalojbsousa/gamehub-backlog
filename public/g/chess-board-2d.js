@@ -107,6 +107,7 @@
         var o = opts || {}, reduce = !!o.reduce, th = o.theme || WOOD;
         var canvas = document.createElement('canvas'), ctx = canvas.getContext('2d');
         canvas.className = 'board2d';
+        canvas.setAttribute('data-g9k-clip', ''); // the board, not a backdrop, is what the round video keeps
         host.appendChild(canvas);
         var b = new Int8Array(64), mk = {}, anim = null, lifted = -1, size = 0, ox = 0, oy = 0, dpr = 1, frames = 0, dead = false, safe = 1, flip = false, faceUp = 0;
         var paths = {};
