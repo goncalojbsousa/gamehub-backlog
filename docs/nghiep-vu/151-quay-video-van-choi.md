@@ -6,7 +6,7 @@ Chủ dự án chọn ngày 28/12/2026: Chip Khám Phá Cơ Thể, Chip thiết 
 - Giữ đoạn cuối ván, khoảng 6 đến 15 giây. Lúc bảng chọn, thẻ hay tab ẩn thì tạm dừng.
 - Chỉ ghi hình trên canvas và tiếng của game, ngay trên máy. Không camera, không micro, không tải lên, không tự đăng, không thưởng khi chia sẻ.
 - Trang chơi có thêm hai nút này ở dải thông tin dưới khung game (thêm 28/12/2026, nút trong game giữ nguyên). "Lưu video" mờ đi khi chưa có video. Mã: `src/components/play/clip-controls.tsx`.
-- Tắt quay giữa ván (bấm "Đang bật quay") thì lưu được ngay đoạn vừa quay, dù ngắn (thêm 28/12/2026).
+- Tắt quay giữa ván (bấm "Đang bật quay") thì lưu được ngay đoạn vừa quay, dù ngắn (thêm 28/12/2026). Sửa 29/12/2026: bấm tắt ngay sau mốc 15 giây (khi băng vừa quay sang đoạn mới) trước đây chỉ còn giữ được vài trăm mili-giây cuối mà vứt đoạn 15 giây trước đó; giờ mọi cách dừng băng đều giữ đoạn đầy đủ hơn — đoạn mới chỉ thắng khi nó đã dài tối thiểu (6 giây).
 - Video có dòng địa chỉ game. Màn kết quả có "Lưu video" và "Thách bạn" (gửi link game).
 - "Lưu video" luôn tải thẳng file về máy (neo `a[download]`, cách RecordRTC `invokeSaveAsDialog` và FileSaver `saveAs` lưu file), không mở khung chia sẻ của máy. Sửa 29/12/2026: trước đây máy hỗ trợ chia sẻ file (iOS, macOS) bấm Lưu lại mở khung chia sẻ hệ điều hành, người chơi tưởng nhầm Lưu là Chia sẻ. Gửi file vừa tải cho bạn bè là việc của người chơi; nút "Thách bạn" chỉ gửi link game. Trang ngoài bấm hộ nút lưu trong game qua `G9KClip.save()`, một chỗ làm cả hai dải nút.
 - Mã dùng chung: `public/g/clip.js`. Khung chạy game tự làm được thêm `allow-downloads` và `web-share`.
