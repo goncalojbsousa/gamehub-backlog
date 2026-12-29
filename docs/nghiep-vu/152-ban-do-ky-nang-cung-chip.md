@@ -1,6 +1,6 @@
 # 152 · Bản đồ kỹ năng cùng Chip (đề xuất)
 
-Ngày viết: 29/12/2026. Trạng thái: **đề xuất, chờ chủ dự án duyệt. Chưa có mã, không có migration.**
+Ngày viết: 29/12/2026. Trạng thái: **bước 1 đã viết mã (chủ dự án đồng ý 29/12/2026); bước 2 còn là đề xuất. Không có migration.**
 
 ## 1. Ý tưởng
 
@@ -22,15 +22,15 @@ Vì vậy **không thêm bộ nhãn mới** (bản nháp ban đầu có 4 nhóm:
 
 ### Bước 1 · Gợi ý trong khung chat theo người chơi
 
-Hiện nay câu gợi ý kỹ năng trong khung "Hỏi Chip chơi gì" luôn là Logic (`STARTERS` trong `src/components/chat/chat-panel.tsx`).
+Trước bước này, câu gợi ý kỹ năng trong khung "Hỏi Chip chơi gì" luôn là Logic. Nay danh sách ở `src/lib/chip/chat-starters.ts`.
 
 - Khi mở khung chat, đọc `GET /api/player/skills` (cùng cách xác thực như `/me/skills`).
 - Có `weakest`: thay `skill.LOGIC` bằng `skill.<weakest>`.
 - Chưa đủ dữ liệu, khách chưa đăng ký thiết bị, lỗi mạng: giữ như hiện nay.
-- Lời của Chip: "Mình cùng luyện {kỹ năng} nhé?". Không dùng chữ "yếu", "kém".
+- Dùng câu gợi ý sẵn có `finder.say.skill.*` (đủ 12 ngôn ngữ), không thêm chữ mới, không dùng chữ "yếu", "kém".
 - Chỉ gọi khi người chơi mở khung chat, để không nặng trang (P5).
 
-Kiểm thử: có `weakest` thì câu gợi ý đổi; không có hoặc lỗi thì giữ Logic; khung chat vẫn ẩn ở `/play/*`.
+Kiểm thử (`tests/player/chat-starters.test.ts`): có `weakest` thì câu gợi ý đổi; không có hoặc lỗi thì giữ Logic.
 
 ### Bước 2 · "Tuần này bạn đã luyện" ở `/me/recap`
 

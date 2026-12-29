@@ -16,6 +16,10 @@ import { fill, useStudyCopy } from '@/src/components/study/copy';
 import { Mascot } from './mascot';
 import { ChipTalkChatEntry } from '@/src/components/chip-talk/chat-entry';
 import { playPath } from '@/src/data/play-path';
+import { useOptionalPlayer } from '@/src/context/playerContext';
+import { authHeaders } from '@/src/lib/player/sync';
+import { chatStarters } from '@/src/lib/chip/chat-starters';
+import type { Skill, SkillReport } from '@/src/lib/player/skillMeta';
 
 type Msg =
     | { id: number; from: 'me'; text: string }
@@ -24,7 +28,6 @@ type Msg =
 /** Kept for the visit only (sessionStorage): closing the tab forgets it. */
 const STORE = 'g9k:chat';
 const KEEP = 24;
-const STARTERS: AskValue[] = ['mood.chill', 'time.short', 'company.two', 'skill.LOGIC', 'mood.thrill', 'company.kid'];
 
 function load(): Msg[] {
     try {
@@ -59,6 +62,27 @@ export function ChatPanel({ open, onClose, chipNew = false }: { open: boolean; o
     const inputRef = useRef<HTMLInputElement>(null);
     const listRef = useRef<HTMLDivElement>(null);
     const nextId = useRef(1);
+    const identity = useOptionalPlayer()?.identity ?? null;
+    const [weakest, setWeakest] = useState<Skill | null>(null);
+
+    // Doc 152: the skill starter follows the player's own play. Asked only while
+    // the chat is open and still empty; on any failure it stays Logic.
+    const empty = messages.length === 0;
+    useEffect(() => {
+        setWeakest(null);
+        if (!open || !empty || !identity || identity.ephemeral || (identity.kind === 'guest' && !identity.registered)) return;
+        let cancelled = false;
+        fetch('/api/player/skills', { headers: authHeaders(identity), credentials: 'same-origin', cache: 'no-store' })
+            .then(async (res) => {
+                if (!res.ok) return;
+                const report = (await res.json()) as SkillReport;
+                if (!cancelled) setWeakest(report.weakest);
+            })
+            .catch(() => undefined);
+        return () => {
+            cancelled = true;
+        };
+    }, [open, empty, identity]);
 
     useEffect(() => {
         const saved = load();
@@ -193,7 +217,7 @@ export function ChatPanel({ open, onClose, chipNew = false }: { open: boolean; o
                 </BotBubble>
                 {messages.length === 0 && (
                     <ul className="flex flex-wrap gap-2 pl-9">
-                        {STARTERS.map((v) => (
+                        {chatStarters(weakest).map((v) => (
                             <li key={v}>
                                 <Chip value={v} label={t(sayKey(v))} onClick={() => void ask(t(sayKey(v)), t(sayKey(v)))} />
                             </li>
