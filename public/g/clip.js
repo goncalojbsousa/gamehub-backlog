@@ -97,7 +97,7 @@
         if (sound) stream.addTrack(sound);
         var j = job = { stream: stream, before: null, at: 0, drawn: 0, take: take, w: from.width, h: from.height };
         j.seg = segment(j);
-        if (document.hidden) j.seg.rec.pause(); // begun hidden: pause until the tab shows
+        if (covered()) j.seg.rec.pause(); // a menu or a hidden tab: pause until both are clear
         dot.hidden = false;
         requestAnimationFrame(function step(now) {
             if (job !== j) return;
@@ -214,7 +214,7 @@
     };
 
     document.addEventListener('visibilitychange', function () {
-        if (job) { var r = job.seg.rec, h = document.hidden; if (h ? r.state === 'recording' : r.state === 'paused') h ? r.pause() : r.resume(); }
+        if (job) { var r = job.seg.rec, h = covered(); if (h ? r.state === 'recording' : r.state === 'paused') h ? r.pause() : r.resume(); }
     });
 
     function mount() {

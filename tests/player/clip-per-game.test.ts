@@ -157,6 +157,7 @@ function harness(page: string, dom: ReturnType<typeof pageDom>) {
     const window: Record<string, any> = { parent: { postMessage() {} } };
     window.window = window;
     window.MediaRecorder = MediaRecorder;
+    const docListeners: Record<string, Array<() => void>> = {};
     const document = {
         readyState: 'complete', hidden: false,
         documentElement: { lang: 'vi' },
@@ -173,7 +174,7 @@ function harness(page: string, dom: ReturnType<typeof pageDom>) {
         },
         querySelectorAll,
         getElementById: (id: string) => (id === 'veil' ? veil : null),
-        addEventListener() {},
+        addEventListener(type: string, fn: () => void) { (docListeners[type] ||= []).push(fn); },
         cookie: '',
     };
     const context = vm.createContext({
@@ -195,7 +196,11 @@ function harness(page: string, dom: ReturnType<typeof pageDom>) {
     document.currentScript = { src: dom.clipTag, getAttribute: (n: string) => (n === 'data-id' ? dom.dataId : n === 'data-slug' ? dom.dataSlug : null) };
     vm.runInContext(CLIP, context);
     const pump = (frames: number) => { for (let i = 0; i < frames; i++) { const cbs = raf; raf = []; now += 100; for (const cb of cbs) cb(now); } };
-    return { w: window, pump, drawn, recs, saved, starts: () => starts, slug, veil: () => veil };
+    return {
+        w: window, pump, drawn, recs, saved, starts: () => starts, slug, veil: () => veil,
+        hideTab: () => { document.hidden = true; (docListeners.visibilitychange ?? []).forEach((f) => f()); },
+        showTab: () => { document.hidden = false; (docListeners.visibilitychange ?? []).forEach((f) => f()); },
+    };
 }
 
 const PAGES = Object.keys(EXPECT);
@@ -267,6 +272,38 @@ test('round videos: every canvas game records its own board, and only that board
         assert.ok(again, `${page}: the second round leaves a clip too`);
         assert.equal(again.name, 'chip-' + base + '.mp4', `${page}: same name every round`);
     }
+});
+
+test('round videos: starting under the shared menu keeps the tape paused until it closes', () => {
+    const page = 'chip-runner/index.html';
+    const h = harness(page, pageDom(page));
+    const veil = h.veil();
+    assert.ok(veil, `${page}: the shared menu is present`);
+    veil.hidden = false;
+    h.w.G9KClip.toggle();
+    assert.equal(h.starts(), 1, `${page}: the tape is created`);
+    assert.equal(h.recs.at(-1)?.state, 'paused', `${page}: a menu is not part of the clip`);
+    veil.hidden = true;
+    h.pump(1);
+    assert.equal(h.recs.at(-1)?.state, 'recording', `${page}: rolling again when the menu shuts`);
+});
+
+test('round videos: returning from a hidden tab with the menu still open stays paused', () => {
+    const page = 'chip-runner/index.html';
+    const h = harness(page, pageDom(page));
+    const veil = h.veil();
+    assert.ok(veil, `${page}: the shared menu is present`);
+    h.w.G9KClip.toggle();
+    h.pump(1);
+    veil.hidden = false;
+    h.pump(1);
+    assert.equal(h.recs.at(-1)?.state, 'paused', `${page}: the open menu pauses the tape`);
+    h.hideTab();
+    h.showTab();
+    assert.equal(h.recs.at(-1)?.state, 'paused', `${page}: returning to the tab must not resume under the menu`);
+    veil.hidden = true;
+    h.pump(1);
+    assert.equal(h.recs.at(-1)?.state, 'recording', `${page}: both menu and tab are clear, so recording resumes`);
 });
 
 function slug(page: string) {
