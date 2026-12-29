@@ -17,6 +17,7 @@
     if (!found || !window.MediaRecorder || !window.G9K || !HTMLCanvasElement.prototype.captureStream) return;
     var type = ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp8,opus', 'video/webm'].filter(function (t) { return MediaRecorder.isTypeSupported(t); })[0];
     if (!type) return;
+    if (window.G9KClip) return; // the page already carries a recorder: a pasted-twice tag adds nothing
     var named = document.currentScript && document.currentScript.getAttribute('data-id');
     var link = 'https://game9k.com/play/' + (named || 'g9k-' + found[1]);
     function tr(vi, en) { return document.documentElement.lang === 'vi' ? vi : en; }
