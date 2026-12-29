@@ -141,14 +141,12 @@
         show();
     });
     var save = button(function () {
-        var file = clip;
-        function download() {
-            var a = document.createElement('a');
-            a.href = URL.createObjectURL(file); a.download = file.name; a.click();
-            setTimeout(function () { URL.revokeObjectURL(a.href); }, 60000);
-        }
-        if (navigator.canShare && navigator.canShare({ files: [file] })) navigator.share({ files: [file], text: link }).catch(function (e) { if (!e || e.name !== 'AbortError') download(); });
-        else download();
+        // "Lưu" means save: the file goes straight to the device — the a[download] way every
+        // open-source recorder saves (RecordRTC's invokeSaveAsDialog, FileSaver's saveAs).
+        // Sending it on is the player's own next step; Thách bạn below shares the link.
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(clip); a.download = clip.name; a.click();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 60000);
     });
     var dare = button(function () {
         function copy() { if (navigator.clipboard) navigator.clipboard.writeText(link).then(function () { dare.textContent = tr('Đã chép link', 'Link copied'); }, function () { dare.textContent = link; }); else dare.textContent = link; }
@@ -168,15 +166,16 @@
     }
 
     // ─── The same two buttons on the Game9K page, under the frame (src/components/play/clip-controls.tsx) ───
-    // Our own games share the page's origin: it reads the state here and saves the file itself,
-    // because sharing a file needs a tap on the page that shares it.
+    // Our own games share the page's origin: the page reads the state here and toggles and saves
+    // through these calls, so one implementation serves both bars.
     var mounted = false;
     function tell() { if (mounted && window.parent !== window) window.parent.postMessage({ type: 'g9k:clip' }, location.origin); }
     window.G9KClip = {
         state: function () {
             return { on: on, file: job ? null : clip, link: link, toggleLabel: toggle.textContent, saveLabel: save.textContent };
         },
-        toggle: function () { toggle.onclick(); }
+        toggle: function () { toggle.onclick(); },
+        save: function () { save.onclick(); }
     };
 
     var roundStart = G9K.roundStart, roundEnd = G9K.roundEnd;
