@@ -42,6 +42,7 @@ function load(initialOn = '1', page: { canvases?: FakeCanvas[]; dataId?: string;
     const docListeners: Record<string, Array<() => void>> = {};
     const docState = { hidden: false };
     const canvases: FakeCanvas[] = page.canvases ?? [makeCanvas()];
+    const made: FakeCanvas[] = [];
     let starts = 0;
     let now = 0;
     const rafQ: Array<(t: number) => void> = [];
@@ -63,7 +64,7 @@ function load(initialOn = '1', page: { canvases?: FakeCanvas[]; dataId?: string;
         resume() { if (this.state === 'paused') this.state = 'recording'; }
     }
     // the game's sound rides the same harness: clip.js taps any node the game wires to its speakers
-    const window: Record<string, any> = { MediaRecorder, G9K: { roundStart() {}, roundEnd() {} }, addEventListener() {}, starts: () => starts, drawn: () => drawn, saved: () => saved, audioSeen: () => audioSeen, __appended: () => appended, addCanvas: () => canvases.push(makeCanvas()) };
+    const window: Record<string, any> = { MediaRecorder, G9K: { roundStart() {}, roundEnd() {} }, addEventListener() {}, starts: () => starts, drawn: () => drawn, saved: () => saved, audioSeen: () => audioSeen, __appended: () => appended, made: () => made, addCanvas: () => { const c = makeCanvas(); canvases.push(c); return c; } };
     window.parent = window;
     window.AudioContext = FakeAudioContext;
     window.AudioNode = FakeAudioNode;
@@ -81,7 +82,7 @@ function load(initialOn = '1', page: { canvases?: FakeCanvas[]; dataId?: string;
             body, head: element(), readyState: 'complete', documentElement: { lang: 'vi' },
             currentScript: page.dataId ? { getAttribute: (n: string) => (n === 'data-id' ? page.dataId : null) } : undefined,
             createElement: (tag: string) => {
-                if (tag === 'canvas') return makeCanvas();
+                if (tag === 'canvas') { const c = makeCanvas(); made.push(c); return c; }
                 if (tag === 'a') {
                     const a: any = { href: '', download: '', click() { saved.push({ href: a.href, download: a.download }); } };
                     return a;
@@ -342,6 +343,19 @@ test('round videos: the saved file follows the shelf id, not the internal file n
     w.G9KClip.toggle(); // off — the clip is ready
     await wait();
     assert.equal(w.G9KClip.state().file?.name, 'chip-ran-san-moi.mp4', 'snake.html is g9k-ran-san-moi on the shelf — so is the file');
+});
+
+test('round videos: the clip follows the board when the game resizes it mid-round', () => {
+    const w = load('0', { canvases: [] });
+    const board = w.addCanvas();
+    board.width = 960; board.height = 540;
+    w.G9KClip.toggle(); // on — begin() sizes the clip canvas to the board's landscape
+    w.pump(2);
+    const small = w.made()[0];
+    assert.equal(small.height, 304, 'landscape start: a 540-wide copy of the 960×540 board');
+    board.width = 720; board.height = 1024; // the game's fit() turned the board portrait mid-round
+    w.pump(2);
+    assert.equal(small.height, 768, 'the clip must keep the board in proportion — not squeeze portrait into the old landscape');
 });
 
 test('round videos: the file never says chip-chip — a shelf id that starts with chip- keeps one chip-', async () => {

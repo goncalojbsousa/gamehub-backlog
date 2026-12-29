@@ -92,7 +92,7 @@
         var stream = small.captureStream(FPS), sound = null;
         try { sound = soundTrack(); } catch (e) { /* a silent clip */ }
         if (sound) stream.addTrack(sound);
-        var j = job = { stream: stream, before: null, at: 0, drawn: 0, take: take };
+        var j = job = { stream: stream, before: null, at: 0, drawn: 0, take: take, w: from.width, h: from.height };
         j.seg = segment(j);
         if (document.hidden) j.seg.rec.pause(); // begun hidden: pause until the tab shows
         dot.hidden = false;
@@ -105,7 +105,11 @@
             if (covered()) { if (rec.state === 'recording') rec.pause(); return; }
             if (rec.state === 'paused') rec.resume();
             var view = source();
-            if (view && now - j.drawn >= 1000 / FPS - 4) { j.drawn = now; paint(view); }
+            if (view && now - j.drawn >= 1000 / FPS - 4) {
+                j.drawn = now;
+                if (view.width !== j.w || view.height !== j.h) { j.w = view.width; j.h = view.height; size(view); }
+                paint(view);
+            }
             j.seg.ran += dt;
             if (j.seg.ran >= SEGMENT) { j.before = j.seg; j.before.rec.stop(); j.seg = segment(j); }
         });
@@ -115,7 +119,7 @@
         var j = job;
         if (!j) return;
         job = null; dot.hidden = true;
-        // a fresh tape of a beat or two never beats the full stretch before it — whatever way the tape stopped
+        // a fresh tape never beats the full stretch before it
         var last = j.before && j.seg.ran < SHORTEST ? j.before : j.seg;
         if (j.seg.rec.state !== 'inactive') j.seg.rec.stop();
         last.done.then(function (got) {
@@ -145,8 +149,7 @@
     });
     var save = button(function () {
         if (!clip) return;
-        // "Lưu" means save: the file goes straight to the device — the a[download] way every
-        // open-source recorder saves (RecordRTC's invokeSaveAsDialog, FileSaver's saveAs).
+        // "Lưu" means save: straight to the device, the a[download] way recorders save.
         var a = document.createElement('a');
         a.href = URL.createObjectURL(clip); a.download = clip.name; a.click();
         setTimeout(function () { URL.revokeObjectURL(a.href); }, 60000);
@@ -217,7 +220,7 @@
     function mount() {
         document.head.appendChild(style); document.body.appendChild(bar); document.body.appendChild(dot);
         var veil = document.getElementById('veil');
-        // Games with the shared menu pause the tape while it is open; the rest keep the buttons on the page only.
+        // the shared menu pauses the tape while it is open
         if (veil) new MutationObserver(show).observe(veil, { attributes: true, attributeFilter: ['hidden'], childList: true });
         mounted = true;
         show();
