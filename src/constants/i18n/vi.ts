@@ -1652,7 +1652,7 @@ const vi = {
     "home.together":
         "Hai người chơi chung một máy",
     "home.togetherSub":
-        "Ba mẹ với con, hoặc hai người bạn. Vài game cần bàn phím.",
+        "Ba mẹ với con, hoặc hai người bạn.",
     "home.because":
         "Vì bạn đã chơi {game}",
     "home.shelf.continue":

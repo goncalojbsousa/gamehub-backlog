@@ -1650,7 +1650,7 @@ const pt: Catalogue = {
     "home.together":
         "Dois jogadores, um aparelho",
     "home.togetherSub":
-        "Pais e filhos, ou dois amigos. Alguns jogos precisam de teclado.",
+        "Pais e filhos, ou dois amigos.",
     "home.because":
         "Porque você jogou {game}",
     "home.shelf.continue":

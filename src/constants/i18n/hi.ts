@@ -1650,7 +1650,7 @@ const hi: Catalogue = {
     "home.together":
         "एक डिवाइस पर दो खिलाड़ी",
     "home.togetherSub":
-        "माता-पिता और बच्चा, या दो दोस्त। कुछ गेम के लिए कीबोर्ड चाहिए।",
+        "माता-पिता और बच्चा, या दो दोस्त।",
     "home.because":
         "क्योंकि आपने {game} खेला",
     "home.shelf.continue":

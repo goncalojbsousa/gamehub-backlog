@@ -6,7 +6,7 @@ import { minAge } from '../../src/data/age-ratings';
 import selection from '../../src/data/selection.json';
 import { ACTION_RACING } from '../../tools/catalog/editorial.mjs';
 import { addedOrder, allPlayComboGames, getPlayComboGame, isSelectedGame, playComboGames } from '../../src/data/playcombo-games';
-import { HOME_EXCLUDED, TOGETHER_IDS, buildLobby, isNewGame } from '../../src/lib/shelves/lobby';
+import { HOME_EXCLUDED, OWN_TOGETHER_IDS, buildLobby, isNewGame } from '../../src/lib/shelves/lobby';
 import { assembleShelves, catalogueLists } from '../../src/lib/shelves/home';
 import { searchArcadeGames } from '../../src/lib/searchArcade';
 
@@ -108,8 +108,12 @@ test('the migration of 18/12/2026 gives every selected game its row', () => {
     assert.deepEqual((selection as string[]).filter((id) => added.get(id)! <= '2026-12-16' && !listed.has(id)), []);
 });
 
-test('the two-player row holds only selected games', () => {
-    assert.deepEqual(buildLobby('2026-12-16').together.map((g) => g.id), TOGETHER_IDS.filter((id) => !HOME_EXCLUDED.has(id)));
+test('the two-player row holds every one of our own games for two and no publisher’s game (doc 158)', () => {
+    const { together } = buildLobby('2026-12-16');
+    assert.deepEqual(together.map((g) => g.id), OWN_TOGETHER_IDS);
+    assert.ok(together.every((g) => g.url.startsWith('/g/')));
+    // An admin who hides a game still takes it off this row.
+    assert.ok(!buildLobby('2026-12-16', new Set([OWN_TOGETHER_IDS[0]])).together.some((g) => g.id === OWN_TOGETHER_IDS[0]));
 });
 
 test('dice games stay off every home row (owner, 18/12/2026)', () => {

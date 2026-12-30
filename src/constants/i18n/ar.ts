@@ -1650,7 +1650,7 @@ const ar: Catalogue = {
     "home.together":
         "لاعبان على جهاز واحد",
     "home.togetherSub":
-        "أحد الوالدين مع طفله، أو صديقان. بعض الألعاب تحتاج إلى لوحة مفاتيح.",
+        "أحد الوالدين مع طفله، أو صديقان.",
     "home.because":
         "لأنك لعبت {game}",
     "home.shelf.continue":

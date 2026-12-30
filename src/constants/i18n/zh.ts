@@ -1650,7 +1650,7 @@ const zh: Catalogue = {
     "home.together":
         "两人同玩一台设备",
     "home.togetherSub":
-        "家长和孩子，或者两个朋友。少数游戏需要键盘。",
+        "家长和孩子，或者两个朋友。",
     "home.because":
         "因为你玩过《{game}》",
     "home.shelf.continue":
