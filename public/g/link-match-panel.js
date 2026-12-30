@@ -1,0 +1,185 @@
+/*
+ * Giao diện dùng chung của ván theo lượt qua link (docs/nghiep-vu/153, 155): nút Gửi nước đi, Sao chép link, Mã QR,
+ * Chơi ván mới, ô link chép tay, danh sách ván trên màn mở đầu và việc mở link bạn gửi.
+ * Game chỉ lo phần của mình: vẽ ván (enter) và nhận nước đi. Kiểu chữ ở link-match.css.
+ */
+(function () {
+    'use strict';
+    /**
+     * o.links   LinkMatch(game, rules)
+     * o.foot    thanh nút dưới bàn; o.before: nút mà các nút của ván chèn vào phía trước
+     * o.enter   function (m): game vẽ ván m
+     * o.tell    function (text): hiện một dòng chữ cho người chơi
+     * o.busy    function (): true khi đang dở một ván khác (với máy), link tới không được cắt ngang
+     * o.commit  function (): (không bắt buộc) chốt nước đang chọn ngay trước khi gửi
+     * o.words   { bad, title, turn, over }: lời báo link hỏng và lời kèm khi chia sẻ
+     */
+    window.LinkMatch.ui = function (o) {
+        var links = o.links, T = window.T, cur = null, bad = false, qrLib = null, el = {};
+
+        function make(tag, id, cls, into, before) {
+            var n = document.createElement(tag);
+            n.id = id; if (cls) n.className = cls; n.hidden = true;
+            if (tag === 'button') n.type = 'button';
+            into.insertBefore(n, before || null);
+            return (el[id] = n);
+        }
+        make('button', 'send', 'act', o.foot, o.before);
+        make('button', 'copy', 'link', o.foot, o.before).textContent = T('Sao chép link', 'Copy link');
+        make('button', 'qrBtn', 'link', o.foot, o.before).textContent = T('Mã QR', 'QR code');
+        make('button', 'again', 'link', o.foot, o.before).textContent = T('Chơi ván mới', 'New game');
+        make('input', 'linkBox', 'by-link-url', o.foot, o.before).readOnly = true;
+        el.linkBox.setAttribute('aria-label', T('Link ván', 'Game link'));
+        make('div', 'qr', 'qr-sheet', document.body);
+        el.qr.setAttribute('role', 'dialog'); el.qr.setAttribute('aria-modal', 'true'); el.qr.setAttribute('aria-labelledby', 'qrT');
+        el.qr.innerHTML = '<div class="qr-card"><p id="qrT"></p><div class="qr-pic" id="qrPic" aria-hidden="true"></div><button type="button" id="qrX"></button></div>';
+        var qrPic = el.qr.querySelector('#qrPic'), qrX = el.qr.querySelector('#qrX');
+        el.qr.querySelector('#qrT').textContent = T('Bạn ấy quét mã này bằng camera để mở ván.', 'Your friend scans this with their camera to open the game.');
+        qrX.textContent = T('Đóng', 'Close');
+
+        /** Trang game9k.com bao quanh (cùng nguồn) nếu có, để link gửi đi mở đúng trang chơi. */
+        function host() {
+            try { if (window.parent !== window && window.parent.location.origin === location.origin) return window.parent; } catch (e) { /* trang khác nguồn */ }
+            return window;
+        }
+        function url() { var w = host(); return w.location.origin + w.location.pathname + links.encode(cur); }
+        /** Báo trang chơi để đếm: chỉ tên bước, không mã ván, không nước đi (docs/nghiep-vu/153). */
+        function report(step) {
+            try { if (window.parent !== window) window.parent.postMessage({ type: 'g9k:match', step: step }, location.origin); } catch (e) { /* không trong Game9K */ }
+        }
+        function copy() {
+            // Không dùng hộp thoại prompt: khung game trên trang chơi bị sandbox chặn hộp thoại. Hiện link ngay trên trang để tự chép.
+            var link = url(), manual = function () {
+                el.linkBox.value = link; el.linkBox.hidden = false;
+                o.tell(T('Chép link này và gửi cho bạn:', 'Copy this link and send it to your friend:'));
+                try { el.linkBox.focus({ preventScroll: true }); el.linkBox.select(); } catch (e) { /* vẫn chép tay được */ }
+            };
+            if (!navigator.clipboard) return manual();
+            navigator.clipboard.writeText(link).then(function () { o.tell(T('Đã chép link. Dán vào tin nhắn cho bạn.', 'Link copied. Paste it in a message.')); }, manual);
+        }
+        /** Mã QR của link, cho bạn ngồi cạnh quét. Vẽ ngay trên máy (vendor/qrcode-generator, chỉ tải khi bấm), không gửi link đi đâu. */
+        function showQr() {
+            if (!cur) return;
+            var link = url();
+            if (!qrLib) qrLib = new Promise(function (ok, no) {
+                var s = document.createElement('script');
+                s.src = 'vendor/qrcode-generator.min.js'; s.onload = ok; s.onerror = function () { qrLib = null; s.remove(); no(); };
+                document.head.appendChild(s);
+            });
+            qrLib.then(function () {
+                if (!cur) return;
+                var q = window.qrcode(0, 'M');
+                q.addData(link); q.make();
+                qrPic.innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+                el.qr.hidden = false;
+                try { qrX.focus({ preventScroll: true }); } catch (e) { /* vẫn đóng được bằng chạm */ }
+            }, copy); // không tải được bộ vẽ mã: vẫn đưa link
+        }
+        function hideQr() { if (el.qr.hidden) return; el.qr.hidden = true; qrPic.innerHTML = ''; try { el.qrBtn.focus({ preventScroll: true }); } catch (e) { /* nút đã ẩn */ } }
+        function share() {
+            if (!cur) return;
+            cur.sent = true; hud(cur); // chỉ để đổi chữ trên nút, không lưu lại
+            if (!navigator.share) return copy();
+            navigator.share({ title: o.words.title, text: links.state(cur.moves).over ? o.words.over : o.words.turn, url: url() })
+                .catch(function (e) { if (!e || e.name !== 'AbortError') copy(); });
+        }
+
+        /**
+         * Cập nhật các nút theo ván m. ready: nước đang chọn đã sẵn để chốt (game chốt bằng nút Gửi);
+         * game tự chốt ngay trên bàn thì bỏ trống, nút Gửi chỉ sáng sau khi đã đi.
+         */
+        function hud(m, ready) {
+            cur = m;
+            var st = links.state(m.moves), mine = !st.over && st.turn === m.side;
+            document.body.classList.add('by-link');
+            el.send.hidden = false;
+            el.send.textContent = st.over ? T('Gửi kết quả', 'Send result') : mine || m.sent === false ? T('Gửi nước đi', 'Send move') : T('Gửi lại link', 'Send again');
+            el.send.disabled = mine ? !ready : !m.moves.length;
+            el.copy.hidden = el.qrBtn.hidden = !m.moves.length || mine;
+            el.again.hidden = !st.over;
+            el.linkBox.hidden = true;
+            return { over: st.over, mine: mine, winner: st.winner, turn: st.turn, state: st };
+        }
+        function off() {
+            cur = null;
+            document.body.classList.remove('by-link');
+            el.send.hidden = el.copy.hidden = el.qrBtn.hidden = el.again.hidden = el.linkBox.hidden = true;
+            hideQr();
+        }
+        /** Ghi một nước vào ván, nhớ trên máy và đếm bước mời / kết thúc. */
+        function push(m, code) {
+            m.moves.push(code); m.note = ''; m.sent = false;
+            links.save(m);
+            if (m.moves.length === 1) report('invite');
+            if (links.state(m.moves).over) report('finish');
+        }
+        /** Lời báo khi link vừa mở cũ hơn hoặc không khớp ván máy đang nhớ; '' nếu không có gì để báo. */
+        function note(m) {
+            return m.note === 'old' ? T('Link này cũ hơn ván đang nhớ.', 'That link is older than your game.') : m.note === 'other' ? T('Link không khớp ván đang nhớ.', 'That link does not match your game.') : '';
+        }
+
+        /** Nút mời bạn và tối đa 3 ván đang chơi qua link, trên màn mở đầu và màn hết lượt. */
+        function fill(cover) {
+            cover = cover || document.querySelector('.cover');
+            if (!cover) return;
+            var old = cover.querySelectorAll('.by-link-box');
+            for (var k = 0; k < old.length; k++) old[k].remove();
+            function box() { var d = document.createElement('div'); d.className = 'by-link-box'; return d; }
+            function button(into, label, fn, mine) {
+                var btn = document.createElement('button');
+                btn.type = 'button'; btn.textContent = label; btn.onclick = fn; if (mine) btn.className = 'mine'; into.appendChild(btn);
+            }
+            var games = links.list().filter(function (m) { return m.moves.length; }).map(function (m) {
+                var st = links.state(m.moves);
+                return { m: m, over: st.over, mine: !st.over && st.turn === m.side };
+            });
+            var open = function (g) { return function () { o.enter(g.m); }; };
+            // Trên cùng: ván đang chờ mình đi (và lời báo link hỏng), để không phải cuộn mới thấy.
+            var top = box(), waiting = games.filter(function (g) { return g.mine; }).slice(0, 3);
+            top.classList.add('turn');
+            if (bad) { var p = document.createElement('p'); p.textContent = o.words.bad; top.appendChild(p); }
+            waiting.forEach(function (g) { button(top, T('Tới lượt bạn', 'Your turn') + ' · #' + g.m.id.slice(0, 4), open(g), true); });
+            var first = cover.querySelector('.duo-setup') || cover.querySelector('.levels');
+            if (top.firstChild && first && first.parentNode === cover) cover.insertBefore(top, first);
+            cover.classList.toggle('has-turn', !!top.parentNode);
+            // Cuối màn: lời mời, rồi các ván còn lại.
+            var rest = box();
+            button(rest, T('✉️ Chơi với bạn qua tin nhắn', '✉️ Play a friend by message'), function () { o.enter(links.create()); });
+            games.filter(function (g) { return !g.mine; }).slice(0, 3 - waiting.length).forEach(function (g) {
+                button(rest, (g.over ? T('Đã xong', 'Finished') : T('Đợi bạn ấy', "Friend's turn")) + ' · #' + g.m.id.slice(0, 4), open(g));
+            });
+            cover.appendChild(rest);
+        }
+        /** Mở link bạn gửi: #match=… trên trang chơi (hoặc ngay trên trang game). */
+        function fromLink() {
+            var hash = String(host().location.hash || ''), from = links.parse(hash);
+            if (!from) {
+                // Link ván bị cắt hay sửa: nói rõ ở màn mở đầu thay vì im lặng.
+                if (/^#match=/.test(hash) && !cur && !o.busy()) { bad = true; fill(); }
+                return;
+            }
+            if (o.busy()) return; // đang dở ván với máy thì không cắt ngang
+            bad = false;
+            var m = links.open(from);
+            if (m.fresh) report('open');
+            o.enter(m);
+        }
+        /** Gọi một lần khi game đã dựng xong: mở link đang có trên trang và nghe link mới. */
+        function start() {
+            fromLink();
+            var page = host();
+            page.addEventListener('hashchange', fromLink);
+            addEventListener('pagehide', function () { page.removeEventListener('hashchange', fromLink); });
+        }
+
+        el.send.onclick = function () { if (!cur) return; if (o.commit) o.commit(); share(); };
+        el.copy.onclick = copy;
+        el.qrBtn.onclick = showQr;
+        qrX.onclick = hideQr;
+        el.qr.onclick = function (e) { if (e.target === el.qr) hideQr(); };
+        addEventListener('keydown', function (e) { if (e.key === 'Escape') hideQr(); });
+        el.again.onclick = function () { o.enter(links.create()); };
+
+        return { hud: hud, off: off, push: push, note: note, fill: fill, start: start };
+    };
+})();

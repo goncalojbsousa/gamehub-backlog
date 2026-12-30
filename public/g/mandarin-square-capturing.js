@@ -1,16 +1,18 @@
-/* Ô ăn quan, đấu với máy hoặc 2 người cùng máy thay lượt (two-players.js). Luật dân gian, viết mới cho Game9K.
+/* Ô ăn quan, đấu với máy, 2 người cùng máy thay lượt (two-players.js), hoặc theo lượt qua link tin nhắn (link-match.js).
+   Luật dân gian ở mandarin-square-rules.js, viết mới cho Game9K.
    Ô đánh số theo vòng ngược chiều kim đồng hồ: 0 = quan, 1..5 = dân của người chơi,
    6 = quan, 7..11 = dân của máy (hoặc của người 2). Bàn ngang: 0 bên trái, hàng người chơi ở dưới.
    Bàn dọc (màn đứng): xoay ngược chiều kim đồng hồ, 6 ở trên, hàng người chơi bên phải. */
 (function () {
     'use strict';
     var $ = function (id) { return document.getElementById(id); };
-    var ME = 0, AI = 1, QUAN = 10, MAX_TURNS = 240;
-    var ROWS = [[1, 2, 3, 4, 5], [7, 8, 9, 10, 11]];
+    var R = window.MandarinRules, ME = 0, AI = 1, QUAN = R.QUAN, MAX_TURNS = R.MAX_TURNS, ROWS = R.ROWS;
+    var fresh = R.fresh, clone = R.clone, isQ = R.isQ, rowSum = R.rowSum, over = R.over, play = R.play, prepare = R.prepare, finish = R.finish, moves = R.moves;
     var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     var STEP = reduce ? 35 : 130;
     var LEVELS = [T('Dễ', 'Easy'), T('Khó', 'Hard')];
     var level = 0, s, turn = -1, turns, busy = true, sel = null, hint = false, timers = [], finishAnim = null;
+    var links = LinkMatch('mancala', R.link), match = null, ui; // ván theo lượt qua link đang mở, phần giao diện dùng chung (link-match-panel.js)
 
     var HELP = [
         T('Bốc sỏi ở hàng của bạn, rải quanh bàn và ăn quân của máy. Nhiều điểm hơn là thắng.', 'Sow stones around the board and capture. More points wins.'),
@@ -20,8 +22,13 @@
         $('stop').textContent = on ? T('Dừng ván', 'Stop game') : T('Kết thúc lượt', 'End round');
     } });
     /** Bên đang được chọn ô: chơi với máy thì chỉ bạn, chơi 2 người thì cả hai. */
-    function canPlay() { return !busy && (turn === ME || (duo.on && turn === AI)); }
-    function storeName(side) { return duo.on ? T('Kho ', 'Store: ') + duo.names[side] : side === ME ? T('Kho của bạn', 'Your store') : T('Kho của máy', "Computer's store"); }
+    function canPlay() { return !busy && (match ? turn === mine() : turn === ME || (duo.on && turn === AI)); }
+    /** Bên của người đang cầm máy: ván qua link thì người đi sau giữ hàng 7..11. */
+    function mine() { return match ? match.side - 1 : ME; }
+    /** Ván qua link của người đi sau: xoay bàn nửa vòng để hàng của mình vẫn nằm phía mình. */
+    function shown(i) { return match && match.side === 2 ? (i + 6) % 12 : i; }
+    function live() { return !!match || round.playing(); }
+    function storeName(side) { return match ? (side === mine() ? T('Kho của bạn', 'Your store') : T('Kho của bạn ấy', "Friend's store")) : duo.on ? T('Kho ', 'Store: ') + duo.names[side] : side === ME ? T('Kho của bạn', 'Your store') : T('Kho của máy', "Computer's store"); }
 
     $('l1').textContent = T('Bạn', 'You');
     $('l2').textContent = T('Máy', 'Computer');
@@ -29,70 +36,6 @@
     $('fast').textContent = T('Tua nhanh ⏩', 'Fast forward ⏩');
     $('stop').textContent = T('Kết thúc lượt', 'End round');
     $('help').textContent = T('Luật chơi', 'Rules');
-
-    // ─── Luật (thuần, dùng chung cho ván thật và cho máy tính toán) ──────────
-    function fresh() {
-        var d = [];
-        for (var i = 0; i < 12; i++) d.push(i % 6 ? 5 : 0);
-        return { d: d, q: { 0: true, 6: true }, sc: [0, 0], debt: [0, 0], qk: [0, 0] };
-    }
-    function clone(x) { return { d: x.d.slice(), q: { 0: x.q[0], 6: x.q[6] }, sc: x.sc.slice(), debt: x.debt.slice(), qk: x.qk.slice() }; }
-    function isQ(i) { return i === 0 || i === 6; }
-    function nx(i, dir) { return (i + dir + 12) % 12; }
-    function has(x, i) { return x.d[i] > 0 || (isQ(i) && x.q[i]); }
-    function rowSum(x, side) { return ROWS[side].reduce(function (a, i) { return a + x.d[i]; }, 0); }
-    function over(x) { return !x.q[0] && !x.q[6] && x.d[0] === 0 && x.d[6] === 0; }
-
-    function stop(rec, x, i, why) { if (rec) rec(x, i, 'stop', why); }
-    /** Đi một nước: bốc ô cell rải theo dir. rec(x, ô, kiểu) ghi từng bước để vẽ. */
-    function play(x, side, cell, dir, rec) {
-        var n = x.d[cell], pos = cell, picks = 0;
-        x.d[cell] = 0;
-        if (rec) rec(x, cell, 'pick');
-        for (;;) {
-            while (n > 0) { pos = nx(pos, dir); x.d[pos]++; n--; if (rec) rec(x, pos, 'drop'); }
-            var a = nx(pos, dir);
-            if (isQ(a) && has(x, a)) return stop(rec, x, a, 'quan'); // gặp ô quan: mất lượt
-            if (x.d[a] > 0) { // bốc tiếp
-                if (++picks > 80) return stop(rec, x, a, 'long');
-                n = x.d[a]; x.d[a] = 0; pos = a;
-                if (rec) rec(x, a, 'pick');
-                continue;
-            }
-            var b = nx(a, dir);
-            while (has(x, b)) { // ăn liên hoàn
-                if (isQ(b) && x.q[b] && x.d[b] < 5) return stop(rec, x, b, 'non'); // quan non
-                x.sc[side] += x.d[b] + (isQ(b) && x.q[b] ? QUAN : 0);
-                x.d[b] = 0; if (isQ(b) && x.q[b]) { x.q[b] = false; x.qk[side]++; }
-                if (rec) rec(x, b, 'cap', side);
-                a = nx(b, dir);
-                if (has(x, a)) return stop(rec, x, a, 'full');
-                b = nx(a, dir);
-            }
-            return stop(rec, x, b, 'empty');
-        }
-    }
-    /** Đầu lượt: hàng trống thì rải lại 5 dân (vay nếu thiếu). false = không thể đi, hết ván. */
-    function prepare(x, side) {
-        if (rowSum(x, side) > 0) return true;
-        var other = 1 - side, own = Math.min(5, Math.max(0, x.sc[side])), borrow = 5 - own;
-        if (borrow > Math.max(0, x.sc[other])) return false;
-        x.sc[side] -= own; x.sc[other] -= borrow; x.debt[side] += borrow;
-        ROWS[side].forEach(function (i) { x.d[i] = 1; });
-        return true;
-    }
-    /** Hết quan, tàn dân: mỗi bên thu dân trên hàng mình, rồi trả nợ. */
-    function finish(x) {
-        [ME, AI].forEach(function (side) {
-            ROWS[side].forEach(function (i) { x.sc[side] += x.d[i]; x.d[i] = 0; });
-        });
-        [ME, AI].forEach(function (side) { x.sc[side] -= x.debt[side]; x.sc[1 - side] += x.debt[side]; x.debt[side] = 0; });
-    }
-    function moves(x, side) {
-        var list = [];
-        ROWS[side].forEach(function (i) { if (x.d[i] > 0) { list.push([i, 1]); list.push([i, -1]); } });
-        return list;
-    }
 
     // ─── Máy: thử mọi nước, nhìn trước bằng minimax ─────────────────────────
     function value(x) {
@@ -157,9 +100,11 @@
         var fx = (W - fw) / 2, fy = (H - fh) / 2, bx = fx + pad, by = fy + pad;
         n.frame = [fx, fy, fw, fh, Math.min(fw, fh) * 0.22];
         n.trays = [[fx, fy + fh + gap, fw, th], [fx, fy - gap - th, fw, th]];
+        if (mine() === AI) n.trays.reverse();
         n.unit = Math.min(cw, ch);
-        for (i = 0; i < 12; i++) {
+        for (var cell = 0; cell < 12; cell++) {
             var x, y, w, h, shape = null;
+            i = shown(cell); // chỗ của ô trên màn hình
             if (!vert) {
                 if (i === 0) { x = bx; y = by; w = qd; h = bh; shape = 'L'; }
                 else if (i === 6) { x = bx + qd + 5 * cw; y = by; w = qd; h = bh; shape = 'R'; }
@@ -246,9 +191,9 @@
             var rad = shapeRadii({ w: w, h: h, shape: c.shape });
             rr(g, x, y, w, h, rad);
             var gr = g.createRadialGradient(c.cx, c.cy, Math.min(w, h) * 0.1, c.cx, c.cy, Math.max(w, h) * 0.7);
-            var mine = i >= 1 && i <= 5, hue = ['#fde9c8', '#e8b77c'];
-            if (!mine) hue = ['#f6e0bd', '#dcab73'];
-            if (duo.on && !isQ(i)) hue = mine ? ['#ffe1dc', '#e9988f'] : ['#dbe9ff', '#8fb0e6']; // màu của hai thẻ người chơi
+            var own = ROWS[mine()].indexOf(i) >= 0, hue = ['#fde9c8', '#e8b77c'];
+            if (!own) hue = ['#f6e0bd', '#dcab73'];
+            if (duo.on && !isQ(i)) hue = own ? ['#ffe1dc', '#e9988f'] : ['#dbe9ff', '#8fb0e6']; // màu của hai thẻ người chơi
             gr.addColorStop(0, hue[0]); gr.addColorStop(1, hue[1]);
             g.fillStyle = gr; g.fill();
             g.save(); rr(g, x, y, w, h, rad); g.clip();
@@ -375,7 +320,7 @@
         $('goB').setAttribute('aria-label', T('Rải hướng này', 'Sow this way') + ' ' + $('goB').textContent);
         var off = cv.offsetLeft, top = cv.offsetTop;
         // Hàng của người 2 nằm phía bên kia: mũi tên hiện vào giữa bàn, không che ô vừa chọn.
-        if (sel > 6) {
+        if (shown(sel) > 6) {
             a.style.left = (off + (L.vert ? c.x + c.w + G : c.cx - B - G / 2)) + 'px';
             a.style.top = (top + (L.vert ? c.cy - B - G / 2 : c.y + c.h + G)) + 'px';
         } else if (L.vert) { a.style.left = (off + c.x - B - G) + 'px'; a.style.top = (top + c.cy - B - G / 2) + 'px'; }
@@ -383,7 +328,7 @@
         a.hidden = false;
     }
     /** Nút A là ◀ hoặc ▲. Hai hàng chạy ngược chiều nhau quanh bàn, nên hàng người 2 đảo dấu. */
-    function dirOf(btn) { return (L.vert ? (btn === 'A' ? 1 : -1) : (btn === 'A' ? -1 : 1)) * (sel > 6 ? -1 : 1); }
+    function dirOf(btn) { return (L.vert ? (btn === 'A' ? 1 : -1) : (btn === 'A' ? -1 : 1)) * (shown(sel) > 6 ? -1 : 1); }
 
     function say(text) { $('msg').textContent = text; if (duo.on) duo.say(text); }
     function hud() {
@@ -392,12 +337,14 @@
             [ME, AI].forEach(function (k) { duo.note(k, num(Math.max(0, x.sc[k] - x.debt[k])), x.debt[k] ? T('nợ ', 'owes ') + x.debt[k] : ''); });
             return;
         }
-        $('me').textContent = num(Math.max(0, x.sc[ME] - x.debt[ME]));
-        $('ai').textContent = num(Math.max(0, x.sc[AI] - x.debt[AI]));
-        $('debt').textContent = x.debt[ME] ? T('nợ ', 'owes ') + x.debt[ME] : '';
-        $('turn').textContent = turn === ME ? T('Bạn', 'You') : turn === AI ? T('Máy', 'CPU') : '-';
-        $('hMe').classList.toggle('on', turn === ME);
-        $('hAi').classList.toggle('on', turn === AI);
+        var a = mine(), z = 1 - a;
+        $('me').textContent = num(Math.max(0, x.sc[a] - x.debt[a]));
+        $('ai').textContent = num(Math.max(0, x.sc[z] - x.debt[z]));
+        $('debt').textContent = x.debt[a] ? T('nợ ', 'owes ') + x.debt[a] : '';
+        $('l2').textContent = match ? T('Bạn ấy', 'Friend') : T('Máy', 'Computer');
+        $('turn').textContent = turn === a ? T('Bạn', 'You') : turn === z ? (match ? T('Bạn ấy', 'Friend') : T('Máy', 'CPU')) : '-';
+        $('hMe').classList.toggle('on', turn === a);
+        $('hAi').classList.toggle('on', turn === z);
     }
     function show(x) { view = x; hud(); request(); }
 
@@ -416,7 +363,7 @@
         };
         show(frames[0].x);
         (function step() {
-            if (!round.playing()) return;
+            if (!live()) return;
             if (k >= frames.length) return finishAnim();
             var f = frames[k], prev = frames[k - 1].x, i = f.i, wait = STEP;
             k++;
@@ -438,9 +385,9 @@
                 for (var j = 0; j < Math.min(prev.d[i], 24); j++) fly(L.slots[i][j % L.slots[i].length], traySlot(f.side, info.p + j), STEP * 4, j, false, j * 25);
                 if (cell.shape && prev.q[i]) fly([cell.qx, cell.qy], [L.trays[f.side][0] + L.trays[f.side][2] - L.trays[f.side][3] * 0.5, L.trays[f.side][1] + L.trays[f.side][3] / 2], STEP * 4.5, 0, true);
                 var sp = screenPoint(i);
-                FX.float(sp[0], sp[1] - 10, '+' + gain, f.side === ME || duo.on ? '#34d399' : '#fb7185', 28);
-                FX.burst(sp[0], sp[1], f.side === ME || duo.on ? '#fde047' : '#fda4af', 14);
-                FX.sound(f.side === ME || duo.on ? 'good' : 'bad');
+                FX.float(sp[0], sp[1] - 10, '+' + gain, f.side === mine() || duo.on ? '#34d399' : '#fb7185', 28);
+                FX.burst(sp[0], sp[1], f.side === mine() || duo.on ? '#fde047' : '#fda4af', 14);
+                FX.sound(f.side === mine() || duo.on ? 'good' : 'bad');
                 later(function () { show(f.x); }, STEP * 4.6);
                 wait = STEP * 5.2;
             } else if (f.kind === 'stop') {
@@ -460,7 +407,8 @@
         play(s, side, cell, dir, function (x, i, kind, extra) {
             frames.push({ x: clone(x), i: i, kind: kind, side: extra, why: extra });
         });
-        animate(side, frames, function () { turns++; next(1 - side); });
+        if (match) ui.push(match, R.code(cell, dir)); // nhớ ngay: rời trang giữa lúc rải sỏi vẫn không mất nước
+        animate(side, frames, function () { if (match) return settle(); turns++; next(1 - side); });
     }
 
     // ─── Ván ─────────────────────────────────────────────────────────────────
@@ -517,9 +465,9 @@
         return -1;
     }
     function choosePit(i) {
-        if (!canPlay() || !round.playing()) return;
+        if (!canPlay() || !live()) return;
         if (ROWS[turn].indexOf(i) < 0 || !s.d[i]) {
-            if (i >= 0) { FX.shake(cv); FX.sound('bad'); say(isQ(i) ? T('Ô quan không bốc được.', 'A lord square cannot be picked.') : duo.on && ROWS[turn].indexOf(i) < 0 ? T('Đó là hàng của bạn kia.', 'That is the other row.') : i >= 7 && !duo.on ? T('Đó là hàng của máy. Chọn ô của bạn.', "That is the computer's row. Pick your own.") : T('Ô này trống. Chọn ô có sỏi.', 'This square is empty.')); }
+            if (i >= 0) { FX.shake(cv); FX.sound('bad'); say(isQ(i) ? T('Ô quan không bốc được.', 'A lord square cannot be picked.') : match && ROWS[turn].indexOf(i) < 0 ? T('Đó là hàng của bạn ấy. Chọn ô của bạn.', "That is your friend's row. Pick your own.") : duo.on && ROWS[turn].indexOf(i) < 0 ? T('Đó là hàng của bạn kia.', 'That is the other row.') : i >= 7 && !duo.on && !match ? T('Đó là hàng của máy. Chọn ô của bạn.', "That is the computer's row. Pick your own.") : T('Ô này trống. Chọn ô có sỏi.', 'This square is empty.')); }
             sel = null; placeArrows(); request(); return;
         }
         sel = sel === i ? null : i; hint = false;
@@ -537,6 +485,7 @@
     $('goB').onclick = function () { go(dirOf('B')); };
     $('fast').onclick = function () { if (finishAnim) finishAnim(); };
     duo.stop($('stop'), function () {
+        if (match) return leave();
         if (!round.playing() || turn < 0) return;
         timers.forEach(clearTimeout); timers = []; flights = []; hand = null; finishAnim = null;
         $('fast').hidden = true; sel = null; placeArrows();
@@ -554,10 +503,10 @@
     ].map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul><button class="go">' + T('Đã hiểu', 'Got it') + '</button>';
     $('rules').querySelector('button').onclick = function () { $('rules').hidden = true; };
     addEventListener('keydown', function (e) {
-        if (!round.playing() || !$('rules').hidden) return;
+        if (!live() || !$('rules').hidden || (e.target && e.target.tagName === 'INPUT')) return;
         if (finishAnim && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); finishAnim(); return; }
         var d = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: L && L.vert ? 1 : 0, ArrowDown: L && L.vert ? -1 : 0 }[e.key];
-        if (sel !== null && d) { e.preventDefault(); go(sel > 6 ? -d : d); return; }
+        if (sel !== null && d) { e.preventDefault(); go(shown(sel) > 6 ? -d : d); return; }
         if (e.key === 'Escape') { sel = null; placeArrows(); request(); }
         if (/^[1-5]$/.test(e.key) && turn >= 0) choosePit(ROWS[turn][+e.key - 1]);
     });
@@ -573,7 +522,68 @@
             box.appendChild(b);
         });
         duo.setup(box);
+        ui.fill();
     }
+
+    // ─── Theo lượt qua link (docs/nghiep-vu/155) ─────────────────────────────
+    function quiet() { timers.forEach(clearTimeout); timers = []; flights = []; hand = null; finishAnim = null; $('fast').hidden = true; sel = null; view = null; pulses = {}; }
+    /** Bàn đứng yên theo đúng dãy nước của ván: tới lượt ai, hay ván đã xong. */
+    function settle() {
+        if (!match) return;
+        var r = R.replay(match.moves), st = ui.hud(match), a = mine();
+        s = r.s; turns = match.moves.length; busy = false; sel = null; placeArrows();
+        turn = r.over ? -1 : r.side;
+        hint = st.mine;
+        show(null);
+        var line = ui.note(match);
+        if (!line && r.over) {
+            var me = r.score[a], you = r.score[1 - a];
+            line = (me > you ? T('Bạn thắng! ', 'You win! ') : me < you ? T('Bạn ấy thắng ván này. ', 'Your friend wins this one. ') : T('Hoà. ', 'Draw. ')) + me + ' – ' + you;
+        } else if (!line) {
+            line = st.mine ? T('Tới lượt bạn: chạm một ô sáng của bạn.', 'Your turn: tap one of your glowing squares.')
+                : match.sent === false ? T('Bấm Gửi nước đi để bạn ấy đi tiếp.', 'Press Send move so your friend can play.') : T('Gửi link để bạn ấy đi tiếp.', 'Send the link so your friend can move.');
+        }
+        say(line);
+        return r;
+    }
+    /** Mở một ván: nước mới nhất là của bạn ấy thì cho xem lại nước đó rồi mới tới lượt mình. */
+    function enter(m) {
+        quiet();
+        match = m; duo.on = false;
+        document.body.classList.remove('duo', 'duo-face');
+        document.querySelector('.cover').hidden = true;
+        $('l1').textContent = T('Bạn', 'You');
+        $('stop').textContent = T('Rời ván', 'Leave');
+        var n = m.moves.length, theirs = n > 0 && (n % 2 === 1 ? 1 : 2) !== m.side; // nước cuối do bên kia đi
+        var before = theirs && !m.note ? R.replay(m.moves.slice(0, n - 1)) : null;
+        if (!before) { s = R.replay(m.moves).s; layout(); settle(); return; }
+        var last = R.decode(m.moves[n - 1]), side = before.side;
+        s = before.s; turn = side; busy = true; ui.hud(m);
+        layout(); hud();
+        say(T('Bạn ấy vừa đi:', 'Your friend just played:'));
+        var frames = [{ x: clone(s), i: last[0], kind: 'start' }];
+        play(s, side, last[0], last[1], function (x, i, kind, extra) { frames.push({ x: clone(x), i: i, kind: kind, side: extra, why: extra }); });
+        animate(side, frames, function () { var r = settle(); if (r && r.over && r.score[mine()] > r.score[1 - mine()]) { FX.confetti(); FX.sound('win'); } });
+    }
+    function leave() {
+        quiet();
+        match = null; ui.off(); turn = -1; busy = true;
+        s = fresh(); turns = 0;
+        $('stop').textContent = T('Kết thúc lượt', 'End round');
+        layout(); hud(); say('');
+        document.querySelector('.cover').hidden = false;
+        ui.fill();
+    }
+    ui = LinkMatch.ui({
+        links: links, foot: $('foot'), before: $('stop'), enter: enter, tell: say,
+        busy: function () { return round.playing(); },
+        words: {
+            bad: T('Link ván ô ăn quan này không đọc được. Nhờ bạn gửi lại link mới nhất.', 'This game link cannot be read. Ask your friend to send the latest one.'),
+            title: T('Ô ăn quan Game9K', 'Game9K O An Quan'),
+            turn: T('Tới lượt bạn trong ván ô ăn quan!', 'Your turn in our O An Quan game!'),
+            over: T('Xong ván ô ăn quan rồi, mở ra xem nhé!', 'Our O An Quan game is over, take a look!'),
+        },
+    });
 
     s = fresh(); turns = 0;
     var round = Round({
@@ -581,6 +591,7 @@
         help: HELP[0],
         chip: {}, // bàn kín khung và game đã có dòng chỉ dẫn từng lượt: không thêm bong bóng
         start: function () {
+            match = null; ui.off(); $('stop').textContent = T('Kết thúc lượt', 'End round');
             duo.begin();
             s = fresh(); turns = 0; sel = null; flights = []; hand = null; view = null; pulses = {};
             say(''); layout();
@@ -590,4 +601,5 @@
     addLevels();
     FX.soundButton($('foot'));
     layout();
+    ui.start();
 })();

@@ -5,46 +5,42 @@
  */
 (function () {
     'use strict';
-    var KEEP = 10, DAYS = 30, DIRS = [[0, 1], [1, 0], [1, 1], [1, -1]];
+    var KEEP = 10, DAYS = 30;
 
-    window.LinkMatch = function (game, size) {
-        var key = 'g9k-match-' + game;
+    /**
+     * game: tên dùng làm khoá lưu trên máy. rules: luật của game, hàm thuần (gomoku-rules.js, mandarin-square-rules.js):
+     *   codes  số mã nước khác nhau (mỗi nước là một số nguyên 0..codes-1)
+     *   max    số nước nhiều nhất của một ván
+     *   width  số ký tự cho một nước trong link (1 hoặc 2, hệ 36)
+     *   play(moves) → null nếu dãy nước sai luật, hoặc { over, winner (0 chưa ai/hoà, 1 đi trước, 2 đi sau), turn (1|2) }
+     */
+    window.LinkMatch = function (game, rules) {
+        var key = 'g9k-match-' + game, width = rules.width === 1 ? 1 : 2;
 
-        /** Người thắng sau dãy nước (1 đi trước, 2 đi sau), 0 nếu chưa ai; null nếu dãy nước sai luật. */
-        function winner(moves) {
-            var b = [], won = 0;
+        /** Thế ván sau dãy nước, theo luật của game; null nếu dãy nước không hợp lệ. */
+        function state(moves) {
+            if (!Array.isArray(moves) || moves.length > rules.max) return null;
             for (var n = 0; n < moves.length; n++) {
-                var i = moves[n], who = (n % 2) + 1;
-                if (won || i !== Math.floor(i) || i < 0 || i >= size * size || b[i]) return null;
-                b[i] = who;
-                var r = Math.floor(i / size), c = i % size;
-                DIRS.forEach(function (d) {
-                    var run = 1;
-                    [1, -1].forEach(function (s) {
-                        for (var k = 1; ; k++) {
-                            var y = r + d[0] * k * s, x = c + d[1] * k * s;
-                            if (y < 0 || x < 0 || y >= size || x >= size || b[y * size + x] !== who) break;
-                            run++;
-                        }
-                    });
-                    if (run >= 5) won = who;
-                });
+                var i = moves[n];
+                if (typeof i !== 'number' || i !== Math.floor(i) || i < 0 || i >= rules.codes) return null;
             }
-            return won;
+            return rules.play(moves);
         }
+        /** Người thắng (1 đi trước, 2 đi sau), 0 nếu chưa ai hoặc hoà; null nếu dãy nước sai luật. */
+        function winner(moves) { var st = state(moves); return st ? st.winner : null; }
         function encode(m) {
-            return '#match=1.' + m.id + '.' + m.moves.map(function (i) { return (i < 36 ? '0' : '') + i.toString(36); }).join('');
+            return '#match=1.' + m.id + '.' + m.moves.map(function (i) { var t = i.toString(36); return width === 2 && t.length < 2 ? '0' + t : t; }).join('');
         }
         function parse(hash) {
-            var p = /^#match=1\.([a-z0-9]{6})\.((?:[0-9a-z]{2})+)$/.exec(String(hash || ''));
-            if (!p || p[2].length > size * size * 2) return null;
-            var moves = p[2].match(/../g).map(function (s) { return parseInt(s, 36); });
-            return winner(moves) === null ? null : { id: p[1], moves: moves };
+            var p = /^#match=1\.([a-z0-9]{6})\.([0-9a-z]+)$/.exec(String(hash || ''));
+            if (!p || p[2].length % width || p[2].length > rules.max * width) return null;
+            var moves = p[2].match(width === 2 ? /../g : /./g).map(function (t) { return parseInt(t, 36); });
+            return state(moves) ? { id: p[1], moves: moves } : null;
         }
         function list() {
             try {
                 var all = JSON.parse(localStorage.getItem(key)) || [], old = Date.now() - DAYS * 864e5;
-                return all.filter(function (m) { return m && m.at > old && Array.isArray(m.moves) && winner(m.moves) !== null; });
+                return all.filter(function (m) { return m && m.at > old && state(m.moves); });
             } catch (e) { return []; }
         }
         function save(m) {
@@ -60,7 +56,7 @@
         function open(from) {
             var mine = list().filter(function (m) { return m.id === from.id; })[0];
             if (mine && !starts(from.moves, mine.moves)) return { id: mine.id, moves: mine.moves, side: mine.side, note: starts(mine.moves, from.moves) ? 'old' : 'other' };
-            var m = { id: from.id, moves: from.moves.slice(), side: mine ? mine.side : (from.moves.length % 2) + 1 };
+            var m = { id: from.id, moves: from.moves.slice(), side: mine ? mine.side : state(from.moves).turn };
             save(m);
             m.fresh = !mine; // lần đầu máy này thấy ván (không lưu lại)
             return m;
@@ -70,6 +66,6 @@
             while (id.length < 6) id += Math.floor(Math.random() * 36).toString(36);
             return { id: id, moves: [], side: 1 };
         }
-        return { size: size, winner: winner, encode: encode, parse: parse, list: list, save: save, open: open, create: create };
+        return { rules: rules, state: state, winner: winner, encode: encode, parse: parse, list: list, save: save, open: open, create: create };
     };
 })();
