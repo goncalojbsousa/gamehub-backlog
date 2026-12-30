@@ -52,7 +52,8 @@ export default async function Home({ params }: { params: Promise<{ lang?: string
     games: offered.games.map(trim).map(fit),
   };
   const today = vnDay();
-  const built = buildLobby(today, new Set(hidden), ratings);
+  // `games` brings the studio games of the database; the lobby takes only the signed studios' ones.
+  const built = buildLobby(today, new Set(hidden), ratings, games);
   const lobby = { ...built, top: built.top.map(fit), together: built.together.map(fit), rows: built.rows.map((r) => ({ ...r, games: r.games.map(fit) })) };
   // A door that opens on a near-empty page is worse than no door.
   // Each season's festive row, resolved here so only playable games reach the page.

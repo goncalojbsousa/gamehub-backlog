@@ -15,7 +15,7 @@ import { GameTile } from '@/src/components/play/game-tile';
 import Link from '@/src/components/locale-link';
 import { useLanguage } from '@/src/context/languageContext';
 import { useOptionalPlayer } from '@/src/context/playerContext';
-import { cardImageUrl, categoryLabel, type PlayComboGame } from '@/src/data/playcombo';
+import { cardImageUrl, categoryLabel, gameTitle, type PlayComboGame } from '@/src/data/playcombo';
 import { playHref } from '@/src/components/play/play-extras';
 import { isNewGame } from '@/src/lib/shelves/shared';
 import { blockedForMinors, minorCardAttr } from '@/src/lib/catalog/minor-blocked';
@@ -36,18 +36,20 @@ const featuredCell = (i: number) => (i < 6 ? undefined : i < 9 ? 'hidden lg:bloc
 /** The big tile. `lead` is the one every visitor gets; the under-18 twin loads its picture only when shown. */
 function Billboard({ game, onOpen, lead = false }: { game: PlayComboGame; onOpen: () => void; lead?: boolean }) {
     const { t } = useLanguage();
+    // Our own games have a name in each language, as on the small tiles.
+    const title = gameTitle(game, t);
     return (
         <Link
             href={playHref(game.id, game.title)}
             onClick={onOpen}
             data-snow-tile=""
-            data-snow-title={game.title}
+            data-snow-title={title}
             // the twin stands alone (the small tiles beside it are hidden for the same player), so it keeps its own shape
             className={`group relative block aspect-[8/5] h-full w-full overflow-hidden rounded-xl bg-zinc-900 shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent ${lead ? 'sm:aspect-auto' : ''}`}
         >
             <GameCover nameClass="!hidden"
                 src={cardImageUrl(game.image, 800)}
-                title={game.title}
+                title={title}
                 width={800}
                 height={500}
                 fetchPriority={lead ? 'high' : 'low'}
@@ -60,7 +62,7 @@ function Billboard({ game, onOpen, lead = false }: { game: PlayComboGame; onOpen
             <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4 sm:p-5">
                 <span className="min-w-0">
                     <span className="block text-xs font-semibold uppercase tracking-wide text-amber-200">{t('home.pick')}</span>
-                    <span className="mt-0.5 line-clamp-2 block text-xl font-bold text-white sm:text-3xl">{game.title}</span>
+                    <span className="mt-0.5 line-clamp-2 block text-xl font-bold text-white sm:text-3xl">{title}</span>
                     <span className="block text-sm text-zinc-300">{categoryLabel(game.category, t)}</span>
                 </span>
                 <span className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full bg-color_accent px-4 text-sm font-semibold text-white dark:text-background group-hover:opacity-90 sm:px-5 sm:text-base">

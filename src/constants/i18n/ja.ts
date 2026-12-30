@@ -1644,9 +1644,9 @@ const ja: Catalogue = {
     "home.pick":
         "今日のおすすめ",
     "home.top10":
-        "セレクション トップ10",
+        "今日の10ゲーム",
     "home.top10Sub":
-        "プレイヤーの評価と配信元のランキング順です。",
+        "毎日変わるリストで、ランキングではありません。",
     "home.together":
         "1台で2人プレイ",
     "home.togetherSub":

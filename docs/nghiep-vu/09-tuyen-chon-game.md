@@ -50,8 +50,8 @@ Lệnh tải số liệu (khoảng 10 phút lần đầu), rồi ghi `src/data/s
 
 ## Trang chủ
 
-- **Game chọn hôm nay:** mỗi ngày một game cho mọi lứa tuổi, xoay vòng 60 game đầu bảng.
-- **Top 10:** xếp theo điểm ở mục 2, mỗi thể loại tối đa 2 game. Game nhà và game HTMLGames không có số liệu nên không vào Top 10.
+- **Game chọn hôm nay, các ô nhỏ:** từ 30/12/2026 chỉ lấy game nhà làm và game của studio đã ký, cho mọi lứa tuổi, xoay theo ngày ([tài liệu 158](158-trang-chu-khong-gamepix.md)). Trước đó xoay vòng 60 game đầu bảng.
+- **"10 game cho hôm nay":** từ 30/12/2026 thay cho "Top 10 trong kho tuyển chọn" ở cùng chỗ, cùng nguồn với hai mục trên, không đánh số vì không phải bảng xếp hạng. Trước đó là 10 game điểm cao nhất ở mục 2.
 - **Hai người chơi chung một máy:** 12 game mà nhà phát hành mô tả là chơi được hai người trên một thiết bị (điều 6: cha mẹ chơi cùng con). Danh sách ở `TOGETHER_IDS` trong `src/lib/shelves/lobby.ts`.
 - **Vì bạn đã chơi…:** cùng thể loại với game gần nhất, bỏ game đã chơi trên máy này.
 - **Hàng theo thể loại:** thể thao, đua xe, phiêu lưu, thời trang.

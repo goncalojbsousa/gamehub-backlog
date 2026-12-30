@@ -1,12 +1,14 @@
 /**
- * The top of the home page: one game a day on the billboard, and the ten best
- * of the selection. Both come from `src/data/selection.json` (best first, on
- * the publisher's real votes and engagement), so they cost no database read.
+ * The top of the home page: one game a day on the billboard, the tiles around it and the row of ten.
+ * Since 30/12/2026 (owner, docs/nghiep-vu/158-trang-chu-khong-gamepix.md, step 1) all three take only
+ * Game9K's own games and the games of studios that signed with Game9K, never a publisher's embed.
+ * The rows further down (`together`, `rows`) still take the whole selection (best first).
  */
 import { PROMOTED_AGE, minAge } from '@/src/data/age-ratings';
 import { playComboGames } from '@/src/data/playcombo-games';
 import { isAdWalledGame, type PlayComboCategoryId, type PlayComboGame } from '@/src/data/playcombo';
 import { blockedForMinors } from '@/src/lib/catalog/minor-blocked';
+import { isStudioSlug } from '@/src/lib/catalog/shared';
 import { HOME_EXCLUDED, onHome } from './home-excluded';
 import { SHELF_MIN, type HomeShelves } from './shared';
 
@@ -18,6 +20,7 @@ export interface Lobby {
     kidPick: PlayComboGame | null;
     /** Small tiles around the billboard, so the first screen is full of games (as Poki and CrazyGames do). */
     featured: PlayComboGame[];
+    /** Ten more games for the day. Not a ranking: our own games have no publisher's votes to rank by. */
     top: PlayComboGame[];
     /** Games for two on one device. */
     together: PlayComboGame[];
@@ -28,9 +31,8 @@ export interface Lobby {
 const TOP = 10;
 /** Enough to close the home's first grid on the widest screen; phones show six (featured-mosaic.tsx). */
 const FEATURED = 15;
-const MAX_PER_CATEGORY = 2;
-/** The billboard turns through this many of the best games before one comes back. */
-const BILLBOARD_POOL = 60;
+/** The row of ten goes past this only when there are too few categories to fill it. Three: most of our own games are puzzles, and three categories hold one game each. */
+const MAX_PER_CATEGORY = 3;
 
 /**
  * Two people on one device, as the makers describe their games: a parent and a child, or two friends.
@@ -67,42 +69,64 @@ export const homeOnly = (data: HomeShelves): HomeShelves => ({
 const ROWS: PlayComboCategoryId[] = ['sports', 'racing', 'adventure', 'girls'];
 const ROW_SIZE = 12;
 
-/** Only games with numbers behind them can be ranked; the hand-picked classics and our own have none. */
-const isRanked = (g: PlayComboGame) => g.url.startsWith('https://play.gamepix.com/');
+const isOwn = (g: PlayComboGame) => g.url.startsWith('/g/');
+
+/**
+ * A studio that signed with Game9K: a game from `CatalogGame` (`st-…`, src/lib/catalog/studio.ts) with its studio
+ * attached. An admin can only approve one that came with the studio's signed rights declaration (declaration.ts).
+ * A picture is asked for too: the billboard is nothing without one.
+ */
+export const isSignedStudioGame = (g: PlayComboGame): boolean => isStudioSlug(g.id) && Boolean(g.studio) && Boolean(g.image) && !blockedForMinors(g.url);
+
+const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : a);
+/** Every game once, `step` places apart (neighbours in the list are of the same kind and week), starting at the `start`-th of that order. */
+function turned(games: readonly PlayComboGame[], start: number, step: number): PlayComboGame[] {
+    while (games.length && gcd(step, games.length) > 1) step++;
+    return games.map((_, i) => games[((start + i) * step) % games.length]);
+}
+
 /** A game for a card: no description (cards do not show it, and it would ride along in the page's data). */
 export const trim = (g: PlayComboGame): PlayComboGame => ({ ...g, description: '' });
 
-export function buildLobby(day: string, hidden: ReadonlySet<string> = new Set(), ratings: Record<string, string> = {}): Lobby {
-    const ranked = playComboGames.filter((g) => isRanked(g) && !hidden.has(g.id) && !HOME_EXCLUDED.has(g.id));
+const dayNumber = (day: string) => Math.floor(Date.parse(`${day}T00:00:00.000Z`) / 86_400_000);
+/** Our own games for everyone that are on the shelf. */
+const ownForAll = (hidden: ReadonlySet<string>, ratings: Record<string, string>) =>
+    playComboGames.filter((g) => isOwn(g) && !hidden.has(g.id) && !HOME_EXCLUDED.has(g.id) && minAge(g, ratings[g.id]) === 0);
+
+/**
+ * The net under the billboard (PR #540): should the day's pick ever be a frame that under-18s never get,
+ * one of our own games, which track nobody, stands in for them. Null while the pick is fine for everyone.
+ */
+export function kidStandIn(pick: PlayComboGame | null, day: string, hidden: ReadonlySet<string> = new Set(), ratings: Record<string, string> = {}): PlayComboGame | null {
+    if (!pick || !blockedForMinors(pick.url)) return null;
+    return turned(ownForAll(hidden, ratings), dayNumber(day), 37)[0] ?? null;
+}
+
+/** `studio`: playable games from the database; only those of signed studios are used, so the whole playable list may be passed. */
+export function buildLobby(day: string, hidden: ReadonlySet<string> = new Set(), ratings: Record<string, string> = {}, studio: readonly PlayComboGame[] = []): Lobby {
     const age = (g: PlayComboGame) => minAge(g, ratings[g.id]);
+    const n = dayNumber(day);
 
+    // These areas are the first thing a child sees: games for everyone only.
+    const pool = [...ownForAll(hidden, ratings), ...studio.filter((g) => isSignedStudioGame(g) && !hidden.has(g.id) && !HOME_EXCLUDED.has(g.id) && age(g) === 0)];
+    const pick = turned(pool, n, 37)[0] ?? null;
+
+    // The three areas share no game on the same day. A few per category first, for variety; then whatever comes next, so the row is full.
     const perCategory = new Map<string, number>();
-    const top = ranked
-        .filter((g) => age(g) <= parseInt(PROMOTED_AGE, 10))
-        .filter((g) => {
-            const n = perCategory.get(g.category) ?? 0;
-            perCategory.set(g.category, n + 1);
-            return n < MAX_PER_CATEGORY;
-        })
-        .slice(0, TOP);
-
-    // The billboard is the first thing a child sees: games for everyone only.
-    const pool = ranked.filter((g) => age(g) === 0).slice(0, BILLBOARD_POOL);
-    const dayNumber = Math.floor(Date.parse(`${day}T00:00:00.000Z`) / 86_400_000);
-    // A step that shares no factor with the pool, so neighbours in the ranking are days apart.
-    const pick = pool.length ? pool[(dayNumber * 37) % pool.length] : null;
-    // Our own games track nobody: one of them stands in for a child whose billboard would be a blocked frame.
-    const own = playComboGames.filter((g) => g.url.startsWith('/g/') && !hidden.has(g.id) && !HOME_EXCLUDED.has(g.id) && age(g) === 0);
-    const kidPick = pick && blockedForMinors(pick.url) && own.length ? own[(dayNumber * 37) % own.length] : null;
-    // The tiles turn with the day too, and never repeat the billboard or the top ten.
-    const taken = new Set([pick?.id, ...top.map((g) => g.id)]);
-    const rest = pool.filter((g) => !taken.has(g.id));
-    const featured: PlayComboGame[] = [];
-    for (let i = 0, at = dayNumber * 11; i < Math.min(FEATURED, rest.length); i++, at += 7) {
-        // Seven may divide the pool's size and come round early: then the next free game.
-        while (featured.includes(rest[at % rest.length])) at++;
-        featured.push(rest[at % rest.length]);
+    const spread: PlayComboGame[] = [];
+    const more: PlayComboGame[] = [];
+    for (const g of turned(pool, n * TOP, 23)) {
+        if (g === pick) continue;
+        const count = perCategory.get(g.category) ?? 0;
+        perCategory.set(g.category, count + 1);
+        (count < MAX_PER_CATEGORY ? spread : more).push(g);
     }
+    const top = [...spread, ...more].slice(0, TOP);
+
+    const taken = new Set([pick, ...top]);
+    const featured = turned(pool.filter((g) => !taken.has(g)), n * FEATURED, 7).slice(0, FEATURED);
+
+    const kidPick = kidStandIn(pick, day, hidden, ratings);
     const shown = playComboGames.filter((g) => !hidden.has(g.id) && !HOME_EXCLUDED.has(g.id) && age(g) <= parseInt(PROMOTED_AGE, 10));
     // HTMLGames shows its own ad-blocker wall: its games go after the others (stable sort keeps the rest in order).
     const inRow = (category: PlayComboCategoryId) => shown.filter((g) => g.category === category).sort((a, b) => Number(isAdWalledGame(a)) - Number(isAdWalledGame(b)));

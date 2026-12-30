@@ -1644,9 +1644,9 @@ const es: Catalogue = {
     "home.pick":
         "La elección de hoy",
     "home.top10":
-        "Top 10 de nuestra selección",
+        "10 juegos para hoy",
     "home.top10Sub":
-        "Ordenados por los votos de los jugadores y la clasificación del editor.",
+        "Una lista distinta cada día, no es una clasificación.",
     "home.together":
         "Dos jugadores, un dispositivo",
     "home.togetherSub":

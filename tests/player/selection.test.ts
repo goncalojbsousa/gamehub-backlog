@@ -56,13 +56,15 @@ test('the billboard changes every day and is for everyone; the top ten is varied
     assert.equal(new Set(picks.map((g) => g.id)).size, 30);
     for (const g of picks) {
         assert.equal(minAge(g), 0, g.title);
-        assert.match(cardImageUrl(g.image, 800), /\/cover\/.+[?&]w=800(&|$)/);
+        // our own games' covers since 30/12/2026 (doc 158)
+        assert.match(cardImageUrl(g.image, 800), /^\/g\/covers\/[a-z0-9-]+\.webp$/);
     }
     const { top } = buildLobby(days[0]);
     assert.equal(top.length, 10);
     const per = new Map<string, number>();
     for (const g of top) per.set(g.category, (per.get(g.category) ?? 0) + 1);
-    assert.ok(Math.max(...per.values()) <= 2);
+    // 3, not 2: our own games fill six categories, three of them with a single game (doc 158).
+    assert.ok(Math.max(...per.values()) <= 3);
     assert.ok(!buildLobby(days[0], new Set([top[0].id])).top.some((g) => g.id === top[0].id));
 });
 

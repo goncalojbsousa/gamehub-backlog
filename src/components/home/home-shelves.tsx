@@ -129,7 +129,7 @@ export function HomeShelves({
   // so the server HTML and the first client render are the same order.
   const firstSeed = `anon:${data.generatedAt.slice(0, 10)}`;
   const seed = weights ? `${identity?.playerId ?? "anon"}:${vnDay()}` : firstSeed;
-  // Doc 80: on a light device each rail opens on its light games (the ranked top 10 keeps its ranks).
+  // Doc 80: on a light device each rail opens on its light games (the ten of the day keep the server's order).
   const light = useLightDevice();
   const shelves = useMemo(
     () =>
@@ -215,15 +215,16 @@ export function HomeShelves({
       {identity?.kind === "account" ? <GroupTop className={`${box} mb-5 sm:mb-8`} /> : null}
       {daily ? <div className="mb-5 sm:mb-8">{daily}</div> : null}
       <div className={box}>
+        {/* Ten games for the day, not a ranking, so no numbers (doc 158). The id and the tracked shelf name
+            stay "top10", so clicks before and after 30/12/2026 can be compared.
+            One scrolling row on laptops, as before: the two-row grid leaves out the tenth game on some screens. */}
         <GameRail
-            bleed
-            gridOnLaptop
+          bleed
           id="top10"
           title={t("home.top10")}
           subtitle={t("home.top10Sub")}
           games={lobby.top}
           onOpen={track("top10")}
-          ranked
         />
         {education}
         <GameRail

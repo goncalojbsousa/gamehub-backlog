@@ -41,7 +41,7 @@ import { ChipShipCorner } from "@/src/components/play/chip-ship/chip-ship";
 interface HomePageProps {
   /** A1 need-based shelves, built on the server (cached 10 minutes). */
   shelves: HomeShelvesData;
-  /** Today's billboard game and the ten best of the selection. */
+  /** Today's billboard game, the tiles around it and the ten of the day: own and signed studios' games only (doc 158). */
   lobby: Lobby;
   /** Categories with enough games to open a page for. */
   categories: PlayComboCategoryId[];

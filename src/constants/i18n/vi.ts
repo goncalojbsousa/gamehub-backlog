@@ -1646,9 +1646,9 @@ const vi = {
     "home.pick":
         "Game chọn hôm nay",
     "home.top10":
-        "Top 10 trong kho tuyển chọn",
+        "10 game cho hôm nay",
     "home.top10Sub":
-        "Xếp theo lượt thích của người chơi và điểm xếp hạng của nhà phát hành.",
+        "Mỗi ngày một danh sách khác, không phải bảng xếp hạng.",
     "home.together":
         "Hai người chơi chung một máy",
     "home.togetherSub":

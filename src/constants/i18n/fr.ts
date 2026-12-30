@@ -1644,9 +1644,9 @@ const fr: Catalogue = {
     "home.pick":
         "Le jeu du jour",
     "home.top10":
-        "Top 10 de notre sélection",
+        "10 jeux pour aujourd'hui",
     "home.top10Sub":
-        "Classés selon les votes des joueurs et le classement de l'éditeur.",
+        "Une liste différente chaque jour, pas un classement.",
     "home.together":
         "À deux sur un appareil",
     "home.togetherSub":
