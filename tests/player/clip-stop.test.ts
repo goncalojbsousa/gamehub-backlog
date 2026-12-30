@@ -52,12 +52,12 @@ function load(initialOn = '1', page: { canvases?: FakeCanvas[]; dataId?: string;
     const body = { ...element(), appendChild(el: { className?: string }) { appended.push(el); } };
     const track = { stop() {} };
     const drawn: FakeCanvas[] = [];
-    const makeCanvas = (over: Partial<FakeCanvas> = {}): FakeCanvas => ({
-        width: 960, height: 540, hidden: false, offsetParent: {}, id: '', 'data-g9k-clip': undefined,
-        getContext: () => new Proxy({}, { get: (t, prop) => (prop === 'drawImage' ? (src: unknown) => drawn.push(src as FakeCanvas) : () => {}) }),
+    const makeCanvas = (over: Partial<FakeCanvas> = {}): FakeCanvas => { const ops: string[] = []; return ({
+        width: 960, height: 540, hidden: false, offsetParent: {}, id: '', 'data-g9k-clip': undefined, ops,
+        getContext: () => new Proxy({}, { get: (t, prop) => (prop === 'drawImage' ? (src: unknown) => { ops.push('drawImage'); drawn.push(src as FakeCanvas); } : () => { ops.push(String(prop)); }) }),
         captureStream: () => ({ addTrack: (t: unknown) => audioSeen.added.push(t), getVideoTracks: () => [track] }),
         ...over,
-    });
+    }); };
     const docListeners: Record<string, Array<() => void>> = {};
     const docState = { hidden: false };
     const canvases: FakeCanvas[] = page.canvases ?? [makeCanvas()];
@@ -393,11 +393,11 @@ test('round videos: an active tape follows a runtime canvas replacement into the
     solid.id = 'gl3d'; solid['data-g9k-clip'] = ''; solid.width = 800; solid.height = 450;
     flat.hidden = true; flat.offsetParent = null;
     w.pump(2);
-    assert.equal(w.drawn().at(-1), solid, 'the replacement board is drawn without restarting the tape');
-    assert.equal(w.starts(), 1);
+    assert.equal(w.drawn().at(-1), solid, 'the replacement board is drawn');
+    assert.equal(w.starts(), 2, 'the new board has another shape (540×304, not 540×300): one new file for it');
     w.G9K.roundStart();
     w.pump(2);
-    assert.equal(w.starts(), 1, 'roundStart keeps the active tape');
+    assert.equal(w.starts(), 2, 'roundStart keeps the active tape');
     w.G9K.roundEnd();
     await new Promise((r) => setTimeout(r, 300));
     assert.ok(w.G9KClip.state().file, 'roundEnd leaves a saveable clip');
@@ -447,6 +447,54 @@ test('round videos: the clip follows the board when the game resizes it mid-roun
     board.width = 720; board.height = 1024; // the game's fit() turned the board portrait mid-round
     w.pump(2);
     assert.equal(small.height, 768, 'the clip must keep the board in proportion — not squeeze portrait into the old landscape');
+    // real Chrome, 30/12/2026: a file keeps the size of its first frame, so the resized picture came out
+    // blank (Chip thiết kế vườn) or with a band of garbage (Lai giống lúa). A new size needs a new file.
+    assert.equal(w.starts(), 2, 'the resized board is recorded into a file of its own size');
+    w.pump(2);
+    assert.equal(w.starts(), 2, 'one new file per resize, not one per frame');
+});
+
+test('round videos: a board swapped for one of the same shape keeps the same file', () => {
+    const w = load('0', { canvases: [] });
+    const a = w.addCanvas();
+    a.width = 960; a.height = 540;
+    w.G9KClip.toggle();
+    w.pump(2);
+    a.width = 1920; a.height = 1080; // sharper, same shape: the clip stays 540×304
+    w.pump(2);
+    assert.equal(w.starts(), 1);
+});
+
+test('round videos: a board made of stacked layers is recorded whole — land under the play layer', () => {
+    // real Chrome, 30/12/2026: Làng xanh, Mê cung thủy triều, Thành phố ánh sáng… draw the map on one canvas
+    // and the moving things on another; only the marked top layer reached the video, the map was missing
+    const w = load('0', { canvases: [] });
+    const box = { left: 10, top: 20, right: 970, bottom: 560, width: 960, height: 540 };
+    const sky = w.addCanvas(), land = w.addCanvas(), view = w.addCanvas(), badge = w.addCanvas(), off = w.addCanvas();
+    const field = { children: [sky, land, view, badge, off, { tagName: 'DIV' }] };
+    for (const c of [sky, land, view, badge, off]) { c.tagName = 'CANVAS'; c.parentElement = field; c.nodeType = 1; c.getBoundingClientRect = () => box; }
+    sky.getBoundingClientRect = () => ({ ...box, bottom: 200, height: 180 }); // a strip along the top still counts
+    badge.getBoundingClientRect = () => ({ left: 2000, top: 20, right: 2100, bottom: 120, width: 100, height: 100 }); // elsewhere on the page
+    off.hidden = true; off.offsetParent = null;
+    view['data-g9k-clip'] = '';
+    w.G9KClip.toggle();
+    w.pump(1);
+    const first = w.drawn().slice(0, 3);
+    assert.deepEqual(first, [sky, land, view], 'every layer over the board, in page order — and nothing else');
+    assert.ok(!w.drawn().includes(badge) && !w.drawn().includes(off), 'a canvas beside the board or a hidden one stays out');
+});
+
+test('round videos: a see-through board is laid on a backdrop every frame — old frames never pile up', () => {
+    // real Chrome, 30/12/2026: 3D chess draws on a transparent canvas; without a backdrop each frame
+    // was painted over the last and the video showed the board many times over
+    const w = load('0', { canvases: [] });
+    w.addCanvas();
+    w.G9KClip.toggle();
+    w.pump(3);
+    const ops = w.made()[0].ops as string[];
+    const firstDraw = ops.indexOf('drawImage');
+    assert.ok(firstDraw > 0 && ops[firstDraw - 1] === 'fillRect', 'the backdrop goes down right before the board');
+    assert.equal(ops.filter((o) => o === 'fillRect').length, ops.filter((o) => o === 'drawImage').length, 'every frame gets its backdrop');
 });
 
 test('round videos: the challenge link follows the public address, the file keeps the stored id', async () => {

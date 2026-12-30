@@ -57,7 +57,8 @@ test('the SDK loads first and everything with its fonts is far under 1 MB', () =
     assert.deepEqual(scripts, ['../g9k.js', '../shell.js', '../fx.js', '../clip.js', '../chip-coach.js', 'core.js', 'text.js', 'notes.js', 'stage.js', 'game.js']);
     const fonts = [...read(DIR + 'game.css').matchAll(/url\(([^)]+)\)/g)].map((m) => m[1]);
     const all = ['index.html', 'game.css', '../shell.css', ...scripts, ...fonts].map((f) => DIR + f);
-    assert.ok(all.reduce((n, f) => n + statSync(f).size, 0) < 300_000);
+    // 30/12/2026: 300_000 → 304_000, the shared round recorder (clip.js) now lays a backdrop, joins stacked layers and follows a resize
+    assert.ok(all.reduce((n, f) => n + statSync(f).size, 0) < 304_000);
     assert.ok(all.reduce((n, f) => n + gzipSync(readFileSync(f)).length, 0) < 150_000);
 });
 
