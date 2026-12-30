@@ -21,7 +21,19 @@ body { background: radial-gradient(120% 80% at 50% 0%, #3f3a96 0%, #27236a 45%, 
 .foot .fx-sound { position: static; }
 .foot .act { background: var(--accent); color: #1e1b4b; font-weight: 800; border-radius: 999px; padding: 10px 18px; min-height: 44px; white-space: nowrap; }
 .foot .act:disabled { opacity: .45; cursor: default; }
-.foot .act[hidden], .foot .link[hidden] { display: none; }
+.foot .act[hidden], .foot .link[hidden], .by-link-url[hidden] { display: none; }
+.by-link-url { flex-basis: 100%; min-width: 0; min-height: 44px; padding: 0 12px; border-radius: 12px; border: 2px solid rgba(255, 255, 255, .25); background: rgba(0, 0, 0, .25); color: #fff; font: 16px/1.2 ui-monospace, monospace; }
+.qr-sheet { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(8, 6, 30, .82); }
+.qr-sheet[hidden] { display: none; }
+.qr-card { display: flex; flex-direction: column; align-items: center; gap: 12px; width: min(100%, 340px); max-height: 100%; padding: 16px; border-radius: 20px; background: #1e1b4b; border: 2px solid rgba(255, 255, 255, .15); }
+.qr-card p { margin: 0; font-size: 16px; font-weight: 700; color: #fde68a; text-align: center; }
+.qr-pic { width: min(100%, 60vh); aspect-ratio: 1; padding: 14px; border-radius: 12px; background: #fff; } /* viền trắng quanh mã để máy quét đọc được */
+.qr-pic svg { display: block; width: 100%; height: 100%; }
+.qr-card button { background: var(--accent); color: #1e1b4b; font-weight: 800; border-radius: 999px; padding: 10px 24px; min-height: 44px; }
+.by-link-box p { margin: 0; font-size: 14px; color: #fde68a; text-align: center; }
+.by-link-box.turn { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+.cover.has-turn > .g9kc-pic, .cover.has-turn > .demo { display: none; }
+.by-link-box button.mine { background: var(--accent); border-color: var(--accent); color: #1e1b4b; }
 body.by-link .foot { flex-wrap: wrap; }
 body.by-link #msg { flex-basis: 100%; text-align: center; }
 body.by-link #bonusCard, body.by-link .side .card:nth-child(2) { display: none; }
@@ -49,7 +61,8 @@ body.by-link #bonusCard, body.by-link .side .card:nth-child(2) { display: none; 
 <div class="hud"><div><small id="l1"></small><b id="lvl">-</b></div><div><small id="l2"></small><b id="moves">0</b></div><div id="hT"><small id="l3"></small><b id="turn">-</b></div></div>
 <div class="stage" id="stage"><canvas class="board" id="board" tabindex="0"></canvas>
 <aside class="side" id="side"><div class="card" id="bonusCard"><small id="sb1"></small><b id="bonus">-</b><span id="bonusNote"></span></div><div class="card"><small id="sb2"></small><div id="tally"></div></div><div class="card"><small id="sb3"></small><ol id="recent"></ol></div></aside></div>
-<div class="foot" id="foot"><span id="msg"></span><button class="act" id="send" hidden></button><button class="link" id="copy" hidden></button><button class="link" id="stop"></button></div>
+<div class="foot" id="foot"><span id="msg"></span><button class="act" id="send" hidden></button><button class="link" id="copy" hidden></button><button class="link" id="qrBtn" hidden></button><button class="link" id="again" hidden></button><input class="by-link-url" id="linkBox" readonly hidden><button class="link" id="stop"></button></div>
+<div class="qr-sheet" id="qr" role="dialog" aria-modal="true" aria-labelledby="qrT" hidden><div class="qr-card"><p id="qrT"></p><div class="qr-pic" id="qrPic" aria-hidden="true"></div><button id="qrX"></button></div></div>
 <script src="g9k.js"></script>
 <script src="shell.js"></script>
 <script src="fx.js"></script>

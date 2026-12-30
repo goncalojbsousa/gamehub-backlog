@@ -103,6 +103,8 @@ export type SdkMessage =
     | { type: 'round_end'; score: number | null; stats?: ResultStat[] }
     /** S11 · A co-op room was joined (Xe ủi tuyết): which network path it took, to measure P2P vs Supabase. */
     | { type: 'coop'; via: CoopVia; players: number }
+    /** Doc 153 · A game played by link: an invite sent, a link opened on a new device, a game finished. The step only. */
+    | { type: 'match'; step: MatchStep }
     /** P0 · SDK 3: loading progress, ready to play, and the class name of an uncaught error. */
     | { type: 'loading'; pct: number }
     | { type: 'ready' }
@@ -121,6 +123,8 @@ export const ERROR_KIND_RE = /^[A-Za-z][A-Za-z0-9_]{0,39}$/;
 /** Error reports one page view records: a broken game must not flood the outbox. */
 export const MAX_ERROR_REPORTS = 3;
 
+export const MATCH_STEPS = ['invite', 'open', 'finish'] as const;
+export type MatchStep = (typeof MATCH_STEPS)[number];
 export const COOP_VIAS = ['p2p-host', 'p2p', 'supabase', 'local'] as const;
 export type CoopVia = (typeof COOP_VIAS)[number];
 
@@ -180,6 +184,10 @@ export function parseSdkMessage(data: unknown, origin: string, allowedOrigins: r
     }
     if (type === 'g9k:restore') return { type: 'restore' };
     if (type === 'g9k:round_kept') return { type: 'round_kept' };
+    if (type === 'g9k:match') {
+        const step = (data as { step?: unknown }).step;
+        return typeof step === 'string' && (MATCH_STEPS as readonly string[]).includes(step) ? { type: 'match', step: step as MatchStep } : null;
+    }
     if (type === 'g9k:coop') {
         const via = (data as { via?: unknown }).via;
         const players = (data as { players?: unknown }).players;
