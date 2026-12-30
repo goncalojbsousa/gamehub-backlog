@@ -8,6 +8,8 @@
  *  - /play/[id] shows "Game này chưa dành cho bạn" and Game9K's own games;
  *  - shelves, grids and search hide such cards (`data-tp` + html[data-kid], in globals.css);
  *  - Chip's next-step suggestions skip them.
+ *  - the home page's big tile, when it is such a game, gives way to one of Game9K's own
+ *    (`kidPick` in src/lib/shelves/lobby.ts, `data-kid-only` in featured-mosaic.tsx).
  *
  * Pure and tiny: imported by cards on every page.
  */

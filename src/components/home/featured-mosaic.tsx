@@ -18,6 +18,7 @@ import { useOptionalPlayer } from '@/src/context/playerContext';
 import { cardImageUrl, categoryLabel, type PlayComboGame } from '@/src/data/playcombo';
 import { playHref } from '@/src/components/play/play-extras';
 import { isNewGame } from '@/src/lib/shelves/shared';
+import { blockedForMinors, minorCardAttr } from '@/src/lib/catalog/minor-blocked';
 import { VerifiedMark } from './verified';
 import type { SeasonalEvent, SeasonFeature } from '@/src/lib/events/seasonal';
 import { SeasonFeatureTile } from '@/src/components/season/season-feature';
@@ -32,7 +33,48 @@ export interface MosaicSeasonFeature {
 /** The big tile is three by three (a full row on phones); each screen shows just enough small ones to close the grid. */
 const featuredCell = (i: number) => (i < 6 ? undefined : i < 9 ? 'hidden lg:block' : i < 12 ? 'hidden xl:block' : 'hidden 2xl:block');
 
-export function FeaturedMosaic({ pick: dailyPick, games: dailyGames, today, season }: { pick: PlayComboGame; games: PlayComboGame[]; today: string; season?: MosaicSeasonFeature | null }) {
+/** The big tile. `lead` is the one every visitor gets; the under-18 twin loads its picture only when shown. */
+function Billboard({ game, onOpen, lead = false }: { game: PlayComboGame; onOpen: () => void; lead?: boolean }) {
+    const { t } = useLanguage();
+    return (
+        <Link
+            href={playHref(game.id, game.title)}
+            onClick={onOpen}
+            data-snow-tile=""
+            data-snow-title={game.title}
+            // the twin stands alone (the small tiles beside it are hidden for the same player), so it keeps its own shape
+            className={`group relative block aspect-[8/5] h-full w-full overflow-hidden rounded-xl bg-zinc-900 shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent ${lead ? 'sm:aspect-auto' : ''}`}
+        >
+            <GameCover nameClass="!hidden"
+                src={cardImageUrl(game.image, 800)}
+                title={game.title}
+                width={800}
+                height={500}
+                fetchPriority={lead ? 'high' : 'low'}
+                loading={lead ? undefined : 'lazy'}
+                decoding="async"
+                className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transform-none"
+            />
+            <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
+            <VerifiedMark slug={game.id} />
+            <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4 sm:p-5">
+                <span className="min-w-0">
+                    <span className="block text-xs font-semibold uppercase tracking-wide text-amber-200">{t('home.pick')}</span>
+                    <span className="mt-0.5 line-clamp-2 block text-xl font-bold text-white sm:text-3xl">{game.title}</span>
+                    <span className="block text-sm text-zinc-300">{categoryLabel(game.category, t)}</span>
+                </span>
+                <span className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full bg-color_accent px-4 text-sm font-semibold text-white dark:text-background group-hover:opacity-90 sm:px-5 sm:text-base">
+                    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5 fill-current">
+                        <path d="M8 5v14l11-7z" />
+                    </svg>
+                    {t('daily.play')}
+                </span>
+            </span>
+        </Link>
+    );
+}
+
+export function FeaturedMosaic({ pick: dailyPick, kidPick, games: dailyGames, today, season }: { pick: PlayComboGame; kidPick?: PlayComboGame | null; games: PlayComboGame[]; today: string; season?: MosaicSeasonFeature | null }) {
     const { t } = useLanguage();
     const player = useOptionalPlayer();
     // In season the headline game takes the big tile; today's pick leads the small ones, so nothing is lost and the grid keeps its size.
@@ -49,44 +91,19 @@ export function FeaturedMosaic({ pick: dailyPick, games: dailyGames, today, seas
                 {t('home.featured')}
             </h2>
             <ul className="grid grid-cols-3 gap-2 sm:grid-cols-5 lg:grid-cols-6 xl:grid-cols-7 2xl:grid-cols-8">
-                <li className="col-span-3 sm:row-span-3">
+                <li className="col-span-3 sm:row-span-3" {...(season ? {} : minorCardAttr(pick.url))}>
                     {season ? (
                         <SeasonFeatureTile event={season.event} feature={season.feature} title={season.title} />
                     ) : (
-                        <Link
-                            href={playHref(pick.id, pick.title)}
-                            onClick={() => track(pick.id, 0)}
-                            data-snow-tile=""
-                            data-snow-title={pick.title}
-                            className="group relative block aspect-[8/5] h-full w-full overflow-hidden rounded-xl bg-zinc-900 shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent sm:aspect-auto"
-                        >
-                            <GameCover nameClass="!hidden"
-                                src={cardImageUrl(pick.image, 800)}
-                                title={pick.title}
-                                width={800}
-                                height={500}
-                                fetchPriority="high"
-                                decoding="async"
-                                className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transform-none"
-                            />
-                            <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
-                            <VerifiedMark slug={pick.id} />
-                            <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4 sm:p-5">
-                                <span className="min-w-0">
-                                    <span className="block text-xs font-semibold uppercase tracking-wide text-amber-200">{t('home.pick')}</span>
-                                    <span className="mt-0.5 line-clamp-2 block text-xl font-bold text-white sm:text-3xl">{pick.title}</span>
-                                    <span className="block text-sm text-zinc-300">{categoryLabel(pick.category, t)}</span>
-                                </span>
-                                <span className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full bg-color_accent px-4 text-sm font-semibold text-white dark:text-background group-hover:opacity-90 sm:px-5 sm:text-base">
-                                    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5 fill-current">
-                                        <path d="M8 5v14l11-7z" />
-                                    </svg>
-                                    {t('daily.play')}
-                                </span>
-                            </span>
-                        </Link>
+                        <Billboard game={pick} onOpen={() => track(pick.id, 0)} lead />
                     )}
                 </li>
+                {/* A known under-18 player never gets a tracking frame (minor-blocked.ts): their big tile is one of our own games. */}
+                {!season && kidPick && blockedForMinors(pick.url) ? (
+                    <li data-kid-only="" className="col-span-3">
+                        <Billboard game={kidPick} onOpen={() => track(kidPick.id, 0)} />
+                    </li>
+                ) : null}
                 {games.map((g, i) => (
                     <li key={g.id} className={featuredCell(i)}>
                         <GameTile game={g} onOpen={() => track(g.id, i + 1)} priority={i < 6} isNew={isNewGame(g, today)} />

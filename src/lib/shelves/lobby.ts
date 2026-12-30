@@ -6,6 +6,7 @@
 import { PROMOTED_AGE, minAge } from '@/src/data/age-ratings';
 import { playComboGames } from '@/src/data/playcombo-games';
 import { isAdWalledGame, type PlayComboCategoryId, type PlayComboGame } from '@/src/data/playcombo';
+import { blockedForMinors } from '@/src/lib/catalog/minor-blocked';
 import { HOME_EXCLUDED, onHome } from './home-excluded';
 import { SHELF_MIN, type HomeShelves } from './shared';
 
@@ -13,6 +14,8 @@ export { HOME_EXCLUDED, onHome };
 
 export interface Lobby {
     pick: PlayComboGame | null;
+    /** The billboard for a player known to be under 18, when `pick` is a frame they never get (minor-blocked.ts): one of our own games. */
+    kidPick: PlayComboGame | null;
     /** Small tiles around the billboard, so the first screen is full of games (as Poki and CrazyGames do). */
     featured: PlayComboGame[];
     top: PlayComboGame[];
@@ -88,6 +91,9 @@ export function buildLobby(day: string, hidden: ReadonlySet<string> = new Set(),
     const dayNumber = Math.floor(Date.parse(`${day}T00:00:00.000Z`) / 86_400_000);
     // A step that shares no factor with the pool, so neighbours in the ranking are days apart.
     const pick = pool.length ? pool[(dayNumber * 37) % pool.length] : null;
+    // Our own games track nobody: one of them stands in for a child whose billboard would be a blocked frame.
+    const own = playComboGames.filter((g) => g.url.startsWith('/g/') && !hidden.has(g.id) && !HOME_EXCLUDED.has(g.id) && age(g) === 0);
+    const kidPick = pick && blockedForMinors(pick.url) && own.length ? own[(dayNumber * 37) % own.length] : null;
     // The tiles turn with the day too, and never repeat the billboard or the top ten.
     const taken = new Set([pick?.id, ...top.map((g) => g.id)]);
     const rest = pool.filter((g) => !taken.has(g.id));
@@ -102,7 +108,7 @@ export function buildLobby(day: string, hidden: ReadonlySet<string> = new Set(),
     const inRow = (category: PlayComboCategoryId) => shown.filter((g) => g.category === category).sort((a, b) => Number(isAdWalledGame(a)) - Number(isAdWalledGame(b)));
     const rows = ROWS.map((category) => ({ category, games: inRow(category).slice(0, ROW_SIZE).map(trim) })).filter((r) => r.games.length >= SHELF_MIN);
     const together = TOGETHER_IDS.map((id) => shown.find((g) => g.id === id)).filter((g): g is PlayComboGame => Boolean(g));
-    return { pick: pick && trim(pick), featured: featured.map(trim), top: top.map(trim), together: together.length >= SHELF_MIN ? together.map(trim) : [], rows };
+    return { pick: pick && trim(pick), kidPick: kidPick && trim(kidPick), featured: featured.map(trim), top: top.map(trim), together: together.length >= SHELF_MIN ? together.map(trim) : [], rows };
 }
 
 // isNewGame lives in ./shared: it runs in the browser, and this module

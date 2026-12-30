@@ -129,7 +129,7 @@ export default function HomePage({ shelves, lobby, categories, seasonPicks, toda
               screen is playable. The season is one festive row; its full
               showcase is on /events. */}
           <CategoryStrip categories={categories} />
-          {lobby.pick ? <FeaturedMosaic pick={lobby.pick} games={lobby.featured} today={today} season={mosaicSeason} /> : null}
+          {lobby.pick ? <FeaturedMosaic pick={lobby.pick} kidPick={lobby.kidPick} games={lobby.featured} today={today} season={mosaicSeason} /> : null}
           {/* Chip's snow plow over the tiles above: a tiny starter; the show loads later, when idle, at most once a day. */}
           {lobby.pick ? <SnowPlowLoader /> : null}
           {/* Under the first games, still on the first screen: no game tile moves down for it. */}
