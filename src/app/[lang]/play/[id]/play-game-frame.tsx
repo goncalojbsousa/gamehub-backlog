@@ -28,6 +28,8 @@ import { safeAge } from '@/src/lib/player/age';
 import { useTimeGuard } from '@/src/components/play/use-time-guard';
 import { TimeGuardPanel } from '@/src/components/play/time-guard-panel';
 import { usePlaySession } from '@/src/components/play/use-play-session';
+import { useAchievements } from '@/src/components/achievements/use-achievements';
+import type { Achievement } from '@/src/lib/achievements/standard';
 import { frameSandbox } from '@/src/lib/player/sandbox';
 import { blockedForMinors } from '@/src/lib/catalog/minor-blocked';
 import type { ShareTarget } from '@/src/components/share/share-sheet';
@@ -35,6 +37,7 @@ import { beats, pointsToBeat } from '@/src/lib/share/compare';
 import { authHeaders } from '@/src/lib/player/sync';
 import { PinButton } from '@/src/components/play/pin-button';
 import { controlsFor, type Control } from '@/src/lib/catalog/controls';
+import { optional } from '@/src/lib/perf/optional';
 import { useInstall } from '@/src/lib/perf/install';
 import { ColorVisionFilters, ColorVisionPicker, colorVisionFilter, useColorVision } from '@/src/components/play/color-vision';
 import { lockCurrentOrientation, unlockOrientation, useScreenAwake } from '@/src/components/play/use-screen-awake';
@@ -84,6 +87,16 @@ const ShareSheet = dynamic(() => import('@/src/components/share/share-sheet').th
 // Game saves (doc 100 §5): only when two machines went apart, or a new round starts while an unfinished one is kept.
 const SaveChoice = dynamic(() => import('@/src/components/saves/save-panel').then((m) => m.SaveChoice), { ssr: false });
 const FreshRoundNote = dynamic(() => import('@/src/components/saves/save-panel').then((m) => m.FreshRoundNote), { ssr: false });
+// Achievements (doc 154): one file after the page is up, only for a game that has a set.
+const achievementParts = () => import('@/src/components/achievements/play-achievements');
+const AchievementRow = dynamic(() => optional(achievementParts().then((m) => m.AchievementRow)), {
+    ssr: false,
+    loading: () => <div className="mt-3 min-h-[5.75rem] rounded-xl bg-color_sec lg:min-h-[3.25rem]" aria-hidden />,
+});
+const AchievementToast = dynamic(() => optional(achievementParts().then((m) => m.AchievementToast)), { ssr: false });
+const RoundAchievements = dynamic(() => optional(achievementParts().then((m) => m.RoundAchievements)), { ssr: false });
+const AchievementSheet = dynamic(() => optional(achievementParts().then((m) => m.AchievementSheet)), { ssr: false });
+const NO_ACHIEVEMENTS: readonly Achievement[] = [];
 // Khoảnh khắc Game9K (doc 48): only after "Gửi khoảnh khắc" is pressed.
 const MomentSheet = dynamic(() => import('@/src/components/moments/moment-sheet'), { ssr: false });
 
@@ -130,7 +143,7 @@ function titleSizeClass(title: string): string {
     return 'text-lg sm:text-xl lg:text-2xl';
 }
 
-export default function PlayGameFrame({ game, own, ownControls = null, suggestions, more = [], credit, age, board = null, notes = null, guide = null, education = null, news = null }: { game: PlayComboGame; /** One of Game9K's own games. */ own: boolean; /** Its controls (OWN_GAME_PLAY): looked up on the server, so the page does not carry the list of every game. */ ownControls?: Control[] | null; suggestions: GameSuggestion[]; more?: GameSuggestion[]; credit?: GameCredit | null; age: MinAge; board?: ScoreOrder | null; /** G7: the studio's devlog, server-rendered, under the summary. */ notes?: React.ReactNode; /** Doc 94: Chip and the link to the game's guide, server-rendered, under the frame. */ guide?: React.ReactNode; /** "Game giáo dục", server-rendered: in the side column on laptops, under "Game giống thế này" on phones. */ education?: React.ReactNode; /** "Bài khác của Chip" with this game's guide first, above the footer. */ news?: React.ReactNode }) {
+export default function PlayGameFrame({ game, own, ownControls = null, suggestions, more = [], credit, age, board = null, achievements = NO_ACHIEVEMENTS, notes = null, guide = null, education = null, news = null }: { game: PlayComboGame; /** One of Game9K's own games. */ own: boolean; /** Its controls (OWN_GAME_PLAY): looked up on the server, so the page does not carry the list of every game. */ ownControls?: Control[] | null; suggestions: GameSuggestion[]; more?: GameSuggestion[]; credit?: GameCredit | null; age: MinAge; board?: ScoreOrder | null; /** Doc 154: the game's achievements in the page's language; empty for a game without a set. */ achievements?: readonly Achievement[]; /** G7: the studio's devlog, server-rendered, under the summary. */ notes?: React.ReactNode; /** Doc 94: Chip and the link to the game's guide, server-rendered, under the frame. */ guide?: React.ReactNode; /** "Game giáo dục", server-rendered: in the side column on laptops, under "Game giống thế này" on phones. */ education?: React.ReactNode; /** "Bài khác của Chip" with this game's guide first, above the footer. */ news?: React.ReactNode }) {
     const { t, locale } = useLanguage();
     const router = useRouter();
     // "Chip đố bạn" is written in vi and en; the other languages read the English one.
@@ -338,7 +351,11 @@ export default function PlayGameFrame({ game, own, ownControls = null, suggestio
     }, [game.id, identity]);
     // P0: allow-same-origin only where it cannot reach Game9K's own origin (src/lib/player/sandbox.ts).
     const sandbox = useMemo(() => frameSandbox(game.url, typeof window === 'undefined' ? '' : window.location.origin, own), [game.url, own]);
-    const session = usePlaySession(game.id, game.url, frameRef, sandbox.opaque);
+    const earned = useAchievements(game.id, achievements);
+    const [setOpen, setSetOpen] = useState(false);
+    const openSet = () => setSetOpen(true);
+    const closeSet = useCallback(() => setSetOpen(false), []);
+    const session = usePlaySession(game.id, game.url, frameRef, sandbox.opaque, earned);
     const { frameStarted } = session;
     const trackRef = useRef(session.track);
     trackRef.current = session.track;
@@ -684,6 +701,8 @@ export default function PlayGameFrame({ game, own, ownControls = null, suggestio
                                 </button>
                             ) : null}
 
+                            {earned.toast ? <AchievementToast item={earned.toast} corner={theater || nativeFull} /> : null}
+
                             <TimeGuardPanel state={guard.state} onDismissWarn={guard.dismissWarn} onDismissNudge={guard.dismissNudge} />
 
                             {/* Until the frame mounts, a box of its size holds the place: nothing under it jumps (CLS). */}
@@ -788,6 +807,7 @@ export default function PlayGameFrame({ game, own, ownControls = null, suggestio
                             )}
                         </div>
                         {wide === false ? <div className="mt-3 flex flex-wrap items-center gap-2">{backlogControls}</div> : null}
+                        {achievements.length ? <AchievementRow set={achievements} earned={earned.earned} onOpen={openSet} /> : null}
                         {own ? (
                             <OwnGameStrip
                                 gameSlug={game.id}
@@ -952,9 +972,12 @@ export default function PlayGameFrame({ game, own, ownControls = null, suggestio
                     gameSlug={game.id}
                     category={game.category}
                     onOpenBoard={board ? openBoard : undefined}
+                    achievements={earned.fresh.length ? <RoundAchievements set={achievements} earned={earned.earned ?? {}} fresh={earned.fresh} onOpen={openSet} /> : null}
                     ageAsk={session.ageAsk ? { onDone: session.dismissAgeAsk } : null}
                 />
             ) : null}
+
+            {setOpen ? overStage(<AchievementSheet game={gameTitle(game, t)} set={achievements} earned={earned.earned ?? {}} onClose={closeSet} />) : null}
 
             {shareTarget ? overStage(<ShareSheet target={shareTarget} surface="A4" onClose={() => setShareTarget(null)} />) : null}
             {momentOpen

@@ -2,14 +2,21 @@
     'use strict';
     var $ = function (id) { return document.getElementById(id); };
     var ROUND_MS = 60000, PENALTY_MS = 3000;
-    var score, streak, solved, locked, run = 0;
+    var score, streak, solved, missed, locked, run = 0;
     $('l1').textContent = T('Giây', 'Seconds');
     $('l2').textContent = T('Chuỗi đúng', 'Streak');
     $('l3').textContent = T('Điểm', 'Score');
     var clock = Clock(function (ms) {
         $('time').textContent = Math.max(0, Math.ceil((ROUND_MS - ms) / 1000));
-        if (ms >= ROUND_MS) { clock.stop(); round.end(score); dress(); }
+        if (ms < ROUND_MS) return;
+        clock.stop();
+        // The whole 60 seconds without a miss: known only now.
+        if (!missed && solved >= 10) earned('no-mistakes');
+        if (!missed && solved >= 30) earned('thirty-clean');
+        round.end(score); dress();
     });
+    /** Doc 154: src/data/achievements/g9k-tinh-nham.json. A g9k.js kept from before has no achieve(). */
+    function earned(id) { if (window.G9K && G9K.achieve) G9K.achieve(id); }
     var rnd = function (a, b) { return a + Math.floor(Math.random() * (b - a + 1)); };
     var multiplier = function () { return Math.min(5, 1 + Math.floor(streak / 3)); };
 
@@ -53,10 +60,14 @@
         if (right) {
             score += 10 * multiplier();
             streak++; solved++;
+            if (streak === 3) earned('times-two');
+            if (streak === 5) earned('five-in-a-row');
+            if (streak === 12) earned('times-five');
+            if (solved === 20) earned('twenty-right');
             $('score').textContent = num(score);
             $('note').textContent = '';
         } else {
-            streak = 0;
+            streak = 0; missed++;
             clock.add(PENALTY_MS);
             $('note').textContent = T('Đáp án: ', 'Answer: ') + answer + T(' · trừ 3 giây', ' · 3 seconds lost');
         }
@@ -69,6 +80,7 @@
 
     function setTwo(on) {
         two = on;
+        if (window.G9K && G9K.together) G9K.together(on);
         game.chip.hint = on ? '' : SOLO_HINT; // bong bóng của Chip sẽ che bàn phím của một người
         document.body.classList.toggle('two', on);
     }
@@ -115,7 +127,7 @@
         chip: { hint: SOLO_HINT },
         start: function () {
             if (two) return MathDuo.play({ levels: levels, ms: ROUND_MS, onEnd: duoOver });
-            run++; score = 0; streak = 0; solved = 0;
+            run++; score = 0; streak = 0; solved = 0; missed = 0;
             $('score').textContent = '0'; $('note').textContent = '';
             clock.start(); ask();
         },

@@ -7068,6 +7068,48 @@ const en: Catalogue = {
         "Write one sentence and Chip acts it out as a cartoon on a vintage TV. You are the director.",
     "owngame.g9k-chip-drill.title":
         "Chip's Deep Drill",
+    "ach.title":
+        "Achievements",
+    "ach.count":
+        "Achievements {n}/{total}",
+    "ach.toTry":
+        "{total} achievements to try",
+    "ach.see":
+        "View",
+    "ach.seeAll":
+        "See the full set",
+    "ach.next":
+        "Try next",
+    "ach.sheet":
+        "Achievements · {game}",
+    "ach.progress":
+        "{n} of {total} earned",
+    "ach.tier.start":
+        "Getting started",
+    "ach.tier.skilled":
+        "Skilled",
+    "ach.tier.master":
+        "Mastered",
+    "ach.got":
+        "Achievement: {name}",
+    "ach.new":
+        "New achievement",
+    "ach.earned":
+        "Earned",
+    "ach.today":
+        "Today",
+    "ach.byGame":
+        "Achievements by game",
+    "ach.earnedCount":
+        "Achievements earned: {n}",
+    "ach.masteredCount":
+        "Games mastered: {n}",
+    "ach.each":
+        "Each game has {total} things to try.",
+    "ach.empty":
+        "Play a round of {game} to get your first achievement.",
+    "ach.cardNext":
+        "{n}/{total} · try next: {name}",
 };
 
 export default en;

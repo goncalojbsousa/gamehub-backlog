@@ -18,7 +18,7 @@
 
 import dynamic from 'next/dynamic';
 import { optional } from '@/src/lib/perf/optional';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { isBigResult, resultLine, shownBest, topPercent } from '@/src/components/play/play-extras';
 import { useLanguage } from '@/src/context/languageContext';
 import { earlyStep, type NextStepGame, type TimeFacts } from '@/src/lib/chip/next-step';
@@ -93,6 +93,8 @@ interface ResultCardProps {
     category?: string;
     /** Bảng xếp hạng: opens the game's board (beside or under the game). */
     onOpenBoard?: () => void;
+    /** Doc 154: the new achievements of this round and the next one to try; nothing when the round brought none. */
+    achievements?: ReactNode;
     /** D3b: ask a guest "Bạn bao nhiêu tuổi?" on this card (device only). */
     ageAsk?: { onDone: () => void } | null;
 }
@@ -265,6 +267,8 @@ export function ResultCard(props: ResultCardProps) {
                         {props.challengeLine.text}
                     </p>
                 ) : null}
+
+                {props.achievements}
 
                 <div className="mt-4 flex flex-wrap items-center gap-2 text-sm">
                     {result.xp > 0 ? (

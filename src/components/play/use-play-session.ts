@@ -32,6 +32,7 @@ import { NOTE_LIMITS } from '@/src/lib/learn/standard';
 import type { SaveLink, SaveMessage, SaveSide } from '@/src/lib/saves/link';
 import type { ActiveIdentity } from '@/src/lib/player/types';
 import type { ResultStat } from '@/src/lib/player/result-stats';
+import type { AchievementEar } from '@/src/components/achievements/use-achievements';
 import type { RoundResult } from './result-card';
 
 const SAVE_PROMPT_META = 'savePrompt';
@@ -113,8 +114,10 @@ function keepProgress() {
  * `opaqueFrame`: the frame is sandboxed without allow-same-origin, so its
  * messages come from the origin "null"; they are still only taken from our
  * own frame window.
+ *
+ * `achievements`: told of the game's achievements and of where its rounds start and end (doc 154).
  */
-export function usePlaySession(gameSlug: string, gameUrl: string, frameRef: RefObject<HTMLIFrameElement | null>, opaqueFrame = false): PlaySession {
+export function usePlaySession(gameSlug: string, gameUrl: string, frameRef: RefObject<HTMLIFrameElement | null>, opaqueFrame = false, achievements?: AchievementEar): PlaySession {
     const player = useOptionalPlayer();
     const record = player?.record;
     const identityKind = player?.identity?.kind ?? null;
@@ -139,6 +142,8 @@ export function usePlaySession(gameSlug: string, gameUrl: string, frameRef: RefO
     /** Notes this page view has already passed on (docs/nghiep-vu/101). */
     const learnt = useRef(new Set<string>());
     const keeper = useRef(player);
+    const ear = useRef(achievements);
+    ear.current = achievements;
     /** Game saves (docs/nghiep-vu/100) of the current frame, and those waiting to know who plays. */
     const saves = useRef<Promise<SaveLink> | null>(null);
     const waiting = useRef<((id: ActiveIdentity) => void)[]>([]);
@@ -374,6 +379,8 @@ export function usePlaySession(gameSlug: string, gameUrl: string, frameRef: RefO
                 void import('@/src/lib/learn/device').then((m) => m.keepNote(p, gameSlug, msg.id)).catch(() => learnt.current.delete(key));
                 return;
             }
+            // Doc 154: only the ids of this game's own set are kept (use-achievements.ts).
+            if (msg.type === 'achieve') return ear.current?.earn(msg.id);
             if (msg.type === 'load' || msg.type === 'save' || msg.type === 'restore') return onSave(msg);
             if (msg.type === 'round_kept') return setRoundKept(freshReason(window.location.search));
             if (msg.type === 'loading') {
@@ -403,8 +410,10 @@ export function usePlaySession(gameSlug: string, gameUrl: string, frameRef: RefO
                 // Restarted inside the game with the light card still up: this round, its score and its
                 // time (D3 limits) count like any other. The card stays until the next one replaces it.
                 resultOpen.current = false;
+                ear.current?.roundStarted();
                 void record?.({ kind: 'play', type: 'ROUND_START', gameSlug });
             } else {
+                ear.current?.roundEnded();
                 void finishRound(msg.score, msg.stats);
             }
         };

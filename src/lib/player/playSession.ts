@@ -111,6 +111,8 @@ export type SdkMessage =
     | { type: 'error'; kind: string }
     /** A note for the study notebook: its id only, kept when Game9K has approved it for that game (src/lib/learn). */
     | { type: 'learn'; id: string }
+    /** An achievement of the game (doc 154): its id only, kept when it is in that game's set (src/lib/achievements). */
+    | { type: 'achieve'; id: string }
     /** Global game saves (docs/nghiep-vu/100): `state` is the game's own JSON text, never read here. `old`: what it kept by itself before. */
     | { type: 'load'; old: { state: string; progress: number | null; savedAt: string } | null }
     | { type: 'save'; state: string; progress: number | null; restart: boolean }
@@ -167,9 +169,9 @@ export function parseSdkMessage(data: unknown, origin: string, allowedOrigins: r
         const kind = (data as { kind?: unknown }).kind;
         return { type: 'error', kind: typeof kind === 'string' && ERROR_KIND_RE.test(kind) ? kind : 'Error' };
     }
-    if (type === 'g9k:learn') {
+    if (type === 'g9k:learn' || type === 'g9k:achieve') {
         const id = (data as { id?: unknown }).id;
-        return typeof id === 'string' && NOTE_ID_RE.test(id) ? { type: 'learn', id } : null;
+        return typeof id === 'string' && NOTE_ID_RE.test(id) ? { type: type === 'g9k:learn' ? 'learn' : 'achieve', id } : null;
     }
     if (type === 'g9k:save') {
         const { state, progress, restart } = data as { state?: unknown; progress?: unknown; restart?: unknown };

@@ -1,0 +1,197 @@
+{
+  "version": 1,
+  "achievements": [
+    {
+      "id": "five-in-a-row",
+      "tier": "start",
+      "title": {
+        "vi": "Năm câu liền",
+        "en": "Five in a row",
+        "zh": "连对五题",
+        "es": "Cinco seguidas",
+        "hi": "लगातार पाँच",
+        "ar": "خمس متتالية",
+        "fr": "Cinq d’affilée",
+        "pt": "Cinco seguidas",
+        "ru": "Пять подряд",
+        "ja": "5問連続",
+        "ko": "다섯 문제 연속",
+        "it": "Cinque di fila"
+      },
+      "text": {
+        "vi": "Đúng 5 câu liên tiếp",
+        "en": "Get 5 right answers in a row",
+        "zh": "连续答对5题",
+        "es": "Acierta 5 respuestas seguidas",
+        "hi": "लगातार 5 सही जवाब दें",
+        "ar": "أجب عن 5 أسئلة متتالية إجابة صحيحة",
+        "fr": "Donner 5 bonnes réponses d’affilée",
+        "pt": "Acerte 5 respostas seguidas",
+        "ru": "Дать 5 верных ответов подряд",
+        "ja": "5問続けて正解する",
+        "ko": "5문제를 연속으로 맞히기",
+        "it": "Dai 5 risposte giuste di fila"
+      }
+    },
+    {
+      "id": "times-two",
+      "tier": "start",
+      "title": {
+        "vi": "Nhân đôi",
+        "en": "Double up",
+        "zh": "翻倍",
+        "es": "Al doble",
+        "hi": "दोगुना",
+        "ar": "مضاعفة",
+        "fr": "Doublé",
+        "pt": "Em dobro",
+        "ru": "Удвоение",
+        "ja": "2倍",
+        "ko": "두 배",
+        "it": "Raddoppio"
+      },
+      "text": {
+        "vi": "Đưa hệ số điểm lên ×2",
+        "en": "Raise the score multiplier to ×2",
+        "zh": "把得分倍数提到×2",
+        "es": "Sube el multiplicador de puntos a ×2",
+        "hi": "अंक गुणक को ×2 तक पहुँचाएँ",
+        "ar": "ارفع مضاعف النقاط إلى ×2",
+        "fr": "Porter le multiplicateur de points à ×2",
+        "pt": "Leve o multiplicador de pontos a ×2",
+        "ru": "Поднять множитель очков до ×2",
+        "ja": "得点の倍率を×2にする",
+        "ko": "점수 배율을 ×2로 올리기",
+        "it": "Porta il moltiplicatore dei punti a ×2"
+      }
+    },
+    {
+      "id": "no-mistakes",
+      "tier": "skilled",
+      "title": {
+        "vi": "Không sai câu nào",
+        "en": "No mistakes",
+        "zh": "一题不错",
+        "es": "Sin fallos",
+        "hi": "कोई गलती नहीं",
+        "ar": "بلا أخطاء",
+        "fr": "Sans faute",
+        "pt": "Sem erros",
+        "ru": "Без ошибок",
+        "ja": "ノーミス",
+        "ko": "실수 없이",
+        "it": "Nessun errore"
+      },
+      "text": {
+        "vi": "Hết 60 giây mà không sai, và đúng từ 10 câu",
+        "en": "Finish the 60 seconds without a miss, with 10 or more right",
+        "zh": "60秒内一题不错，且答对至少10题",
+        "es": "Acaba los 60 segundos sin fallar y con 10 aciertos o más",
+        "hi": "60 सेकंड बिना गलती पूरे करें, 10 या अधिक सही जवाबों के साथ",
+        "ar": "أنهِ 60 ثانية دون خطأ، مع 10 إجابات صحيحة أو أكثر",
+        "fr": "Finir les 60 secondes sans erreur, avec 10 bonnes réponses ou plus",
+        "pt": "Termine os 60 segundos sem errar, com 10 acertos ou mais",
+        "ru": "Пройти 60 секунд без ошибок и дать от 10 верных ответов",
+        "ja": "60秒間ミスなしで、10問以上正解する",
+        "ko": "60초 동안 틀리지 않고 10문제 이상 맞히기",
+        "it": "Finisci i 60 secondi senza errori, con almeno 10 risposte giuste"
+      }
+    },
+    {
+      "id": "times-five",
+      "tier": "skilled",
+      "title": {
+        "vi": "Hệ số ×5",
+        "en": "×5 multiplier",
+        "zh": "×5倍数",
+        "es": "Multiplicador ×5",
+        "hi": "×5 गुणक",
+        "ar": "مضاعف ×5",
+        "fr": "Multiplicateur ×5",
+        "pt": "Multiplicador ×5",
+        "ru": "Множитель ×5",
+        "ja": "倍率×5",
+        "ko": "배율 ×5",
+        "it": "Moltiplicatore ×5"
+      },
+      "text": {
+        "vi": "Đưa hệ số điểm lên mức cao nhất",
+        "en": "Raise the score multiplier to its highest",
+        "zh": "把得分倍数提到最高",
+        "es": "Sube el multiplicador de puntos al máximo",
+        "hi": "अंक गुणक को सबसे ऊपर तक पहुँचाएँ",
+        "ar": "ارفع مضاعف النقاط إلى أعلى حد",
+        "fr": "Porter le multiplicateur de points à son maximum",
+        "pt": "Leve o multiplicador de pontos ao máximo",
+        "ru": "Поднять множитель очков до максимума",
+        "ja": "得点の倍率を最大にする",
+        "ko": "점수 배율을 최고로 올리기",
+        "it": "Porta il moltiplicatore dei punti al massimo"
+      }
+    },
+    {
+      "id": "twenty-right",
+      "tier": "skilled",
+      "title": {
+        "vi": "Hai mươi câu",
+        "en": "Twenty right",
+        "zh": "二十题",
+        "es": "Veinte aciertos",
+        "hi": "बीस सही",
+        "ar": "عشرون إجابة",
+        "fr": "Vingt bonnes réponses",
+        "pt": "Vinte acertos",
+        "ru": "Двадцать верных",
+        "ja": "20問正解",
+        "ko": "스무 문제",
+        "it": "Venti giuste"
+      },
+      "text": {
+        "vi": "Đúng 20 câu trong một lượt",
+        "en": "Get 20 right in one round",
+        "zh": "一局答对20题",
+        "es": "Acierta 20 en una ronda",
+        "hi": "एक राउंड में 20 सही जवाब दें",
+        "ar": "أجب عن 20 سؤالًا إجابة صحيحة في جولة واحدة",
+        "fr": "Donner 20 bonnes réponses en une manche",
+        "pt": "Acerte 20 em uma rodada",
+        "ru": "Дать 20 верных ответов за один раунд",
+        "ja": "1ラウンドで20問正解する",
+        "ko": "한 라운드에서 20문제 맞히기",
+        "it": "Dai 20 risposte giuste in un turno"
+      }
+    },
+    {
+      "id": "thirty-clean",
+      "tier": "master",
+      "title": {
+        "vi": "Ba mươi câu sạch",
+        "en": "Thirty, no misses",
+        "zh": "三十题全对",
+        "es": "Treinta sin fallar",
+        "hi": "तीस, सब सही",
+        "ar": "ثلاثون بلا خطأ",
+        "fr": "Trente sans faute",
+        "pt": "Trinta sem errar",
+        "ru": "Тридцать без ошибок",
+        "ja": "30問ノーミス",
+        "ko": "서른 문제 모두 정답",
+        "it": "Trenta senza errori"
+      },
+      "text": {
+        "vi": "Đúng 30 câu trong một lượt, không sai câu nào",
+        "en": "Get 30 right in one round without a miss",
+        "zh": "一局答对30题，一题不错",
+        "es": "Acierta 30 en una ronda sin fallar ninguna",
+        "hi": "एक राउंड में 30 सही जवाब दें, बिना गलती के",
+        "ar": "أجب عن 30 سؤالًا إجابة صحيحة في جولة واحدة دون خطأ",
+        "fr": "Donner 30 bonnes réponses en une manche, sans erreur",
+        "pt": "Acerte 30 em uma rodada sem errar nenhuma",
+        "ru": "Дать 30 верных ответов за один раунд без ошибок",
+        "ja": "1ラウンドでミスなしで30問正解する",
+        "ko": "한 라운드에서 틀리지 않고 30문제 맞히기",
+        "it": "Dai 30 risposte giuste in un turno, senza errori"
+      }
+    }
+  ]
+}

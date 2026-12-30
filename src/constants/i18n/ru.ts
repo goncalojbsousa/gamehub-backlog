@@ -7068,6 +7068,48 @@ const ru: Catalogue = {
         "Напишите одно предложение, и Chip разыграет его мультфильмом на старом телевизоре. Вы режиссёр.",
     "owngame.g9k-chip-drill.title":
         "Бур Chip",
+    "ach.title":
+        "Достижения",
+    "ach.count":
+        "Достижения {n}/{total}",
+    "ach.toTry":
+        "Достижений для пробы: {total}",
+    "ach.see":
+        "Открыть",
+    "ach.seeAll":
+        "Весь набор",
+    "ach.next":
+        "Попробуй дальше",
+    "ach.sheet":
+        "Достижения · {game}",
+    "ach.progress":
+        "Получено {n} из {total}",
+    "ach.tier.start":
+        "Знакомство",
+    "ach.tier.skilled":
+        "Умение",
+    "ach.tier.master":
+        "Мастерство",
+    "ach.got":
+        "Достижение: {name}",
+    "ach.new":
+        "Новое достижение",
+    "ach.earned":
+        "Получено",
+    "ach.today":
+        "Сегодня",
+    "ach.byGame":
+        "Достижения по играм",
+    "ach.earnedCount":
+        "Получено достижений: {n}",
+    "ach.masteredCount":
+        "Освоено игр: {n}",
+    "ach.each":
+        "В каждой игре есть что попробовать: {total}.",
+    "ach.empty":
+        "Один раунд в {game} — и первое достижение ближе.",
+    "ach.cardNext":
+        "{n}/{total} · дальше: {name}",
 };
 
 export default ru;

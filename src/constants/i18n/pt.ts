@@ -7068,6 +7068,48 @@ const pt: Catalogue = {
         "Escreva uma frase e o Chip a transforma em desenho numa TV antiga. A direção é sua.",
     "owngame.g9k-chip-drill.title":
         "Chip na perfuração",
+    "ach.title":
+        "Conquistas",
+    "ach.count":
+        "Conquistas {n}/{total}",
+    "ach.toTry":
+        "{total} conquistas para tentar",
+    "ach.see":
+        "Ver",
+    "ach.seeAll":
+        "Ver todas",
+    "ach.next":
+        "Tente a seguir",
+    "ach.sheet":
+        "Conquistas · {game}",
+    "ach.progress":
+        "{n} de {total} alcançadas",
+    "ach.tier.start":
+        "Primeiros passos",
+    "ach.tier.skilled":
+        "Com prática",
+    "ach.tier.master":
+        "Domínio",
+    "ach.got":
+        "Conquista: {name}",
+    "ach.new":
+        "Nova conquista",
+    "ach.earned":
+        "Alcançada",
+    "ach.today":
+        "Hoje",
+    "ach.byGame":
+        "Conquistas por jogo",
+    "ach.earnedCount":
+        "Conquistas alcançadas: {n}",
+    "ach.masteredCount":
+        "Jogos dominados: {n}",
+    "ach.each":
+        "Cada jogo tem {total} coisas para tentar.",
+    "ach.empty":
+        "Jogue uma rodada de {game} para ganhar sua primeira conquista.",
+    "ach.cardNext":
+        "{n}/{total} · a seguir: {name}",
 };
 
 export default pt;

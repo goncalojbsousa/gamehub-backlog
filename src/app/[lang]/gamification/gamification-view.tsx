@@ -11,9 +11,16 @@ import { useArcadeGames } from '@/src/lib/arcadeClient';
 import { ProgressPanel } from '@/src/components/progress/progress-panel';
 import { TodayPanel } from '@/src/components/progress/today-panel';
 import { BadgesPanel } from '@/src/components/progress/badges-panel';
-import { MyGroupBadges } from './group-badges/badges-view';
+import type { AchievementGame } from '@/src/lib/achievements/catalog';
 import { JourneyMap } from './journey-map/journey-map';
 
+// Doc 154 · loaded after the page: it waits for this device's book anyway. Its box keeps the place.
+const GamesPanel = dynamic(() => import('@/src/components/achievements/games-panel').then((m) => m.GamesPanel), {
+  ssr: false,
+  loading: () => <div className="min-h-48 rounded-lg border border-border_detail bg-color_sec" aria-hidden />,
+});
+// Signed-in players only, after their own request: never part of the first load.
+const MyGroupBadges = dynamic(() => import('./group-badges/badges-view').then((m) => m.MyGroupBadges), { ssr: false });
 const PassportInvite = dynamic(() => import('@/src/components/year-passport/invite'), { ssr: false });
 
 /**
@@ -24,7 +31,8 @@ const PassportInvite = dynamic(() => import('@/src/components/year-passport/invi
  *
  *  1. **Your journey** — level, XP progress, hearts, streak, badges and the
  *     last 20 ledger entries (read from `/api/gamification/me`).
- *  2. **Friend groups** — the old family corner moved to `/friends` (spec C3);
+ *  2. **Achievements by game** (doc 154) — this device's, joined with the account's.
+ *  3. **Friend groups** — the old family corner moved to `/friends` (spec C3);
  *     only a link card remains here, kept at `#family` for old links.
  *
  * Errors are shown inline — the page never dead-ends.
@@ -67,7 +75,8 @@ function eventLabel(t: (key: never) => string, type: string): string {
   return key ? t(key as never) : type;
 }
 
-export default function GamificationView() {
+/** `achievements`: the games that have a set, from the server. */
+export default function GamificationView({ achievements }: { achievements: AchievementGame[] }) {
   const { t } = useLanguage();
   const { isAuthenticated, isLoading } = useUser();
 
@@ -129,6 +138,7 @@ export default function GamificationView() {
             <PassportInvite />
             <BadgesPanel />
             <ProgressPanel />
+            <GamesPanel games={achievements} />
 
           {isLoading && !me ? null : !isAuthenticated && !isLoading ? (
             <div className="rounded-lg border border-border_detail bg-color_sec p-8 text-center">

@@ -7070,6 +7070,48 @@ const vi = {
         "Viết một câu, Chip diễn thành phim hoạt hình trên chiếc tivi cổ. Bạn là đạo diễn.",
     "owngame.g9k-chip-drill.title":
         "Chip Khoan Lòng Đất",
+    "ach.title":
+        "Thành tựu",
+    "ach.count":
+        "Thành tựu {n}/{total}",
+    "ach.toTry":
+        "{total} thành tựu để thử",
+    "ach.see":
+        "Xem",
+    "ach.seeAll":
+        "Xem cả bộ",
+    "ach.next":
+        "Thử tiếp",
+    "ach.sheet":
+        "Thành tựu · {game}",
+    "ach.progress":
+        "Đã đạt {n} trên {total}",
+    "ach.tier.start":
+        "Làm quen",
+    "ach.tier.skilled":
+        "Thành thạo",
+    "ach.tier.master":
+        "Làm chủ",
+    "ach.got":
+        "Đạt thành tựu: {name}",
+    "ach.new":
+        "Thành tựu mới",
+    "ach.earned":
+        "Đã đạt",
+    "ach.today":
+        "Hôm nay",
+    "ach.byGame":
+        "Thành tựu theo game",
+    "ach.earnedCount":
+        "Đã đạt {n} thành tựu",
+    "ach.masteredCount":
+        "Đã làm chủ {n} game",
+    "ach.each":
+        "Mỗi game có {total} việc để thử.",
+    "ach.empty":
+        "Chơi một lượt {game} để lấy thành tựu đầu tiên.",
+    "ach.cardNext":
+        "{n}/{total} · thử tiếp: {name}",
 };
 
 export type TranslationKey = keyof typeof vi;

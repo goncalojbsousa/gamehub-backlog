@@ -7068,6 +7068,48 @@ const fr: Catalogue = {
         "Écris une phrase et Chip la joue en dessin animé sur une vieille télé. C'est toi qui réalises.",
     "owngame.g9k-chip-drill.title":
         "Chip foreur",
+    "ach.title":
+        "Succès",
+    "ach.count":
+        "Succès {n}/{total}",
+    "ach.toTry":
+        "{total} succès à tenter",
+    "ach.see":
+        "Voir",
+    "ach.seeAll":
+        "Voir toute la série",
+    "ach.next":
+        "À tenter ensuite",
+    "ach.sheet":
+        "Succès · {game}",
+    "ach.progress":
+        "{n} sur {total} obtenus",
+    "ach.tier.start":
+        "Premiers pas",
+    "ach.tier.skilled":
+        "À l’aise",
+    "ach.tier.master":
+        "Maîtrise",
+    "ach.got":
+        "Succès obtenu : {name}",
+    "ach.new":
+        "Nouveau succès",
+    "ach.earned":
+        "Obtenu",
+    "ach.today":
+        "Aujourd’hui",
+    "ach.byGame":
+        "Succès par jeu",
+    "ach.earnedCount":
+        "Succès obtenus : {n}",
+    "ach.masteredCount":
+        "Jeux maîtrisés : {n}",
+    "ach.each":
+        "Chaque jeu propose {total} choses à tenter.",
+    "ach.empty":
+        "Une manche de {game} pour obtenir le premier succès.",
+    "ach.cardNext":
+        "{n}/{total} · ensuite : {name}",
 };
 
 export default fr;

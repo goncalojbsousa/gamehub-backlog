@@ -1,0 +1,197 @@
+{
+  "version": 1,
+  "achievements": [
+    {
+      "id": "tile-128",
+      "tier": "start",
+      "title": {
+        "vi": "Ô 128",
+        "en": "128 tile",
+        "zh": "128方块",
+        "es": "Ficha 128",
+        "hi": "128 की टाइल",
+        "ar": "مربع 128",
+        "fr": "Tuile 128",
+        "pt": "Peça 128",
+        "ru": "Плитка 128",
+        "ja": "128のタイル",
+        "ko": "128 타일",
+        "it": "Tessera 128"
+      },
+      "text": {
+        "vi": "Ghép được một ô 128",
+        "en": "Merge tiles into a 128",
+        "zh": "合成一个128方块",
+        "es": "Combina fichas hasta formar un 128",
+        "hi": "टाइलें मिलाकर 128 की टाइल बनाएँ",
+        "ar": "ادمج المربعات لتكوين مربع 128",
+        "fr": "Fusionner des tuiles pour obtenir un 128",
+        "pt": "Junte peças até formar um 128",
+        "ru": "Соединить плитки и получить 128",
+        "ja": "タイルを合体させて128を作る",
+        "ko": "타일을 합쳐 128 만들기",
+        "it": "Unisci le tessere fino a ottenere 128"
+      }
+    },
+    {
+      "id": "first-thousand",
+      "tier": "start",
+      "title": {
+        "vi": "Nghìn điểm đầu",
+        "en": "First thousand",
+        "zh": "第一个一千分",
+        "es": "Los primeros mil",
+        "hi": "पहले हज़ार अंक",
+        "ar": "أول ألف نقطة",
+        "fr": "Premiers mille points",
+        "pt": "Os primeiros mil",
+        "ru": "Первая тысяча",
+        "ja": "はじめての1000点",
+        "ko": "첫 1000점",
+        "it": "I primi mille"
+      },
+      "text": {
+        "vi": "Đạt 1.000 điểm trong một lượt",
+        "en": "Score 1,000 points in one round",
+        "zh": "一局拿到1000分",
+        "es": "Consigue 1000 puntos en una ronda",
+        "hi": "एक राउंड में 1,000 अंक पाएँ",
+        "ar": "اجمع 1000 نقطة في جولة واحدة",
+        "fr": "Atteindre 1 000 points en une manche",
+        "pt": "Faça 1.000 pontos em uma rodada",
+        "ru": "Набрать 1000 очков за один раунд",
+        "ja": "1ラウンドで1000点を取る",
+        "ko": "한 라운드에서 1000점 얻기",
+        "it": "Fai 1000 punti in un turno"
+      }
+    },
+    {
+      "id": "tile-512",
+      "tier": "skilled",
+      "title": {
+        "vi": "Ô 512",
+        "en": "512 tile",
+        "zh": "512方块",
+        "es": "Ficha 512",
+        "hi": "512 की टाइल",
+        "ar": "مربع 512",
+        "fr": "Tuile 512",
+        "pt": "Peça 512",
+        "ru": "Плитка 512",
+        "ja": "512のタイル",
+        "ko": "512 타일",
+        "it": "Tessera 512"
+      },
+      "text": {
+        "vi": "Ghép được một ô 512",
+        "en": "Merge tiles into a 512",
+        "zh": "合成一个512方块",
+        "es": "Combina fichas hasta formar un 512",
+        "hi": "टाइलें मिलाकर 512 की टाइल बनाएँ",
+        "ar": "ادمج المربعات لتكوين مربع 512",
+        "fr": "Fusionner des tuiles pour obtenir un 512",
+        "pt": "Junte peças até formar um 512",
+        "ru": "Соединить плитки и получить 512",
+        "ja": "タイルを合体させて512を作る",
+        "ko": "타일을 합쳐 512 만들기",
+        "it": "Unisci le tessere fino a ottenere 512"
+      }
+    },
+    {
+      "id": "keep-corner",
+      "tier": "skilled",
+      "title": {
+        "vi": "Giữ góc",
+        "en": "Hold the corner",
+        "zh": "守住角落",
+        "es": "Dueño de la esquina",
+        "hi": "कोना थामे रखें",
+        "ar": "احتفظ بالزاوية",
+        "fr": "Garder le coin",
+        "pt": "Dono do canto",
+        "ru": "Держать угол",
+        "ja": "角をキープ",
+        "ko": "구석 지키기",
+        "it": "Tieni l’angolo"
+      },
+      "text": {
+        "vi": "Ô lớn nhất nằm ở một góc khi hết lượt, và từ 256 trở lên",
+        "en": "End the round with your biggest tile in a corner, 256 or more",
+        "zh": "一局结束时，最大的方块在角落，且不小于256",
+        "es": "Termina la ronda con la ficha más alta en una esquina, de 256 o más",
+        "hi": "राउंड के अंत में सबसे बड़ी टाइल किसी कोने में हो, 256 या उससे ऊपर",
+        "ar": "أنهِ الجولة وأكبر مربع في إحدى الزوايا، بقيمة 256 أو أكثر",
+        "fr": "Finir la manche avec la plus grande tuile dans un coin, 256 ou plus",
+        "pt": "Termine a rodada com a maior peça em um canto, de 256 ou mais",
+        "ru": "Закончить раунд с самой большой плиткой в углу, от 256",
+        "ja": "ラウンド終了時に一番大きいタイルが角にある（256以上）",
+        "ko": "라운드가 끝날 때 가장 큰 타일이 구석에 있고 256 이상",
+        "it": "Finisci il turno con la tessera più alta in un angolo, da 256 in su"
+      }
+    },
+    {
+      "id": "tile-1024",
+      "tier": "skilled",
+      "title": {
+        "vi": "Ô 1024",
+        "en": "1024 tile",
+        "zh": "1024方块",
+        "es": "Ficha 1024",
+        "hi": "1024 की टाइल",
+        "ar": "مربع 1024",
+        "fr": "Tuile 1024",
+        "pt": "Peça 1024",
+        "ru": "Плитка 1024",
+        "ja": "1024のタイル",
+        "ko": "1024 타일",
+        "it": "Tessera 1024"
+      },
+      "text": {
+        "vi": "Ghép được một ô 1024",
+        "en": "Merge tiles into a 1024",
+        "zh": "合成一个1024方块",
+        "es": "Combina fichas hasta formar un 1024",
+        "hi": "टाइलें मिलाकर 1024 की टाइल बनाएँ",
+        "ar": "ادمج المربعات لتكوين مربع 1024",
+        "fr": "Fusionner des tuiles pour obtenir un 1024",
+        "pt": "Junte peças até formar um 1024",
+        "ru": "Соединить плитки и получить 1024",
+        "ja": "タイルを合体させて1024を作る",
+        "ko": "타일을 합쳐 1024 만들기",
+        "it": "Unisci le tessere fino a ottenere 1024"
+      }
+    },
+    {
+      "id": "tile-2048",
+      "tier": "master",
+      "title": {
+        "vi": "Ô 2048",
+        "en": "2048 tile",
+        "zh": "2048方块",
+        "es": "Ficha 2048",
+        "hi": "2048 की टाइल",
+        "ar": "مربع 2048",
+        "fr": "Tuile 2048",
+        "pt": "Peça 2048",
+        "ru": "Плитка 2048",
+        "ja": "2048のタイル",
+        "ko": "2048 타일",
+        "it": "Tessera 2048"
+      },
+      "text": {
+        "vi": "Ghép được một ô 2048",
+        "en": "Merge tiles into a 2048",
+        "zh": "合成一个2048方块",
+        "es": "Combina fichas hasta formar un 2048",
+        "hi": "टाइलें मिलाकर 2048 की टाइल बनाएँ",
+        "ar": "ادمج المربعات لتكوين مربع 2048",
+        "fr": "Fusionner des tuiles pour obtenir un 2048",
+        "pt": "Junte peças até formar um 2048",
+        "ru": "Соединить плитки и получить 2048",
+        "ja": "タイルを合体させて2048を作る",
+        "ko": "타일을 합쳐 2048 만들기",
+        "it": "Unisci le tessere fino a ottenere 2048"
+      }
+    }
+  ]
+}

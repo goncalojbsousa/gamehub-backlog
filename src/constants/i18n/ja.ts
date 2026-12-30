@@ -7068,6 +7068,48 @@ const ja: Catalogue = {
         "一文を書くと、Chipがレトロなテレビでアニメにしてくれます。監督はあなたです。",
     "owngame.g9k-chip-drill.title":
         "Chipの地底ドリル",
+    "ach.title":
+        "実績",
+    "ach.count":
+        "実績 {n}/{total}",
+    "ach.toTry":
+        "挑戦できる実績 {total}個",
+    "ach.see":
+        "見る",
+    "ach.seeAll":
+        "すべて見る",
+    "ach.next":
+        "次に挑戦",
+    "ach.sheet":
+        "実績 · {game}",
+    "ach.progress":
+        "{total}個中{n}個達成",
+    "ach.tier.start":
+        "はじめの一歩",
+    "ach.tier.skilled":
+        "上達",
+    "ach.tier.master":
+        "マスター",
+    "ach.got":
+        "実績達成：{name}",
+    "ach.new":
+        "新しい実績",
+    "ach.earned":
+        "達成",
+    "ach.today":
+        "今日",
+    "ach.byGame":
+        "ゲーム別の実績",
+    "ach.earnedCount":
+        "達成した実績：{n}",
+    "ach.masteredCount":
+        "マスターしたゲーム：{n}",
+    "ach.each":
+        "どのゲームにも挑戦が{total}個あります。",
+    "ach.empty":
+        "{game}を1回遊んで、最初の実績を手に入れよう。",
+    "ach.cardNext":
+        "{n}/{total} · 次は：{name}",
 };
 
 export default ja;

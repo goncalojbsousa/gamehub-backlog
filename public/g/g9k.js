@@ -30,6 +30,9 @@
  * STUDY NOTEBOOK (optional): G9K.learn('vitamin-c') when the player meets a note of g9k-notes.json.
  * Format and checker: /playground/test-game#study-notes
  *
+ * ACHIEVEMENTS (Game9K's own games for now, docs/nghiep-vu/154): G9K.achieve('tile-512') when it happens; again does no harm.
+ * The ids are in src/data/achievements/<game id>.json. Two people on this device (together) earn none.
+ *
  * SAVES (optional): the player comes back, on any machine, to the level they were on.
  *
  *   G9K.load().then(function (state) { start(state || newGame()); });  // once, before the game starts
@@ -78,6 +81,8 @@
         // Opened on its own (no Game9K page around it): nothing to tell.
         if (framed) window.parent.postMessage(message, '*');
     }
+    /** The id of a note or an achievement. */
+    function goodId(id) { return typeof id === 'string' && /^[a-z0-9][a-z0-9-]{0,39}$/.test(id); }
     /** A whole number, or undefined. */
     function whole(score) {
         if (score === undefined || score === null) return undefined;
@@ -147,8 +152,13 @@
         /** The coming rounds end unreported. */
         together: function (on) { together = on === true; },
         learn: function (id) {
-            if (typeof id !== 'string' || !/^[a-z0-9][a-z0-9-]{0,39}$/.test(id)) return warn('learn() needs the id of a note, such as "vitamin-c".');
+            if (!goodId(id)) return warn('learn() needs the id of a note, such as "vitamin-c".');
             post({ type: 'g9k:learn', id: id });
+        },
+        achieve: function (id) {
+            if (together) return;
+            if (!goodId(id)) return warn('achieve() needs the id of an achievement, such as "tile-512".');
+            post({ type: 'g9k:achieve', id: id });
         },
         /** The player's saved state, or null. Never fails; the game waits for it before it starts. */
         load: function (options) { return saves.load(options || {}); },

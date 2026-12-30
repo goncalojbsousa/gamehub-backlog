@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>154 · Thành tựu từng game: bản xem trước màn hình</title>
+<style>
+:root { --bg:#fafafa; --card:#fff; --ink:#27272a; --mute:#52525b; --line:#e4e4e7; --accent:#2563eb; --accent-soft:#eff6ff; --gold:#b45309; --gold-soft:#fffbeb; --gold-line:#fcd34d; --ok:#15803d; --ok-soft:#f0fdf4; }
+* { box-sizing:border-box; }
+body { margin:0; background:#e9e9ee; color:var(--ink); font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+.page { max-width:1500px; margin:0 auto; padding:28px 24px 60px; }
+h1 { font-size:24px; margin:0 0 4px; } .lead { color:var(--mute); margin:0 0 26px; max-width:760px; }
+.row { display:flex; flex-wrap:wrap; gap:28px; align-items:flex-start; }
+figure { margin:0; } figcaption { margin:0 0 10px; max-width:390px; } figcaption b { display:block; font-size:15px; } figcaption span { color:var(--mute); font-size:13px; }
+.phone { width:390px; height:780px; background:var(--bg); border-radius:28px; border:8px solid #18181b; overflow:hidden; position:relative; display:flex; flex-direction:column; }
+.desk { width:1180px; background:var(--bg); border-radius:14px; border:8px solid #18181b; overflow:hidden; }
+.desk-cap { max-width:1180px; }
+.nav { display:flex; align-items:center; gap:10px; padding:10px 14px; background:var(--card); border-bottom:1px solid var(--line); font-weight:700; }
+.logo { font-weight:800; font-style:italic; font-size:18px; } .logo i { background:var(--accent); color:#fff; padding:0 6px; border-radius:6px; font-style:italic; }
+.nav .sp { flex:1; } .nav small { font-weight:500; color:var(--mute); }
+.pad { padding:14px; }
+.stage { background:#1e1b4b; aspect-ratio:1/1; position:relative; display:grid; place-items:center; padding-top:44px; }
+.board { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; width:78%; padding:8px; background:#312e81; border-radius:12px; }
+.board div { aspect-ratio:1/1; border-radius:8px; display:grid; place-items:center; font-weight:800; font-size:17px; color:#1e1b4b; background:#3f3a8f; }
+.t2{background:#ede9fe!important}.t4{background:#ddd6fe!important}.t8{background:#fde68a!important}.t16{background:#fcd34d!important}.t32{background:#fbbf24!important}.t64{background:#fb923c!important}.t128{background:#f472b6!important}.t256{background:#34d399!important}.t512{background:#22d3ee!important}
+.hud { position:absolute; left:12px; bottom:8px; color:#fff; font-weight:700; font-size:13px; opacity:.9; }
+.toast { position:absolute; top:8px; left:50%; transform:translateX(-50%); display:flex; align-items:center; gap:8px; background:#fff; color:var(--ink); border:1.5px solid var(--gold-line); border-radius:999px; padding:6px 14px 6px 6px; font-size:13px; font-weight:600; box-shadow:0 6px 18px rgba(0,0,0,.25); white-space:nowrap; }
+.medal { flex:none; width:28px; height:28px; border-radius:50%; display:grid; place-items:center; background:var(--gold-soft); border:1.5px solid var(--gold-line); color:var(--gold); }
+.medal svg { width:15px; height:15px; fill:currentColor; }
+.medal.todo { background:#f4f4f5; border-color:var(--line); color:#a1a1aa; }
+.medal.big { width:44px; height:44px; } .medal.big svg { width:24px; height:24px; }
+.medal.master { background:var(--gold); border-color:var(--gold); color:#fff; }
+.under { display:flex; gap:8px; padding:10px 14px; } .btn { min-height:44px; padding:0 14px; border-radius:999px; border:1px solid var(--line); background:var(--card); font:inherit; font-weight:600; color:var(--ink); display:inline-flex; align-items:center; gap:6px; }
+.btn.main { background:var(--accent); border-color:var(--accent); color:#fff; }
+.strip { margin:0 14px; display:flex; align-items:center; gap:10px; min-height:52px; padding:8px 12px; background:var(--card); border:1px solid var(--line); border-radius:14px; }
+.strip b { font-size:14px; } .strip .sp { flex:1; } .strip .go { color:var(--accent); font-weight:700; font-size:13px; }
+.dots { display:flex; gap:5px; } .dots i { width:12px; height:12px; border-radius:50%; background:#e4e4e7; } .dots i.on { background:#f59e0b; }
+.next { margin:10px 14px 0; font-size:13px; color:var(--mute); } .next b { color:var(--ink); }
+.dim { position:absolute; inset:0; background:rgba(24,24,27,.45); }
+.sheet { position:absolute; left:0; right:0; bottom:0; background:var(--card); border-radius:20px 20px 0 0; padding:8px 16px 18px; box-shadow:0 -8px 30px rgba(0,0,0,.25); }
+.grab { width:40px; height:4px; background:#d4d4d8; border-radius:4px; margin:4px auto 10px; }
+.sheet h2 { font-size:17px; margin:0; } .sheet .sub { color:var(--mute); font-size:13px; margin:2px 0 10px; }
+.bar { height:8px; border-radius:8px; background:#e4e4e7; overflow:hidden; } .bar i { display:block; height:100%; background:#f59e0b; border-radius:8px; }
+.tier { margin:12px 0 4px; font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--mute); }
+.ach { display:flex; gap:10px; align-items:center; padding:7px 0; border-top:1px solid #f4f4f5; }
+.ach:first-of-type { border-top:0; } .ach p { margin:0; } .ach .t { font-weight:600; font-size:14px; } .ach .d { font-size:12.5px; color:var(--mute); } .ach .when { margin-left:auto; font-size:12px; color:var(--ok); font-weight:600; white-space:nowrap; }
+.x { position:absolute; right:10px; top:10px; width:44px; height:44px; border:0; background:none; font-size:20px; color:var(--mute); }
+.card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px; }
+.result h2 { margin:0; font-size:15px; color:var(--mute); font-weight:600; } .score { font-size:38px; font-weight:800; line-height:1.1; } .rec { color:var(--ok); font-weight:600; font-size:13px; }
+.new { margin-top:12px; display:flex; gap:12px; align-items:center; background:var(--gold-soft); border:1px solid var(--gold-line); border-radius:14px; padding:10px 12px; }
+.new small { display:block; font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--gold); } .new b { font-size:15px; } .new div span { display:block; font-size:12.5px; color:var(--mute); }
+.try { margin-top:10px; display:flex; gap:12px; align-items:center; border:1px dashed #d4d4d8; border-radius:14px; padding:10px 12px; }
+.try small { display:block; font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--mute); } .try b { font-size:14px; } .try div span { display:block; font-size:12.5px; color:var(--mute); }
+.acts { display:flex; gap:8px; margin-top:14px; } .acts .btn { flex:1; justify-content:center; }
+h3.sec { font-size:17px; margin:0 0 2px; } p.secsub { margin:0 0 12px; color:var(--mute); font-size:13px; }
+.games { display:grid; gap:10px; } .desk .games { grid-template-columns:repeat(4,1fr); }
+.g { display:flex; gap:12px; align-items:center; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:10px; min-height:76px; }
+.g img { width:56px; height:56px; border-radius:10px; object-fit:cover; flex:none; background:#ddd; }
+.g .n { font-weight:700; font-size:14px; } .g .c { font-size:12.5px; color:var(--mute); margin:1px 0 6px; } .g .body { flex:1; min-width:0; }
+.g.done { border-color:var(--gold-line); background:var(--gold-soft); } .g.done .bar i { background:var(--gold); }
+.tag { display:inline-flex; align-items:center; gap:4px; font-size:11px; font-weight:700; color:#fff; background:var(--gold); border-radius:999px; padding:2px 8px; margin-left:6px; vertical-align:1px; }
+.empty { display:flex; gap:12px; align-items:center; background:var(--accent-soft); border-radius:14px; padding:14px; } .empty p { margin:0; flex:1; }
+.stats { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:16px; } .stats div { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:10px 12px; } .stats small { display:block; font-size:11px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--mute); } .stats b { font-size:22px; }
+.note { margin-top:26px; background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px 18px; max-width:900px; } .note li { margin:4px 0; }
+.scroll { flex:1; overflow:hidden; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.2 6.6.8-4.9 4.6 1.3 6.6L12 17.4l-5.9 3.3 1.3-6.6L2.5 9.5l6.6-.8z"/></symbol>
+<symbol id="crown" viewBox="0 0 24 24"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-1.8 10H4.8z"/></symbol>
+<symbol id="dot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/></symbol>
+</defs></svg>
+<div class="page">
+<h1>154 · Thành tựu từng game: bản xem trước màn hình</h1>
+<p class="lead">Bản vẽ để duyệt, chưa phải mã chạy thật. Ví dụ dùng game Ghép số 2048. Số liệu và ngày tháng trong hình là minh hoạ.</p>
+
+<div class="row">
+
+<figure>
+<figcaption><b>1 · Trang chơi, lúc vừa đạt</b><span>Một dòng nhỏ ở mép trên khung game, tự tắt sau 3 giây, không dừng ván. Dưới game là dòng "Thành tựu 3/6".</span></figcaption>
+<div class="phone">
+  <div class="nav"><span class="logo">Game<i>9K</i></span><span class="sp"></span><small>Ghép số 2048</small></div>
+  <div class="stage">
+    <span class="hud">Điểm 4.812</span>
+    <div class="toast"><span class="medal"><svg><use href="#star"/></svg></span>Đạt thành tựu: Ô 512</div>
+    <div class="board">
+      <div class="t512">512</div><div class="t128">128</div><div class="t32">32</div><div class="t4">4</div>
+      <div class="t64">64</div><div class="t16">16</div><div class="t8">8</div><div class="t2">2</div>
+      <div class="t8">8</div><div class="t4">4</div><div></div><div></div>
+      <div class="t2">2</div><div></div><div></div><div></div>
+    </div>
+  </div>
+  <div class="under"><button class="btn">⛶ Toàn màn hình</button><button class="btn">↻ Chơi lại</button></div>
+  <div class="strip"><span class="medal"><svg><use href="#star"/></svg></span><b>Thành tựu 3/6</b><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="sp"></span><span class="go">Xem ›</span></div>
+  <p class="next">Thử tiếp: <b>Giữ góc</b>. Giữ ô lớn nhất ở một góc tới hết lượt.</p>
+</div>
+</figure>
+
+<figure>
+<figcaption><b>2 · Bảng thành tựu của game</b><span>Mở khi bấm "Xem". Cả 6 thành tựu hiện tên và cách đạt từ đầu, không có ô bí mật.</span></figcaption>
+<div class="phone">
+  <div class="nav"><span class="logo">Game<i>9K</i></span><span class="sp"></span><small>Ghép số 2048</small></div>
+  <div class="stage" style="flex:none"><div class="board" style="opacity:.5"><div class="t512">512</div><div class="t128">128</div><div class="t32">32</div><div class="t4">4</div><div class="t64">64</div><div class="t16">16</div><div class="t8">8</div><div class="t2">2</div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div></div>
+  <div class="dim"></div>
+  <div class="sheet">
+    <div class="grab"></div><button class="x" aria-label="Đóng">✕</button>
+    <h2>Thành tựu · Ghép số 2048</h2>
+    <p class="sub">Đã đạt 3 trên 6</p>
+    <div class="bar"><i style="width:50%"></i></div>
+    <p class="tier">Làm quen</p>
+    <div class="ach"><span class="medal"><svg><use href="#star"/></svg></span><div><p class="t">Ô 128</p><p class="d">Ghép được một ô 128</p></div><span class="when">✓ 28/12</span></div>
+    <div class="ach"><span class="medal"><svg><use href="#star"/></svg></span><div><p class="t">Nghìn điểm đầu</p><p class="d">Đạt 1.000 điểm trong một lượt</p></div><span class="when">✓ 28/12</span></div>
+    <p class="tier">Thành thạo</p>
+    <div class="ach"><span class="medal"><svg><use href="#star"/></svg></span><div><p class="t">Ô 512</p><p class="d">Ghép được một ô 512</p></div><span class="when">✓ Hôm nay</span></div>
+    <div class="ach"><span class="medal todo"><svg><use href="#dot"/></svg></span><div><p class="t">Giữ góc</p><p class="d">Ô lớn nhất ở một góc khi hết lượt, từ 256 trở lên</p></div></div>
+    <div class="ach"><span class="medal todo"><svg><use href="#dot"/></svg></span><div><p class="t">Ô 1024</p><p class="d">Ghép được một ô 1024</p></div></div>
+    <p class="tier">Làm chủ</p>
+    <div class="ach"><span class="medal todo"><svg><use href="#crown"/></svg></span><div><p class="t">Ô 2048</p><p class="d">Ghép được một ô 2048</p></div></div>
+  </div>
+</div>
+</figure>
+
+<figure>
+<figcaption><b>3 · Thẻ kết quả sau ván</b><span>Chỉ thêm hai dòng: thành tựu mới của ván vừa rồi, và một việc để thử ở ván sau.</span></figcaption>
+<div class="phone">
+  <div class="nav"><span class="logo">Game<i>9K</i></span><span class="sp"></span><small>Ghép số 2048</small></div>
+  <div class="pad scroll">
+    <div class="card result">
+      <h2>Hết lượt</h2>
+      <div class="score">5.204</div>
+      <div class="rec">Kỷ lục mới của bạn</div>
+      <div class="new"><span class="medal big"><svg><use href="#star"/></svg></span><div><small>Thành tựu mới</small><b>Ô 512</b><span>Ghép được một ô 512</span></div></div>
+      <div class="try"><span class="medal big todo"><svg><use href="#dot"/></svg></span><div><small>Thử tiếp</small><b>Giữ góc</b><span>Giữ ô lớn nhất ở một góc tới hết lượt</span></div></div>
+      <div class="acts"><button class="btn main">▶ Chơi lại</button><button class="btn">Thách bạn</button></div>
+    </div>
+    <p class="next" style="margin:14px 2px 0">Thành tựu 3/6 của game này · <b style="color:var(--accent)">Xem cả bộ ›</b></p>
+  </div>
+</div>
+</figure>
+
+<figure>
+<figcaption><b>4 · /gamification trên điện thoại</b><span>Khối mới "Thành tựu theo game". Game đủ bộ có dấu Làm chủ.</span></figcaption>
+<div class="phone">
+  <div class="nav"><span class="logo">Game<i>9K</i></span><span class="sp"></span><small>Hành trình</small></div>
+  <div class="pad scroll">
+    <h3 class="sec">Thành tựu theo game</h3>
+    <p class="secsub">Đã làm chủ 1 game · đạt 11 thành tựu</p>
+    <div class="games">
+      <div class="g done"><img src="../../../public/g/covers/mental-math-320.webp" alt=""><div class="body"><div class="n">Tính nhẩm 60 giây<span class="tag">♛ Làm chủ</span></div><div class="c">6/6 thành tựu</div><div class="bar"><i style="width:100%"></i></div></div></div>
+      <div class="g"><img src="../../../public/g/covers/merge-2048-320.webp" alt=""><div class="body"><div class="n">Ghép số 2048</div><div class="c">3/6 · thử tiếp: Giữ góc</div><div class="bar"><i style="width:50%"></i></div></div></div>
+      <div class="g"><img src="../../../public/g/covers/snow-plow-320.webp" alt=""><div class="body"><div class="n">Xe ủi tuyết</div><div class="c">2/6 · thử tiếp: Dọn sạch một phố</div><div class="bar"><i style="width:33%"></i></div></div></div>
+      <div class="g"><img src="../../../public/g/covers/heart-beat-320.webp" alt=""><div class="body"><div class="n">Heart beat</div><div class="c">Chưa chơi · 6 thành tựu đang chờ</div><div class="bar"><i style="width:0"></i></div></div></div>
+    </div>
+  </div>
+</div>
+</figure>
+
+<figure>
+<figcaption><b>5 · Người mới, chưa có thành tựu</b><span>Không hiện hàng số 0. Một câu và một lối vào game.</span></figcaption>
+<div class="phone" style="height:300px">
+  <div class="nav"><span class="logo">Game<i>9K</i></span><span class="sp"></span><small>Hành trình</small></div>
+  <div class="pad">
+    <h3 class="sec">Thành tựu theo game</h3>
+    <p class="secsub">Mỗi game có 6 việc để thử.</p>
+    <div class="empty"><span class="medal big"><svg><use href="#star"/></svg></span><p>Chơi một lượt Ghép số 2048 để lấy thành tựu đầu tiên.</p></div>
+    <div class="acts"><button class="btn main">▶ Chơi ngay</button></div>
+  </div>
+</div>
+</figure>
+
+</div>
+
+<figure style="margin-top:34px">
+<figcaption class="desk-cap"><b>6 · /gamification trên máy tính (1440)</b><span>Cùng khối đó, bốn cột, nằm dưới phần cấp độ và chuỗi ngày đang có.</span></figcaption>
+<div class="desk">
+  <div class="nav" style="padding:12px 24px"><span class="logo">Game<i>9K</i></span><small style="margin-left:18px">Trang chủ &nbsp;·&nbsp; Chơi ngay &nbsp;·&nbsp; Sự kiện &nbsp;·&nbsp; Chip</small><span class="sp"></span><button class="btn main">Đăng nhập</button></div>
+  <div style="padding:22px 28px 30px">
+    <h2 style="margin:0 0 2px;font-size:24px">Hành trình chơi game của bạn</h2>
+    <p class="secsub">XP cho mỗi lượt chơi, game mới, kỷ lục và thử thách ngày. Chỉ so với chính bạn.</p>
+    <div class="stats"><div><small>Cấp độ</small><b>3 · Chồi Non</b></div><div><small>Chuỗi ngày</small><b>4</b></div><div><small>XP tổng</small><b>512</b></div></div>
+    <h3 class="sec">Thành tựu theo game</h3>
+    <p class="secsub">Đã làm chủ 1 game · đạt 11 thành tựu</p>
+    <div class="games">
+      <div class="g done"><img src="../../../public/g/covers/mental-math-320.webp" alt=""><div class="body"><div class="n">Tính nhẩm 60 giây<span class="tag">♛ Làm chủ</span></div><div class="c">6/6 thành tựu</div><div class="bar"><i style="width:100%"></i></div></div></div>
+      <div class="g"><img src="../../../public/g/covers/merge-2048-320.webp" alt=""><div class="body"><div class="n">Ghép số 2048</div><div class="c">3/6 · thử tiếp: Giữ góc</div><div class="bar"><i style="width:50%"></i></div></div></div>
+      <div class="g"><img src="../../../public/g/covers/snow-plow-320.webp" alt=""><div class="body"><div class="n">Xe ủi tuyết</div><div class="c">2/6 · thử tiếp: Dọn sạch một phố</div><div class="bar"><i style="width:33%"></i></div></div></div>
+      <div class="g"><img src="../../../public/g/covers/heart-beat-320.webp" alt=""><div class="body"><div class="n">Heart beat</div><div class="c">Chưa chơi · 6 thành tựu đang chờ</div><div class="bar"><i style="width:0"></i></div></div></div>
+    </div>
+  </div>
+</div>
+</figure>
+
+<div class="note">
+<b>Điều bản vẽ này cố ý không có</b>
+<ul>
+<li>Không bảng xếp hạng, không "x% người chơi đã đạt".</li>
+<li>Không đếm ngược, không chữ "sắp mất", không thành tựu tính theo số ngày liên tiếp.</li>
+<li>Không XP, quà hay hộp ngẫu nhiên gắn với thành tựu ở bước 1.</li>
+<li>Không thành tựu bí mật: cả 6 hiện cách đạt từ đầu.</li>
+</ul>
+Tên thành tựu của Xe ủi tuyết trong hình ("Dọn sạch một phố") là minh hoạ, chưa đối chiếu với luật game.
+</div>
+</div>
+</body>
+</html>

@@ -33,6 +33,7 @@ import { GameVoice, GameVoiceStrip } from '@/src/components/game-voice/game-voic
 import { GameDevlog } from '@/src/components/play/game-devlog';
 import { idsFromPlayParam, OWN_GAME_PLAY, playHref } from '@/src/components/play/play-extras';
 import { bySimilarity } from './similar';
+import { gameAchievements } from '@/src/lib/achievements/catalog';
 import { scoreGames } from '@/src/lib/leaderboard/server';
 import { DEFAULT_OG_IMAGE, langParam, pageMeta, pageText } from '@/src/lib/seo/meta';
 import { breadcrumbJsonLd, jsonLdText } from '@/src/lib/seo/jsonld';
@@ -151,7 +152,7 @@ export default async function PlayGamePage({ params }: PageProps) {
         .map((g) => ({ id: g.id, title: g.title, image: g.image, url: g.url, ...(g.studio ? { studio: g.studio } : {}), age: minAge(g, ratings[g.id]), ...(blockedForMinors(g.url) ? { tp: true } : {}) }));
 
     // Bảng xếp hạng only for games with real scores (own games, SDK games); cached 10 minutes.
-    const [credit, boards, education] = await Promise.all([gameCredit(id), scoreGames(), educationGames()]);
+    const [credit, boards, education, achievements] = await Promise.all([gameCredit(id), scoreGames(), educationGames(), gameAchievements(id, locale)]);
     const genre = genreOf(game.category, locale);
     // Own games: the summary in English on /en, in Vietnamese elsewhere.
     const told = inLocale(game, locale);
@@ -181,6 +182,7 @@ export default async function PlayGamePage({ params }: PageProps) {
                 credit={credit}
                 age={age}
                 board={boards[game.id] ?? null}
+                achievements={achievements}
                 education={<EducationGames games={education} current={game.id} locale={locale} />}
                 news={<NewsStrip gameId={game.id} locale={locale} />}
                 guide={

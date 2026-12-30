@@ -83,7 +83,8 @@ const TILE = '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200"><
 const STUB = '<body style="margin:0;display:grid;place-items:center;height:100vh;background:#334;color:#fff;font:20px sans-serif">game</body>';
 
 export async function launch(engine) {
-    return (engine === 'webkit' ? webkit : chromium).launch();
+    // MOBILE_CHANNEL=chrome: use the Chrome already on this machine instead of Playwright's own browser.
+    return (engine === 'webkit' ? webkit : chromium).launch(process.env.MOBILE_CHANNEL ? { channel: process.env.MOBILE_CHANNEL } : {});
 }
 
 /**

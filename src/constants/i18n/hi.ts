@@ -7068,6 +7068,48 @@ const hi: Catalogue = {
         "एक वाक्य लिखें और Chip उसे पुराने टीवी पर कार्टून बनाकर दिखाएगा। निर्देशक आप हैं।",
     "owngame.g9k-chip-drill.title":
         "Chip की गहरी ड्रिल",
+    "ach.title":
+        "उपलब्धियाँ",
+    "ach.count":
+        "उपलब्धियाँ {n}/{total}",
+    "ach.toTry":
+        "आज़माने के लिए {total} उपलब्धियाँ",
+    "ach.see":
+        "देखें",
+    "ach.seeAll":
+        "पूरा सेट देखें",
+    "ach.next":
+        "अब यह आज़माएँ",
+    "ach.sheet":
+        "उपलब्धियाँ · {game}",
+    "ach.progress":
+        "{total} में से {n} हासिल",
+    "ach.tier.start":
+        "शुरुआत",
+    "ach.tier.skilled":
+        "कुशल",
+    "ach.tier.master":
+        "महारत",
+    "ach.got":
+        "उपलब्धि मिली: {name}",
+    "ach.new":
+        "नई उपलब्धि",
+    "ach.earned":
+        "हासिल",
+    "ach.today":
+        "आज",
+    "ach.byGame":
+        "गेम के हिसाब से उपलब्धियाँ",
+    "ach.earnedCount":
+        "हासिल उपलब्धियाँ: {n}",
+    "ach.masteredCount":
+        "महारत वाले गेम: {n}",
+    "ach.each":
+        "हर गेम में आज़माने के लिए {total} काम हैं।",
+    "ach.empty":
+        "पहली उपलब्धि पाने के लिए {game} का एक राउंड खेलें।",
+    "ach.cardNext":
+        "{n}/{total} · अगला: {name}",
 };
 
 export default hi;
