@@ -1,4 +1,4 @@
-/* Cờ caro: 5 quân liên tiếp thắng. Đấu với máy, hoặc 2 người cùng máy thay lượt (two-players.js). Viết mới cho Game9K. */
+/* Cờ caro: 5 quân liên tiếp thắng. Đấu với máy, 2 người cùng máy thay lượt (two-players.js), hoặc theo lượt qua link tin nhắn (link-match.js). Viết mới cho Game9K. */
 (function () {
     'use strict';
     var $ = function (id) { return document.getElementById(id); };
@@ -10,6 +10,7 @@
     ];
     var level = 0, NC = 15, NR = 15, tally = [[0, 0], [0, 0], [0, 0]], log = [], round, b, turn, moves, last, winLine, cursor, showCursor = false, cell = 24, windows = [];
     var canvas = $('board'), ctx = canvas.getContext('2d');
+    var links = LinkMatch('gomoku', 11), match = null, pending = -1; // ván theo lượt qua link đang mở, ô đang chọn
 
     var HELP = [
         T('Xếp 5 dấu X liền nhau (ngang, dọc hoặc chéo) trước máy. Thắng càng nhanh, càng nhiều điểm.',
@@ -24,13 +25,16 @@
         $('sb2').textContent = on ? T('Số ván thắng', 'Games won') : T('Tỉ số phiên này (Bạn – Máy)', 'This session (You – CPU)');
     } });
     /** Người đang được đặt dấu: chơi với máy thì chỉ X, chơi 2 người thì cả X lẫn O. */
-    function canPlay() { return duo.on ? turn === X || turn === O : turn === X; }
+    function canPlay() { return match ? turn === match.side : duo.on ? turn === X || turn === O : turn === X; }
+    function live() { return !!match || round.playing(); }
     function say(text) { $('msg').textContent = text; if (duo.on) duo.say(text); }
 
     $('l1').textContent = T('Mức', 'Level');
     $('l2').textContent = T('Nước của bạn', 'Your moves');
     $('l3').textContent = T('Lượt', 'Turn');
     $('stop').textContent = T('Kết thúc lượt', 'End round');
+    $('send').textContent = T('Gửi nước đi', 'Send move');
+    $('copy').textContent = T('Sao chép link', 'Copy link');
     $('sb1').textContent = T('Thưởng nếu thắng ở nước này', 'Bonus if you win on this move');
     $('sb2').textContent = T('Tỉ số phiên này (Bạn – Máy)', 'This session (You – CPU)');
     $('sb3').textContent = T('5 nước gần nhất', 'Last 5 moves');
@@ -232,7 +236,7 @@
     }
     function draw() {
         raf = 0;
-        var bw = cell * NC, bh = cell * NR, now = performance.now(), live = false, k;
+        var bw = cell * NC, bh = cell * NR, now = performance.now(), moving = false, k;
         ctx.fillStyle = '#fffdf6'; ctx.fillRect(0, 0, bw, bh);
         ctx.strokeStyle = '#cfdcf3'; ctx.lineWidth = 1;
         for (k = 1; k < NC; k++) { ctx.beginPath(); ctx.moveTo(k * cell + 0.5, 0); ctx.lineTo(k * cell + 0.5, bh); ctx.stroke(); }
@@ -243,19 +247,20 @@
             ctx.fillStyle = b[last] === X ? 'rgba(225,29,72,.10)' : 'rgba(37,99,235,.12)';
             ctx.fillRect((last % NC) * cell + 1.5, ((last / NC) | 0) * cell + 1.5, cell - 2, cell - 2);
         }
-        if (canPlay() && moves === 0 && round.playing()) { // gợi ý lượt đầu: ô giữa nhấp nháy
+        if (canPlay() && moves === 0 && live() && pending < 0) { // gợi ý lượt đầu: ô giữa nhấp nháy
             var mc = ((NC / 2) | 0), mr = ((NR / 2) | 0), pulse = 0.5 + 0.5 * Math.sin(now / 250);
             ctx.strokeStyle = 'rgba(245,158,11,' + (0.4 + 0.5 * pulse) + ')'; ctx.lineWidth = 3;
             ctx.strokeRect(mc * cell + 2, mr * cell + 2, cell - 3, cell - 3);
-            live = true;
+            moving = true;
         }
         for (var i = 0; i < NC * NR; i++) {
             if (!b[i]) continue;
             var p = anims[i] ? Math.min(1, (now - anims[i]) / 260) : 1;
-            if (p < 1) live = true; else delete anims[i];
+            if (p < 1) moving = true; else delete anims[i];
             mark(i, b[i], p, 1);
         }
-        if (hover >= 0 && !b[hover] && canPlay() && round.playing()) mark(hover, turn, 1, 0.22);
+        if (hover >= 0 && !b[hover] && canPlay() && live()) mark(hover, turn, 1, 0.22);
+        if (pending >= 0) mark(pending, turn, 1, 0.5);
         if (win.length) {
             var q = Math.min(1, (now - winAt) / 500), a = win[0], z = win[win.length - 1];
             var ax = (a % NC + 0.5) * cell, ay = (((a / NC) | 0) + 0.5) * cell, zx = (z % NC + 0.5) * cell, zy = (((z / NC) | 0) + 0.5) * cell;
@@ -265,13 +270,13 @@
             ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(ax + (zx - ax) * q, ay + (zy - ay) * q); ctx.stroke();
             ctx.restore();
             win.forEach(function (j) { mark(j, b[j], 1, 1); });
-            if (q < 1) live = true;
+            if (q < 1) moving = true;
         }
         if (showCursor && cursor !== null && canPlay()) {
             ctx.strokeStyle = '#7c3aed'; ctx.lineWidth = 2.5;
             ctx.strokeRect((cursor % NC) * cell + 2, ((cursor / NC) | 0) * cell + 2, cell - 3, cell - 3);
         }
-        if (live) request();
+        if (moving) request();
     }
     function recent() {
         $('recent').innerHTML = log.slice(-5).reverse().map(function (m) {
@@ -347,6 +352,7 @@
         }
     }
     function play(i) {
+        if (match) return pick(i);
         if (!round.playing() || !canPlay() || i < 0) return;
         if (b[i]) { FX.shake(canvas); FX.sound('bad'); return; }
         place(i, turn);
@@ -367,18 +373,130 @@
     });
     canvas.addEventListener('pointerleave', function () { hover = -1; request(); });
     addEventListener('keydown', function (e) {
-        if (!round.playing()) return;
+        if (!live() || (e.target && e.target.tagName === 'BUTTON')) return;
         var mv = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [-1, 0], ArrowDown: [1, 0] }[e.key];
         if (mv) {
             e.preventDefault();
             var r = Math.min(NR - 1, Math.max(0, ((cursor / NC) | 0) + mv[0])), c = Math.min(NC - 1, Math.max(0, cursor % NC + mv[1]));
             cursor = r * NC + c; showCursor = true; request();
-        } else if ((e.key === 'Enter' || e.key === ' ') && document.activeElement !== $('stop')) {
+        } else if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault(); showCursor = true; play(cursor);
         }
     });
-    duo.stop($('stop'), function () { if (round.playing() && turn) finish('quit'); });
+    duo.stop($('stop'), function () { if (match) return leave(); if (round.playing() && turn) finish('quit'); });
     addEventListener('resize', function () { if (b) layout(); });
+
+    // ─── Theo lượt qua link ──────────────────────────────────────────────────
+    /** Trang game9k.com bao quanh (cùng nguồn) nếu có, để link gửi đi mở đúng trang chơi. */
+    function host() {
+        try { if (window.parent !== window && window.parent.location.origin === location.origin) return window.parent; } catch (e) { /* trang khác nguồn */ }
+        return window;
+    }
+    function url() { var w = host(); return w.location.origin + w.location.pathname + links.encode(match); }
+    function tell(text) { $('msg').textContent = text; }
+    function copy() {
+        var link = url(), manual = function () { window.prompt(T('Chép link này và gửi cho bạn:', 'Copy this link and send it to your friend:'), link); };
+        if (!navigator.clipboard) return manual();
+        navigator.clipboard.writeText(link).then(function () { tell(T('Đã chép link. Dán vào tin nhắn cho bạn.', 'Link copied. Paste it in a message.')); }, manual);
+    }
+    function share() {
+        if (!navigator.share) return copy();
+        var won = links.winner(match.moves);
+        navigator.share({
+            title: T('Cờ caro Game9K', 'Game9K Gomoku'),
+            text: won ? T('Xong ván cờ caro rồi, mở ra xem nhé!', 'Our gomoku game is over, take a look!') : T('Tới lượt bạn trong ván cờ caro!', 'Your turn in our gomoku game!'),
+            url: url(),
+        }).catch(function (e) { if (!e || e.name !== 'AbortError') copy(); });
+    }
+    function status() {
+        var won = links.winner(match.moves), full = match.moves.length === NC * NR;
+        if (won) return won === match.side ? T('Bạn thắng!', 'You win!') : T('Bạn ấy thắng ván này.', 'Your friend wins this one.');
+        if (full) return T('Hoà.', 'Draw.');
+        if (turn !== match.side) return T('Gửi link để bạn ấy đi tiếp.', 'Send the link so your friend can move.');
+        var mark = match.side === X ? 'X' : 'O';
+        return pending < 0 ? T('Tới lượt bạn (' + mark + '): chọn một ô.', 'Your turn (' + mark + '): pick a square.') : T('Bấm Gửi nước đi để chốt.', 'Press Send move to confirm.');
+    }
+    function matchHud() {
+        var won = links.winner(match.moves), over = won || match.moves.length === NC * NR, mine = turn === match.side;
+        $('lvl').textContent = '#' + match.id.slice(0, 4);
+        moves = match.moves.length;
+        $('moves').textContent = moves;
+        $('turn').textContent = over ? '-' : mine ? T('Bạn (', 'You (') + (turn === X ? 'X)' : 'O)') : T('Bạn ấy', 'Friend');
+        $('hT').classList.toggle('on', mine);
+        $('send').textContent = mine ? T('Gửi nước đi', 'Send move') : over ? T('Gửi kết quả', 'Send result') : T('Gửi lại link', 'Send again');
+        $('send').disabled = mine && pending < 0;
+        $('copy').hidden = !match.moves.length || mine;
+        recent();
+        tell(match.note === 'old' ? T('Link này cũ hơn ván đang nhớ.', 'That link is older than your game.') : match.note === 'other' ? T('Link không khớp ván đang nhớ.', 'That link does not match your game.') : status());
+    }
+    function chrome(on) {
+        document.body.classList.toggle('by-link', on);
+        $('send').hidden = !on; $('copy').hidden = !on;
+        $('l1').textContent = on ? T('Ván', 'Game') : T('Mức', 'Level');
+        $('l2').textContent = on ? T('Số nước', 'Moves') : T('Nước của bạn', 'Your moves');
+        $('stop').textContent = on ? T('Rời ván', 'Leave') : T('Kết thúc lượt', 'End round');
+    }
+    function enter(m) {
+        match = m; pending = -1; duo.on = false;
+        document.body.classList.remove('duo', 'duo-face');
+        document.querySelector('.cover').hidden = true;
+        NC = NR = links.size; makeWindows();
+        b = new Int8Array(NC * NR); log = []; anims = {}; hover = -1; last = -1; winLine = null; showCursor = false;
+        m.moves.forEach(function (i, n) { b[i] = (n % 2) + 1; last = i; log.push({ w: b[i], i: i }); });
+        var won = links.winner(m.moves);
+        if (won) { winLine = fiveCells(last, won); winAt = performance.now(); }
+        turn = won || m.moves.length === NC * NR ? 0 : (m.moves.length % 2) + 1;
+        if (last >= 0) anims[last] = performance.now();
+        cursor = ((NR / 2) | 0) * NC + ((NC / 2) | 0);
+        chrome(true); matchHud(); layout();
+    }
+    function pick(i) {
+        if (!canPlay() || i < 0) return;
+        if (b[i]) { FX.shake(canvas); FX.sound('bad'); return; }
+        pending = i; match.note = ''; FX.sound('tap'); matchHud(); draw();
+    }
+    function send() {
+        if (!match) return;
+        if (pending >= 0) {
+            var i = pending;
+            match.moves.push(i); match.note = '';
+            links.save(match);
+            enter(match);
+            FX.sound('drop');
+            if (links.winner(match.moves)) FX.confetti();
+        }
+        share();
+    }
+    function leave() {
+        match = null; pending = -1; turn = 0; moves = 0; b = null; log = []; last = -1; winLine = null;
+        chrome(false); hud(); pickSize(); layout();
+        var cover = document.querySelector('.cover');
+        cover.hidden = false;
+        fillLinks(cover);
+    }
+    /** Nút mời bạn và tối đa 3 ván đang chơi qua link, trên màn mở đầu và màn hết lượt. */
+    function fillLinks(cover) {
+        var box = cover.querySelector('.by-link-box') || document.createElement('div');
+        box.className = 'by-link-box'; box.textContent = '';
+        function button(label, fn) {
+            var btn = document.createElement('button');
+            btn.type = 'button'; btn.textContent = label; btn.onclick = fn; box.appendChild(btn);
+        }
+        button(T('✉️ Chơi với bạn qua tin nhắn', '✉️ Play a friend by message'), function () { enter(links.create()); });
+        links.list().filter(function (m) { return m.moves.length; }).slice(0, 3).forEach(function (m) {
+            var over = links.winner(m.moves) || m.moves.length === links.size * links.size;
+            var state = over ? T('Đã xong', 'Finished') : (m.moves.length % 2) + 1 === m.side ? T('Tới lượt bạn', 'Your turn') : T('Đợi bạn ấy', "Friend's turn");
+            button(state + ' · #' + m.id.slice(0, 4), function () { enter(m); });
+        });
+        cover.appendChild(box);
+    }
+    /** Mở link bạn gửi: #match=… trên trang chơi (hoặc ngay trên trang game). */
+    function fromLink() {
+        var from = links.parse(host().location.hash);
+        if (from && !round.playing()) enter(links.open(from)); // đang dở ván với máy thì không cắt ngang
+    }
+    $('send').onclick = send;
+    $('copy').onclick = copy;
 
     function addLevels(first) {
         var cover = document.querySelector('.cover');
@@ -395,6 +513,7 @@
             box.appendChild(btn);
         });
         duo.setup(box);
+        fillLinks(cover);
         if (first) {
             var demo = document.createElement('div');
             demo.className = 'demo'; demo.setAttribute('aria-hidden', 'true');
@@ -405,7 +524,7 @@
 
     // Khoảnh khắc Game9K: the board as letters ('x' you, 'o' the computer), drawn again on the card (no picture).
     if (window.G9K && G9K.scene) G9K.scene(function () {
-        if (!b || !moves || duo.on) return null; // thẻ ghi 'x' là bạn, 'o' là máy: ván 2 người không có thẻ này
+        if (match || !b || !moves || duo.on) return null; // thẻ ghi 'x' là bạn, 'o' là máy: ván 2 người không có thẻ này
         var s = '';
         for (var i = 0; i < b.length; i++) s += b[i] === X ? 'x' : b[i] === O ? 'o' : '.';
         return winLine && winLine.length ? { c: NC, r: NR, b: s, w: winLine.slice(0, 9) } : { c: NC, r: NR, b: s };
@@ -415,6 +534,7 @@
         help: HELP[0],
         chip: { hint: HINT },
         start: function () {
+            match = null; pending = -1; chrome(false);
             duo.begin();
             this.chip.hint = duo.on ? '' : HINT; // lời nhắc nói về máy: ván 2 người không hiện
             pickSize();
@@ -429,4 +549,8 @@
     addLevels(true);
     FX.soundButton($('foot'));
     pickSize(); moves = 0; hud(); layout();
+    fromLink();
+    var page = host(), again = function () { fromLink(); };
+    page.addEventListener('hashchange', again);
+    addEventListener('pagehide', function () { page.removeEventListener('hashchange', again); });
 })();
