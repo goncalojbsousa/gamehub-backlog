@@ -4,6 +4,7 @@ import Link from '@/src/components/locale-link';
 import { CARD, FOCUS } from '@/src/components/news/news-bits';
 import { WarmLink } from '@/src/components/play/warm-link';
 import { ShareRow } from '@/src/components/news/share-row';
+import { GuideVideos } from '@/src/components/guide-videos/guide-videos';
 import { MarkdownBody } from '@/src/components/wiki/markdown-body';
 import { WikiQuiz } from '@/src/components/wiki/wiki-quiz';
 import { COLUMNS, RandomButton, WikiCard, WikiFrame, iconOf } from '@/src/components/wiki/wiki-bits';
@@ -185,6 +186,9 @@ export default async function WikiArticle({ params }: PageProps) {
                                 </p>
                             </div>
                         </div>
+
+                        {/* Doc 159 · The game's guide videos, as on its play page; nothing until a clip exists or YouTube is on. */}
+                        {games[0] ? <GuideVideos gameSlug={games[0].id} cover={games[0].image} path={wikiPath(page)} locale={locale} /> : null}
                     </article>
 
                     <aside className="mt-4 grid min-w-0 gap-4 lg:mt-0">
