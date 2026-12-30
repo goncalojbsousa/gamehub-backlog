@@ -7068,6 +7068,48 @@ const zh: Catalogue = {
         "写一句话，Chip 就会在老式电视上把它演成动画。你来当导演。最好用英语写。",
     "owngame.g9k-chip-drill.title":
         "Chip 地心钻探",
+    "ach.title":
+        "成就",
+    "ach.count":
+        "成就 {n}/{total}",
+    "ach.toTry":
+        "{total}个成就等你尝试",
+    "ach.see":
+        "查看",
+    "ach.seeAll":
+        "查看全部",
+    "ach.next":
+        "下一个目标",
+    "ach.sheet":
+        "成就 · {game}",
+    "ach.progress":
+        "已达成 {n}/{total}",
+    "ach.tier.start":
+        "入门",
+    "ach.tier.skilled":
+        "熟练",
+    "ach.tier.master":
+        "精通",
+    "ach.got":
+        "达成成就：{name}",
+    "ach.new":
+        "新成就",
+    "ach.earned":
+        "已达成",
+    "ach.today":
+        "今天",
+    "ach.byGame":
+        "各游戏成就",
+    "ach.earnedCount":
+        "已达成成就：{n}",
+    "ach.masteredCount":
+        "已精通游戏：{n}",
+    "ach.each":
+        "每个游戏有{total}个目标可以尝试。",
+    "ach.empty":
+        "玩一局{game}，拿到第一个成就。",
+    "ach.cardNext":
+        "{n}/{total} · 下一个：{name}",
 };
 
 export default zh;

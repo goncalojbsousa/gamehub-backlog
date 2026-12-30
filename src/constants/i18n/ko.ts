@@ -7068,6 +7068,48 @@ const ko: Catalogue = {
         "한 문장을 쓰면 Chip이 옛날 TV에서 만화로 연기해요. 감독은 바로 당신이에요.",
     "owngame.g9k-chip-drill.title":
         "Chip의 땅속 드릴",
+    "ach.title":
+        "업적",
+    "ach.count":
+        "업적 {n}/{total}",
+    "ach.toTry":
+        "도전할 업적 {total}개",
+    "ach.see":
+        "보기",
+    "ach.seeAll":
+        "전체 보기",
+    "ach.next":
+        "다음 도전",
+    "ach.sheet":
+        "업적 · {game}",
+    "ach.progress":
+        "{total}개 중 {n}개 달성",
+    "ach.tier.start":
+        "첫걸음",
+    "ach.tier.skilled":
+        "능숙",
+    "ach.tier.master":
+        "마스터",
+    "ach.got":
+        "업적 달성: {name}",
+    "ach.new":
+        "새 업적",
+    "ach.earned":
+        "달성",
+    "ach.today":
+        "오늘",
+    "ach.byGame":
+        "게임별 업적",
+    "ach.earnedCount":
+        "달성한 업적: {n}",
+    "ach.masteredCount":
+        "마스터한 게임: {n}",
+    "ach.each":
+        "게임마다 도전할 것이 {total}개 있어요.",
+    "ach.empty":
+        "{game} 한 판으로 첫 업적을 얻어 보세요.",
+    "ach.cardNext":
+        "{n}/{total} · 다음: {name}",
 };
 
 export default ko;

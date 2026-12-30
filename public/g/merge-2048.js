@@ -25,23 +25,33 @@
         $('score').textContent = num(score);
         $('top').textContent = Math.max.apply(null, grid);
     }
+    /** Doc 154: src/data/achievements/g9k-2048.json. A g9k.js kept from before has no achieve(). */
+    function earned(id) { if (window.G9K && G9K.achieve) G9K.achieve(id); }
+    var TILES = [128, 512, 1024, 2048];
+    /** The round is over: no move left, or the player ended it. */
+    function finish() {
+        if (!round.playing()) return;
+        var top = Math.max.apply(null, grid);
+        if (top >= 256 && [0, 3, 12, 15].some(function (i) { return grid[i] === top; })) earned('keep-corner');
+        round.end(score);
+    }
     /** The four cells of line n, in the order tiles slide. */
     function line(dir, n) {
         return [0, 1, 2, 3].map(function (k) {
             return dir === 'left' ? n * 4 + k : dir === 'right' ? n * 4 + 3 - k : dir === 'up' ? k * 4 + n : (3 - k) * 4 + n;
         });
     }
-    /** { next, gain } of a move; next is null when nothing moves. */
+    /** { next, gain, made } of a move: made is the tiles merged into; next is null when nothing moves. */
     function slide(dir) {
-        var next = grid.slice(), gain = 0, moved = false;
+        var next = grid.slice(), gain = 0, moved = false, made = [];
         for (var n = 0; n < 4; n++) {
             var cells = line(dir, n), tiles = cells.map(function (i) { return grid[i]; }).filter(Boolean), out = [];
             for (var k = 0; k < tiles.length; k++) {
-                if (tiles[k] === tiles[k + 1]) { out.push(tiles[k] * 2); gain += tiles[k] * 2; k++; } else out.push(tiles[k]);
+                if (tiles[k] === tiles[k + 1]) { out.push(tiles[k] * 2); made.push(tiles[k] * 2); gain += tiles[k] * 2; k++; } else out.push(tiles[k]);
             }
             cells.forEach(function (i, p) { next[i] = out[p] || 0; if (next[i] !== grid[i]) moved = true; });
         }
-        return { next: moved ? next : null, gain: gain };
+        return { next: moved ? next : null, gain: gain, made: made };
     }
     function move(dir) {
         if (!round.playing()) return;
@@ -49,8 +59,10 @@
         if (!m.next) return;
         grid = m.next; score += m.gain;
         draw([add()]);
+        TILES.forEach(function (n) { if (m.made.indexOf(n) >= 0) earned('tile-' + n); });
+        if (score >= 1000 && score - m.gain < 1000) earned('first-thousand');
         if (!['left', 'right', 'up', 'down'].some(function (d) { return slide(d).next; })) {
-            setTimeout(function () { round.end(score); }, 500);
+            setTimeout(finish, 500);
         }
     }
     addEventListener('keydown', function (e) {
@@ -66,7 +78,7 @@
         if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return;
         move(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up'));
     });
-    $('stop').onclick = function () { round.end(score); };
+    $('stop').onclick = finish;
     grid = new Array(16).fill(0); score = 0; draw([]);
     // Khoảnh khắc Game9K: the board as numbers, drawn again on the card (no picture).
     if (window.G9K && G9K.scene) G9K.scene(function () { return grid.some(Boolean) ? { g: grid.slice() } : null; });

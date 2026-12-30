@@ -80,6 +80,7 @@ const APPROVED = new Set(
     passport passports groups
     webhooks contact holdings
     notebook coach saves
+    achievements
     mcp token revoke cancel authorize connect connections connector claude authorization server protected resource
     wiki holiday
     marks claim drops code

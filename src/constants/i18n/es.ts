@@ -7068,6 +7068,48 @@ const es: Catalogue = {
         "Escribe una frase y Chip la convierte en dibujos animados en una tele antigua. Tú diriges.",
     "owngame.g9k-chip-drill.title":
         "Chip perforador",
+    "ach.title":
+        "Logros",
+    "ach.count":
+        "Logros {n}/{total}",
+    "ach.toTry":
+        "{total} logros por probar",
+    "ach.see":
+        "Ver",
+    "ach.seeAll":
+        "Ver todos",
+    "ach.next":
+        "Prueba ahora",
+    "ach.sheet":
+        "Logros · {game}",
+    "ach.progress":
+        "{n} de {total} conseguidos",
+    "ach.tier.start":
+        "Primeros pasos",
+    "ach.tier.skilled":
+        "Con soltura",
+    "ach.tier.master":
+        "Maestría",
+    "ach.got":
+        "Logro conseguido: {name}",
+    "ach.new":
+        "Nuevo logro",
+    "ach.earned":
+        "Conseguido",
+    "ach.today":
+        "Hoy",
+    "ach.byGame":
+        "Logros por juego",
+    "ach.earnedCount":
+        "Logros conseguidos: {n}",
+    "ach.masteredCount":
+        "Juegos dominados: {n}",
+    "ach.each":
+        "Cada juego tiene {total} retos por probar.",
+    "ach.empty":
+        "Juega una ronda de {game} para conseguir tu primer logro.",
+    "ach.cardNext":
+        "{n}/{total} · ahora: {name}",
 };
 
 export default es;

@@ -7068,6 +7068,48 @@ const ar: Catalogue = {
         "اكتب جملة واحدة ليمثّلها Chip رسومًا متحركة على تلفاز قديم. أنت المخرج.",
     "owngame.g9k-chip-drill.title":
         "حفّار Chip العميق",
+    "ach.title":
+        "الإنجازات",
+    "ach.count":
+        "الإنجازات {n}/{total}",
+    "ach.toTry":
+        "{total} إنجازات للتجربة",
+    "ach.see":
+        "عرض",
+    "ach.seeAll":
+        "عرض المجموعة كاملة",
+    "ach.next":
+        "جرّب التالي",
+    "ach.sheet":
+        "الإنجازات · {game}",
+    "ach.progress":
+        "تحقق {n} من {total}",
+    "ach.tier.start":
+        "البداية",
+    "ach.tier.skilled":
+        "المهارة",
+    "ach.tier.master":
+        "الإتقان",
+    "ach.got":
+        "إنجاز جديد: {name}",
+    "ach.new":
+        "إنجاز جديد",
+    "ach.earned":
+        "تحقق",
+    "ach.today":
+        "اليوم",
+    "ach.byGame":
+        "الإنجازات حسب اللعبة",
+    "ach.earnedCount":
+        "الإنجازات المحققة: {n}",
+    "ach.masteredCount":
+        "ألعاب أتقنتها: {n}",
+    "ach.each":
+        "في كل لعبة {total} أشياء لتجربتها.",
+    "ach.empty":
+        "العب جولة من {game} لتحقق أول إنجاز لك.",
+    "ach.cardNext":
+        "{n}/{total} · التالي: {name}",
 };
 
 export default ar;

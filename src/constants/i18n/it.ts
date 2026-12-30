@@ -7068,6 +7068,48 @@ const it: Catalogue = {
         "Scrivi una frase e Chip la recita come cartone su una vecchia TV. Il regista sei tu.",
     "owngame.g9k-chip-drill.title":
         "Chip trivella",
+    "ach.title":
+        "Obiettivi",
+    "ach.count":
+        "Obiettivi {n}/{total}",
+    "ach.toTry":
+        "{total} obiettivi da provare",
+    "ach.see":
+        "Vedi",
+    "ach.seeAll":
+        "Vedi tutti",
+    "ach.next":
+        "Prova adesso",
+    "ach.sheet":
+        "Obiettivi · {game}",
+    "ach.progress":
+        "{n} su {total} raggiunti",
+    "ach.tier.start":
+        "Primi passi",
+    "ach.tier.skilled":
+        "Esperienza",
+    "ach.tier.master":
+        "Padronanza",
+    "ach.got":
+        "Obiettivo raggiunto: {name}",
+    "ach.new":
+        "Nuovo obiettivo",
+    "ach.earned":
+        "Raggiunto",
+    "ach.today":
+        "Oggi",
+    "ach.byGame":
+        "Obiettivi per gioco",
+    "ach.earnedCount":
+        "Obiettivi raggiunti: {n}",
+    "ach.masteredCount":
+        "Giochi padroneggiati: {n}",
+    "ach.each":
+        "Ogni gioco ha {total} cose da provare.",
+    "ach.empty":
+        "Gioca un turno a {game} per il tuo primo obiettivo.",
+    "ach.cardNext":
+        "{n}/{total} · adesso: {name}",
 };
 
 export default it;
