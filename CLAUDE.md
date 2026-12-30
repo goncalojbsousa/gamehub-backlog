@@ -2,6 +2,15 @@
 
 Đọc bộ luật sản phẩm đã duyệt trong [`docs/quy-tac/`](docs/quy-tac/README.md) trước khi làm việc. Bối cảnh thương hiệu và kịch bản video ở [`docs/video/`](docs/video/README.md).
 
+## Không thêm ảnh, video vào `docs/`
+
+Quyết định của chủ dự án 30/12/2026. `docs/` đã có khoảng 2.700 tệp ảnh, video, âm thanh (khoảng 415 MB) và mỗi tệp thêm vào nằm lại trong lịch sử git mãi mãi.
+
+- Ảnh chụp màn hình để kiểm một thay đổi: vẫn chụp và xem, nhưng **để ngoài repo** (ví dụ `/tmp/...`). Trong tài liệu và mô tả PR, tả bằng chữ điều ảnh cho thấy.
+- Chỉ thêm ảnh vào `docs/` khi sản phẩm cần: mã, test hoặc công cụ gọi đúng đường dẫn của nó (ví dụ ảnh nguồn của bài hướng dẫn trong `src/data/news`), và tệp không quá 300 kB.
+- Tệp có sẵn tới ngày 30/12/2026 ghi ở `tools/docs-media/baseline.txt` và được ở lại. Không thêm dòng vào danh sách này.
+- `tests/player/docs-media.test.ts` (chạy trong `npm run test:player`) chặn tệp vi phạm.
+
 ## Thay đổi database (Supabase)
 
 Migration nằm ở `prisma/migrations/<timestamp>_<tên>/migration.sql`. Test SQL nằm ở `tools/db-test/*.test.sql`.
