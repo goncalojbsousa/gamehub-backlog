@@ -1650,7 +1650,7 @@ const ja: Catalogue = {
     "home.together":
         "1台で2人プレイ",
     "home.togetherSub":
-        "親子でも、友だち同士でも。キーボードが必要なゲームもあります。",
+        "親子でも、友だち同士でも。",
     "home.because":
         "「{game}」をプレイしたあなたへ",
     "home.shelf.continue":

@@ -2,7 +2,8 @@
  * The top of the home page: one game a day on the billboard, the tiles around it and the row of ten.
  * Since 30/12/2026 (owner, docs/nghiep-vu/158-trang-chu-khong-gamepix.md, step 1) all three take only
  * Game9K's own games and the games of studios that signed with Game9K, never a publisher's embed.
- * The rows further down (`together`, `rows`) still take the whole selection (best first).
+ * The two-player row (`together`) holds only our own games too; the rows below it (`rows`) still take the
+ * whole selection (best first).
  */
 import { PROMOTED_AGE, minAge } from '@/src/data/age-ratings';
 import { playComboGames } from '@/src/data/playcombo-games';
@@ -22,7 +23,7 @@ export interface Lobby {
     featured: PlayComboGame[];
     /** Ten more games for the day. Not a ranking: our own games have no publisher's votes to rank by. */
     top: PlayComboGame[];
-    /** Games for two on one device. */
+    /** Our own games for two on one device. */
     together: PlayComboGame[];
     /** One rail per category the need-based shelves hardly reach. */
     rows: Array<{ category: PlayComboCategoryId; games: PlayComboGame[] }>;
@@ -36,6 +37,7 @@ const MAX_PER_CATEGORY = 3;
 
 /**
  * Two people on one device, as the makers describe their games: a parent and a child, or two friends.
+ * For /family, search and the game plan; the home page's row uses OWN_TOGETHER_IDS.
  * Checkers Legend and Chess Master 3D: their makers only speak of an AI opponent; the owner keeps them here (23/12/2026).
  */
 export const TOGETHER_IDS = [
@@ -49,7 +51,8 @@ export const OWNER_TOGETHER_IDS = ['checkers-legend', 'chess-master-3d'];
 /**
  * Game9K's own games with a real mode for two on one device (docs 97 and 98), best for a family first.
  * tests/player/two-players.test.ts checks that each one has the mode in its code: add a game here
- * only once it does. Chip Khám Phá Cơ Thể is last, because small phones hide its two-player button.
+ * only once it does. Chip Khám Phá Cơ Thể comes late: on a phone the two have to turn the phone on its side.
+ * They are the home page's whole two-player row since 30/12/2026 (docs/nghiep-vu/158-trang-chu-khong-gamepix.md).
  */
 export const OWN_TOGETHER_IDS = [
     'g9k-o-an-quan', 'g9k-co-caro', 'g9k-co-vua-3d', 'g9k-tinh-nham',
@@ -131,7 +134,7 @@ export function buildLobby(day: string, hidden: ReadonlySet<string> = new Set(),
     // HTMLGames shows its own ad-blocker wall: its games go after the others (stable sort keeps the rest in order).
     const inRow = (category: PlayComboCategoryId) => shown.filter((g) => g.category === category).sort((a, b) => Number(isAdWalledGame(a)) - Number(isAdWalledGame(b)));
     const rows = ROWS.map((category) => ({ category, games: inRow(category).slice(0, ROW_SIZE).map(trim) })).filter((r) => r.games.length >= SHELF_MIN);
-    const together = TOGETHER_IDS.map((id) => shown.find((g) => g.id === id)).filter((g): g is PlayComboGame => Boolean(g));
+    const together = OWN_TOGETHER_IDS.map((id) => shown.find((g) => g.id === id)).filter((g): g is PlayComboGame => Boolean(g));
     return { pick: pick && trim(pick), kidPick: kidPick && trim(kidPick), featured: featured.map(trim), top: top.map(trim), together: together.length >= SHELF_MIN ? together.map(trim) : [], rows };
 }
 

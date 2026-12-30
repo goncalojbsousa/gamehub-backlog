@@ -1650,7 +1650,7 @@ const ko: Catalogue = {
     "home.together":
         "한 기기로 둘이서",
     "home.togetherSub":
-        "부모와 아이, 또는 친구 둘이서. 일부 게임은 키보드가 필요해요.",
+        "부모와 아이, 또는 친구 둘이서.",
     "home.because":
         "{game}을(를) 플레이하셨다면",
     "home.shelf.continue":

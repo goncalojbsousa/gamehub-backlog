@@ -54,7 +54,7 @@ Các game này hợp gia đình nhất vì đã có hai nhân vật và hai bộ
 | Chip Và Xe Tăng Tí Hon | Giữ tuyến | **Có: cùng đội và đấu nhau** | **Đã có** | **Phù hợp.** Thời gian thực. Bản đồ ô vuông nên dễ đồng bộ nhất trong nhóm này | GĐ rất cao, BB cao | Online L | 3, làm trước trong nhóm |
 | Chip Và Đội Bạch Cầu | Bảo vệ | **Có: cùng đội và đấu nhau** | **Đã có** | **Phù hợp.** Thời gian thực | GĐ rất cao, BB cao | Online L | 3 |
 | Chip Tuần Tra Tế Bào | Đánh trùm | **Có: cùng đội**, mỗi người một loại bạch cầu | **Đã có** | **Phù hợp.** Hợp tác, thời gian thực | GĐ cao, BB cao | Online L | 3 |
-| Chip Khám Phá Cơ Thể | Đi cảnh | **Có: cùng đội.** Ẩn trên điện thoại nhỏ | **Đã có** trên laptop và máy tính bảng | **Đổi luật.** Nhảy cần phản hồi tức thì. Nên thi cùng màn rồi so điểm | GĐ cao, BB cao | Cùng đề S | 3 |
+| Chip Khám Phá Cơ Thể | Đi cảnh | **Có: cùng đội.** Điện thoại phải cầm ngang (từ 30/12/2026) | **Đã có** | **Đổi luật.** Nhảy cần phản hồi tức thì. Nên thi cùng màn rồi so điểm | GĐ cao, BB cao | Cùng đề S | 3 |
 | Chip Nối Đường Thần Kinh | Giải đố nối đường, 30 màn | Một mình | **Đổi luật.** Một người nối dây, một người đặt bao myelin | **Phù hợp.** Cùng tình huống, so sao | GĐ vừa, BB vừa | Máy M, online S | 3 |
 
 ### 2.3 Game khoa học nuôi và xây dần

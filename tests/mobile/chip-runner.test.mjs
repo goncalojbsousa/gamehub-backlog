@@ -53,3 +53,19 @@ for (const engine of ENGINES) for (const size of SIZES) test(`${engine}: Chip ru
         }));
     } finally { await browser.close(); }
 });
+
+// 30/12/2026: phones get the two-player mode too, on their side. Standing up there is no room for two sets of buttons, so the round waits.
+for (const engine of ENGINES) for (const [w, h] of [[844, 390], [667, 375], [568, 320]]) test(`${engine}: two players share a phone on its side, ${w}×${h}`, async () => {
+    const browser = await launch(engine);
+    try {
+        const ctx = await browser.newContext({ viewport: { width: h, height: w }, hasTouch: true, isMobile: true, locale: 'vi-VN' }), page = await ctx.newPage(), errors = [];
+        page.on('pageerror', (e) => errors.push(e.message)); await page.goto(BASE + '/g/chip-runner/index.html', { waitUntil: 'load' }); await page.waitForTimeout(300);
+        await page.locator('.pairB').click(); await layoutOk(page, 'two players, standing'); assert.ok(await page.locator('.turn').isVisible(), 'asks to turn the phone'); assert.ok(await page.locator('.cta').isDisabled());
+        await page.setViewportSize({ width: w, height: h }); await page.waitForFunction(() => !document.querySelector('.cta').disabled); assert.ok(await page.locator('.turn').isHidden()); await layoutOk(page, 'two players, on its side');
+        await page.locator('.cta').click(); await layoutOk(page, 'team', true);
+        const halves = await page.evaluate(() => [0, 1].map((i) => [...document.querySelectorAll(`#hands${i} .pad, #hands${i} .act`)].every((n) => { const q = n.getBoundingClientRect(); return i ? q.left >= innerWidth / 2 : q.right <= innerWidth / 2; }))); assert.deepEqual(halves, [true, true], 'each player keeps to one half');
+        const a = await xs(page); await send(page, '#hands0 .pad', 'pointerdown', 1, 20); await send(page, '#hands1 .pad', 'pointerdown', 2, 20); await until(page, (x) => { const r = ChipRunnerNow.state().runners; return r[0].x > x[0] + 0.6 && r[1].x > x[1] + 0.6; }, a);
+        await page.setViewportSize({ width: h, height: w }); await page.waitForSelector('.sheet .turn'); assert.ok(await page.locator('.cta').isDisabled(), 'standing up again: the round waits'); const t = await page.evaluate(() => ChipRunnerNow.state().t); await page.waitForTimeout(200); assert.equal(await page.evaluate(() => ChipRunnerNow.state().t), t);
+        await page.setViewportSize({ width: w, height: h }); await page.waitForFunction(() => !document.querySelector('.cta').disabled); await page.locator('.cta').click(); await until(page, (t) => ChipRunnerNow.state().t > t, t); assert.deepEqual(errors, []); await ctx.close();
+    } finally { await browser.close(); }
+});

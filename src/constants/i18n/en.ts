@@ -1650,7 +1650,7 @@ const en: Catalogue = {
     "home.together":
         "Two players, one device",
     "home.togetherSub":
-        "A parent and a child, or two friends. A few games need a keyboard.",
+        "A parent and a child, or two friends.",
     "home.because":
         "Because you played {game}",
     "home.shelf.continue":

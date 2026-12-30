@@ -139,7 +139,7 @@ Chủ dự án đổi tên một lần trong ngày 23/12; mã game và đường
 - Họ hơn ở chỗ chỉ có một nhân vật lớn trên nền gần như trơn, dáng chạy hoặc nhảy rất mạnh, nên nhận ra nhanh hơn khi thẻ nhỏ. Đã sửa bìa theo hướng đó: Chip to hơn, bỏ bớt nhân vật phụ, nền dịu lại.
 
 - **Được:** Chip toàn thân có đủ dáng chạy, nhảy, lộn vòng, trúng đòn, vui; sáu cảnh khác hẳn nhau, có chiều sâu; đàn cuối to, nhận ra ngay loài hay loại nào; điều khiển cầm dọc nằm dưới khung hình nên tay không che cảnh.
-- **Chưa đạt hoặc còn yếu:** (1) chưa có người thật chơi thử, nên độ khó và cảm giác nhảy chưa được kiểm chứng; (2) cầm ngang, nút chạm nằm đè lên phần đất phía dưới; (3) cầm dọc chỉ thấy trước khoảng 6 ô; (4) các đàn dùng chung mười chiêu nên người giỏi có thể thấy giống nhau; (5) nhạc nền ngắn, lặp lại; (6) hai người chỉ có trên máy tính và máy tính bảng, điện thoại không đủ chỗ cho hai bộ nút.
+- **Chưa đạt hoặc còn yếu:** (1) chưa có người thật chơi thử, nên độ khó và cảm giác nhảy chưa được kiểm chứng; (2) cầm ngang, nút chạm nằm đè lên phần đất phía dưới; (3) cầm dọc chỉ thấy trước khoảng 6 ô; (4) các đàn dùng chung mười chiêu nên người giỏi có thể thấy giống nhau; (5) nhạc nền ngắn, lặp lại; (6) hai người trên điện thoại phải cầm ngang: cầm dọc không đủ chỗ cho hai bộ nút, nên ván chờ cho tới khi xoay máy (30/12/2026; trước đó nút hai người bị ẩn trên điện thoại).
 
 ## 8. Kỹ thuật
 

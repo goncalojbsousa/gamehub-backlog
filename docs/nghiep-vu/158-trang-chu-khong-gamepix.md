@@ -58,7 +58,7 @@ Số ở cột ô lớn là game chọn của ngày; tới 31/12 ô lớn đang 
 
 | Hàng | GamePix / tổng |
 | --- | --- |
-| Hai người chơi chung một máy | 10 / 10 |
+| Hai người chơi chung một máy (đã đổi, xem mục dưới) | 10 / 10 |
 | Thể thao | 12 / 12 |
 | Phiêu lưu | 12 / 12 |
 | Thời trang | 12 / 12 |
@@ -69,14 +69,20 @@ Số ở cột ô lớn là game chọn của ngày; tới 31/12 ô lớn đang 
 | Game giáo dục | 9 / 54 |
 | Chơi cùng bạn, Mới lên kệ | 0 / 24 |
 
-- "Hai người chơi chung một máy" làm được sớm: 16 game nhà làm có chế độ hai người (`OWN_TOGETHER_IDS`).
 - Thể thao, Phiêu lưu, Thời trang không có game nhà làm nào: bỏ GamePix là bỏ cả hàng.
 - "Chơi tiếp", "Vì bạn đã chơi…", "Có bản mới cho bạn", "Top 10 nhà mình" và thẻ thử thách ngày theo từng người, chưa đếm.
 - **Tác dụng phụ:** luật "một game chỉ dẫn đầu một hàng" (18/12/2026) đẩy game nhà làm vừa hiện ở hàng 10 xuống cuối các hàng sau. Trong 13 ô đầu, hàng "Giải trí 5 phút" có trung bình 7,0 GamePix (trước 5,6), "Rèn trí nhớ và logic" 6,5 (trước 6,4). Tính từ mã với 91 ngày trên, không có tín hiệu từ database.
 
+## Hàng "Hai người chơi chung một máy" (30/12/2026)
+
+- Hàng này trên trang chủ nay chỉ lấy 16 game nhà làm có chế độ hai người (`OWN_TOGETHER_IDS`), theo thứ tự hợp gia đình trước. Trước đó 10/10 là GamePix, gồm cả Checkers Legend và Chess Master 3D mà chủ dự án giữ ngày 23/12/2026. Hai game đó vẫn ở `/family`, tìm kiếm và Game Plan.
+- Bỏ câu "Vài game cần bàn phím" ở dòng phụ, đủ 12 ngôn ngữ: cả 16 game đều chơi được bằng cảm ứng.
+- Chip Khám Phá Cơ Thể có chế độ hai người trên điện thoại, cầm ngang. Cầm dọc thì nút Bắt đầu chờ và có dòng nhắc xoay máy; đang chơi mà dựng máy lên thì ván tự tạm dừng. Nút khiên của người thứ hai không còn lấn sang nửa của người thứ nhất khi cầm ngang.
+- `/family` và Game Plan vẫn còn GamePix trong phần chơi đôi: chưa đổi.
+
 ## Đo trong một đến hai tuần
 
-Không thêm sự kiện mới: `shelf_click` đã ghi hàng, mã game và vị trí. Tên hàng giữ nguyên để so được: `billboard`, `featured`, `top10`. Người chơi mỗi ngày và lượt chơi có trong `PlayerGameDay`.
+Không thêm sự kiện mới: `shelf_click` đã ghi hàng, mã game và vị trí. Tên hàng giữ nguyên để so được: `billboard`, `featured`, `top10`, `together`. Người chơi mỗi ngày và lượt chơi có trong `PlayerGameDay`.
 
 ```sql
 WITH active AS (SELECT day, count(DISTINCT "playerId") AS players FROM "PlayerGameDay" GROUP BY day)

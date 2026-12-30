@@ -3,7 +3,7 @@
     'use strict';
     var P = RunnerCore, X = RunnerText, A = RunnerArt, S = RunnerSound, KEY = 'g9k_chip_runner_v1', TAU = Math.PI * 2, LAST = P.ORGANS.length - 1, CH = 6;
     function media(q) { return !!(window.matchMedia && matchMedia(q).matches); }
-    var still = media('(prefers-reduced-motion: reduce)'), touch = media('(pointer: coarse)'), mouse = media('(any-pointer: fine)');
+    var still = media('(prefers-reduced-motion: reduce)'), touch = media('(pointer: coarse)');
     function $(id) { return document.getElementById(id); }
     function tx(p) { return T(p[0], p[1]); }
     function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
@@ -18,18 +18,19 @@
     function save() { try { localStorage.setItem(KEY, JSON.stringify(kept)); } catch (e) { /* not kept */ } }
 
     // ─── The view ───
-    var view = $('view'), c = view.getContext('2d', { alpha: false }), field = $('field'), W = 1, H = 1, playH = 1, dpr = 1, quality = 1, u = 40, zoom = 1, seen = 11, base = 0, cam = { x: 3, y: 0 }, tall = false;
+    var view = $('view'), c = view.getContext('2d', { alpha: false }), field = $('field'), W = 1, H = 1, playH = 1, dpr = 1, quality = 1, u = 40, zoom = 1, seen = 11, base = 0, cam = { x: 3, y: 0 }, tall = false, upright = false;
     var s = P.create('solo', 0), demo = true, mind = [{}, {}], running = false, paused = false, inRound = false, choice = 0, slowmo = 0;
     function place(id, x, y, w, h) { var e = $(id).style; e.setProperty('--x', Math.round(x) + 'px'); e.setProperty('--y', Math.round(y) + 'px'); e.setProperty('--w', Math.round(w) + 'px'); e.setProperty('--h', Math.round(h) + 'px'); }
+    /** Two sets of buttons fit on a phone only when it lies on its side; `upright`: it stands (doc 93). */
     function layout() {
-        var r = field.getBoundingClientRect(), oldU = u; W = Math.max(1, r.width); H = Math.max(1, r.height); dpr = Math.min(2, devicePixelRatio || 1) * quality; tall = H > W * 1.02; var hands = running && touch, panel = hands && tall ? Math.min(210, Math.max(150, H * 0.23)) : 0;
+        var r = field.getBoundingClientRect(), oldU = u; W = Math.max(1, r.width); H = Math.max(1, r.height); dpr = Math.min(2, devicePixelRatio || 1) * quality; tall = H > W * 1.02; upright = touch && tall && Math.min(innerWidth, innerHeight) < 600; var hands = running && touch, panel = hands && tall ? Math.min(210, Math.max(150, H * 0.23)) : 0;
         view.width = Math.round(W * dpr); view.height = Math.round(H * dpr); playH = H - panel; u = tall ? Math.min(W / 9.8, playH / 11) : Math.min(playH / 9.4, W / 11.5); u = Math.round(u); seen = W / u; base = playH * (tall ? 0.78 : 0.735); field.classList.toggle('pair', s.runners.length > 1);
         if (oldU !== u || scenery.w !== view.width || scenery.h !== playH) { scenery = {}; chunks = {}; }
-        var pair = s.runners.length > 1, big = tall ? Math.min(88, W * 0.215) : pair ? 74 : Math.min(84, H * 0.215), pad = tall ? Math.min(W * 0.42, 176) : pair ? 128 : Math.min(180, W * 0.22); if (pair && tall) { big = Math.min(70, W * 0.1); pad = Math.min(150, W * 0.19); }
+        var pair = s.runners.length > 1, big = tall ? Math.min(88, W * 0.215) : pair ? 74 : Math.min(84, H * 0.215), pad = tall ? Math.min(W * 0.42, 176) : pair ? 128 : Math.min(180, W * 0.22); if (pair && tall) { big = Math.min(70, W * 0.1); pad = Math.min(150, W * 0.19); } else if (pair) { var half = W / 2 - 24; big = Math.min(74, half * 0.19); pad = Math.min(128, half * 0.36); }
         field.style.setProperty('--big', Math.round(big) + 'px'); field.style.setProperty('--pad', Math.round(pad) + 'px');  ['hands0', 'hands1'].forEach(function (i) { $(i).classList.toggle('panel', tall); });
         var hh = tall ? panel : big * 1.62 + 18; if (pair) { place('hands0', 0, H - hh, W / 2, hh); place('hands1', W / 2, H - hh, W / 2, hh); } else place('hands0', 0, H - hh, W, hh); var hintY = tall ? 112 : H < 460 ? 58 : 118; $('chipSays').style.setProperty('--y', hintY + 'px'); field.style.setProperty('--toast', hintY + 68 + 'px'); // two lines of Chip fit above the toast
     }
-    addEventListener('resize', function () { layout(); if (running) dress(); });
+    addEventListener('resize', function () { layout(); if (running) dress(); if (onTurn) onTurn(); });
 
     // ─── Scenery, painted once for each organ and size ───
     var scenery = {}, chunks = {};
@@ -190,9 +191,9 @@
     }
 
     // ─── Pages ───
-    var onClose = null;
-    function closeVeil() { $('veil').hidden = true; $('veil').innerHTML = ''; onClose = null; }
-    function sheet(fill) { var v = $('veil'), b = el('div', 'sheet'); v.innerHTML = ''; onClose = null; b.tabIndex = -1; v.appendChild(b); fill(b); v.hidden = false; $('toast').hidden = $('chipSays').hidden = true; b.focus({ preventScroll: true }); }
+    var onClose = null, onTurn = null;
+    function closeVeil() { $('veil').hidden = true; $('veil').innerHTML = ''; onClose = onTurn = null; }
+    function sheet(fill) { var v = $('veil'), b = el('div', 'sheet'); v.innerHTML = ''; onClose = onTurn = null; b.tabIndex = -1; v.appendChild(b); fill(b); v.hidden = false; $('toast').hidden = $('chipSays').hidden = true; b.focus({ preventScroll: true }); }
     /** A small picture: Chip at a run in one organ, its germs ahead. */
     function scene(id) {
         var k = document.createElement('canvas'), L = A.LAND[id], w = 540, h = 168, q = 2, z = 56, o = P.ORGANS.filter(function (n) { return n.id === id; })[0], germs = { lungs: ['flu', 'pneumo'], stomach: ['hpylori', 'salmonella'], kidneys: ['ecoli', 'proteus'], liver: ['hbv', 'klebsiella'], heart: ['dengue', 'staph'], brain: ['jev', 'meningo'] }[id]; void o; k.className = 'scene'; k.width = w * q; k.height = h * q; k.setAttribute('aria-hidden', 'true'); var d = k.getContext('2d'), g = d.createLinearGradient(0, 0, 0, h * q); L.sky.forEach(function (x, i) { g.addColorStop(i / 2, x); }); d.fillStyle = g; d.fillRect(0, 0, w * q, h * q);
@@ -205,7 +206,7 @@
             var top = scene(P.ORGANS[choice].id); b.appendChild(top); b.appendChild(el('h1', '', tx(X.TITLE))); b.appendChild(el('p', 'sub', tx(X.HELLO))); var row = el('div', 'body'), from = el('p', 'from'); row.setAttribute('role', 'radiogroup'); row.setAttribute('aria-label', T('Chọn cơ quan', 'Choose an organ'));
             function show() { set(from, T('Bắt đầu từ: ', 'Start from: ') + tx(X.ORGANS[P.ORGANS[choice].id].name)); [].forEach.call(row.children, function (q, i) { q.setAttribute('aria-checked', String(i === choice)); }); }
             P.ORGANS.forEach(function (o, i) { var open = i <= kept.far, q = button('', undefined, function () { choice = i; s = P.create('solo', i); jumpCam(); var n = scene(o.id); top.replaceWith(n); top = n; show(); }); q.appendChild(pic(o.id, 44, { ghost: !open })); q.disabled = !open; q.setAttribute('role', 'radio'); q.setAttribute('aria-label', tx(X.ORGANS[o.id].name) + (open ? '' : T(', chưa tới', ', not reached yet'))); row.appendChild(q); }); show(); b.appendChild(row); b.appendChild(from);
-            b.appendChild(button('cta', T('Chơi', 'Play'), function () { start('solo', choice); })); var pairOk = mouse || Math.min(innerWidth, innerHeight) >= 600, two = el('div', pairOk ? 'two' : 'one'); if (pairOk) two.appendChild(button('plain pairB', T('2 người', '2 players'), pairPage)); two.appendChild(button('plain bookB' + (pairOk ? '' : ' wide'), T('Sổ tay khoa học', 'Science notebook'), function () { book(home); })); b.appendChild(two); b.appendChild(el('p', 'fine', tx(X.SHORT)));
+            b.appendChild(button('cta', T('Chơi', 'Play'), function () { start('solo', choice); })); var two = el('div', 'two'); two.appendChild(button('plain pairB', T('2 người', '2 players'), pairPage)); two.appendChild(button('plain bookB', T('Sổ tay khoa học', 'Science notebook'), function () { book(home); })); b.appendChild(two); b.appendChild(el('p', 'fine', tx(X.SHORT)));
         });
     }
     function head(title, back) { var h = el('div', 'head'), b = button('round', '', back); b.innerHTML = CLOSE; b.setAttribute('aria-label', T('Đóng', 'Close')); h.appendChild(el('h1', '', title)); h.appendChild(b); onClose = back; return h; }
@@ -213,10 +214,15 @@
         sheet(function (b) {
             b.appendChild(head(T('2 người cùng đội', '2 players, one team'), home)); b.appendChild(el('p', 'sub', T('Chung một máy, chung ' + (P.HEARTS + 2) + ' tim, chung điểm. Chip và Em Đậu chạy cạnh nhau.', 'One device, ' + (P.HEARTS + 2) + ' hearts to share, one score. Chip and little Đậu run side by side.'))); var k = el('div', 'keys');
             [['chip.svg', 'Chip', T('A D chạy, W nhảy, F bắn, E khiên', 'A D run, W jump, F shoot, E shield'), T('Nút ở nửa bên trái', 'Buttons on the left half')], ['friend.svg', T('Em Đậu', 'Đậu'), T('← → chạy, ↑ nhảy, Enter bắn, Shift phải khiên', '← → run, ↑ jump, Enter shoot, right Shift shield'), T('Nút ở nửa bên phải', 'Buttons on the right half')]].forEach(function (r) { var d = el('div'), q = el('span'), i = el('img'); i.src = r[0]; i.alt = ''; d.appendChild(i); q.appendChild(el('b', '', r[1])); q.appendChild(document.createTextNode(touch ? r[3] : r[2])); d.appendChild(q); k.appendChild(d); });
-            b.appendChild(k); b.appendChild(button('cta', T('Bắt đầu', 'Start'), function () { start('coop', choice); })); b.appendChild(el('p', 'fine', T('Chơi hai người cho vui, không tính vào kỷ lục.', 'Two-player rounds are for fun and do not count for records.')));
+            b.appendChild(k); turnable(b, T('Bắt đầu', 'Start'), function () { start('coop', choice); }); b.appendChild(el('p', 'fine', T('Chơi hai người cho vui, không tính vào kỷ lục.', 'Two-player rounds are for fun and do not count for records.')));
         });
     }
-    function pause() { if (!running || paused || !inRound || s.phase !== 'play') return; paused = true; S.music(false); sheet(function (b) { b.appendChild(head(T('Tạm dừng', 'Paused'), resume)); if (!touch && s.mode === 'solo') b.appendChild(el('p', 'sub', T('A D hoặc ← → chạy · W, ↑ hoặc Space nhảy (bấm thêm để nhảy đôi) · J hoặc K bắn · E khiên · S nhảy xuống khỏi bệ', 'A D or ← → run · W, ↑ or Space jump (again for a double jump) · J or K shoot · E shield · S drop from a platform'))); b.appendChild(button('cta', T('Chơi tiếp', 'Keep playing'), resume)); b.appendChild(button('plain wide bookB', T('Sổ tay khoa học', 'Science notebook'), function () { book(function () { paused = false; pause(); }); })); b.appendChild(button('plain wide stopB', s.mode === 'solo' ? T('Dừng ở đây và ghi điểm', 'Stop here and keep the score') : T('Dừng ván này', 'Stop this round'), function () { closeVeil(); finish(false); })); }); }
+    /** The main button of a two-player sheet: on a phone that stands it waits, with a line saying to turn the phone. */
+    function turnable(b, label, go) {
+        var note = el('p', 'turn', T('Xoay ngang điện thoại để đủ chỗ cho hai bộ nút.', 'Turn the phone on its side to make room for two sets of buttons.')), n = button('cta', label, go); note.setAttribute('role', 'status');
+        onTurn = function () { note.hidden = !upright; n.disabled = upright; }; onTurn(); b.appendChild(note); b.appendChild(n);
+    }
+    function pause() { if (!running || paused || !inRound || s.phase !== 'play') return; paused = true; S.music(false); sheet(function (b) { b.appendChild(head(T('Tạm dừng', 'Paused'), resume)); if (!touch && s.mode === 'solo') b.appendChild(el('p', 'sub', T('A D hoặc ← → chạy · W, ↑ hoặc Space nhảy (bấm thêm để nhảy đôi) · J hoặc K bắn · E khiên · S nhảy xuống khỏi bệ', 'A D or ← → run · W, ↑ or Space jump (again for a double jump) · J or K shoot · E shield · S drop from a platform'))); if (s.mode === 'solo') b.appendChild(button('cta', T('Chơi tiếp', 'Keep playing'), resume)); else turnable(b, T('Chơi tiếp', 'Keep playing'), resume); b.appendChild(button('plain wide bookB', T('Sổ tay khoa học', 'Science notebook'), function () { book(function () { paused = false; pause(); }); })); b.appendChild(button('plain wide stopB', s.mode === 'solo' ? T('Dừng ở đây và ghi điểm', 'Stop here and keep the score') : T('Dừng ván này', 'Stop this round'), function () { closeVeil(); finish(false); })); }); }
     function resume() { closeVeil(); keys = {}; held.forEach(function (h) { Object.keys(h).forEach(function (k) { h[k] = false; }); }); last = 0; paused = false; S.music(true, !!s.boss); }
     function book(back) {
         meet(); sheet(function (b) {
@@ -231,6 +237,7 @@
     var last = 0, left = 0, slow = 0, STEP = 1 / 60;
     function frame(now) {
         requestAnimationFrame(frame); if (document.hidden) { last = 0; return; } var dt = last ? Math.min(0.05, (now - last) / 1000) : 0, gap = last ? now - last : 0; last = now; if (gap > 30 && quality > 0.55) { if (++slow > 50) { slow = 0; quality -= 0.2; layout(); } } else if (slow > 0) slow -= 0.5; if (slowmo > 0) { slowmo = Math.max(0.001, slowmo - dt * 0.9); dt *= 0.45; }
+        if (upright && running && !paused && s.mode !== 'solo') pause();
         if (demo || (running && !paused)) { left += dt; while (left >= STEP) { left -= STEP; events(P.step(s, STEP, demo ? s.runners.map(function (p, i) { return P.bot(s, i, 0.7, mind[i]); }) : inputs())); if (s.phase !== 'play') { left = 0; break; } } if (demo && s.phase !== 'play') { s = P.create('solo', choice); jumpCam(); } follow(dt); }
         draw(dt); if (running) tick(dt);
     }
