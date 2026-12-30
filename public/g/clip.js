@@ -29,7 +29,7 @@
     };
     function hush() {
         try {
-            // silent source keeps a quiet tape alive
+            // keeps a quiet tape alive
             var s = mixer.createConstantSource ? mixer.createConstantSource() : mixer.createOscillator(), g;
             if (s.offset) s.offset.value = 0; else { g = mixer.createGain(); g.gain.value = 0; s.connect(g); }
             (s.offset ? s : g).connect(mixed); s.start();
@@ -47,9 +47,9 @@
     var on = false, round = false, job = null, clip = null, take = 0;
     try { on = localStorage.getItem(KEY) === '1'; } catch (e) { /* storage refused */ }
     var small = document.createElement('canvas'), pen = small.getContext('2d');
+    var backed, back;
     function fits(c) { return !c.hidden && c.width > 2 && c.offsetParent !== null; }
     function source() {
-        // marked board, shared names, then the biggest visible canvas
         var marked = document.querySelectorAll('canvas[data-g9k-clip]');
         for (var i = 0; i < marked.length; i++) if (fits(marked[i])) return marked[i];
         var named = document.querySelectorAll('canvas#deep, canvas#flat, canvas#view');
@@ -71,7 +71,6 @@
         if (document.hidden) return true;
         var v = document.getElementById('veil');
         if (v && shown(v)) return true;
-        // visible covers, cards, pause screens and dialogs
         var a = document.querySelectorAll('.cover,#card,#pause,#sheet,#levels,#end,#promo,#done,#result,.char-select-overlay,[role=dialog]');
         for (var i = 0; i < a.length; i++) if (shown(a[i])) return true;
         return false;
@@ -81,7 +80,20 @@
         small.width = w - (w % 2); small.height = h - (h % 2);
     }
     function paint(from) {
-        pen.drawImage(from, 0, 0, small.width, small.height);
+        // see-through board: page colour first, or old frames pile up
+        if (from !== backed) {
+            backed = from; back = '#000';
+            if (typeof getComputedStyle === 'function') for (var e = from, c; e && e.nodeType === 1; e = e.parentElement)
+                if ((c = getComputedStyle(e).backgroundColor) && c !== 'transparent' && !/^rgba.*, 0\)$/.test(c)) { back = c; break; }
+        }
+        pen.fillStyle = back; pen.fillRect(0, 0, small.width, small.height);
+        // layered boards (sky, land, view): every layer lying over the board, in page order
+        var box = from.getBoundingClientRect ? from.getBoundingClientRect() : 0, kin = box.width && from.parentElement ? from.parentElement.children : [from];
+        for (var i = 0; i < kin.length; i++) {
+            var c = kin[i], r = c === from ? 0 : c.tagName === 'CANVAS' && fits(c) && c.getBoundingClientRect(), k = small.width / box.width;
+            if (!r) { if (c === from) pen.drawImage(from, 0, 0, small.width, small.height); continue; }
+            if (r.width && r.right > box.left && r.left < box.right && r.bottom > box.top && r.top < box.bottom) try { pen.drawImage(c, (r.left - box.left) * k, (r.top - box.top) * k, r.width * k, r.height * k); } catch (e) { /* an empty layer */ }
+        }
         pen.font = 'bold 14px system-ui, sans-serif'; pen.textAlign = 'right'; pen.textBaseline = 'bottom';
         pen.lineWidth = 3; pen.strokeStyle = 'rgba(0,0,0,.65)'; pen.fillStyle = '#ffd84a';
         var mark = link.slice(8);
@@ -97,14 +109,18 @@
         rec.start(1000);
         return seg;
     }
+    function quit(j) { j.stream.getVideoTracks().forEach(function (t) { t.stop(); }); }
+    function film() {
+        var stream = small.captureStream(FPS), sound = null;
+        try { sound = soundTrack(); } catch (e) { /* a silent clip */ }
+        if (sound) stream.addTrack(sound);
+        return stream;
+    }
     function begin() {
         var from = source();
         if (job || !on || !from) return;
         size(from); paint(from);
-        var stream = small.captureStream(FPS), sound = null;
-        try { sound = soundTrack(); } catch (e) { /* a silent clip */ }
-        if (sound) stream.addTrack(sound);
-        var j = job = { stream: stream, before: null, at: 0, drawn: 0, take: take, w: from.width, h: from.height };
+        var j = job = { stream: film(), before: null, at: 0, drawn: 0, take: take, w: from.width, h: from.height };
         j.seg = segment(j);
         if (covered()) j.seg.rec.pause(); // paused under a cover or hidden tab
         dot.hidden = false;
@@ -113,14 +129,16 @@
             requestAnimationFrame(step);
             var dt = j.at ? Math.min(100, now - j.at) : 0, rec = j.seg.rec;
             j.at = now;
-            // covers and hidden tabs are not recorded
             if (covered()) { if (rec.state === 'recording') rec.pause(); return; }
             if (rec.state === 'paused') rec.resume();
             var view = source();
             if (view && now - j.drawn >= 1000 / FPS - 4) {
                 j.drawn = now;
-                if (view.width !== j.w || view.height !== j.h) { j.w = view.width; j.h = view.height; size(view); }
+                var turned = false, w = small.width, h = small.height;
+                if (view.width !== j.w || view.height !== j.h) { j.w = view.width; j.h = view.height; size(view); turned = small.width !== w || small.height !== h; }
                 paint(view);
+                // a file keeps its first size
+                if (turned) { rec.stop(); if (j.seg.ran >= SHORTEST) j.before = j.seg; quit(j); j.stream = film(); j.seg = segment(j); }
             }
             j.seg.ran += dt;
             if (j.seg.ran >= SEGMENT) { j.before = j.seg; j.before.rec.stop(); j.seg = segment(j); }
@@ -134,7 +152,7 @@
         var last = j.before && j.seg.ran < SHORTEST ? j.before : j.seg;
         if (j.seg.rec.state !== 'inactive') j.seg.rec.stop();
         last.done.then(function (got) {
-            j.stream.getVideoTracks().forEach(function (t) { t.stop(); });
+            quit(j);
             if (!keep || j.take !== take || !got.parts.length) return;
             var kind = type.split(';')[0];
             clip = new File(got.parts, 'chip-' + (named ? named.replace(/^g9k-/, '') : found[1]).replace(/^chip-/, '') + (kind === 'video/mp4' ? '.mp4' : '.webm'), { type: kind });
@@ -154,13 +172,11 @@
     var toggle = button(function () {
         on = !on;
         try { localStorage.setItem(KEY, on ? '1' : '0'); } catch (e) { /* kept for this visit */ }
-        // off mid-round: save what is on tape
         if (!on) end(true); else { try { soundTrack(); } catch (e) { /* a silent clip */ } begin(); }
         show();
     });
     var save = button(function () {
         if (!clip) return;
-        // Lưu: download directly
         var a = document.createElement('a');
         a.href = URL.createObjectURL(clip); a.download = clip.name; a.click();
         setTimeout(function () { URL.revokeObjectURL(a.href); }, 60000);
@@ -228,7 +244,6 @@
     function mount() {
         document.head.appendChild(style); document.body.appendChild(bar); document.body.appendChild(dot);
         var veil = document.getElementById('veil');
-        // the shared menu pauses the tape while it is open
         if (veil) new MutationObserver(show).observe(veil, { attributes: true, attributeFilter: ['hidden'], childList: true });
         mounted = true;
         show();
