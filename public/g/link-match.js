@@ -62,6 +62,7 @@
             if (mine && !starts(from.moves, mine.moves)) return { id: mine.id, moves: mine.moves, side: mine.side, note: starts(mine.moves, from.moves) ? 'old' : 'other' };
             var m = { id: from.id, moves: from.moves.slice(), side: mine ? mine.side : (from.moves.length % 2) + 1 };
             save(m);
+            m.fresh = !mine; // lần đầu máy này thấy ván (không lưu lại)
             return m;
         }
         function create() {

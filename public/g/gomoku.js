@@ -10,7 +10,7 @@
     ];
     var level = 0, NC = 15, NR = 15, tally = [[0, 0], [0, 0], [0, 0]], log = [], round, b, turn, moves, last, winLine, cursor, showCursor = false, cell = 24, windows = [];
     var canvas = $('board'), ctx = canvas.getContext('2d');
-    var links = LinkMatch('gomoku', 11), match = null, pending = -1; // ván theo lượt qua link đang mở, ô đang chọn
+    var links = LinkMatch('gomoku', 11), match = null, pending = -1, badLink = false; // ván theo lượt qua link đang mở, ô đang chọn, link vừa mở có hỏng không
 
     var HELP = [
         T('Xếp 5 dấu X liền nhau (ngang, dọc hoặc chéo) trước máy. Thắng càng nhanh, càng nhiều điểm.',
@@ -35,6 +35,8 @@
     $('stop').textContent = T('Kết thúc lượt', 'End round');
     $('send').textContent = T('Gửi nước đi', 'Send move');
     $('copy').textContent = T('Sao chép link', 'Copy link');
+    $('again').textContent = T('Chơi ván mới', 'New game');
+    $('linkBox').setAttribute('aria-label', T('Link ván cờ', 'Game link'));
     $('sb1').textContent = T('Thưởng nếu thắng ở nước này', 'Bonus if you win on this move');
     $('sb2').textContent = T('Tỉ số phiên này (Bạn – Máy)', 'This session (You – CPU)');
     $('sb3').textContent = T('5 nước gần nhất', 'Last 5 moves');
@@ -373,7 +375,7 @@
     });
     canvas.addEventListener('pointerleave', function () { hover = -1; request(); });
     addEventListener('keydown', function (e) {
-        if (!live() || (e.target && e.target.tagName === 'BUTTON')) return;
+        if (!live() || (e.target && /^(BUTTON|INPUT)$/.test(e.target.tagName))) return;
         var mv = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [-1, 0], ArrowDown: [1, 0] }[e.key];
         if (mv) {
             e.preventDefault();
@@ -395,7 +397,13 @@
     function url() { var w = host(); return w.location.origin + w.location.pathname + links.encode(match); }
     function tell(text) { $('msg').textContent = text; }
     function copy() {
-        var link = url(), manual = function () { window.prompt(T('Chép link này và gửi cho bạn:', 'Copy this link and send it to your friend:'), link); };
+        // Không dùng hộp thoại prompt: khung game trên trang chơi bị sandbox chặn hộp thoại. Hiện link ngay trên trang để tự chép.
+        var link = url(), manual = function () {
+            var box = $('linkBox');
+            box.value = link; box.hidden = false;
+            tell(T('Chép link này và gửi cho bạn:', 'Copy this link and send it to your friend:'));
+            try { box.focus({ preventScroll: true }); box.select(); } catch (e) { /* vẫn chép tay được */ }
+        };
         if (!navigator.clipboard) return manual();
         navigator.clipboard.writeText(link).then(function () { tell(T('Đã chép link. Dán vào tin nhắn cho bạn.', 'Link copied. Paste it in a message.')); }, manual);
     }
@@ -426,12 +434,15 @@
         $('send').textContent = mine ? T('Gửi nước đi', 'Send move') : over ? T('Gửi kết quả', 'Send result') : T('Gửi lại link', 'Send again');
         $('send').disabled = mine && pending < 0;
         $('copy').hidden = !match.moves.length || mine;
+        $('again').hidden = !over;
+        $('linkBox').hidden = true;
         recent();
         tell(match.note === 'old' ? T('Link này cũ hơn ván đang nhớ.', 'That link is older than your game.') : match.note === 'other' ? T('Link không khớp ván đang nhớ.', 'That link does not match your game.') : status());
     }
     function chrome(on) {
         document.body.classList.toggle('by-link', on);
         $('send').hidden = !on; $('copy').hidden = !on;
+        if (!on) { $('again').hidden = true; $('linkBox').hidden = true; }
         $('l1').textContent = on ? T('Ván', 'Game') : T('Mức', 'Level');
         $('l2').textContent = on ? T('Số nước', 'Moves') : T('Nước của bạn', 'Your moves');
         $('stop').textContent = on ? T('Rời ván', 'Leave') : T('Kết thúc lượt', 'End round');
@@ -455,6 +466,10 @@
         if (b[i]) { FX.shake(canvas); FX.sound('bad'); return; }
         pending = i; match.note = ''; FX.sound('tap'); matchHud(); draw();
     }
+    /** Báo trang chơi để đếm: chỉ tên bước, không mã ván, không nước đi (docs/nghiep-vu/153). */
+    function report(step) {
+        try { if (window.parent !== window) window.parent.postMessage({ type: 'g9k:match', step: step }, location.origin); } catch (e) { /* không trong Game9K */ }
+    }
     function send() {
         if (!match) return;
         if (pending >= 0) {
@@ -463,7 +478,10 @@
             links.save(match);
             enter(match);
             FX.sound('drop');
-            if (links.winner(match.moves)) FX.confetti();
+            var won = links.winner(match.moves);
+            if (won) FX.confetti();
+            if (match.moves.length === 1) report('invite');
+            if (won || match.moves.length === NC * NR) report('finish');
         }
         share();
     }
@@ -476,27 +494,51 @@
     }
     /** Nút mời bạn và tối đa 3 ván đang chơi qua link, trên màn mở đầu và màn hết lượt. */
     function fillLinks(cover) {
-        var box = cover.querySelector('.by-link-box') || document.createElement('div');
-        box.className = 'by-link-box'; box.textContent = '';
-        function button(label, fn) {
+        var old = cover.querySelectorAll('.by-link-box');
+        for (var k = 0; k < old.length; k++) old[k].remove();
+        function box() { var d = document.createElement('div'); d.className = 'by-link-box'; return d; }
+        function button(into, label, fn, mine) {
             var btn = document.createElement('button');
-            btn.type = 'button'; btn.textContent = label; btn.onclick = fn; box.appendChild(btn);
+            btn.type = 'button'; btn.textContent = label; btn.onclick = fn; if (mine) btn.className = 'mine'; into.appendChild(btn);
         }
-        button(T('✉️ Chơi với bạn qua tin nhắn', '✉️ Play a friend by message'), function () { enter(links.create()); });
-        links.list().filter(function (m) { return m.moves.length; }).slice(0, 3).forEach(function (m) {
+        var games = links.list().filter(function (m) { return m.moves.length; }).map(function (m) {
             var over = links.winner(m.moves) || m.moves.length === links.size * links.size;
-            var state = over ? T('Đã xong', 'Finished') : (m.moves.length % 2) + 1 === m.side ? T('Tới lượt bạn', 'Your turn') : T('Đợi bạn ấy', "Friend's turn");
-            button(state + ' · #' + m.id.slice(0, 4), function () { enter(m); });
+            return { m: m, over: over, mine: !over && (m.moves.length % 2) + 1 === m.side };
         });
-        cover.appendChild(box);
+        var open = function (g) { return function () { enter(g.m); }; };
+        // Trên cùng: ván đang chờ mình đi (và lời báo link hỏng), để không phải cuộn mới thấy.
+        var top = box(), waiting = games.filter(function (g) { return g.mine; }).slice(0, 3);
+        top.classList.add('turn');
+        if (badLink) { var p = document.createElement('p'); p.textContent = T('Link ván cờ này không đọc được. Nhờ bạn gửi lại link mới nhất.', 'This game link cannot be read. Ask your friend to send the latest one.'); top.appendChild(p); }
+        waiting.forEach(function (g) { button(top, T('Tới lượt bạn', 'Your turn') + ' · #' + g.m.id.slice(0, 4), open(g), true); });
+        var first = cover.querySelector('.duo-setup') || cover.querySelector('.levels');
+        if (top.firstChild && first && first.parentNode === cover) cover.insertBefore(top, first);
+        cover.classList.toggle('has-turn', !!top.parentNode);
+        // Cuối màn: lời mời, rồi các ván còn lại.
+        var rest = box();
+        button(rest, T('✉️ Chơi với bạn qua tin nhắn', '✉️ Play a friend by message'), function () { enter(links.create()); });
+        games.filter(function (g) { return !g.mine; }).slice(0, 3 - waiting.length).forEach(function (g) {
+            button(rest, (g.over ? T('Đã xong', 'Finished') : T('Đợi bạn ấy', "Friend's turn")) + ' · #' + g.m.id.slice(0, 4), open(g));
+        });
+        cover.appendChild(rest);
     }
     /** Mở link bạn gửi: #match=… trên trang chơi (hoặc ngay trên trang game). */
     function fromLink() {
-        var from = links.parse(host().location.hash);
-        if (from && !round.playing()) enter(links.open(from)); // đang dở ván với máy thì không cắt ngang
+        var hash = String(host().location.hash || ''), from = links.parse(hash);
+        if (!from) {
+            // Link ván bị cắt hay sửa: nói rõ ở màn mở đầu thay vì im lặng.
+            if (/^#match=/.test(hash) && !match && !round.playing()) { badLink = true; fillLinks(document.querySelector('.cover')); }
+            return;
+        }
+        if (round.playing()) return; // đang dở ván với máy thì không cắt ngang
+        badLink = false;
+        var m = links.open(from);
+        if (m.fresh) report('open');
+        enter(m);
     }
     $('send').onclick = send;
     $('copy').onclick = copy;
+    $('again').onclick = function () { enter(links.create()); };
 
     function addLevels(first) {
         var cover = document.querySelector('.cover');

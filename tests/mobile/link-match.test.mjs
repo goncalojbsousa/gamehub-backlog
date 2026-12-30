@@ -18,7 +18,7 @@ const browsers = {};
 before(async () => {
     server = createServer(async (q, r) => {
         const p = new URL(q.url, 'http://x').pathname;
-        if (p === '/play') return r.setHeader('content-type', 'text/html').end('<html lang="vi"><meta name="viewport" content="width=device-width"><body style="margin:0"><script>got=[];addEventListener("message",e=>got.push(e.data))</script><iframe src="/g/gomoku.html" style="border:0;width:100vw;height:80vh;display:block"></iframe>');
+        if (p === '/play') return r.setHeader('content-type', 'text/html').end('<html lang="vi"><meta name="viewport" content="width=device-width"><body style="margin:0"><script>got=[];addEventListener("message",e=>got.push(e.data))</script><iframe sandbox="allow-scripts allow-forms allow-popups allow-pointer-lock allow-orientation-lock allow-same-origin allow-downloads" allow="web-share" src="/g/gomoku.html" style="border:0;width:100vw;height:80vh;display:block"></iframe>');
         try {
             const body = await readFile(path.join(ROOT, path.normalize(p)));
             r.setHeader('content-type', TYPES[path.extname(p)] || 'application/octet-stream').end(body);
@@ -26,14 +26,16 @@ before(async () => {
     });
     await new Promise((done) => server.listen(0, '127.0.0.1', done));
     base = `http://127.0.0.1:${server.address().port}`;
-    for (const e of ENGINES) browsers[e] = await { chromium, webkit }[e].launch();
+    for (const e of ENGINES) browsers[e] = await { chromium, webkit }[e].launch(process.env.MOBILE_CHANNEL ? { channel: process.env.MOBILE_CHANNEL } : {}); // MOBILE_CHANNEL=chrome: use the Chrome already on this machine
 });
 after(async () => { await Promise.all(Object.values(browsers).map((b) => b.close())); server.close(); });
 
-async function phone(engine, url, width = 360) {
+async function phone(engine, url, width = 360, bare = false) {
     const context = await browsers[engine].newContext({ viewport: { width, height: 740 }, hasTouch: true, isMobile: true });
     // No share sheet or clipboard in a test browser: keep what the game shares.
-    await context.addInitScript(() => { navigator.share = (d) => { window.top.shared = d.url; return Promise.resolve(); }; });
+    // `bare`: a browser with neither (desktop Firefox, some in-app browsers); the link must still reach the player.
+    if (bare) await context.addInitScript(() => { try { delete Navigator.prototype.share; } catch { /* not there */ } Object.defineProperty(Navigator.prototype, 'clipboard', { get: () => undefined }); });
+    else await context.addInitScript(() => { navigator.share = (d) => { window.top.shared = d.url; return Promise.resolve(); }; });
     const page = await context.newPage();
     page.setDefaultTimeout(8000);
     const errors = [];
@@ -78,12 +80,58 @@ for (const engine of ENGINES) {
         const [a, b] = players;
         await b.close();
         assert.match(await a.g.locator('#msg').textContent(), /Bạn thắng/);
+        assert.equal(await a.g.locator('#again').isVisible(), true, 'a finished game offers a new one');
+        assert.deepEqual(await a.page.evaluate(() => got.filter((m) => m.type === 'g9k:match').map((m) => m.step)), ['open', 'finish'], 'this fresh phone opened a game it did not know, then finished it: each counted once');
         const end = await phone(engine, await a.shared());
         assert.match(await end.g.locator('#msg').textContent(), /Bạn ấy thắng/);
         assert.deepEqual(await a.page.evaluate(() => got.filter((m) => /round/.test(m.type || ''))), [], 'no score, no XP');
         assert.deepEqual([...a.errors, ...end.errors], []);
         await end.close();
         await a.close();
+    });
+
+    test(`${engine}: with no share sheet and no clipboard the link shows on the page, never in a prompt`, async () => {
+        // The play page's frame is sandboxed without allow-modals (src/lib/player/sandbox.ts): prompt() is ignored there.
+        const a = await phone(engine, `${base}/play`, 390, true);
+        const dialogs = [];
+        a.page.on('dialog', (d) => { dialogs.push(d.type()); void d.dismiss(); });
+        await a.g.locator('.by-link-box button').first().click();
+        await a.tap(5, 5);
+        await a.g.locator('#send').click();
+        await a.g.locator('#linkBox').waitFor();
+        assert.match(await a.g.locator('#linkBox').inputValue(), /\/play#match=1\.[a-z0-9]{6}\.1o$/);
+        assert.deepEqual(dialogs, []);
+        await fits(a);
+        await a.page.waitForFunction(() => got.some((m) => m.type === 'g9k:match'));
+        assert.deepEqual(await a.page.evaluate(() => got.filter((m) => m.type === 'g9k:match').map((m) => m.step)), ['invite'], 'one count, the step only');
+        assert.deepEqual(a.errors, []);
+        await a.close();
+    });
+
+    test(`${engine}: a game waiting for me comes first on the start screen, with Start still in view; a finished game offers a new one`, async () => {
+        const a = await phone(engine, `${base}/play`, 390);
+        await a.g.locator('.by-link-box button').first().click();
+        await a.tap(5, 5);
+        await a.g.locator('#send').click();
+        const b = await phone(engine, await a.shared(), 390);
+        await b.g.locator('#send').waitFor();
+        assert.deepEqual(await b.page.evaluate(() => got.filter((m) => m.type === 'g9k:match').map((m) => m.step)), ['open']);
+        await b.g.locator('#stop').click(); // leave without moving: it is still my turn
+        const mine = b.g.locator('.by-link-box.turn button');
+        await mine.waitFor();
+        assert.match(await mine.textContent(), /Tới lượt bạn/);
+        const frame = b.page.frames().find((f) => f.url().includes('/g/'));
+        const seen = await frame.evaluate(() => {
+            const foot = document.getElementById('foot').getBoundingClientRect().top;
+            return ['.by-link-box.turn button', '.cover .go'].map((q) => { const r = document.querySelector(q).getBoundingClientRect(); return r.top >= 0 && r.bottom <= foot + 1; });
+        });
+        assert.deepEqual(seen, [true, true], 'the waiting game and Start are both in view without scrolling');
+        assert.equal(await b.g.locator('#again').isVisible(), false);
+        // a broken link says so
+        const c = await phone(engine, `${base}/play#match=1.zzzzzz.1o1o`, 390);
+        assert.match(await c.g.locator('.by-link-box p').textContent(), /không đọc được/);
+        assert.deepEqual([...a.errors, ...b.errors, ...c.errors], []);
+        await Promise.all([a.close(), b.close(), c.close()]);
     });
 
     test(`${engine}: the device remembers the game and lists whose turn it is`, async () => {

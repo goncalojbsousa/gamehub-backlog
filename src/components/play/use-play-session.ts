@@ -360,6 +360,11 @@ export function usePlaySession(gameSlug: string, gameUrl: string, frameRef: RefO
                 void record?.({ kind: 'track', name: 'coop_join', props: { gameSlug, via: msg.via, players: msg.players } });
                 return;
             }
+            if (msg.type === 'match') {
+                // Doc 153 · how far games by link get: the step and the game, never the match or its moves.
+                void record?.({ kind: 'track', name: 'link_match', props: { gameSlug, step: msg.step } });
+                return;
+            }
             if (msg.type === 'learn') {
                 // Study notebook: only notes Game9K has approved for this game are kept (keepNote); nothing shows during play.
                 const { current: p } = keeper;

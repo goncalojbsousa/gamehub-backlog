@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
+import { parseSdkMessage } from '../../src/lib/player/playSession';
 
 const code = readFileSync(path.join(process.cwd(), 'public/g/link-match.js'), 'utf8');
 
@@ -60,4 +61,30 @@ test('only ten games are remembered, and broken storage is ignored', () => {
     for (let i = 0; i < 12; i++) m.save({ id: `game${String(i).padStart(2, '0')}`, moves: [i], side: 1 });
     assert.equal(m.list().length, 10);
     assert.deepEqual(plain(device({ 'g9k-match-gomoku': '{oops' }).list()), []);
+});
+
+test('a link that brings a game this device did not know is marked, once, and the mark is not stored', () => {
+    const a = device(), store: Record<string, string> = {}, b = device(store);
+    const mine = a.create();
+    mine.moves.push(60);
+    const first = b.open(b.parse(a.encode(mine)));
+    assert.equal(first.fresh, true);
+    assert.equal(b.open(b.parse(a.encode(mine))).fresh, false, 'opening the same link again is not a new game');
+    assert.doesNotMatch(store['g9k-match-gomoku'], /fresh/);
+});
+
+test('the play page takes the three counted steps and nothing else', () => {
+    const read = (data: unknown) => parseSdkMessage(data, 'http://g', ['http://g']);
+    for (const step of ['invite', 'open', 'finish']) assert.deepEqual(read({ type: 'g9k:match', step }), { type: 'match', step });
+    for (const bad of [{ type: 'g9k:match' }, { type: 'g9k:match', step: 'win' }, { type: 'g9k:match', step: 1 }]) assert.equal(read(bad), null);
+    const hook = readFileSync(path.join(process.cwd(), 'src/components/play/use-play-session.ts'), 'utf8');
+    assert.match(hook, /name: 'link_match', props: \{ gameSlug, step: msg\.step \}/, 'the game and the step only: no match id, no moves');
+    const game = readFileSync(path.join(process.cwd(), 'public/g/gomoku.js'), 'utf8');
+    assert.match(game, /postMessage\(\{ type: 'g9k:match', step: step \}, location\.origin\)/);
+});
+
+test('the game never calls prompt(): the sandboxed play frame ignores it, so the link shows on the page', () => {
+    const game = readFileSync(path.join(process.cwd(), 'public/g/gomoku.js'), 'utf8');
+    assert.doesNotMatch(game, /window\.prompt\(|[^.\w]prompt\(/);
+    assert.match(readFileSync(path.join(process.cwd(), 'public/g/gomoku.html'), 'utf8'), /<input class="by-link-url" id="linkBox" readonly hidden>/);
 });
