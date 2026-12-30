@@ -18,7 +18,8 @@ const browsers = {};
 before(async () => {
     server = createServer(async (q, r) => {
         const p = new URL(q.url, 'http://x').pathname;
-        if (p === '/play') return r.setHeader('content-type', 'text/html').end('<html lang="vi"><meta name="viewport" content="width=device-width"><body style="margin:0"><script>got=[];addEventListener("message",e=>got.push(e.data))</script><iframe sandbox="allow-scripts allow-forms allow-popups allow-pointer-lock allow-orientation-lock allow-same-origin allow-downloads" allow="web-share" src="/g/gomoku.html" style="border:0;width:100vw;height:80vh;display:block"></iframe>');
+        // /play wraps gomoku, /play-oaq wraps O An Quan: the same sandbox as the play page (src/lib/player/sandbox.ts).
+        if (p === '/play' || p === '/play-oaq') return r.setHeader('content-type', 'text/html').end('<html lang="vi"><meta name="viewport" content="width=device-width"><body style="margin:0"><script>got=[];addEventListener("message",e=>got.push(e.data))</script><iframe sandbox="allow-scripts allow-forms allow-popups allow-pointer-lock allow-orientation-lock allow-same-origin allow-downloads" allow="web-share" src="/g/' + (p === '/play' ? 'gomoku' : 'mandarin-square-capturing') + '.html" style="border:0;width:100vw;height:80vh;display:block"></iframe>');
         try {
             const body = await readFile(path.join(ROOT, path.normalize(p)));
             r.setHeader('content-type', TYPES[path.extname(p)] || 'application/octet-stream').end(body);
@@ -42,14 +43,35 @@ async function phone(engine, url, width = 360, bare = false) {
     page.on('pageerror', (e) => errors.push(e.message));
     await page.goto(url);
     const g = page.frameLocator('iframe');
-    await g.locator('#board').waitFor();
+    await g.locator('#board, #cv').first().waitFor();
     /** Tap square (column, row) of the 11×11 board. */
     const tap = async (c, r) => {
         const box = await g.locator('#board').boundingBox();
         await page.mouse.click(box.x + (c + 0.5) * box.width / 11, box.y + (r + 0.5) * box.height / 11);
     };
     const shared = () => page.evaluate(() => window.shared);
-    return { page, g, tap, shared, errors, close: () => context.close() };
+    /** O An Quan: wait until the stones stop moving (skipping the sowing), then tap own squares until one offers its two directions and take one. */
+    const still = async () => {
+        for (let k = 0; k < 100; k++) {
+            if (await g.locator('#fast').isVisible()) await g.locator('#fast').click().catch(() => {});
+            else if (!/vừa đi/.test(await g.locator('#msg').textContent())) return;
+            await page.waitForTimeout(50);
+        }
+        throw new Error('the stones never came to rest');
+    };
+    const sow = async (arrow) => {
+        await still();
+        const box = await g.locator('#cv').boundingBox();
+        // Own row: the right-hand column of a tall board, the bottom row of a wide one (the board picks by the room it has).
+        const spots = [0, 1, 2, 3, 4].flatMap((k) => [[0.68, 0.3 + 0.1 * k], [0.3 + 0.1 * k, 0.62]]);
+        for (const [x, y] of spots) {
+            if (await g.locator('#arrows').isVisible()) break;
+            await page.mouse.click(box.x + box.width * x, box.y + box.height * y);
+        }
+        await g.locator(arrow).click();
+        await still();
+    };
+    return { page, g, tap, sow, still, shared, errors, close: () => context.close() };
 }
 /** Buttons at least 44px high, nothing wider than the screen. */
 async function fits(t) {
@@ -170,6 +192,60 @@ for (const engine of ENGINES) {
         await fits(a);
         assert.deepEqual(a.errors, []);
         await a.close();
+    });
+
+    test(`${engine}: O An Quan plays by link with the same buttons: each phone sees its own row on its own side`, async () => {
+        const steps = (t) => t.page.evaluate(() => got.filter((m) => m.type === 'g9k:match').map((m) => m.step));
+        const a = await phone(engine, `${base}/play-oaq`, 390);
+        await a.g.locator('.by-link-box button').first().click();
+        assert.equal(await a.g.locator('#send').isDisabled(), true, 'nothing to send before a move');
+        assert.equal(await a.g.locator('#qrBtn').isVisible(), false);
+        await a.sow('#goA');
+        assert.match(await a.g.locator('#msg').textContent(), /Bấm Gửi nước đi/);
+        assert.equal(await a.g.locator('#turn').textContent(), 'Bạn ấy');
+        await fits(a);
+        await a.g.locator('#send').click();
+        const first = await a.shared();
+        assert.match(first, /\/play-oaq#match=1\.[a-z0-9]{6}\.[0-9a-n]$/, 'one character for the one move');
+        assert.equal(await a.g.locator('#send').textContent(), 'Gửi lại link');
+        assert.equal(await a.g.locator('#qrBtn').isVisible(), true);
+        assert.deepEqual(await steps(a), ['invite']);
+
+        const b = await phone(engine, first, 390);
+        await b.still(); // the friend's move is shown first
+        assert.match(await b.g.locator('#msg').textContent(), /Tới lượt bạn/);
+        assert.equal(await b.g.locator('#turn').textContent(), 'Bạn');
+        assert.equal(await b.g.locator('#ai').textContent(), await a.g.locator('#me').textContent(), "the friend's points sit under Friend");
+        assert.deepEqual(await steps(b), ['open']);
+        await b.sow('#goB'); // the second player's row is drawn where the first player's was: the same taps find it
+        await b.g.locator('#send').click();
+        const second = await b.shared();
+        assert.match(second, /#match=1\.[a-z0-9]{6}\.[0-9a-n]{2}$/);
+        assert.equal(second.slice(0, first.length), first, 'the game only grows');
+        await fits(b);
+
+        // the first phone opens the answer on the page it already has, then an old link changes nothing
+        await a.page.evaluate((h) => { location.hash = h; }, second.slice(second.indexOf('#')));
+        await a.still();
+        assert.match(await a.g.locator('#msg').textContent(), /Tới lượt bạn/);
+        assert.equal(await a.g.locator('#me').textContent(), await b.g.locator('#ai').textContent());
+        assert.equal(await a.g.locator('#ai').textContent(), await b.g.locator('#me').textContent());
+        await a.page.evaluate((h) => { location.hash = h; }, first.slice(first.indexOf('#')));
+        await a.g.locator('#msg').filter({ hasText: 'cũ hơn' }).waitFor();
+        await a.g.locator('#stop').click();
+        assert.match(await a.g.locator('.by-link-box.turn button').textContent(), /Tới lượt bạn/);
+        // a played-out game shows the result and offers a new one
+        const done = 'af7l8n5jbg5naj9g2h'; // 18 moves of a real game, 48 – 22
+        const c = await phone(engine, `${base}/play-oaq#match=1.zzzzzz.${done}`, 390);
+        await c.still();
+        assert.equal(await c.g.locator('#msg').textContent(), 'Bạn thắng! 48 – 22', 'whoever opens it takes the side that did not make the last move: the first player, who won');
+        assert.equal(await c.g.locator('#again').isVisible(), true);
+        assert.equal(await c.g.locator('#send').textContent(), 'Gửi kết quả');
+        await fits(c);
+        const d = await phone(engine, `${base}/play-oaq#match=1.zzzzzz.${done}3`, 390);
+        assert.match(await d.g.locator('.by-link-box p').textContent(), /không đọc được/, 'a move after the end is a broken link');
+        assert.deepEqual([...a.errors, ...b.errors, ...c.errors, ...d.errors], []);
+        await Promise.all([a.close(), b.close(), c.close(), d.close()]);
     });
 
     test(`${engine}: the device remembers the game and lists whose turn it is`, async () => {

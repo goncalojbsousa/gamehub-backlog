@@ -36,9 +36,9 @@ Không ghép người lạ, không chat, không tên hay ảnh, không điểm/X
 - Người gửi mở lại chính link mình vừa gửi trên một trình duyệt khác thì máy đó coi họ là bên kia (link không mang tên ai).
 - Chưa thử trên iPhone, Android và Messenger/Zalo thật.
 
-## Bước sau (nếu chủ dự án duyệt)
+## Bước sau
 
-Ô ăn quan và Cờ vua 3D dùng lại `link-match.js` (mỗi game có luật kiểm nước riêng). Bản lưu trên máy chủ để báo "tới lượt" cần migration và xét riêng cho người dưới 18.
+Đã làm 30/12/2026: khuôn chung và Ô ăn quan, xem [155](155-khuon-chung-van-qua-link.md). `public/g/link-match.js` giờ nhận luật từ từng game; giao diện ở `link-match-panel.js`. Còn lại: Cờ vua 3D; bản lưu trên máy chủ để báo "tới lượt" cần migration và xét riêng cho người dưới 18.
 
 ## Nguồn tham khảo
 
