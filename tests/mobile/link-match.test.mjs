@@ -134,6 +134,44 @@ for (const engine of ENGINES) {
         await Promise.all([a.close(), b.close(), c.close()]);
     });
 
+    test(`${engine}: the QR code button draws the same link on the device, fits the phone and closes`, async () => {
+        const a = await phone(engine, `${base}/play`, 360);
+        const asked = [];
+        a.page.on('request', (q) => asked.push(q.url()));
+        assert.equal(await a.g.locator('#qrBtn').isVisible(), false, 'nothing to scan before the first move is sent');
+        await a.g.locator('.by-link-box button').first().click();
+        await a.tap(5, 5);
+        await a.g.locator('#send').click();
+        const link = await a.shared();
+        await a.g.locator('#qrBtn').click();
+        await a.g.locator('#qrPic svg').waitFor();
+        const frame = a.page.frames().find((f) => f.url().includes('/g/'));
+        const seen = await frame.evaluate(async (want) => {
+            const pic = document.getElementById('qrPic'), r = pic.getBoundingClientRect(), x = document.getElementById('qrX').getBoundingClientRect();
+            const q = window.qrcode(0, 'M'); q.addData(want); q.make();
+            const out = { fits: r.left >= 0 && r.right <= innerWidth && r.top >= 0 && x.bottom <= innerHeight, side: Math.round(r.width), close: Math.round(x.height), same: pic.querySelector('path').getAttribute('d') === new DOMParser().parseFromString(q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }), 'image/svg+xml').querySelector('path').getAttribute('d'), read: null };
+            if ('BarcodeDetector' in window) try { // a real reader, where the browser has one
+                const img = new Image(); img.src = 'data:image/svg+xml,' + encodeURIComponent(pic.innerHTML.replace('<svg ', '<svg width="600" height="600" '));
+                await img.decode();
+                const c = document.createElement('canvas'); c.width = c.height = 680;
+                const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, 680, 680); g.drawImage(img, 40, 40, 600, 600);
+                const found = await Promise.race([new BarcodeDetector({ formats: ['qr_code'] }).detect(c), new Promise((done) => setTimeout(done, 4000))]);
+                if (found) out.read = found[0]?.rawValue ?? '';
+            } catch { /* no reader here */ }
+            return out;
+        }, link);
+        assert.equal(seen.same, true, 'the code holds exactly the link that Send shares');
+        if (seen.read !== null) assert.equal(seen.read, link, 'a QR reader gets the link back');
+        assert.equal(seen.fits, true);
+        assert.ok(seen.side >= 220 && seen.close >= 44, JSON.stringify(seen));
+        assert.deepEqual(asked.filter((u) => !u.startsWith(base)), [], 'the link goes to no outside service');
+        await a.g.locator('#qrX').click();
+        assert.equal(await a.g.locator('#qr').isVisible(), false);
+        await fits(a);
+        assert.deepEqual(a.errors, []);
+        await a.close();
+    });
+
     test(`${engine}: the device remembers the game and lists whose turn it is`, async () => {
         const a = await phone(engine, `${base}/play`, 390);
         await a.g.locator('.by-link-box button').first().click();

@@ -36,6 +36,9 @@
     $('send').textContent = T('Gửi nước đi', 'Send move');
     $('copy').textContent = T('Sao chép link', 'Copy link');
     $('again').textContent = T('Chơi ván mới', 'New game');
+    $('qrBtn').textContent = T('Mã QR', 'QR code');
+    $('qrT').textContent = T('Bạn ấy quét mã này bằng camera để mở ván cờ.', 'Your friend scans this with their camera to open the game.');
+    $('qrX').textContent = T('Đóng', 'Close');
     $('linkBox').setAttribute('aria-label', T('Link ván cờ', 'Game link'));
     $('sb1').textContent = T('Thưởng nếu thắng ở nước này', 'Bonus if you win on this move');
     $('sb2').textContent = T('Tỉ số phiên này (Bạn – Máy)', 'This session (You – CPU)');
@@ -407,6 +410,26 @@
         if (!navigator.clipboard) return manual();
         navigator.clipboard.writeText(link).then(function () { tell(T('Đã chép link. Dán vào tin nhắn cho bạn.', 'Link copied. Paste it in a message.')); }, manual);
     }
+    /** Mã QR của link, cho bạn ngồi cạnh quét. Vẽ ngay trên máy (vendor/qrcode-generator, chỉ tải khi bấm), không gửi link đi đâu. */
+    var qrLib = null;
+    function showQr() {
+        if (!match) return;
+        var link = url();
+        if (!qrLib) qrLib = new Promise(function (ok, no) {
+            var s = document.createElement('script');
+            s.src = 'vendor/qrcode-generator.min.js'; s.onload = ok; s.onerror = function () { qrLib = null; s.remove(); no(); };
+            document.head.appendChild(s);
+        });
+        qrLib.then(function () {
+            if (!match) return;
+            var q = window.qrcode(0, 'M');
+            q.addData(link); q.make();
+            $('qrPic').innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+            $('qr').hidden = false;
+            try { $('qrX').focus({ preventScroll: true }); } catch (e) { /* vẫn đóng được bằng chạm */ }
+        }, copy); // không tải được bộ vẽ mã: vẫn đưa link
+    }
+    function hideQr() { if ($('qr').hidden) return; $('qr').hidden = true; $('qrPic').innerHTML = ''; try { $('qrBtn').focus({ preventScroll: true }); } catch (e) { /* nút đã ẩn */ } }
     function share() {
         if (!navigator.share) return copy();
         var won = links.winner(match.moves);
@@ -434,6 +457,7 @@
         $('send').textContent = mine ? T('Gửi nước đi', 'Send move') : over ? T('Gửi kết quả', 'Send result') : T('Gửi lại link', 'Send again');
         $('send').disabled = mine && pending < 0;
         $('copy').hidden = !match.moves.length || mine;
+        $('qrBtn').hidden = $('copy').hidden;
         $('again').hidden = !over;
         $('linkBox').hidden = true;
         recent();
@@ -442,7 +466,7 @@
     function chrome(on) {
         document.body.classList.toggle('by-link', on);
         $('send').hidden = !on; $('copy').hidden = !on;
-        if (!on) { $('again').hidden = true; $('linkBox').hidden = true; }
+        if (!on) { $('again').hidden = true; $('linkBox').hidden = true; $('qrBtn').hidden = true; hideQr(); }
         $('l1').textContent = on ? T('Ván', 'Game') : T('Mức', 'Level');
         $('l2').textContent = on ? T('Số nước', 'Moves') : T('Nước của bạn', 'Your moves');
         $('stop').textContent = on ? T('Rời ván', 'Leave') : T('Kết thúc lượt', 'End round');
@@ -538,6 +562,10 @@
     }
     $('send').onclick = send;
     $('copy').onclick = copy;
+    $('qrBtn').onclick = showQr;
+    $('qrX').onclick = hideQr;
+    $('qr').onclick = function (e) { if (e.target === this) hideQr(); };
+    addEventListener('keydown', function (e) { if (e.key === 'Escape') hideQr(); });
     $('again').onclick = function () { enter(links.create()); };
 
     function addLevels(first) {
