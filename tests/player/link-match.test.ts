@@ -225,3 +225,19 @@ test('chess: the receiver plays Black, and chess games are remembered apart from
     assert.ok(store['g9k-match-chess']);
     assert.equal(device(store).list().length + device(store, 'mancala').list().length, 0);
 });
+
+test('replay (docs/nghiep-vu/157): each of the three games hands the panel a view of the first n moves; the panel sends and counts nothing while replaying', () => {
+    for (const file of ['gomoku.js', 'mandarin-square-capturing.js', 'chess-3d.js']) assert.match(rules(file), /enter: enter, view: review, tell:/, file);
+    const panel = rules('link-match-panel.js');
+    const show = panel.slice(panel.indexOf('function show(n)'), panel.indexOf('function resume()'));
+    assert.match(show, /o\.view\(cur, rev, was !== null && rev === was \+ 1\)/);
+    assert.doesNotMatch(show, /report\(|links\.save|share\(|mark\(/, 'looking back changes nothing');
+    assert.match(show, /el\.send\.hidden = .*= true;/);
+});
+
+test('no game that plays by link declares a function twice: a second copy silently replaces the first (it broke placing a stone once)', () => {
+    for (const file of ['gomoku.js', 'mandarin-square-capturing.js', 'chess-3d.js', 'link-match-panel.js', 'link-match.js']) {
+        const names = [...rules(file).matchAll(/^ {4}function (\w+)\(/gm)].map((m) => m[1]);
+        assert.deepEqual(names.filter((n, i) => names.indexOf(n) !== i), [], file);
+    }
+});

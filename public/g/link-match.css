@@ -18,3 +18,9 @@
 .by-link-box button { background: rgba(255, 255, 255, .08); border: 2px solid rgba(255, 255, 255, .12); border-radius: 999px; padding: 8px 18px; font-weight: 700; min-height: 44px; }
 .by-link-box button.mine { background: var(--accent); border-color: var(--accent); color: #1e1b4b; }
 body.by-link .foot { flex-wrap: wrap; }
+.by-link-review { flex-basis: 100%; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px; }
+.by-link-review[hidden] { display: none; }
+.by-link-review button { min-width: 44px; min-height: 44px; padding: 0; border-radius: 999px; background: rgba(255, 255, 255, .1); border: 2px solid rgba(255, 255, 255, .14); font-weight: 800; font-size: 16px; }
+.by-link-review button:disabled { opacity: .35; cursor: default; }
+.by-link-review button.act { padding: 0 12px; border-color: var(--accent); }
+.by-link-review span { min-width: 78px; font-size: 14px; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; color: #fde68a; }

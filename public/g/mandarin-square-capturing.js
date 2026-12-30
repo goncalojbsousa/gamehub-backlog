@@ -547,7 +547,7 @@
         return r;
     }
     /** Mở một ván: nước mới nhất là của bạn ấy thì cho xem lại nước đó rồi mới tới lượt mình. */
-    function enter(m) {
+    function enter(m, calm) {
         quiet();
         match = m; duo.on = false;
         document.body.classList.remove('duo', 'duo-face');
@@ -555,7 +555,7 @@
         $('l1').textContent = T('Bạn', 'You');
         $('stop').textContent = T('Rời ván', 'Leave');
         var n = m.moves.length, theirs = n > 0 && (n % 2 === 1 ? 1 : 2) !== m.side; // nước cuối do bên kia đi
-        var before = theirs && !m.note ? R.replay(m.moves.slice(0, n - 1)) : null;
+        var before = theirs && !m.note && !calm ? R.replay(m.moves.slice(0, n - 1)) : null;
         if (!before) { s = R.replay(m.moves).s; layout(); settle(); return; }
         var last = R.decode(m.moves[n - 1]), side = before.side;
         s = before.s; turn = side; busy = true; ui.hud(m);
@@ -564,6 +564,17 @@
         var frames = [{ x: clone(s), i: last[0], kind: 'start' }];
         play(s, side, last[0], last[1], function (x, i, kind, extra) { frames.push({ x: clone(x), i: i, kind: kind, side: extra, why: extra }); });
         animate(side, frames, function () { var r = settle(); if (r && r.over && r.score[mine()] > r.score[1 - mine()]) { FX.confetti(); FX.sound('win'); } });
+    }
+    /** Xem lại ván: bàn sau n nước đầu, không nhận nước đi. Bước tới một nước thì cho xem sỏi rải (bấm Tua nhanh để bỏ qua). */
+    function review(m, n, forward) {
+        quiet();
+        var at = R.replay(m.moves.slice(0, forward ? n - 1 : n));
+        s = at.s; turn = -1; busy = true; hint = false; sel = null; placeArrows();
+        show(null);
+        if (!forward) return;
+        var mv = R.decode(m.moves[n - 1]), side = at.side, frames = [{ x: clone(s), i: mv[0], kind: 'start' }];
+        play(s, side, mv[0], mv[1], function (x, i, kind, extra) { frames.push({ x: clone(x), i: i, kind: kind, side: extra, why: extra }); });
+        animate(side, frames, function () { s = R.replay(m.moves.slice(0, n)).s; turn = -1; busy = true; show(null); });
     }
     function leave() {
         quiet();
@@ -575,7 +586,7 @@
         ui.fill();
     }
     ui = LinkMatch.ui({
-        links: links, foot: $('foot'), before: $('stop'), enter: enter, tell: say,
+        links: links, foot: $('foot'), before: $('stop'), enter: enter, view: review, tell: say,
         busy: function () { return round.playing(); },
         words: {
             bad: T('Link ván ô ăn quan này không đọc được. Nhờ bạn gửi lại link mới nhất.', 'This game link cannot be read. Ask your friend to send the latest one.'),

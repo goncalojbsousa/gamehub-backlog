@@ -413,13 +413,13 @@
         return st;
     }
     /** Mở một ván: nước mới nhất là của bạn ấy thì cho xem quân đi rồi mới tới lượt mình. */
-    function enter(m) {
+    function enter(m, calm) {
         match = m; duo.on = false;
         document.body.classList.remove('duo', 'duo-face');
         document.querySelector('.cover').hidden = true;
         $('promo').hidden = true;
         chrome(true);
-        var n = m.moves.length, theirs = !!view && n > 0 && !m.note && (n % 2 === 1 ? 1 : 2) !== m.side; // nước cuối do bên kia đi
+        var n = m.moves.length, theirs = !calm && !!view && n > 0 && !m.note && (n % 2 === 1 ? 1 : 2) !== m.side; // nước cuối do bên kia đi
         var r = CL.replay(theirs ? m.moves.slice(0, n - 1) : m.moves);
         s = r.s; moveLog = r.sans; lastMove = r.last; over = false; busy = true; selected = -1; legal = []; showCursor = false;
         [['capMe', 1], ['capCpu', -1]].forEach(function (c) { $(c[0]).classList.toggle('far', c[1] !== myColor()); });
@@ -430,6 +430,15 @@
         say(T('Bạn ấy vừa đi:', 'Your friend just played:'));
         var mv = CL.find(C, s, m.moves[n - 1]);
         setTimeout(function () { if (match === m && s === r.s) doMove(mv, false); }, reduce ? 60 : 350);
+    }
+    /** Xem lại ván: bàn sau n nước đầu, không nhận nước đi (busy). Nước vừa xem được tô sáng. */
+    function review(m, n) {
+        var r = CL.replay(m.moves.slice(0, n));
+        s = r.s; moveLog = r.sans; lastMove = r.last; over = false; busy = true; selected = -1; legal = []; showCursor = false;
+        $('promo').hidden = true;
+        if (view) view.set(s.b);
+        paint(); moveList();
+        $('moves').textContent = n; $('turn').textContent = '-'; $('hT').classList.remove('on');
     }
     function leave() {
         match = null; chrome(false);
@@ -442,7 +451,7 @@
         ui.fill(cover);
     }
     ui = LinkMatch.ui({
-        links: links, foot: $('foot'), before: $('mode'), enter: enter, tell: say,
+        links: links, foot: $('foot'), before: $('mode'), enter: enter, view: review, tell: say,
         busy: function () { return round.playing(); },
         words: {
             bad: T('Link ván cờ vua này không đọc được. Nhờ bạn gửi lại link mới nhất.', 'This game link cannot be read. Ask your friend to send the latest one.'),
