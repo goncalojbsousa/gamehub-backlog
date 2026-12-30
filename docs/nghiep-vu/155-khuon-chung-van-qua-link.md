@@ -43,4 +43,4 @@ Một game mới cần khai với lõi bốn thứ: `codes` (số mã nước), 
 
 ## Bước sau
 
-Cờ vua (`chess-core.js`) cắm vào khuôn này; xem lại ván từng nước từ dãy nước đi.
+Đã làm 30/12/2026: cờ vua và nút "Đi lại", xem [156](156-co-vua-qua-link.md). Từ đó `width` nhận cả 3, và hai số đếm `invite`/`finish` ghi lúc gửi link chứ không ghi lúc đặt quân. Còn lại: xem lại ván từng nước từ dãy nước đi.

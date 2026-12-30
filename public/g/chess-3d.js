@@ -1,5 +1,6 @@
 /*
- * Cờ vua 3D đấu với máy, hoặc 2 người cùng máy thay lượt (two-players.js). Viết mới cho Game9K: quân cờ đá dựng bằng code (không
+ * Cờ vua 3D đấu với máy, 2 người cùng máy thay lượt (two-players.js), hoặc theo lượt qua link tin nhắn (link-match.js,
+ * luật chạy lại ván ở chess-link-rules.js). Viết mới cho Game9K: quân cờ đá dựng bằng code (không
  * tải mô hình), bàn cờ dưới trời sao, quân bị ăn vỡ thành mảnh đá.
  * Tệp này là luật ván và giao diện. Luật cờ và máy chơi ở chess-core.js, cảnh 3D ở
  * chess-3d-scene.js, bàn 2D ở chess-board-2d.js (dùng chung với Cờ vua Thang Đấu).
@@ -16,6 +17,7 @@
     ];
     var level = 0, tally = [[0, 0], [0, 0], [0, 0]], round, s, busy = true, over = false, selected = -1, legal = [], lastMove = null;
     var myMoves = 0, moveLog = [], cursor = 12, showCursor = false;
+    var CL = window.ChessLink, links = LinkMatch('chess', CL.link), match = null, ui; // ván theo lượt qua link đang mở, phần giao diện dùng chung (link-match-panel.js)
     var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     var coarse = window.matchMedia && matchMedia('(pointer: coarse)').matches;
 
@@ -36,13 +38,16 @@
     /** Người cầm quân màu này (1 trắng, -1 đen). Người đi trước ván này cầm trắng. */
     function seatOf(color) { return color === 1 ? duo.starter : 1 - duo.starter; }
     /** Quân đang được đi: chơi với máy thì chỉ trắng, chơi 2 người thì cả hai. */
-    function canPlay() { return duo.on || s.turn === 1; }
+    function canPlay() { return match ? s.turn === myColor() : duo.on || s.turn === 1; }
+    /** Ván qua link: người mời cầm trắng, người nhận cầm đen. */
+    function myColor() { return match && match.side === 2 ? -1 : 1; }
+    function live() { return !!match || (!!round && round.playing()); }
     function say(text) { $('msg').textContent = text; if (duo.on) duo.say(text); }
     /** Đặt bàn cho ván 2 người: đối diện thì đứng yên, người 1 ở dưới; cạnh nhau thì xoay theo lượt. */
     function seatBoard(done) {
         if (!view) { if (done) done(); return; }
-        var low = !duo.on ? 1 : !duo.face() && spin ? s.turn : seatOf(1) === 0 ? 1 : -1;
-        view.seat(low === -1, duo.face() ? -low : 0, done);
+        var low = match ? myColor() : !duo.on ? 1 : !duo.face() && spin ? s.turn : seatOf(1) === 0 ? 1 : -1;
+        view.seat(low === -1, !match && duo.face() ? -low : 0, done);
     }
 
     $('l1').textContent = T('Mức', 'Level');
@@ -162,6 +167,14 @@
     }
     function hud() {
         moveList();
+        if (match) {
+            var mineNow = !over && s.turn === myColor();
+            $('lvl').textContent = '#' + match.id.slice(0, 4);
+            $('moves').textContent = match.moves.length;
+            $('turn').textContent = over ? '-' : mineNow ? T('Bạn', 'You') : T('Bạn ấy', 'Friend');
+            $('hT').classList.toggle('on', mineNow);
+            return;
+        }
         if (duo.on) {
             var who = over ? -1 : seatOf(s.turn), w = duo.wins();
             duo.turn(who);
@@ -184,6 +197,7 @@
         if (duo.on) say('');
         var before = s.turn, text = C.san(s, m), capSq = m.flag === 1 ? m.to - 8 * before : m.cap ? m.to : -1, capV = capSq >= 0 ? s.b[capSq] : 0;
         C.play(s, m);
+        if (match && byPlayer) ui.push(match, CL.code(m)); // nhớ ngay trên máy; chưa gửi thì còn rút lại được
         moveLog.push(text);
         lastMove = m;
         if (byPlayer) myMoves++;
@@ -197,6 +211,7 @@
                 FX.sound('good');
             } else if (capSq < 0) FX.sound('tap');
             paint();
+            if (match) return settle();
             var st = C.status(s);
             if (st !== 'play') return finish(st);
             if (s.turn === -1 && !duo.on) return cpuTurn();
@@ -242,7 +257,7 @@
         paint();
     }
     function tapSquare(sq) {
-        if (busy || over || !view || !round || !round.playing() || !canPlay() || sq < 0) return;
+        if (busy || over || !view || !live() || !canPlay() || sq < 0) return;
         var to = legal.filter(function (m) { return m.to === sq; });
         if (selected >= 0 && to.length) {
             if (to.length > 1) return askPromotion(to);
@@ -298,11 +313,11 @@
     });
     viewEl.addEventListener('pointercancel', function () { down = null; });
     viewEl.addEventListener('keydown', function (e) {
-        if (!round || !round.playing() || e.target !== viewEl) return;
+        if (!live() || e.target !== viewEl) return;
         var mv = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key];
         if (mv) {
             e.preventDefault();
-            if (duo.on && (!duo.face() && spin ? s.turn === -1 : seatOf(1) === 1)) mv = [-mv[0], -mv[1]]; // bên đen đang ở dưới
+            if (match ? myColor() === -1 : duo.on && (!duo.face() && spin ? s.turn === -1 : seatOf(1) === 1)) mv = [-mv[0], -mv[1]]; // bên đen đang ở dưới
             cursor = Math.max(0, Math.min(7, (cursor >> 3) + mv[1])) * 8 + Math.max(0, Math.min(7, (cursor & 7) + mv[0]));
             showCursor = true; paint();
         } else if (e.key === 'Enter' || e.key === ' ') {
@@ -345,7 +360,7 @@
             addLevels();
         }, result === 'quit' ? 0 : 1100);
     }
-    duo.stop($('stop'), function () { if (round.playing() && !over) { $('promo').hidden = true; finish('quit'); } });
+    duo.stop($('stop'), function () { if (match) return leave(); if (round.playing() && !over) { $('promo').hidden = true; finish('quit'); } });
 
     function addLevels(first) {
         var cover = document.querySelector('.cover');
@@ -363,6 +378,7 @@
             box.appendChild(btn);
         });
         duo.setup(box);
+        ui.fill(cover);
         if (first) {
             var demo = document.createElement('div');
             demo.className = 'demo'; demo.setAttribute('aria-hidden', 'true');
@@ -371,11 +387,77 @@
         }
     }
 
+    // ─── Theo lượt qua link (docs/nghiep-vu/156) ─────────────────────────────
+    function chrome(on) {
+        if (!on) ui.off();
+        $('l1').textContent = on ? T('Ván', 'Game') : T('Mức', 'Level');
+        $('l2').textContent = on ? T('Số nước', 'Moves') : T('Nước của bạn', 'Your moves');
+        $('stop').textContent = on ? T('Rời ván', 'Leave') : T('Xin thua', 'Resign');
+        $('sb1').parentNode.hidden = on; // tỉ số phiên chơi với máy không thuộc về ván này
+    }
+    /** Bàn đứng yên theo đúng dãy nước của ván: tới lượt ai, hay ván đã xong. */
+    function settle() {
+        if (!match) return;
+        var st = ui.hud(match), why = st.state.status;
+        over = st.over; busy = false; selected = -1; legal = [];
+        paint(); hud();
+        var line = ui.note(match);
+        if (!line && over) {
+            line = why === 'mate' ? (st.winner === match.side ? T('Chiếu hết! Bạn thắng.', 'Checkmate! You win.') : T('Bạn ấy chiếu hết ván này.', 'Your friend wins by checkmate.'))
+                : why === 'long' ? T('Ván đã dài ' + CL.MAX + ' nước: hoà.', 'The game reached ' + CL.MAX + ' moves: draw.') : DRAW_WHY[why];
+        } else if (!line) {
+            line = st.mine ? (C.inCheck(s) ? T('Chiếu! Hãy cứu vua.', 'Check! Save your king.') : myColor() === 1 ? T('Tới lượt bạn (quân trắng).', 'Your turn (White).') : T('Tới lượt bạn (quân đen).', 'Your turn (Black).'))
+                : match.sent === false ? T('Bấm Gửi nước đi để bạn ấy đi tiếp.', 'Press Send move so your friend can play.') : T('Gửi link để bạn ấy đi tiếp.', 'Send the link so your friend can move.');
+        }
+        say(line);
+        return st;
+    }
+    /** Mở một ván: nước mới nhất là của bạn ấy thì cho xem quân đi rồi mới tới lượt mình. */
+    function enter(m) {
+        match = m; duo.on = false;
+        document.body.classList.remove('duo', 'duo-face');
+        document.querySelector('.cover').hidden = true;
+        $('promo').hidden = true;
+        chrome(true);
+        var n = m.moves.length, theirs = !!view && n > 0 && !m.note && (n % 2 === 1 ? 1 : 2) !== m.side; // nước cuối do bên kia đi
+        var r = CL.replay(theirs ? m.moves.slice(0, n - 1) : m.moves);
+        s = r.s; moveLog = r.sans; lastMove = r.last; over = false; busy = true; selected = -1; legal = []; showCursor = false;
+        [['capMe', 1], ['capCpu', -1]].forEach(function (c) { $(c[0]).classList.toggle('far', c[1] !== myColor()); });
+        if (view) { view.resetView(); view.set(s.b); seatBoard(); }
+        ui.hud(m);
+        paint(); hud();
+        if (!theirs) { settle(); return; }
+        say(T('Bạn ấy vừa đi:', 'Your friend just played:'));
+        var mv = CL.find(C, s, m.moves[n - 1]);
+        setTimeout(function () { if (match === m && s === r.s) doMove(mv, false); }, reduce ? 60 : 350);
+    }
+    function leave() {
+        match = null; chrome(false);
+        s = C.start(); over = false; busy = true; selected = -1; legal = []; lastMove = null; myMoves = 0; moveLog = [];
+        $('promo').hidden = true;
+        if (view) { view.resetView(); view.set(s.b); seatBoard(); }
+        paint(); hud(); say('');
+        var cover = document.querySelector('.cover');
+        cover.hidden = false;
+        ui.fill(cover);
+    }
+    ui = LinkMatch.ui({
+        links: links, foot: $('foot'), before: $('mode'), enter: enter, tell: say,
+        busy: function () { return round.playing(); },
+        words: {
+            bad: T('Link ván cờ vua này không đọc được. Nhờ bạn gửi lại link mới nhất.', 'This game link cannot be read. Ask your friend to send the latest one.'),
+            title: T('Cờ vua Game9K', 'Game9K Chess'),
+            turn: T('Tới lượt bạn trong ván cờ vua!', 'Your turn in our chess game!'),
+            over: T('Xong ván cờ vua rồi, mở ra xem nhé!', 'Our chess game is over, take a look!'),
+        },
+    });
+
     round = Round({
         title: T('Cờ vua 3D', 'Chess 3D'),
         help: HELP[0],
         chip: {}, // chỉ màn chờ và màn kết quả: bàn kín khung, bong bóng sẽ che quân
         start: function () {
+            match = null; chrome(false);
             s = C.start(); over = false; busy = false; selected = -1; legal = []; lastMove = null; myMoves = 0; moveLog = [];
             duo.begin();
             if (duo.on) { duo.icon(seatOf(1), '#3b3f5c', '#fff7e6'); duo.icon(seatOf(-1), '#f8f1e3', '#141827'); }
@@ -392,6 +474,7 @@
     s = C.start();
     hud();
     makeView(); // báo sẵn sàng khi bàn đầu tiên đã vẽ
+    ui.start();
     // Cho test và đo đạc (không ảnh hưởng ván chơi).
     window.__chess3d = {
         view: function () { return view; }, state: function () { return s; }, busy: function () { return busy; },

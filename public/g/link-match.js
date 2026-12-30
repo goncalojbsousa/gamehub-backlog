@@ -11,11 +11,11 @@
      * game: tên dùng làm khoá lưu trên máy. rules: luật của game, hàm thuần (gomoku-rules.js, mandarin-square-rules.js):
      *   codes  số mã nước khác nhau (mỗi nước là một số nguyên 0..codes-1)
      *   max    số nước nhiều nhất của một ván
-     *   width  số ký tự cho một nước trong link (1 hoặc 2, hệ 36)
+     *   width  số ký tự cho một nước trong link (1, 2 hoặc 3, hệ 36)
      *   play(moves) → null nếu dãy nước sai luật, hoặc { over, winner (0 chưa ai/hoà, 1 đi trước, 2 đi sau), turn (1|2) }
      */
     window.LinkMatch = function (game, rules) {
-        var key = 'g9k-match-' + game, width = rules.width === 1 ? 1 : 2;
+        var key = 'g9k-match-' + game, width = rules.width === 1 || rules.width === 3 ? rules.width : 2;
 
         /** Thế ván sau dãy nước, theo luật của game; null nếu dãy nước không hợp lệ. */
         function state(moves) {
@@ -29,12 +29,12 @@
         /** Người thắng (1 đi trước, 2 đi sau), 0 nếu chưa ai hoặc hoà; null nếu dãy nước sai luật. */
         function winner(moves) { var st = state(moves); return st ? st.winner : null; }
         function encode(m) {
-            return '#match=1.' + m.id + '.' + m.moves.map(function (i) { var t = i.toString(36); return width === 2 && t.length < 2 ? '0' + t : t; }).join('');
+            return '#match=1.' + m.id + '.' + m.moves.map(function (i) { var t = i.toString(36); while (t.length < width) t = '0' + t; return t; }).join('');
         }
         function parse(hash) {
             var p = /^#match=1\.([a-z0-9]{6})\.([0-9a-z]+)$/.exec(String(hash || ''));
             if (!p || p[2].length % width || p[2].length > rules.max * width) return null;
-            var moves = p[2].match(width === 2 ? /../g : /./g).map(function (t) { return parseInt(t, 36); });
+            var moves = p[2].match(width === 3 ? /.../g : width === 2 ? /../g : /./g).map(function (t) { return parseInt(t, 36); });
             return state(moves) ? { id: p[1], moves: moves } : null;
         }
         function list() {

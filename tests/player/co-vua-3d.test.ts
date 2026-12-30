@@ -68,8 +68,8 @@ test('light: no model files, three.js only for the 3D board, first load under 1 
     const page = read(PAGE);
     assert.match(page, /<html lang="vi">/);
     const scripts = [...page.matchAll(/<script src="([^"]+)"/g)].map((m) => m[1]);
-    assert.deepEqual(scripts, ['g9k.js', 'shell.js', 'fx.js', 'clip.js', 'two-players.js', 'chess-core.js', 'chess-board-2d.js', 'chess-3d-scene.js', 'chess-3d.js']);
-    const first = [PAGE, 'public/g/shell.css', ...scripts.map((s) => `public/g/${s}`), `public/g/${THREE_JS}`].reduce((n, f) => n + statSync(f).size, 0);
+    assert.deepEqual(scripts, ['g9k.js', 'shell.js', 'fx.js', 'clip.js', 'two-players.js', 'chess-core.js', 'chess-board-2d.js', 'chess-3d-scene.js', 'chess-link-rules.js', 'link-match.js', 'link-match-panel.js', 'chess-3d.js']); // the three link files: play by message link (docs/nghiep-vu/156)
+    const first = [PAGE, 'public/g/shell.css', 'public/g/link-match.css', ...scripts.map((s) => `public/g/${s}`), `public/g/${THREE_JS}`].reduce((n, f) => n + statSync(f).size, 0);
     assert.ok(first < 1_000_000, `${first} bytes with three.js`);
     // Pieces are built in code: nothing else is fetched.
     for (const f of [PAGE, UI, SCENE, BOARD2D]) assert.doesNotMatch(read(f), /\.(glb|gltf|obj|fbx|b64|png|jpe?g|webp|mp3|ogg)\b/i, f);
