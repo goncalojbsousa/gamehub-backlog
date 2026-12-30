@@ -622,6 +622,10 @@ html[data-kid] li:has(> [data-tp]),
 html[data-kid] li:has(> * > [data-tp]) {
   display: none !important;
 }
+/* The stand-in such a player gets instead (the home page's big tile): shown only to them. */
+html:not([data-kid]) [data-kid-only] {
+  display: none !important;
+}
 
 /*
  * 9KShip ở góc (src/components/play/chip-ship, docs/nghiep-vu/58-9kship-goc-trai.md):
