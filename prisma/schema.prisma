@@ -91,6 +91,9 @@ model User {
   newsComments            NewsComment[]           @relation("NewsComment_author") // Góp ý dưới bài của Chip (deleted with the account)
   newsCommentsReviewed    NewsComment[]           @relation("NewsComment_reviewer")
   newsCommentReports      NewsCommentReport[]
+  guideVideos             GuideVideo[]            @relation("GuideVideo_sender") // Link YouTube hướng dẫn chơi (deleted with the account)
+  guideVideosReviewed     GuideVideo[]            @relation("GuideVideo_reviewer")
+  guideVideoReports       GuideVideoReport[]
   sponsorsApproved        EventSponsor[]          @relation("EventSponsorApprover") // Nhà tài trợ sự kiện admin này đã duyệt
   momentReportsResolved   GroupMomentReport[] // Khoảnh khắc bị báo cáo admin này đã xử lý
 
@@ -2715,6 +2718,46 @@ model NewsCommentReport {
 
   @@unique([commentId, reporterId], map: "NewsCommentReport_once_key")
   @@index([reporterId, createdAt], name: "idx_news_comment_report_reporter")
+}
+
+/// Tài liệu 159: link YouTube hướng dẫn chơi một game, do tài khoản từ 18 tuổi gửi (database kiểm lại);
+/// chỉ APPROVED mới hiện, tối đa 3 mỗi game. Chỉ có mã video, không chữ tự do.
+model GuideVideo {
+  id           BigInt    @id @default(autoincrement())
+  gameSlug     String    @db.VarChar(64)
+  userId       String    @db.Uuid
+  videoId      String?   @db.VarChar(11) // NULL once withdrawn
+  topic        String    @db.VarChar(8) // BASICS | HARD | TIPS | FULL
+  status       String    @default("PENDING") @db.VarChar(9) // PENDING | APPROVED | REJECTED | WITHDRAWN
+  reviewedAt   DateTime? @db.Timestamptz
+  reviewedById String?   @db.Uuid
+  createdAt    DateTime  @default(now()) @db.Timestamptz
+
+  user     User               @relation("GuideVideo_sender", fields: [userId], references: [id], onDelete: Cascade, map: "GuideVideo_user_fkey")
+  reviewer User?              @relation("GuideVideo_reviewer", fields: [reviewedById], references: [id], onDelete: SetNull, map: "GuideVideo_reviewer_fkey")
+  reports  GuideVideoReport[]
+
+  @@unique([gameSlug, videoId], map: "GuideVideo_once_key")
+  @@index([gameSlug, status, reviewedAt], name: "idx_guide_video_game")
+  @@index([status, createdAt], name: "idx_guide_video_queue")
+  @@index([userId, createdAt], name: "idx_guide_video_user")
+  @@index([reviewedById], name: "idx_guide_video_reviewer")
+}
+
+/// Báo cáo một video hướng dẫn; một báo cáo là video tạm ẩn, quay lại hàng chờ.
+model GuideVideoReport {
+  id         BigInt    @id @default(autoincrement())
+  guideId    BigInt
+  reporterId String    @db.Uuid
+  reason     String    @db.VarChar(8) // WRONG | BAD | BROKEN | OTHER
+  handledAt  DateTime? @db.Timestamptz
+  createdAt  DateTime  @default(now()) @db.Timestamptz
+
+  guide    GuideVideo @relation(fields: [guideId], references: [id], onDelete: Cascade, map: "GuideVideoReport_guide_fkey")
+  reporter User       @relation(fields: [reporterId], references: [id], onDelete: Cascade, map: "GuideVideoReport_reporter_fkey")
+
+  @@unique([guideId, reporterId], map: "GuideVideoReport_once_key")
+  @@index([reporterId, createdAt], name: "idx_guide_video_report_reporter")
 }
 
 // Connector MCP chỉ đọc cho Claude (docs/nghiep-vu/138). Đọc, đổi token và ngắt đi qua các hàm app_private.*connector*.

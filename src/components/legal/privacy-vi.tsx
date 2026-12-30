@@ -118,6 +118,11 @@ const PrivacyVi = () => (
                 được dữ liệu của họ và họ không nhận được tài khoản Game9K của bạn.
             </p>
 
+            <p className="leading-relaxed">
+                Video hướng dẫn trên YouTube chỉ hiện với người từ 18 tuổi, và chỉ tải từ YouTube (Google) khi bạn bấm xem. Khi đó YouTube nhận địa chỉ mạng và dữ
+                liệu về lượt xem theo chính sách của Google, và có thể hiện quảng cáo. Nếu bạn gửi link video, Game9K lưu mã video và loại video; người khác không thấy ai đã gửi.
+            </p>
+
             <H2>9. Lưu giữ và xoá</H2>
             <UL>
                 <li>Tiến trình khách không hoạt động 400 ngày, dưới 100 XP và chưa từng tạo link chia sẻ sẽ bị xoá khỏi máy chủ.</li>
@@ -134,7 +139,7 @@ const PrivacyVi = () => (
             </p>
         </div>
         <div className="mt-12 pt-6 border-t border-border_detail">
-            <p className="text-sm text-color_text_sec">Bản nháp ngày 16/12/2026, cập nhật 19/12/2026 (thêm mục về Microsoft Clarity, trợ lý tìm game và Hỏi Chip về game).</p>
+            <p className="text-sm text-color_text_sec">Bản nháp ngày 16/12/2026, cập nhật 19/12/2026 (thêm mục về Microsoft Clarity, trợ lý tìm game và Hỏi Chip về game) và 30/12/2026 (thêm đoạn về video YouTube).</p>
         </div>
     </div>
 );

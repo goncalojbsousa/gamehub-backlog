@@ -20,6 +20,11 @@
 - Không bao giờ sắp đặt trước kết quả để một nhóm "trúng".
 - Nhà tài trợ (19/12/2026) chỉ **đứng tên** sự kiện: khối nhỏ "Đồng hành cùng sự kiện" ở cuối trang sự kiện, không giải thưởng, không nhận dữ liệu người chơi, không đổi luật hay bảng xếp hạng. Không nhận ngành cờ bạc, cá cược, rượu bia, thuốc lá, tiền mã hoá/NFT, vay tiêu dùng. Chi tiết: `docs/nghiep-vu/36-nha-tai-tro-su-kien.md`.
 
+## Video hướng dẫn (chủ dự án 30/12/2026, tài liệu 159)
+
+- Video Game9K tự quay: mọi lứa tuổi xem được.
+- Link YouTube do người chơi gửi: chỉ người chắc chắn từ 18 tuổi gửi và xem; admin xem hết rồi mới duyệt; không ô chữ tự do; không gọi YouTube trước khi người chơi bấm xem.
+
 ## Kiểm tra trước khi thêm game hay nội dung
 
 Đọc tên, danh mục, mô tả, ảnh bìa. Nghi ngờ thì loại. Xem thêm `docs/nghiep-vu/09-tuyen-chon-game.md` và file 05.

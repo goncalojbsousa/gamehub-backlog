@@ -6,6 +6,7 @@ import type { LocaleCode } from '@/src/constants/locales';
 import { localePath } from '@/src/lib/i18n/locale-path';
 import { translations } from '@/src/constants/translations';
 import { GuideInvite } from '@/src/components/news/guide-invite';
+import { GuideVideos } from '@/src/components/guide-videos/guide-videos';
 import { WikiInvite } from '@/src/components/wiki/wiki-invite';
 import { NewsStrip } from '@/src/components/news/news-strip';
 import { EducationGames } from '@/src/components/play/education-games';
@@ -188,6 +189,8 @@ export default async function PlayGamePage({ params }: PageProps) {
                 guide={
                     <>
                         <GuideInvite gameId={game.id} locale={locale} />
+                        {/* Doc 159 · Game9K's own clips, and approved YouTube guides for adults. */}
+                        <GuideVideos gameSlug={game.id} cover={game.image} path={found.canonical} locale={locale} />
                         {/* Doc 117 · "Đọc trên Wiki", for a game with a wiki page. */}
                         <WikiInvite gameId={game.id} locale={locale} />
                     </>

@@ -151,6 +151,10 @@ const Privacy = () => {
                     Game9K may contain links to the websites or services of third parties. Our Privacy Policy does not extend to these external sites or companies, so please refer directly to their privacy policies.
                 </p>
 
+                <p className="leading-relaxed">
+                    YouTube guide videos are shown only to people aged 18 or older, and load from YouTube (Google) only when you press play. YouTube then receives your network address and data about the view under Google&apos;s own policy, and may show ads. If you send a video link, Game9K stores the video&apos;s id and its kind; nobody else sees who sent it.
+                </p>
+
                 <h2 className="text-2xl font-semibold mt-8 mb-4 text-color_text">Legal Disclosure</h2>
 
                 <p className="leading-relaxed">
@@ -176,7 +180,7 @@ const Privacy = () => {
 
             <div className="mt-12 pt-6 border-t border-border_detail">
                 <p className="text-sm text-color_text_sec">
-                    Last updated: 19/12/2026 (December 19, 2026): added the Microsoft Clarity section and the game finder note
+                    Last updated: 19/12/2026 (December 19, 2026): added the Microsoft Clarity section and the game finder note; 30/12/2026 (December 30, 2026): added the YouTube videos note
                 </p>
             </div>
         </div>
