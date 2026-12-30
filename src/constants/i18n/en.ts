@@ -1644,9 +1644,9 @@ const en: Catalogue = {
     "home.pick":
         "Today's pick",
     "home.top10":
-        "Top 10 of our selection",
+        "10 games for today",
     "home.top10Sub":
-        "Ranked by player votes and the publisher's own ranking.",
+        "A different list every day, not a ranking.",
     "home.together":
         "Two players, one device",
     "home.togetherSub":

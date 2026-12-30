@@ -95,7 +95,7 @@ export const RAIL_LEAD = 6;
  * bạn" all opened with the same own games (they score highest everywhere), so
  * the home looked like a bug. A game now leads at most one rail: walking the
  * rails top to bottom, games already in an earlier rail's lead move to the end
- * of this one (order otherwise kept). `fixed` rails (the ranked top 10) keep
+ * of this one (order otherwise kept). `fixed` rails (the ten of the day) keep
  * their order but still count as seen.
  */
 export function spreadLeads<T extends { id: string }>(rails: T[][], fixed: boolean[] = [], lead = RAIL_LEAD): T[][] {

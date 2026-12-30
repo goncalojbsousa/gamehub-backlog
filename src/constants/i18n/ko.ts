@@ -1644,9 +1644,9 @@ const ko: Catalogue = {
     "home.pick":
         "오늘의 추천 게임",
     "home.top10":
-        "엄선 게임 톱 10",
+        "오늘의 게임 10개",
     "home.top10Sub":
-        "플레이어 투표와 배급사 순위를 기준으로 정렬했습니다.",
+        "매일 바뀌는 목록이며 순위가 아닙니다.",
     "home.together":
         "한 기기로 둘이서",
     "home.togetherSub":

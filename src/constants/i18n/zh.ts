@@ -1644,9 +1644,9 @@ const zh: Catalogue = {
     "home.pick":
         "今日推荐",
     "home.top10":
-        "精选前十",
+        "今日十款游戏",
     "home.top10Sub":
-        "按玩家投票和发行商排名排序。",
+        "每天换一批，并非排行榜。",
     "home.together":
         "两人同玩一台设备",
     "home.togetherSub":
