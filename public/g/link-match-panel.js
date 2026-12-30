@@ -1,6 +1,6 @@
 /*
  * Giao diện dùng chung của ván theo lượt qua link (docs/nghiep-vu/153, 155): nút Gửi nước đi, Sao chép link, Mã QR,
- * Chơi ván mới, ô link chép tay, danh sách ván trên màn mở đầu và việc mở link bạn gửi.
+ * Chơi ván mới, ô link chép tay, xem lại ván từng nước, danh sách ván trên màn mở đầu và việc mở link bạn gửi.
  * Game chỉ lo phần của mình: vẽ ván (enter) và nhận nước đi. Kiểu chữ ở link-match.css.
  */
 (function () {
@@ -8,14 +8,16 @@
     /**
      * o.links   LinkMatch(game, rules)
      * o.foot    thanh nút dưới bàn; o.before: nút mà các nút của ván chèn vào phía trước
-     * o.enter   function (m): game vẽ ván m
+     * o.enter   function (m, quiet): game vẽ ván m; quiet = vừa xem lại xong, không cần chiếu lại nước cuối
+     * o.view    function (m, n, forward): (không bắt buộc) vẽ thế cờ sau n nước đầu của ván m, không nhận nước đi;
+     *           forward = vừa bước tới một nước, game có thể cho xem quân đi. Có hàm này thì có nút Xem lại ván.
      * o.tell    function (text): hiện một dòng chữ cho người chơi
      * o.busy    function (): true khi đang dở một ván khác (với máy), link tới không được cắt ngang
      * o.commit  function (): (không bắt buộc) chốt nước đang chọn ngay trước khi gửi
      * o.words   { bad, title, turn, over }: lời báo link hỏng và lời kèm khi chia sẻ
      */
     window.LinkMatch.ui = function (o) {
-        var links = o.links, T = window.T, cur = null, bad = false, qrLib = null, el = {};
+        var links = o.links, T = window.T, cur = null, bad = false, qrLib = null, el = {}, rev = null; // rev: đang xem lại tới nước thứ mấy; null = không xem lại
 
         function make(tag, id, cls, into, before) {
             var n = document.createElement(tag);
@@ -29,6 +31,16 @@
         make('button', 'copy', 'link', o.foot, o.before).textContent = T('Sao chép link', 'Copy link');
         make('button', 'qrBtn', 'link', o.foot, o.before).textContent = T('Mã QR', 'QR code');
         make('button', 'again', 'link', o.foot, o.before).textContent = T('Chơi ván mới', 'New game');
+        make('button', 'review', 'link', o.foot, o.before).textContent = T('Xem lại ván', 'Replay');
+        // Thanh xem lại: về đầu, lùi, "Nước n/N", tới, về cuối, Xong.
+        make('div', 'reviewBar', 'by-link-review', o.foot, o.before);
+        el.reviewBar.setAttribute('role', 'group'); el.reviewBar.setAttribute('aria-label', T('Xem lại ván', 'Replay'));
+        [['revFirst', '⏮', T('Về đầu ván', 'To the start')], ['revPrev', '◀', T('Lùi một nước', 'One move back')], ['revAt', '', ''], ['revNext', '▶', T('Tới một nước', 'One move forward')], ['revLast', '⏭', T('Tới cuối ván', 'To the end')], ['revDone', T('Xong', 'Done'), '']].forEach(function (b) {
+            var n = make(b[0] === 'revAt' ? 'span' : 'button', b[0], b[0] === 'revDone' ? 'act' : '', el.reviewBar);
+            n.hidden = false; n.textContent = b[1];
+            if (b[2]) n.setAttribute('aria-label', b[2]);
+        });
+        el.revAt.setAttribute('aria-live', 'polite');
         make('input', 'linkBox', 'by-link-url', o.foot, o.before).readOnly = true;
         el.linkBox.setAttribute('aria-label', T('Link ván', 'Game link'));
         make('div', 'qr', 'qr-sheet', document.body);
@@ -99,7 +111,7 @@
          * game tự chốt ngay trên bàn thì bỏ trống, nút Gửi chỉ sáng sau khi đã đi.
          */
         function hud(m, ready) {
-            cur = m;
+            cur = m; rev = null; el.reviewBar.hidden = true;
             var st = links.state(m.moves), mine = !st.over && st.turn === m.side;
             document.body.classList.add('by-link');
             el.send.hidden = false;
@@ -108,11 +120,12 @@
             el.copy.hidden = el.qrBtn.hidden = !m.moves.length || mine;
             el.again.hidden = !st.over;
             el.undo.hidden = m.sent !== false || !m.moves.length; // nước vừa đi mà chưa gửi thì còn rút lại được
+            el.review.hidden = !o.view || m.moves.length < 2 || !(st.over || mine); // lúc đang chờ gửi thì hàng nút đã đủ chật
             el.linkBox.hidden = true;
             return { over: st.over, mine: mine, winner: st.winner, turn: st.turn, state: st };
         }
         function off() {
-            cur = null;
+            cur = null; rev = null; el.reviewBar.hidden = el.review.hidden = true;
             document.body.classList.remove('by-link');
             el.send.hidden = el.undo.hidden = el.copy.hidden = el.qrBtn.hidden = el.again.hidden = el.linkBox.hidden = true;
             hideQr();
@@ -122,6 +135,21 @@
             m.moves.push(code); m.note = ''; m.sent = false;
             links.save(m);
         }
+        /** Xem lại ván: vẽ thế cờ sau n nước đầu. Ván không đổi, không gửi gì đi. */
+        function show(n) {
+            if (!cur || !o.view) return;
+            var total = cur.moves.length, was = rev;
+            rev = Math.max(0, Math.min(total, n));
+            el.send.hidden = el.undo.hidden = el.copy.hidden = el.qrBtn.hidden = el.again.hidden = el.review.hidden = el.linkBox.hidden = true;
+            el.reviewBar.hidden = false;
+            el.revAt.textContent = T('Nước ', 'Move ') + rev + '/' + total;
+            el.revFirst.disabled = el.revPrev.disabled = rev === 0;
+            el.revNext.disabled = el.revLast.disabled = rev === total;
+            o.tell(rev === 0 ? T('Xem lại ván: bàn lúc bắt đầu.', 'Replay: the starting position.') : rev === total ? T('Xem lại ván: nước cuối cùng.', 'Replay: the last move.') : T('Xem lại ván: sau nước ', 'Replay: after move ') + rev + '.');
+            o.view(cur, rev, was !== null && rev === was + 1);
+        }
+        /** Thôi xem lại: trở về đúng ván đang chơi. */
+        function resume() { if (!cur || rev === null) return; var m = cur; rev = null; el.reviewBar.hidden = true; o.enter(m, true); }
         /** Rút lại nước vừa đi khi chưa gửi cho bạn. */
         function undo() {
             if (!cur || cur.sent !== false || !cur.moves.length) return;
@@ -190,6 +218,12 @@
 
         el.send.onclick = function () { if (!cur) return; if (o.commit) o.commit(); share(); };
         el.undo.onclick = undo;
+        el.review.onclick = function () { show(0); try { el.revNext.focus({ preventScroll: true }); } catch (e) { /* vẫn bấm được */ } };
+        el.revFirst.onclick = function () { show(0); };
+        el.revPrev.onclick = function () { show(rev - 1); };
+        el.revNext.onclick = function () { show(rev + 1); };
+        el.revLast.onclick = function () { show(cur ? cur.moves.length : 0); };
+        el.revDone.onclick = resume;
         el.copy.onclick = function () { mark(); copy(); };
         el.qrBtn.onclick = function () { mark(); showQr(); };
         qrX.onclick = hideQr;

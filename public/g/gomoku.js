@@ -410,19 +410,31 @@
         $('l2').textContent = on ? T('Số nước', 'Moves') : T('Nước của bạn', 'Your moves');
         $('stop').textContent = on ? T('Rời ván', 'Leave') : T('Kết thúc lượt', 'End round');
     }
+    /** Xếp bàn theo một dãy nước (cả ván, hoặc đoạn đầu của ván khi xem lại). */
+    function arrange(list) {
+        NC = NR = SIZE; makeWindows();
+        b = new Int8Array(NC * NR); log = []; anims = {}; hover = -1; last = -1; winLine = null; showCursor = false;
+        list.forEach(function (i, n) { b[i] = (n % 2) + 1; last = i; log.push({ w: b[i], i: i }); });
+        var won = links.winner(list);
+        if (won) { winLine = fiveCells(last, won); winAt = performance.now(); }
+        turn = won || list.length === NC * NR ? 0 : (list.length % 2) + 1;
+        if (last >= 0) anims[last] = performance.now();
+        cursor = ((NR / 2) | 0) * NC + ((NC / 2) | 0);
+    }
     function enter(m) {
         match = m; pending = -1; duo.on = false;
         document.body.classList.remove('duo', 'duo-face');
         document.querySelector('.cover').hidden = true;
-        NC = NR = SIZE; makeWindows();
-        b = new Int8Array(NC * NR); log = []; anims = {}; hover = -1; last = -1; winLine = null; showCursor = false;
-        m.moves.forEach(function (i, n) { b[i] = (n % 2) + 1; last = i; log.push({ w: b[i], i: i }); });
-        var won = links.winner(m.moves);
-        if (won) { winLine = fiveCells(last, won); winAt = performance.now(); }
-        turn = won || m.moves.length === NC * NR ? 0 : (m.moves.length % 2) + 1;
-        if (last >= 0) anims[last] = performance.now();
-        cursor = ((NR / 2) | 0) * NC + ((NC / 2) | 0);
+        arrange(m.moves);
         chrome(true); matchHud(); layout();
+    }
+    /** Xem lại ván: bàn sau n nước đầu, không nhận nước đi (turn = 0). */
+    function review(m, n) {
+        pending = -1;
+        arrange(m.moves.slice(0, n));
+        turn = 0; moves = n;
+        $('moves').textContent = n; $('turn').textContent = '-'; $('hT').classList.remove('on');
+        recent(); layout();
     }
     function pick(i) {
         if (!canPlay() || i < 0) return;
@@ -445,7 +457,7 @@
         ui.fill(cover);
     }
     ui = LinkMatch.ui({
-        links: links, foot: $('foot'), before: $('stop'), enter: enter, tell: tell, commit: commit,
+        links: links, foot: $('foot'), before: $('stop'), enter: enter, view: review, tell: tell, commit: commit,
         busy: function () { return round.playing(); },
         words: {
             bad: T('Link ván cờ này không đọc được. Nhờ bạn gửi lại link mới nhất.', 'This game link cannot be read. Ask your friend to send the latest one.'),

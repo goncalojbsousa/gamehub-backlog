@@ -120,6 +120,26 @@ for (const engine of ENGINES) {
         assert.deepEqual(await a.page.evaluate(() => got.filter((m) => m.type === 'g9k:match').map((m) => m.step)), ['open', 'finish'], 'this fresh phone opened a game it did not know, then finished it: each counted once');
         const end = await phone(engine, await a.shared());
         assert.match(await end.g.locator('#msg').textContent(), /Bạn ấy thắng/);
+        // replay, move by move: the game itself does not change and nothing is sent
+        await end.g.locator('#review').click();
+        assert.equal(await end.g.locator('#revAt').textContent(), 'Nước 0/9');
+        assert.equal(await end.g.locator('#moves').textContent(), '0');
+        assert.equal(await end.g.locator('#revPrev').isDisabled(), true);
+        assert.equal(await end.g.locator('#send').isVisible(), false, 'no sending from inside the replay');
+        await fits(end);
+        await end.g.locator('#revNext').click();
+        await end.g.locator('#revNext').click();
+        assert.equal(await end.g.locator('#revAt').textContent(), 'Nước 2/9');
+        await end.tap(9, 9); // tapping the board while replaying places nothing
+        assert.equal(await end.g.locator('#moves').textContent(), '2');
+        await end.g.locator('#revLast').click();
+        assert.equal(await end.g.locator('#revAt').textContent(), 'Nước 9/9');
+        assert.equal(await end.g.locator('#revNext').isDisabled(), true);
+        await end.g.locator('#revDone').click();
+        assert.match(await end.g.locator('#msg').textContent(), /Bạn ấy thắng/);
+        assert.equal(await end.g.locator('#reviewBar').isVisible(), false);
+        assert.equal(await end.g.locator('#again').isVisible(), true);
+        assert.deepEqual(await end.page.evaluate(() => JSON.parse(localStorage.getItem('g9k-match-gomoku'))[0].moves.length), 9);
         assert.deepEqual(await a.page.evaluate(() => got.filter((m) => /round/.test(m.type || ''))), [], 'no score, no XP');
         assert.deepEqual([...a.errors, ...end.errors], []);
         await end.close();
@@ -223,6 +243,7 @@ for (const engine of ENGINES) {
         assert.match(first, /\/play-oaq#match=1\.[a-z0-9]{6}\.[0-9a-n]$/, 'one character for the one move');
         assert.equal(await a.g.locator('#send').textContent(), 'Gửi lại link');
         assert.equal(await a.g.locator('#qrBtn').isVisible(), true);
+        assert.equal(await a.g.locator('#review').isVisible(), false, 'one move is nothing to replay');
         assert.deepEqual(await steps(a, 1), ['invite']);
 
         const b = await phone(engine, first, 390);
@@ -256,6 +277,18 @@ for (const engine of ENGINES) {
         assert.equal(await c.g.locator('#again').isVisible(), true);
         assert.equal(await c.g.locator('#send').textContent(), 'Gửi kết quả');
         await fits(c);
+        await c.g.locator('#review').click();
+        assert.equal(await c.g.locator('#revAt').textContent(), 'Nước 0/18');
+        assert.deepEqual([await c.g.locator('#me').textContent(), await c.g.locator('#ai').textContent()], ['0', '0'], 'the board as it began');
+        await c.g.locator('#revNext').click(); // one step forward shows the stones being sown
+        await c.still();
+        assert.equal(await c.g.locator('#revAt').textContent(), 'Nước 1/18');
+        await fits(c);
+        await c.g.locator('#revLast').click();
+        assert.deepEqual([await c.g.locator('#me').textContent(), await c.g.locator('#ai').textContent()], ['48', '22']);
+        await c.g.locator('#revDone').click();
+        assert.equal(await c.g.locator('#msg').textContent(), 'Bạn thắng! 48 – 22');
+        assert.equal(await c.g.locator('#again').isVisible(), true);
         const d = await phone(engine, `${base}/play-oaq#match=1.zzzzzz.${done}3`, 390);
         assert.match(await d.g.locator('.by-link-box p').textContent(), /không đọc được/, 'a move after the end is a broken link');
         assert.deepEqual([...a.errors, ...b.errors, ...c.errors, ...d.errors], []);
@@ -301,6 +334,17 @@ for (const engine of ENGINES) {
         assert.equal(await b.g.locator('#again').isVisible(), true);
         assert.equal(await b.g.locator('#send').textContent(), 'Gửi kết quả');
         await fits(b);
+        const fen = () => b.page.frames().find((f) => f.url().includes('/g/')).evaluate(() => window.Chess.toFen(window.__chess3d.state()).split(' ')[0]);
+        const mated = await fen();
+        await b.g.locator('#review').click();
+        assert.equal(await b.g.locator('#revAt').textContent(), 'Nước 0/4');
+        assert.equal(await fen(), 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR');
+        await b.g.locator('#revNext').click();
+        assert.equal(await fen(), 'rnbqkbnr/pppppppp/8/8/8/5P2/PPPPP1PP/RNBQKBNR');
+        await fits(b);
+        await b.g.locator('#revDone').click();
+        assert.equal(await fen(), mated);
+        assert.equal(await b.g.locator('#msg').textContent(), 'Chiếu hết! Bạn thắng.');
         await b.g.locator('#send').click();
         assert.deepEqual(await steps(b, 2), ['open', 'finish']);
         const last = await b.shared();
