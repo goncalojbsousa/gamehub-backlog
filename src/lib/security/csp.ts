@@ -16,6 +16,8 @@
  *    html5.gamemonetize.co, cdn.htmlgames.com), studio builds on their own
  *    domains and links tested in /playground/test-game. A policy on this page
  *    cannot limit what runs inside those frames (see EMB-1);
+ *    YouTube guides (www.youtube-nocookie.com, doc 159) load only after an adult presses play;
+ *  - Game9K's own guide clips and their first pictures: video.game9k.com (doc 159);
  *  - forms: our own, and the sign-in pages the OAuth providers send people to.
  *
  * Known report (QA crawl 20/12/2026, 80 pages): `script-src eval` on 62 pages,
@@ -41,12 +43,12 @@ export const CSP_SOURCES: Readonly<Record<string, readonly string[]>> = {
         'https://img.gamepix.com', 'https://img.gamemonetize.com', 'https://cdn.htmlgames.com', 'https://www.htmlgames.com',
         'https://lh3.googleusercontent.com', 'https://lh4.googleusercontent.com', 'https://lh5.googleusercontent.com', 'https://lh6.googleusercontent.com',
         'https://cdn.discordapp.com', 'https://avatars.steamstatic.com', 'https://*.zadn.vn',
-        'https://*.clarity.ms',
+        'https://*.clarity.ms', 'https://video.game9k.com',
     ],
     'font-src': ["'self'", 'data:'],
     'connect-src': ["'self'", 'https://*.clarity.ms', `https://${SUPABASE}`, `wss://${SUPABASE}`, 'https://0.peerjs.com', 'wss://0.peerjs.com'],
     'frame-src': ["'self'", 'https:'],
-    'media-src': ["'self'", 'data:', 'blob:'],
+    'media-src': ["'self'", 'data:', 'blob:', 'https://video.game9k.com'],
     'worker-src': ["'self'", 'blob:'],
     'manifest-src': ["'self'"],
     'object-src': ["'none'"],

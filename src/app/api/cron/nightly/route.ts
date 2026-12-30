@@ -7,6 +7,9 @@ import { syncSearchConsole, type GscSync } from '@/src/lib/admin/share-seo/gsc-s
 import { GscError } from '@/src/lib/admin/share-seo/gsc';
 import { purgeOldNotes } from '@/src/lib/game-voice/notes';
 import { purgeDroppedComments } from '@/src/lib/news-comments/db';
+import { purgeDroppedGuides, recheckGuides } from '@/src/lib/guide-videos/db';
+import { guidesChanged } from '@/src/lib/guide-videos/server';
+import { askYouTube, youTubeReady } from '@/src/lib/guide-videos/youtube';
 import { purgeConnectors } from '@/src/lib/connector/store';
 import { CURATION_TAG } from '@/src/lib/shelves/tags';
 
@@ -55,6 +58,17 @@ export async function GET(request: Request) {
         console.info('[cron/nightly] dropped news comments deleted', comments);
     } catch (error) {
         console.error('[cron/nightly] news comments purge failed', error);
+    }
+
+    // Doc 159: guide videos YouTube no longer clears go back to the queue; refused and withdrawn links are deleted after 90 days.
+    if (youTubeReady()) {
+        try {
+            const back = await recheckGuides(askYouTube);
+            if (back) guidesChanged();
+            console.info('[cron/nightly] guide videos', { back, dropped: await purgeDroppedGuides() });
+        } catch (error) {
+            console.error('[cron/nightly] guide videos failed', error instanceof Error ? error.message.slice(0, 80) : 'unknown');
+        }
     }
 
     // Doc 138: used-up codes and tokens, idle connections and old logs of the Claude connector.
