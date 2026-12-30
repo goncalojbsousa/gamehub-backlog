@@ -25,6 +25,7 @@
             return (el[id] = n);
         }
         make('button', 'send', 'act', o.foot, o.before);
+        make('button', 'undo', 'link', o.foot, o.before).textContent = T('Đi lại', 'Take back');
         make('button', 'copy', 'link', o.foot, o.before).textContent = T('Sao chép link', 'Copy link');
         make('button', 'qrBtn', 'link', o.foot, o.before).textContent = T('Mã QR', 'QR code');
         make('button', 'again', 'link', o.foot, o.before).textContent = T('Chơi ván mới', 'New game');
@@ -76,9 +77,18 @@
             }, copy); // không tải được bộ vẽ mã: vẫn đưa link
         }
         function hideQr() { if (el.qr.hidden) return; el.qr.hidden = true; qrPic.innerHTML = ''; try { el.qrBtn.focus({ preventScroll: true }); } catch (e) { /* nút đã ẩn */ } }
+        /** Link của nước này vừa được đưa ra (gửi, chép hay mã QR): lần đầu thì đếm bước mời / kết thúc. Không lưu lại. */
+        function mark() {
+            if (!cur) return;
+            if (cur.sent === false) {
+                if (cur.moves.length === 1) report('invite');
+                if (links.state(cur.moves).over) report('finish');
+            }
+            cur.sent = true; hud(cur);
+        }
         function share() {
             if (!cur) return;
-            cur.sent = true; hud(cur); // chỉ để đổi chữ trên nút, không lưu lại
+            mark();
             if (!navigator.share) return copy();
             navigator.share({ title: o.words.title, text: links.state(cur.moves).over ? o.words.over : o.words.turn, url: url() })
                 .catch(function (e) { if (!e || e.name !== 'AbortError') copy(); });
@@ -97,21 +107,27 @@
             el.send.disabled = mine ? !ready : !m.moves.length;
             el.copy.hidden = el.qrBtn.hidden = !m.moves.length || mine;
             el.again.hidden = !st.over;
+            el.undo.hidden = m.sent !== false || !m.moves.length; // nước vừa đi mà chưa gửi thì còn rút lại được
             el.linkBox.hidden = true;
             return { over: st.over, mine: mine, winner: st.winner, turn: st.turn, state: st };
         }
         function off() {
             cur = null;
             document.body.classList.remove('by-link');
-            el.send.hidden = el.copy.hidden = el.qrBtn.hidden = el.again.hidden = el.linkBox.hidden = true;
+            el.send.hidden = el.undo.hidden = el.copy.hidden = el.qrBtn.hidden = el.again.hidden = el.linkBox.hidden = true;
             hideQr();
         }
-        /** Ghi một nước vào ván, nhớ trên máy và đếm bước mời / kết thúc. */
+        /** Ghi một nước vào ván và nhớ trên máy. Bước mời / kết thúc được đếm lúc bấm Gửi (share). */
         function push(m, code) {
             m.moves.push(code); m.note = ''; m.sent = false;
             links.save(m);
-            if (m.moves.length === 1) report('invite');
-            if (links.state(m.moves).over) report('finish');
+        }
+        /** Rút lại nước vừa đi khi chưa gửi cho bạn. */
+        function undo() {
+            if (!cur || cur.sent !== false || !cur.moves.length) return;
+            cur.moves.pop(); delete cur.sent;
+            links.save(cur);
+            o.enter(cur);
         }
         /** Lời báo khi link vừa mở cũ hơn hoặc không khớp ván máy đang nhớ; '' nếu không có gì để báo. */
         function note(m) {
@@ -173,8 +189,9 @@
         }
 
         el.send.onclick = function () { if (!cur) return; if (o.commit) o.commit(); share(); };
-        el.copy.onclick = copy;
-        el.qrBtn.onclick = showQr;
+        el.undo.onclick = undo;
+        el.copy.onclick = function () { mark(); copy(); };
+        el.qrBtn.onclick = function () { mark(); showQr(); };
         qrX.onclick = hideQr;
         el.qr.onclick = function (e) { if (e.target === el.qr) hideQr(); };
         addEventListener('keydown', function (e) { if (e.key === 'Escape') hideQr(); });

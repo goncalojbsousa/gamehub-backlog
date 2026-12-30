@@ -10,10 +10,13 @@ const rules = (file: string) => readFileSync(path.join(process.cwd(), 'public/g'
 const code = readFileSync(path.join(process.cwd(), 'public/g/link-match.js'), 'utf8');
 
 /** Một máy: localStorage riêng. */
-function device(store: Record<string, string> = {}, game: 'gomoku' | 'mancala' = 'gomoku') {
+function device(store: Record<string, string> = {}, game: 'gomoku' | 'mancala' | 'chess' = 'gomoku') {
     const window: Record<string, any> = {};
     const localStorage = { getItem: (k: string) => store[k] ?? null, setItem: (k: string, v: string) => { store[k] = v; } };
-    vm.runInNewContext(`${rules('gomoku-rules.js')}\n${rules('mandarin-square-rules.js')}\n${code}`, { window, localStorage, Date, Math, JSON, Array, RegExp, String, parseInt });
+    // chess-core.js and chess-link-rules.js hang their API on `this` (the global object of the context)
+    const context = vm.createContext({ window, localStorage, Date, Math, JSON, Array, RegExp, String, parseInt, Int8Array });
+    vm.runInContext(`${rules('gomoku-rules.js')}\n${rules('mandarin-square-rules.js')}\n${code}\n${rules('chess-core.js')}\n${rules('chess-link-rules.js')}`, context);
+    if (game === 'chess') { const g = vm.runInContext('({ Chess: this.Chess, ChessLink: this.ChessLink })', context); return Object.assign(window.LinkMatch('chess', g.ChessLink.link), { C: g.Chess, L: g.ChessLink }); }
     return game === 'gomoku' ? window.LinkMatch('gomoku', window.GomokuRules(11)) : Object.assign(window.LinkMatch('mancala', window.MandarinRules.link), { R: window.MandarinRules });
 }
 /** Mảng tạo trong vm thuộc realm khác: so bằng JSON. */
@@ -84,7 +87,7 @@ test('the play page takes the three counted steps and nothing else', () => {
 });
 
 test('no game calls prompt(): the sandboxed play frame ignores it, so the link shows on the page', () => {
-    for (const file of ['gomoku.js', 'mandarin-square-capturing.js', 'link-match-panel.js', 'link-match.js']) assert.doesNotMatch(rules(file), /window\.prompt\(|[^.\w]prompt\(/, file);
+    for (const file of ['gomoku.js', 'mandarin-square-capturing.js', 'chess-3d.js', 'link-match-panel.js', 'link-match.js']) assert.doesNotMatch(rules(file), /window\.prompt\(|[^.\w]prompt\(/, file);
     assert.match(rules('link-match-panel.js'), /make\('input', 'linkBox', 'by-link-url'/);
 });
 
@@ -104,7 +107,7 @@ function playout(R: any, seed: number) {
 }
 
 test('every game page that plays by link loads its rules, the core and the shared interface, in that order', () => {
-    for (const [page, own] of [['gomoku.html', 'gomoku-rules.js'], ['mandarin-square-capturing.html', 'mandarin-square-rules.js']]) {
+    for (const [page, own] of [['gomoku.html', 'gomoku-rules.js'], ['mandarin-square-capturing.html', 'mandarin-square-rules.js'], ['chess-3d.html', 'chess-link-rules.js']]) {
         const html = rules(page);
         const at = [own, 'link-match.js', 'link-match-panel.js', page.replace('.html', '.js')].map((f) => html.indexOf(`<script src="${f}"></script>`));
         assert.ok(at.every((n, k) => n > 0 && (k === 0 || n > at[k - 1])), `${page}: ${at}`);
@@ -159,4 +162,66 @@ test('mancala: the receiver gets the second row; the two games keep separate mem
     assert.equal(b.list().length, 1);
     assert.equal(caro.list().length, 0, 'gomoku does not list a mancala game');
     assert.ok(store['g9k-match-mancala']);
+});
+
+// ─── Cờ vua (docs/nghiep-vu/156) ─────────────────────────────────────────────
+test('chess: random legal games replay from their moves to the same position, three characters a move', () => {
+    const m = device({}, 'chess');
+    const C = m.C, L = m.L;
+    let x = 5;
+    const rnd = () => (x = (x * 1103515245 + 12345) % 2147483648) / 2147483648;
+    let special = 0;
+    for (let game = 0; game < 25; game++) {
+        const s = C.start(), moves: number[] = [];
+        while (C.status(s) === 'play' && moves.length < 160) {
+            const legal = C.legalMoves(s);
+            // prefer the rare moves so castling, en passant and promotion all get replayed
+            const rare = legal.filter((mv: any) => mv.flag === 1 || mv.flag === 2 || mv.promo);
+            const mv = rare.length && rnd() < 0.8 ? rare[Math.floor(rnd() * rare.length)] : legal[Math.floor(rnd() * legal.length)];
+            if (mv.flag === 1 || mv.flag === 2 || mv.promo) special++;
+            moves.push(L.code(mv));
+            C.play(s, mv);
+        }
+        const hash = m.encode({ id: 'abc123', moves });
+        assert.equal(hash.length, '#match=1.abc123.'.length + 3 * moves.length);
+        assert.deepEqual(plain(m.parse(hash)), { id: 'abc123', moves });
+        const r = L.replay(moves);
+        assert.equal(C.toFen(r.s), C.toFen(s), `game ${game}`);
+        assert.equal(r.sans.length, moves.length);
+        const st = m.state(moves);
+        assert.equal(st.over, C.status(s) !== 'play');
+        assert.equal(st.turn, s.turn === 1 ? 1 : 2);
+    }
+    assert.ok(special > 20, `castling, en passant and promotion were replayed (${special} such moves)`);
+});
+
+test('chess: checkmate names the winner, nothing may follow it, and illegal moves are refused', () => {
+    const m = device({}, 'chess');
+    const C = m.C, L = m.L;
+    const line = (text: string) => { const s = C.start(); return text.split(' ').map((u) => { const mv = C.fromUci(s, u); const c = L.code(mv); C.play(s, mv); return c; }); };
+    const fool = line('f2f3 e7e5 g2g4 d8h4');
+    assert.deepEqual(plain(m.state(fool)), { over: true, winner: 2, turn: 1, status: 'mate' });
+    assert.equal(m.encode({ id: 'abc123', moves: fool }).length, '#match=1.abc123.'.length + 12);
+    assert.equal(m.state([...fool, fool[0]]), null, 'no move after checkmate');
+    const scholar = line('e2e4 e7e5 f1c4 b8c6 d1h5 g8f6 h5f7');
+    assert.equal(m.state(scholar).winner, 1);
+    const sq = C.squareOf;
+    const raw = (from: string, to: string, promo = 0) => (sq(from) * 64 + sq(to)) * 5 + promo;
+    assert.equal(m.state([raw('e2', 'e5')]), null, 'a pawn does not jump three squares');
+    assert.equal(m.state([raw('e7', 'e5')]), null, 'White moves first');
+    assert.equal(m.state([raw('e2', 'e4', 4)]), null, 'no promotion on the fourth rank');
+    assert.equal(m.state([raw('e1', 'g1')]), null, 'no castling through the bishop');
+    assert.equal(m.parse('#match=1.abc123.zzz'), null, 'a code past the last square');
+    assert.equal(m.parse('#match=1.abc123.' + m.encode({ id: 'abc123', moves: fool }).slice(16, 20)), null, 'four characters are not whole moves');
+});
+
+test('chess: the receiver plays Black, and chess games are remembered apart from the other games', () => {
+    const store: Record<string, string> = {};
+    const a = device({}, 'chess'), b = device(store, 'chess');
+    const game = a.create();
+    game.moves.push((a.C.squareOf('e2') * 64 + a.C.squareOf('e4')) * 5);
+    const got = b.open(b.parse(a.encode(game)));
+    assert.equal(got.side, 2);
+    assert.ok(store['g9k-match-chess']);
+    assert.equal(device(store).list().length + device(store, 'mancala').list().length, 0);
 });

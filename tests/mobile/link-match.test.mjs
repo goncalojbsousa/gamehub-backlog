@@ -12,6 +12,7 @@ import { chromium, webkit } from 'playwright';
 const ENGINES = (process.env.MOBILE_ENGINES || 'chromium').split(',').map((e) => e.trim()).filter(Boolean);
 const ROOT = path.join(import.meta.dirname, '..', '..', 'public');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml' };
+const WRAPS = { '/play': 'gomoku.html', '/play-oaq': 'mandarin-square-capturing.html', '/play-chess': 'chess-3d.html?view=2d' };
 let server, base;
 const browsers = {};
 
@@ -19,7 +20,7 @@ before(async () => {
     server = createServer(async (q, r) => {
         const p = new URL(q.url, 'http://x').pathname;
         // /play wraps gomoku, /play-oaq wraps O An Quan: the same sandbox as the play page (src/lib/player/sandbox.ts).
-        if (p === '/play' || p === '/play-oaq') return r.setHeader('content-type', 'text/html').end('<html lang="vi"><meta name="viewport" content="width=device-width"><body style="margin:0"><script>got=[];addEventListener("message",e=>got.push(e.data))</script><iframe sandbox="allow-scripts allow-forms allow-popups allow-pointer-lock allow-orientation-lock allow-same-origin allow-downloads" allow="web-share" src="/g/' + (p === '/play' ? 'gomoku' : 'mandarin-square-capturing') + '.html" style="border:0;width:100vw;height:80vh;display:block"></iframe>');
+        if (WRAPS[p]) return r.setHeader('content-type', 'text/html').end('<html lang="vi"><meta name="viewport" content="width=device-width"><body style="margin:0"><script>got=[];addEventListener("message",e=>got.push(e.data))</script><iframe sandbox="allow-scripts allow-forms allow-popups allow-pointer-lock allow-orientation-lock allow-same-origin allow-downloads" allow="web-share" src="/g/' + WRAPS[p] + '" style="border:0;width:100vw;height:80vh;display:block"></iframe>');
         try {
             const body = await readFile(path.join(ROOT, path.normalize(p)));
             r.setHeader('content-type', TYPES[path.extname(p)] || 'application/octet-stream').end(body);
@@ -43,7 +44,7 @@ async function phone(engine, url, width = 360, bare = false) {
     page.on('pageerror', (e) => errors.push(e.message));
     await page.goto(url);
     const g = page.frameLocator('iframe');
-    await g.locator('#board, #cv').first().waitFor();
+    await g.locator('#board, #cv, #view canvas').first().waitFor();
     /** Tap square (column, row) of the 11×11 board. */
     const tap = async (c, r) => {
         const box = await g.locator('#board').boundingBox();
@@ -71,7 +72,19 @@ async function phone(engine, url, width = 360, bare = false) {
         await g.locator(arrow).click();
         await still();
     };
-    return { page, g, tap, sow, still, shared, errors, close: () => context.close() };
+    /** Chess: tap the squares named, e.g. move('e2', 'e4'), then wait until the piece has landed. */
+    const move = async (...squares) => {
+        const frame = page.frames().find((f) => f.url().includes('/g/'));
+        await frame.waitForFunction(() => !window.__chess3d.busy());
+        for (const q of squares) {
+            await page.waitForTimeout(150); // buttons coming and going resize the board on the next frame: look where the square is after that, as a person does
+            const at = await frame.evaluate((name) => window.__chess3d.view().screenOf(window.Chess.squareOf(name), 0), q);
+            const box = await page.locator('iframe').boundingBox();
+            await page.mouse.click(box.x + at[0], box.y + at[1]);
+        }
+        await frame.waitForFunction(() => !window.__chess3d.busy());
+    };
+    return { page, g, tap, sow, still, move, shared, errors, close: () => context.close() };
 }
 /** Buttons at least 44px high, nothing wider than the screen. */
 async function fits(t) {
@@ -103,6 +116,7 @@ for (const engine of ENGINES) {
         await b.close();
         assert.match(await a.g.locator('#msg').textContent(), /Bạn thắng/);
         assert.equal(await a.g.locator('#again').isVisible(), true, 'a finished game offers a new one');
+        await a.page.waitForFunction(() => got.filter((m) => m.type === 'g9k:match').length >= 2);
         assert.deepEqual(await a.page.evaluate(() => got.filter((m) => m.type === 'g9k:match').map((m) => m.step)), ['open', 'finish'], 'this fresh phone opened a game it did not know, then finished it: each counted once');
         const end = await phone(engine, await a.shared());
         assert.match(await end.g.locator('#msg').textContent(), /Bạn ấy thắng/);
@@ -195,7 +209,7 @@ for (const engine of ENGINES) {
     });
 
     test(`${engine}: O An Quan plays by link with the same buttons: each phone sees its own row on its own side`, async () => {
-        const steps = (t) => t.page.evaluate(() => got.filter((m) => m.type === 'g9k:match').map((m) => m.step));
+        const steps = async (t, n = 0) => { await t.page.waitForFunction((k) => got.filter((m) => m.type === 'g9k:match').length >= k, n); return t.page.evaluate(() => got.filter((m) => m.type === 'g9k:match').map((m) => m.step)); }; // counts arrive a beat after the tap
         const a = await phone(engine, `${base}/play-oaq`, 390);
         await a.g.locator('.by-link-box button').first().click();
         assert.equal(await a.g.locator('#send').isDisabled(), true, 'nothing to send before a move');
@@ -209,14 +223,14 @@ for (const engine of ENGINES) {
         assert.match(first, /\/play-oaq#match=1\.[a-z0-9]{6}\.[0-9a-n]$/, 'one character for the one move');
         assert.equal(await a.g.locator('#send').textContent(), 'Gửi lại link');
         assert.equal(await a.g.locator('#qrBtn').isVisible(), true);
-        assert.deepEqual(await steps(a), ['invite']);
+        assert.deepEqual(await steps(a, 1), ['invite']);
 
         const b = await phone(engine, first, 390);
         await b.still(); // the friend's move is shown first
         assert.match(await b.g.locator('#msg').textContent(), /Tới lượt bạn/);
         assert.equal(await b.g.locator('#turn').textContent(), 'Bạn');
         assert.equal(await b.g.locator('#ai').textContent(), await a.g.locator('#me').textContent(), "the friend's points sit under Friend");
-        assert.deepEqual(await steps(b), ['open']);
+        assert.deepEqual(await steps(b, 1), ['open']);
         await b.sow('#goB'); // the second player's row is drawn where the first player's was: the same taps find it
         await b.g.locator('#send').click();
         const second = await b.shared();
@@ -246,6 +260,58 @@ for (const engine of ENGINES) {
         assert.match(await d.g.locator('.by-link-box p').textContent(), /không đọc được/, 'a move after the end is a broken link');
         assert.deepEqual([...a.errors, ...b.errors, ...c.errors, ...d.errors], []);
         await Promise.all([a.close(), b.close(), c.close(), d.close()]);
+    });
+
+    test(`${engine}: chess plays by link: Black sees the board from Black's side, a move can be taken back before it is sent, checkmate ends it`, async () => {
+        const steps = async (t, n = 0) => { await t.page.waitForFunction((k) => got.filter((m) => m.type === 'g9k:match').length >= k, n); return t.page.evaluate(() => got.filter((m) => m.type === 'g9k:match').map((m) => m.step)); }; // counts arrive a beat after the tap
+        const low = (t) => t.page.frames().find((f) => f.url().includes('/g/')).evaluate(() => { const v = window.__chess3d.view(), C = window.Chess; return v.screenOf(C.squareOf('a1'))[1] > v.screenOf(C.squareOf('a8'))[1] ? 'white' : 'black'; });
+        const a = await phone(engine, `${base}/play-chess`, 390);
+        await a.g.locator('.by-link-box button').first().click();
+        assert.equal(await a.g.locator('#send').isDisabled(), true);
+        assert.equal(await low(a), 'white');
+        // a slip, taken back before sending: nothing was counted, nothing was sent
+        await a.move('e2', 'e4');
+        assert.equal(await a.g.locator('#undo').isVisible(), true);
+        await a.g.locator('#undo').click();
+        assert.equal(await a.g.locator('#moves').textContent(), '0');
+        assert.equal(await a.g.locator('#undo').isVisible(), false);
+        assert.deepEqual(await steps(a), []);
+        await a.move('f2', 'f3');
+        await fits(a);
+        await a.g.locator('#send').click();
+        const first = await a.shared();
+        assert.match(first, /\/play-chess#match=1\.[a-z0-9]{6}\.[0-9a-z]{3}$/, 'three characters for the one move');
+        assert.equal(await a.g.locator('#undo').isVisible(), false, 'a sent move stays');
+        assert.deepEqual(await steps(a, 1), ['invite']);
+
+        const b = await phone(engine, first, 390);
+        await b.g.locator('#msg').filter({ hasText: 'Tới lượt bạn (quân đen)' }).waitFor();
+        assert.equal(await low(b), 'black', 'the receiver plays Black and sits behind the black pieces');
+        assert.deepEqual(await steps(b, 1), ['open']);
+        await b.move('e7', 'e5');
+        await b.g.locator('#send').click();
+        await a.page.evaluate((h) => { location.hash = h; }, (await b.shared()).replace(/^[^#]*/, ''));
+        await a.g.locator('#msg').filter({ hasText: 'Tới lượt bạn (quân trắng)' }).waitFor();
+        await a.move('g2', 'g4');
+        await a.g.locator('#send').click();
+        await b.page.evaluate((h) => { location.hash = h; }, (await a.shared()).replace(/^[^#]*/, ''));
+        await b.g.locator('#msg').filter({ hasText: 'Tới lượt bạn' }).waitFor();
+        await b.move('d8', 'h4'); // the fool's mate
+        assert.equal(await b.g.locator('#msg').textContent(), 'Chiếu hết! Bạn thắng.');
+        assert.equal(await b.g.locator('#again').isVisible(), true);
+        assert.equal(await b.g.locator('#send').textContent(), 'Gửi kết quả');
+        await fits(b);
+        await b.g.locator('#send').click();
+        assert.deepEqual(await steps(b, 2), ['open', 'finish']);
+        const last = await b.shared();
+        assert.equal(last.length - last.indexOf('#'), '#match=1.abc123.'.length + 12, 'four moves, twelve characters');
+        await a.page.evaluate((h) => { location.hash = h; }, last.replace(/^[^#]*/, ''));
+        await a.g.locator('#msg').filter({ hasText: 'Bạn ấy chiếu hết ván này.' }).waitFor();
+        assert.deepEqual(await a.page.evaluate(() => got.filter((m) => /round/.test(m.type || ''))), [], 'no score, no XP');
+        const c = await phone(engine, last + '000', 390);
+        assert.match(await c.g.locator('.by-link-box p').textContent(), /không đọc được/, 'a move after checkmate is a broken link');
+        assert.deepEqual([...a.errors, ...b.errors, ...c.errors], []);
+        await Promise.all([a.close(), b.close(), c.close()]);
     });
 
     test(`${engine}: the device remembers the game and lists whose turn it is`, async () => {
