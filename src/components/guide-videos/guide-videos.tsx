@@ -1,5 +1,5 @@
 /**
- * "Video hướng dẫn" on a game's page, under its frame, never over the game (docs/nghiep-vu/159-video-huong-dan.md).
+ * "Video hướng dẫn" on a game's page (under its frame, never over the game), on its wiki page and under its Chip guide article (doc 159).
  * Two kinds: Game9K's own clips, for everybody; YouTube videos players sent and an admin approved, for people known
  * to be 18 or older. Server part: picks the language and the data. Nothing at all while neither kind is on.
  */

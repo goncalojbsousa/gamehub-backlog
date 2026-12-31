@@ -15,7 +15,7 @@ Nhánh `claude/guide-videos`. Migration `20270308090000_guide_videos` **chưa á
 
 Chưa có cả hai thì trang chơi **không đổi gì**. Người chưa rõ tuổi không thấy phần YouTube và trang không nói vì sao, để không gợi ý khai sai tuổi.
 
-Khối nằm dưới khung game, trong ô `guide`, không bao giờ che game và không tự phát.
+Khối nằm dưới khung game, trong ô `guide`, không bao giờ che game và không tự phát. Cùng khối đó còn đặt dưới bài viết Wiki của game (`/wiki/games/…`, gắn với game đầu của trang) và trong bài hướng dẫn của Chip cho game đó (`/news/…-guide`, gắn với `news.game` của bài).
 
 ## 2. Thêm một video tự quay
 

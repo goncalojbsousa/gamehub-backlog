@@ -100,6 +100,17 @@ test('nothing is asked of YouTube before a press, and no other language goes to 
     assert.match(read(`${dir}guide-videos.tsx`), /if \(!clips\.length && !open\) return null;/);
 });
 
+test('the same block is on the game’s wiki page and under Chip’s guide article for that game', () => {
+    assert.match(
+        read('src/app/[lang]/wiki/[category]/[slug]/page.tsx'),
+        /games\[0\] \? <GuideVideos gameSlug=\{games\[0\]\.id\} cover=\{games\[0\]\.image\} path=\{wikiPath\(page\)\} locale=\{locale\} \/>/,
+    );
+    assert.match(
+        read('src/app/[lang]/news/[slug]/page.tsx'),
+        /news\.game \? <GuideVideos gameSlug=\{news\.game\} cover=\{newsCover\(news\)\} path=\{newsPath\(news\.slug\)\} locale=\{locale\} \/>/,
+    );
+});
+
 test('the routes: signed in before anything is read, admins only for the queue, YouTube asked before every yes', () => {
     for (const f of ['src/app/api/guide-videos/route.ts', 'src/app/api/guide-videos/[id]/route.ts', 'src/app/api/guide-videos/[id]/report/route.ts']) {
         const s = read(f);
