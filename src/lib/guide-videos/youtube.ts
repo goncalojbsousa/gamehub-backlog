@@ -34,9 +34,10 @@ export async function askYouTube(ids: readonly string[]): Promise<Map<string, Vi
     for (let at = 0; at < ids.length; at += BATCH) {
         const some = ids.slice(at, at + BATCH);
         // The key goes in a header, so it is in no address and no log.
+        // No result-count parameter beside id: YouTube refuses that pairing as an invalid filter.
         let res: Response;
         try {
-            res = await fetch(`${API}?part=status,contentDetails&maxResults=${BATCH}&id=${some.join(',')}`, {
+            res = await fetch(`${API}?part=status,contentDetails&id=${some.join(',')}`, {
                 headers: { 'X-Goog-Api-Key': secret },
                 cache: 'no-store',
                 signal: AbortSignal.timeout(6_000),
