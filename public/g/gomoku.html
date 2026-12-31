@@ -25,6 +25,11 @@ body.by-link #bonusCard, body.by-link .side .card:nth-child(2) { display: none; 
 .demo { display: flex; gap: 2px; }
 .demo i { width: 26px; height: 26px; background: #fffdf6; border-radius: 3px; color: #e11d48; font: 900 20px/26px system-ui, sans-serif; font-style: normal; }
 .side { display: none; }
+.knit { display: flex; align-items: center; gap: 10px; }
+.knit div { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.knit button { min-height: 44px; padding: 8px 14px; border-radius: 999px; font-weight: 700; background: rgba(255, 255, 255, .08); border: 2px solid rgba(255, 255, 255, .12); }
+.knit button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); background: rgba(251, 191, 36, .12); }
+@media (max-height: 640px) { .knit svg { display: none; } }
 .card { background: linear-gradient(180deg, #3d38a0, #2c2878); border: 1px solid rgba(255, 255, 255, .08); border-radius: 16px; box-shadow: 0 6px 18px rgba(0, 0, 0, .3); padding: 14px 16px; }
 .card small { display: block; color: var(--soft); font-size: 14px; margin-bottom: 4px; }
 .card b { font-size: 34px; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; }
@@ -52,6 +57,7 @@ body.by-link #bonusCard, body.by-link .side .card:nth-child(2) { display: none; 
 <script src="gomoku-rules.js"></script>
 <script src="link-match.js"></script>
 <script src="link-match-panel.js"></script>
+<script src="gomoku-knit.js"></script>
 <script src="gomoku.js"></script>
 </body>
 </html>

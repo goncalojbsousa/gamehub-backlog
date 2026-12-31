@@ -10,6 +10,7 @@
     ];
     var level = 0, NC = 15, NR = 15, tally = [[0, 0], [0, 0], [0, 0]], log = [], round, b, turn, moves, last, winLine, cursor, showCursor = false, cell = 24, windows = [];
     var canvas = $('board'), ctx = canvas.getContext('2d');
+    var knit = GomokuKnit, puzzle = false; // skin Áo len và câu đố trong ngày (gomoku-knit.js)
     var SIZE = 11, links = LinkMatch('gomoku', GomokuRules(SIZE)), match = null, pending = -1, ui; // ván theo lượt qua link đang mở, ô đang chọn, phần giao diện dùng chung (link-match-panel.js)
 
     var HELP = [
@@ -25,8 +26,8 @@
         $('sb2').textContent = on ? T('Số ván thắng', 'Games won') : T('Tỉ số phiên này (Bạn – Máy)', 'This session (You – CPU)');
     } });
     /** Người đang được đặt dấu: chơi với máy thì chỉ X, chơi 2 người thì cả X lẫn O. */
-    function canPlay() { return match ? turn === match.side : duo.on ? turn === X || turn === O : turn === X; }
-    function live() { return !!match || round.playing(); }
+    function canPlay() { return puzzle ? turn === X : match ? turn === match.side : duo.on ? turn === X || turn === O : turn === X; }
+    function live() { return puzzle || !!match || round.playing(); }
     function say(text) { $('msg').textContent = text; if (duo.on) duo.say(text); }
 
     $('l1').textContent = T('Mức', 'Level');
@@ -215,6 +216,7 @@
     function mark(i, who, p, alpha) {
         var r = (i / NC) | 0, c = i % NC, x = c * cell, y = r * cell, m = cell * 0.22, e = 1 - Math.pow(1 - p, 2);
         ctx.save(); ctx.globalAlpha = alpha;
+        if (knit.state.on) { knit.mark(ctx, who, x, y, cell); ctx.restore(); return; }
         ctx.lineWidth = Math.max(2.2, cell * 0.13); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
         if (who === X) {
             ctx.strokeStyle = '#e11d48';
@@ -235,8 +237,8 @@
     function draw() {
         raf = 0;
         var bw = cell * NC, bh = cell * NR, now = performance.now(), moving = false, k;
-        ctx.fillStyle = '#fffdf6'; ctx.fillRect(0, 0, bw, bh);
-        ctx.strokeStyle = '#cfdcf3'; ctx.lineWidth = 1;
+        ctx.fillStyle = knit.state.on ? '#fff3da' : '#fffdf6'; ctx.fillRect(0, 0, bw, bh);
+        ctx.strokeStyle = knit.state.on ? '#d9bd8f' : '#cfdcf3'; ctx.lineWidth = 1;
         for (k = 1; k < NC; k++) { ctx.beginPath(); ctx.moveTo(k * cell + 0.5, 0); ctx.lineTo(k * cell + 0.5, bh); ctx.stroke(); }
         for (k = 1; k < NR; k++) { ctx.beginPath(); ctx.moveTo(0, k * cell + 0.5); ctx.lineTo(bw, k * cell + 0.5); ctx.stroke(); }
         if (!b) return;
@@ -245,7 +247,7 @@
             ctx.fillStyle = b[last] === X ? 'rgba(225,29,72,.10)' : 'rgba(37,99,235,.12)';
             ctx.fillRect((last % NC) * cell + 1.5, ((last / NC) | 0) * cell + 1.5, cell - 2, cell - 2);
         }
-        if (canPlay() && moves === 0 && live() && pending < 0) { // gợi ý lượt đầu: ô giữa nhấp nháy
+        if (!puzzle && canPlay() && moves === 0 && live() && pending < 0) { // gợi ý lượt đầu: ô giữa nhấp nháy
             var mc = ((NC / 2) | 0), mr = ((NR / 2) | 0), pulse = 0.5 + 0.5 * Math.sin(now / 250);
             ctx.strokeStyle = 'rgba(245,158,11,' + (0.4 + 0.5 * pulse) + ')'; ctx.lineWidth = 3;
             ctx.strokeRect(mc * cell + 2, mr * cell + 2, cell - 3, cell - 3);
@@ -327,8 +329,9 @@
         else if (result === 'draw') FX.sound('good');
         var score = result === 'win' ? LEVELS[level].base + Math.max(0, 60 - moves) * 20 : result === 'draw' ? 100 : 0;
         var head = result === 'win' ? T('Bạn thắng!', 'You win!') : result === 'draw' ? T('Hoà', 'Draw') : result === 'quit' ? T('Bỏ cuộc', 'Gave up') : T('Máy thắng', 'The computer wins');
+        var knitted = result === 'win' && knit.state.on && knit.earn() ? T(' · Áo thêm một quả trám', ' · One more diamond on the vest') : '';
         setTimeout(function () {
-            round.end(score, { won: result === 'win', chipKey: 'l' + level, heading: head, text: T('Mức ', 'Level ') + LEVELS[level].name + ' · ' + moves + T(' nước của bạn', ' moves by you') });
+            round.end(score, { won: result === 'win', chipKey: 'l' + level, heading: head, text: T('Mức ', 'Level ') + LEVELS[level].name + ' · ' + moves + T(' nước của bạn', ' moves by you') + knitted });
             addLevels();
         }, result === 'quit' ? 0 : 900);
     }
@@ -350,6 +353,7 @@
         }
     }
     function play(i) {
+        if (puzzle) return answer(i);
         if (match) return pick(i);
         if (!round.playing() || !canPlay() || i < 0) return;
         if (b[i]) { FX.shake(canvas); FX.sound('bad'); return; }
@@ -381,7 +385,7 @@
             e.preventDefault(); showCursor = true; play(cursor);
         }
     });
-    duo.stop($('stop'), function () { if (match) return leave(); if (round.playing() && turn) finish('quit'); });
+    duo.stop($('stop'), function () { if (match || puzzle) return leave(); if (round.playing() && turn) finish('quit'); });
     addEventListener('resize', function () { if (b) layout(); });
 
     // ─── Theo lượt qua link ──────────────────────────────────────────────────
@@ -422,7 +426,7 @@
         cursor = ((NR / 2) | 0) * NC + ((NC / 2) | 0);
     }
     function enter(m) {
-        match = m; pending = -1; duo.on = false;
+        match = m; pending = -1; duo.on = false; puzzle = false;
         document.body.classList.remove('duo', 'duo-face');
         document.querySelector('.cover').hidden = true;
         arrange(m.moves);
@@ -450,11 +454,12 @@
         if (links.winner(match.moves)) FX.confetti();
     }
     function leave() {
-        match = null; pending = -1; turn = 0; moves = 0; b = null; log = []; last = -1; winLine = null;
+        match = null; puzzle = false; pending = -1; turn = 0; moves = 0; b = null; log = []; last = -1; winLine = null;
         chrome(false); hud(); pickSize(); layout();
         var cover = document.querySelector('.cover');
         cover.hidden = false;
         ui.fill(cover);
+        knitRow(cover);
     }
     ui = LinkMatch.ui({
         links: links, foot: $('foot'), before: $('stop'), enter: enter, view: review, tell: tell, commit: commit,
@@ -483,6 +488,7 @@
         });
         duo.setup(box);
         ui.fill(cover);
+        knitRow(cover);
         if (first) {
             var demo = document.createElement('div');
             demo.className = 'demo'; demo.setAttribute('aria-hidden', 'true');
@@ -491,9 +497,51 @@
         }
     }
 
+    // ─── Áo len và câu đố trong ngày ─────────────────────────────────────────
+    function knitRow(cover) {
+        var old = cover.querySelector('.knit');
+        if (old) old.remove();
+        var row = document.createElement('div');
+        row.className = 'knit';
+        row.innerHTML = knit.vest() + '<div><button type="button" class="skin"></button><button type="button" class="quiz"></button></div>';
+        var skin = row.querySelector('.skin'), quiz = row.querySelector('.quiz');
+        skin.textContent = T('Áo len Chip', 'Chip knit') + ' ' + knit.state.knit + '/' + knit.MAX;
+        skin.setAttribute('aria-pressed', knit.state.on ? 'true' : 'false');
+        skin.onclick = function () { knit.state.on = !knit.state.on; knit.save(); knitRow(cover); draw(); };
+        quiz.textContent = knit.state.day === knit.dayKey(new Date()) ? T('Đố hôm nay ✓', "Today's puzzle ✓") : T('Đố hôm nay', "Today's puzzle");
+        quiz.onclick = openPuzzle;
+        cover.appendChild(row);
+    }
+    function openPuzzle() {
+        if (round.playing()) return;
+        match = null; pending = -1; duo.on = false; puzzle = true;
+        document.body.classList.remove('duo', 'duo-face');
+        document.querySelector('.cover').hidden = true;
+        arrange([]);
+        knit.daily(new Date()).forEach(function (list, who) { list.forEach(function (p) { b[p[0] * NC + p[1]] = who + 1; }); });
+        turn = X; moves = 0;
+        chrome(false); $('stop').textContent = T('Rời câu đố', 'Leave puzzle');
+        $('lvl').textContent = T('Câu đố', 'Puzzle'); $('moves').textContent = '0'; $('turn').textContent = knit.state.on ? T('Cà phê', 'Coffee') : 'X';
+        $('bonus').textContent = '-'; recent(); layout();
+        tell(T('Tìm một nước thắng chắc.', 'Find the move that wins for sure.'));
+    }
+    /** Đúng khi nước đó thành 5, bốn hở, hai bốn hoặc bốn kèm ba hở (pointValue ≥ 8e4). */
+    function answer(i) {
+        if (!canPlay() || i < 0) return;
+        if (b[i] || pointValue(i, X) < 8e4) { FX.shake(canvas); FX.sound('bad'); tell(T('Chưa thắng chắc. Tìm ô tạo hai mối đe doạ.', 'Not yet. Find a square that makes two threats.')); return; }
+        b[i] = X; last = i; anims[i] = performance.now(); turn = 0; moves = 1; $('moves').textContent = '1';
+        FX.sound('win'); FX.confetti(); draw();
+        var text = T('Chuẩn! Đối thủ không đỡ kịp.', 'Correct! There is no stopping it.'), today = knit.dayKey(new Date());
+        if (knit.state.day !== today) {
+            knit.state.day = today;
+            if (knit.earn()) text += T(' Áo thêm một quả trám.', ' One more diamond on the vest.'); else knit.save();
+        }
+        tell(text);
+    }
+
     // Khoảnh khắc Game9K: the board as letters ('x' you, 'o' the computer), drawn again on the card (no picture).
     if (window.G9K && G9K.scene) G9K.scene(function () {
-        if (match || !b || !moves || duo.on) return null; // thẻ ghi 'x' là bạn, 'o' là máy: ván 2 người không có thẻ này
+        if (match || puzzle || !b || !moves || duo.on) return null; // thẻ ghi 'x' là bạn, 'o' là máy: ván 2 người không có thẻ này
         var s = '';
         for (var i = 0; i < b.length; i++) s += b[i] === X ? 'x' : b[i] === O ? 'o' : '.';
         return winLine && winLine.length ? { c: NC, r: NR, b: s, w: winLine.slice(0, 9) } : { c: NC, r: NR, b: s };
@@ -503,7 +551,7 @@
         help: HELP[0],
         chip: { hint: HINT },
         start: function () {
-            match = null; pending = -1; chrome(false);
+            puzzle = false; match = null; pending = -1; chrome(false);
             duo.begin();
             this.chip.hint = duo.on ? '' : HINT; // lời nhắc nói về máy: ván 2 người không hiện
             pickSize();
@@ -518,5 +566,6 @@
     addLevels(true);
     FX.soundButton($('foot'));
     pickSize(); moves = 0; hud(); layout();
+    knit.ready.then(function () { var cover = document.querySelector('.cover'); if (cover && !puzzle && !match) knitRow(cover); });
     ui.start();
 })();
