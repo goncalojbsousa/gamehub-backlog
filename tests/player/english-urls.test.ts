@@ -84,6 +84,7 @@ const APPROVED = new Set(
     mcp token revoke cancel authorize connect connections connector claude authorization server protected resource
     wiki holiday
     marks claim drops code
+    plus prices
     tv television table arm color normal room gltf loader three lang safe types director lexicon sfx sketch things places verbs viet simple assets js lib min license set qr code clip`.split(/\s+/).filter(Boolean),
 );
 

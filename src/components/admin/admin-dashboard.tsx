@@ -19,7 +19,7 @@ import { MomentReportsPanel } from './moment-reports-panel';
 import { LinkHealthPanel } from './link-health-panel';
 import { useLinkHealthCopy } from './link-health-copy';
 import { useFeedbackCopy } from '@/src/app/[lang]/feedback/copy';
-import { FiUsers, FiFileText, FiFlag, FiBarChart2, FiLock, FiList, FiShare2, FiCheckSquare, FiPackage, FiAward, FiMessageSquare, FiHeart, FiLink, FiClipboard, FiVideo } from 'react-icons/fi';
+import { FiUsers, FiFileText, FiFlag, FiBarChart2, FiLock, FiList, FiShare2, FiCheckSquare, FiPackage, FiAward, FiMessageSquare, FiHeart, FiLink, FiClipboard, FiVideo, FiTag } from 'react-icons/fi';
 import Link from '@/src/components/locale-link';
 
 /**
@@ -137,6 +137,8 @@ export const AdminDashboard: React.FC = () => {
           <Link href="/admin/connector" className="flex flex-1 items-center justify-center gap-2 whitespace-nowrap px-4 py-4 text-sm font-medium text-color_text_sec transition duration-200 hover:bg-color_hover hover:text-color_text"><span className="text-lg"><FiLink /></span><span>Connector Claude</span></Link>
           {/* Doc 143: offline mark drops and the kiosk screen (admin tool, Vietnamese). */}
           <Link href="/admin/marks" className="flex flex-1 items-center justify-center gap-2 whitespace-nowrap px-4 py-4 text-sm font-medium text-color_text_sec transition duration-200 hover:bg-color_hover hover:text-color_text"><span className="text-lg"><FiAward /></span><span>Dấu ấn 9K</span></Link>
+          {/* Doc 161: show or hide the planned item prices (admin tool, Vietnamese). */}
+          <Link href="/admin/prices" className="flex flex-1 items-center justify-center gap-2 whitespace-nowrap px-4 py-4 text-sm font-medium text-color_text_sec transition duration-200 hover:bg-color_hover hover:text-color_text"><span className="text-lg"><FiTag /></span><span>Báo giá</span></Link>
         </div>
       </div>
 

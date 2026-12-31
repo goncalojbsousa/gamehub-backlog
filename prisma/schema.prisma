@@ -93,6 +93,7 @@ model User {
   newsCommentReports      NewsCommentReport[]
   guideVideos             GuideVideo[]            @relation("GuideVideo_sender") // Link YouTube hướng dẫn chơi (deleted with the account)
   guideVideosReviewed     GuideVideo[]            @relation("GuideVideo_reviewer")
+  itemPriceDisplays       ItemPriceDisplay[]
   guideVideoReports       GuideVideoReport[]
   sponsorsApproved        EventSponsor[]          @relation("EventSponsorApprover") // Nhà tài trợ sự kiện admin này đã duyệt
   momentReportsResolved   GroupMomentReport[] // Khoảnh khắc bị báo cáo admin này đã xử lý
@@ -2896,4 +2897,16 @@ model QuizStat {
   attempts  Int      @default(0)
   points    Int      @default(0)
   updatedAt DateTime @default(now()) @db.Timestamptz
+}
+
+// Công tắc hiện/tắt báo giá vật phẩm (doc 161 mục 12). "all" là công tắc chung, các dòng khác là mã món.
+model ItemPriceDisplay {
+  id          String   @id @db.VarChar(40)
+  visible     Boolean  @default(false)
+  updatedAt   DateTime @default(now()) @db.Timestamptz
+  updatedById String?  @db.Uuid
+
+  updatedBy User? @relation(fields: [updatedById], references: [id], onDelete: SetNull, map: "ItemPriceDisplay_admin_fkey")
+
+  @@index([updatedById], map: "idx_item_price_display_admin")
 }
