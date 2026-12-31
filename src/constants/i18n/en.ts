@@ -1332,7 +1332,11 @@ const en: Catalogue = {
     "gamif.subtitle":
         "XP for every round, new game, personal best and daily challenge. You only compete with yourself.",
     "gamif.signInTitle":
-        "Sign in to use the family corner",
+        "Sign in to keep this journey",
+    "gamif.showAll":
+        "Show all ({n})",
+    "gamif.showLess":
+        "Show less",
     "gamif.signInText":
         "Your XP, streak and badges above are saved on this device. Sign in to keep them across devices and see your XP history.",
     "gamif.hud.level":

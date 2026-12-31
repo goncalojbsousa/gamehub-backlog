@@ -1332,7 +1332,11 @@ const es: Catalogue = {
     "gamif.subtitle":
         "XP por cada ronda, juego nuevo, récord y reto diario. Solo compites contigo.",
     "gamif.signInTitle":
-        "Inicia sesión para usar el rincón familiar",
+        "Inicia sesión para conservar este viaje",
+    "gamif.showAll":
+        "Ver todo ({n})",
+    "gamif.showLess":
+        "Ver menos",
     "gamif.signInText":
         "Tu XP, racha e insignias se guardan en este dispositivo. Inicia sesión para conservarlos y ver tu historial de XP.",
     "gamif.hud.level":

@@ -1332,7 +1332,11 @@ const pt: Catalogue = {
     "gamif.subtitle":
         "XP por cada rodada, jogo novo, recorde e desafio diário. Você só compete consigo.",
     "gamif.signInTitle":
-        "Entre para usar o cantinho da família",
+        "Entre para guardar esta jornada",
+    "gamif.showAll":
+        "Ver tudo ({n})",
+    "gamif.showLess":
+        "Ver menos",
     "gamif.signInText":
         "Seu XP, sequência e emblemas acima estão salvos neste aparelho. Entre para mantê-los em qualquer aparelho e ver o histórico de XP.",
     "gamif.hud.level":

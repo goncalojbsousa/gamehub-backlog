@@ -1332,7 +1332,11 @@ const fr: Catalogue = {
     "gamif.subtitle":
         "Des XP pour chaque manche, nouveau jeu, record et défi du jour. Vous ne vous comparez qu'à vous-même.",
     "gamif.signInTitle":
-        "Connectez-vous pour le coin famille",
+        "Connectez-vous pour garder ce parcours",
+    "gamif.showAll":
+        "Tout afficher ({n})",
+    "gamif.showLess":
+        "Réduire",
     "gamif.signInText":
         "Vos XP, série et badges ci-dessus sont enregistrés sur cet appareil. Connectez-vous pour les garder partout et voir l'historique.",
     "gamif.hud.level":

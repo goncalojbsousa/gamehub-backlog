@@ -1,8 +1,8 @@
 'use client';
 
 /**
- * The first thing on /gamification: the streak, this week, three small goals for today and one button
- * into a game. Nothing counts down and nothing is lost by stopping.
+ * Second on /gamification, under the level: the streak (its only place), this week, three small goals for
+ * today and one button into a game. Nothing counts down and nothing is lost by stopping.
  */
 
 import { useCallback, useEffect, useState } from 'react';
@@ -21,21 +21,21 @@ export function TodayPanel() {
     const identity = player?.identity ?? null;
     const progress = player?.progress ?? null;
     const [data, setData] = useState<TodayQuests | null>(null);
-    const [error, setError] = useState<string | null>(null);
+    const [error, setError] = useState(false);
     const [attempt, setAttempt] = useState(0);
     const retry = useCallback(() => setAttempt((n) => n + 1), []);
 
     useEffect(() => {
         if (!identity || identity.ephemeral) return;
         let live = true;
-        setError(null);
+        setError(false);
         fetch('/api/player/today', { headers: authHeaders(identity), credentials: 'same-origin', cache: 'no-store' })
             .then(async (res) => {
                 const body = await res.json().catch(() => null);
-                if (!res.ok) throw new Error(`${res.status} ${body?.error ?? res.statusText}`);
+                if (!res.ok || !body?.quests) throw new Error(String(res.status));
                 if (live) setData(body);
             })
-            .catch((e: Error) => live && setError(e.message));
+            .catch(() => live && setError(true));
         return () => {
             live = false;
         };
@@ -57,10 +57,13 @@ export function TodayPanel() {
                     <span aria-hidden className="text-4xl">🔥</span>
                     {/* No row of zeros for a new player: the first step instead. */}
                     {progress?.currentStreak ? (
-                        <p className="min-w-0 text-color_text">
-                            <span className="text-4xl font-bold tabular-nums">{progress.currentStreak}</span>{' '}
-                            <span className="text-sm font-semibold">{t('today.streakDays')}</span>
-                        </p>
+                        <div className="min-w-0 text-color_text">
+                            <p>
+                                <span className="text-4xl font-bold tabular-nums">{progress.currentStreak}</span>{' '}
+                                <span className="text-sm font-semibold">{t('today.streakDays')}</span>
+                            </p>
+                            <p className="text-xs text-color_text_sec">{t('gamif.longestStreak', { count: progress.longestStreak })}</p>
+                        </div>
                     ) : (
                         <p className="min-w-0 text-base font-semibold text-color_text">{t('gamif.firstStep')}</p>
                     )}
@@ -77,6 +80,7 @@ export function TodayPanel() {
                         ))}
                     </ol>
                 ) : null}
+                <p className="mt-2 text-xs text-color_text_sec">{t('gamif.restDayNote')}</p>
 
                 <h2 id="today-title" className="mt-6 flex items-baseline justify-between gap-3 text-lg font-bold text-color_text">
                     {t('today.title')}
@@ -84,7 +88,7 @@ export function TodayPanel() {
                 </h2>
                 {error ? (
                     <div role="alert" className="mt-2 text-sm text-color_text">
-                        <p>{t('played.error')} ({error})</p>
+                        <p>{t('played.error')}</p>
                         <button type="button" onClick={retry} className="mt-2 min-h-11 rounded-lg border border-border_detail px-4 font-semibold hover:bg-color_hover">{t('played.retry')}</button>
                     </div>
                 ) : null}

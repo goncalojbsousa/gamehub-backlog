@@ -1332,7 +1332,11 @@ const zh: Catalogue = {
     "gamif.subtitle":
         "每局、新游戏、个人最佳和每日挑战都能获得 XP。只和自己比。",
     "gamif.signInTitle":
-        "登录以使用家庭角",
+        "登录以保留这段旅程",
+    "gamif.showAll":
+        "显示全部（{n}）",
+    "gamif.showLess":
+        "收起",
     "gamif.signInText":
         "上面的 XP、连续天数和徽章已保存在本设备。登录可跨设备保留并查看 XP 记录。",
     "gamif.hud.level":

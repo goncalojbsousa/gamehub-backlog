@@ -1332,7 +1332,11 @@ const it: Catalogue = {
     "gamif.subtitle":
         "XP per ogni turno, gioco nuovo, record e sfida del giorno. Ti confronti solo con te stesso.",
     "gamif.signInTitle":
-        "Accedi per usare l'angolo famiglia",
+        "Accedi per conservare questo viaggio",
+    "gamif.showAll":
+        "Mostra tutto ({n})",
+    "gamif.showLess":
+        "Mostra meno",
     "gamif.signInText":
         "XP, serie e badge qui sopra sono salvati su questo dispositivo. Accedi per tenerli ovunque e vedere la cronologia XP.",
     "gamif.hud.level":

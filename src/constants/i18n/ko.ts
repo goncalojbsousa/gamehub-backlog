@@ -1332,7 +1332,11 @@ const ko: Catalogue = {
     "gamif.subtitle":
         "라운드, 새 게임, 개인 기록, 오늘의 도전마다 XP. 경쟁 상대는 나 자신뿐.",
     "gamif.signInTitle":
-        "가족 코너를 쓰려면 로그인하세요",
+        "로그인하고 이 여정을 간직하세요",
+    "gamif.showAll":
+        "모두 보기 ({n})",
+    "gamif.showLess":
+        "접기",
     "gamif.signInText":
         "위의 XP, 연속 일수, 배지는 이 기기에 저장돼 있어요. 로그인하면 기기를 바꿔도 유지되고 XP 기록도 볼 수 있어요.",
     "gamif.hud.level":
