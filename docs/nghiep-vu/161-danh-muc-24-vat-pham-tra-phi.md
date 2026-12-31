@@ -1,6 +1,6 @@
 # 161 · Danh mục 24 vật phẩm trả phí và nhận bằng công sức (đề xuất, CHƯA duyệt)
 
-Ngày: 31/12/2026. Trạng thái: **đề xuất chờ chủ dự án duyệt.** Chưa có mã, chưa có hình, chưa có migration, chưa có trang nào hiện giá.
+Ngày: 31/12/2026. Trạng thái: **đề xuất chờ chủ dự án duyệt.** Chưa có mã bán, chưa có hình. Báo giá có công tắc ở `/admin/prices`, mặc định tắt (mục 12).
 
 Luật gốc liên quan:
 
@@ -279,5 +279,23 @@ Theo A7: không đưa dữ liệu của người dưới 18 hay khách chưa rõ
 ## 11. Việc không làm trong tài liệu này
 
 - Không sửa luật, mã, test, hình hay trang nào.
-- Không đưa con số giá lên bất kỳ trang nào của Game9K.
+- Không đưa con số giá lên bất kỳ trang nào của Game9K (sửa 31/12/2026: trừ trang `/plus` khi admin bật báo giá, mục 12).
 - Không nêu số liệu thị trường: chưa có nguồn đã kiểm chứng. Nếu hồ sơ gọi vốn cần dự báo doanh thu thì phải làm nghiên cứu riêng, có nguồn.
+
+## 12. Công tắc báo giá (chủ dự án yêu cầu 31/12/2026)
+
+> "Cho phần admin các option để tắt báo giá và hiện báo giá."
+
+Điểm này khác khuyến nghị K9 (không đưa giá lên trang nào trước khi có đơn vị thanh toán). Làm theo lời chủ dự án, với mặc định là **tắt**. Bật báo giá chỉ hiện con số, không mở bán.
+
+| Công tắc ở `/admin/prices` | Tắt | Bật |
+| --- | --- | --- |
+| Chung | Trang `/plus` trả về 404 với mọi người | Trang `/plus` mở, liệt kê 14 món dự kiến bán |
+| Từng món | Món đó có tên, không có giá | Món đó có giá, khi công tắc chung cũng bật |
+
+- **Ai thấy giá:** chỉ người lớn đã đăng nhập và đã khai năm sinh (K10, A7). Người khác thấy tên món; máy chủ không gửi con số cho họ.
+- **Không đọc được công tắc** (chưa áp migration, lỗi database) thì coi như tắt.
+- Trang `/plus` không có nút mua, không vào sitemap, `noindex`, chưa có liên kết từ trang nào ngoài trang admin. Chữ có tiếng Việt và tiếng Anh; 10 ngôn ngữ còn lại tạm dùng tiếng Anh cho tới khi danh mục được duyệt.
+- Mỗi lần đổi công tắc được ghi vào nhật ký admin.
+- Mã: `src/lib/plus-items/`, `src/app/[lang]/plus/`, `src/app/[lang]/admin/prices/`, `src/app/api/admin/prices/`. Migration `20270309090000_item_price_display`. Test: `tests/player/item-prices.test.ts`, `tools/db-test/item-price-display.test.sql`.
+- Câu 3 mục 8 (hiện món có giá có bị coi là quảng cáo tới trẻ em không) vẫn chờ luật sư. Khuyên chưa bật với người chơi thật trước khi có trả lời.
