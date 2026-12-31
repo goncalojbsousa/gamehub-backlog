@@ -187,8 +187,8 @@ export default async function WikiArticle({ params }: PageProps) {
                             </div>
                         </div>
 
-                        {/* Doc 159 · The game's guide videos, as on its play page; nothing until a clip exists or YouTube is on. */}
-                        {games[0] ? <GuideVideos gameSlug={games[0].id} cover={games[0].image} path={wikiPath(page)} locale={locale} /> : null}
+                        {/* Doc 159 · The game's guide videos, as on its play page. Only on a page about one game: elsewhere (a cell, a planet) the first related game is not what the reader is on. */}
+                        {page.category === 'games' && games[0] ? <GuideVideos gameSlug={games[0].id} cover={games[0].image} path={wikiPath(page)} locale={locale} /> : null}
                     </article>
 
                     <aside className="mt-4 grid min-w-0 gap-4 lg:mt-0">

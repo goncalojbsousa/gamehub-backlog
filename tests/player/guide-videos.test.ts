@@ -104,10 +104,10 @@ test('nothing is asked of YouTube before a press, and no other language goes to 
     assert.match(read(`${dir}guide-videos.tsx`), /if \(!clips\.length && !open\) return null;/);
 });
 
-test('the same block is on the game’s wiki page and under Chip’s guide article for that game', () => {
+test('the same block is on the game’s own wiki page (never on a page about something else) and under Chip’s guide article for that game', () => {
     assert.match(
         read('src/app/[lang]/wiki/[category]/[slug]/page.tsx'),
-        /games\[0\] \? <GuideVideos gameSlug=\{games\[0\]\.id\} cover=\{games\[0\]\.image\} path=\{wikiPath\(page\)\} locale=\{locale\} \/>/,
+        /page\.category === 'games' && games\[0\] \? <GuideVideos gameSlug=\{games\[0\]\.id\} cover=\{games\[0\]\.image\} path=\{wikiPath\(page\)\} locale=\{locale\} \/>/,
     );
     assert.match(
         read('src/app/[lang]/news/[slug]/page.tsx'),
@@ -127,6 +127,8 @@ test('the routes: signed in before anything is read, admins only for the queue, 
     assert.doesNotMatch(db, /(email|username|name): true/);
     assert.match(read('src/app/api/cron/nightly/route.ts'), /await recheckGuides\(askYouTube\)/);
     assert.doesNotMatch(read('src/lib/guide-videos/youtube.ts'), /[?&]key=/);
+    // The admin reads the same reason, not "try again", when YouTube could not be asked.
+    assert.match(read('src/components/admin/guide-videos-admin.tsx'), /error === 'youtube' \? c\.n_youtube/);
     // videos.list refuses maxResults next to id ("invalid filter parameter"): the id list itself is the bound.
     assert.doesNotMatch(read('src/lib/guide-videos/youtube.ts'), /maxResults/);
     // When YouTube cannot be asked, the answer is the plain `youtube` refusal (503), never a silent generic 500.

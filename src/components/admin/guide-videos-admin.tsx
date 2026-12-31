@@ -72,7 +72,7 @@ export function GuideVideosAdmin() {
             const res = await fetch('/api/admin/guide-videos', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, status: to }) });
             const error = res.ok ? null : ((await res.json().catch(() => null)) as { error?: string } | null)?.error;
             if (res.ok) await load();
-            else setProblem(error === 'full' ? x('full') : res.status === 409 ? c.n_unfit : x('failed'));
+            else setProblem(error === 'full' ? x('full') : error === 'youtube' ? c.n_youtube : res.status === 409 ? c.n_unfit : x('failed'));
         } catch {
             setProblem(x('failed'));
         }
