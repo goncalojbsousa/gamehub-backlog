@@ -34,7 +34,9 @@ export async function PATCH(request: Request) {
         guidesChanged();
         return NextResponse.json({ ok: true });
     } catch (error) {
-        console.error('guide video review failed', error instanceof Error ? error.message.slice(0, 80) : 'unknown');
+        const note = error instanceof Error ? error.message.slice(0, 80) : 'unknown';
+        console.error('guide video review failed', note);
+        if (note.startsWith('youtube_')) return NextResponse.json({ error: 'youtube' }, { status: 503 });
         return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
     }
 }

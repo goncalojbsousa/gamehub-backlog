@@ -12,7 +12,21 @@ const BATCH = 50;
 const key = () => process.env.YOUTUBE_API_KEY?.trim() || null;
 export const youTubeReady = (): boolean => key() !== null;
 
-/** One verdict per id. Throws when YouTube cannot be asked: not knowing is never a yes. */
+/** The reason Google gave, when it gave one (never the key): quotaExceeded, apiKeyInvalid and friends. */
+function reasonOf(body: string): string | null {
+    try {
+        const reason = (JSON.parse(body.slice(0, 4000)) as { error?: { errors?: { reason?: unknown }[] } }).error?.errors?.[0]?.reason;
+        return typeof reason === 'string' && /^[A-Za-z0-9_.-]+$/.test(reason) ? reason.slice(0, 40) : null;
+    } catch {
+        return null;
+    }
+}
+
+/**
+ * One verdict per id. Throws `youtube_…` when YouTube cannot be asked: not knowing is never a yes. The suffix
+ * says which failure it was (http status and Google's reason, or network) so the server log shows whether the
+ * key, its quota or the network is at fault — the sender only ever sees "the check itself failed".
+ */
 export async function askYouTube(ids: readonly string[]): Promise<Map<string, VideoVerdict>> {
     const secret = key();
     if (!secret) throw new Error('youtube_off');
@@ -20,12 +34,20 @@ export async function askYouTube(ids: readonly string[]): Promise<Map<string, Vi
     for (let at = 0; at < ids.length; at += BATCH) {
         const some = ids.slice(at, at + BATCH);
         // The key goes in a header, so it is in no address and no log.
-        const res = await fetch(`${API}?part=status,contentDetails&maxResults=${BATCH}&id=${some.join(',')}`, {
-            headers: { 'X-Goog-Api-Key': secret },
-            cache: 'no-store',
-            signal: AbortSignal.timeout(6_000),
-        });
-        if (!res.ok) throw new Error(`youtube_http_${res.status}`);
+        let res: Response;
+        try {
+            res = await fetch(`${API}?part=status,contentDetails&maxResults=${BATCH}&id=${some.join(',')}`, {
+                headers: { 'X-Goog-Api-Key': secret },
+                cache: 'no-store',
+                signal: AbortSignal.timeout(6_000),
+            });
+        } catch {
+            throw new Error('youtube_network');
+        }
+        if (!res.ok) {
+            const reason = reasonOf(await res.text().catch(() => ''));
+            throw new Error(`youtube_http_${res.status}${reason ? `_${reason}` : ''}`);
+        }
         const { items } = (await res.json()) as { items?: { id: string }[] };
         if (!Array.isArray(items)) throw new Error('youtube_answer');
         for (const id of some) verdicts.set(id, judge(items.find((x) => x.id === id)));
