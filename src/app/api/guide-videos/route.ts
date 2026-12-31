@@ -5,6 +5,7 @@ import { findGame } from '@/src/lib/catalog/studio';
 import { enforceRateLimit, jsonError, readJson, requireApiUser } from '@/src/lib/gamification/http';
 import { addGuide } from '@/src/lib/guide-videos/db';
 import { parseGuide } from '@/src/lib/guide-videos/rules';
+import { notifyGuideVideo } from '@/src/lib/guide-videos/team-mail';
 import { askYouTube, youTubeReady } from '@/src/lib/guide-videos/youtube';
 
 const REFUSED = { age: 403, rate: 429, duplicate: 409, gone: 422, blocked: 422, kids: 422, adult: 422, long: 422 } as const;
@@ -28,6 +29,8 @@ export async function POST(request: Request) {
         if (!(await findGame(input.slug))) return jsonError(404, 'Unknown game', ERROR_KEYS.VALIDATION);
         const result = await addGuide(user.userId, input, askYouTube);
         if (!result.ok) return NextResponse.json({ error: result.error }, { status: REFUSED[result.error] });
+        // The team's mailbox gets its bell (doc 159); the queue holds the record either way.
+        await notifyGuideVideo(input);
         return NextResponse.json({ ok: true }, { status: 201 });
     } catch (error) {
         const note = error instanceof Error ? error.message.slice(0, 80) : 'unknown';

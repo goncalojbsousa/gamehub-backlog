@@ -134,6 +134,16 @@ test('the routes: signed in before anything is read, admins only for the queue, 
         assert.match(read(f), /note\.startsWith\('youtube_'\)/, f);
         assert.match(read(f), /\{ error: 'youtube' \}, \{ status: 503 \}/, f);
     }
+    // A new submission rings the team's mailbox and waits on its own admin tab, badge showing the count.
+    assert.match(read('src/app/api/guide-videos/route.ts'), /await notifyGuideVideo\(input\);/);
+    const mail = read('src/lib/guide-videos/team-mail.ts');
+    assert.match(mail, /sendToTeam\('guide-video'/);
+    assert.doesNotMatch(mail, /userId/);
+    assert.match(read('src/lib/mail/two-step.ts'), /'guide-video'/);
+    const dash = read('src/components/admin/admin-dashboard.tsx');
+    assert.match(dash, /\{ id: 'guides', name: guideVideosTitle\(locale\), icon: <FiVideo \/> \}/);
+    assert.match(dash, /activeTab === 'guides'/);
+    assert.doesNotMatch(read('src/components/admin/feedback-panel.tsx'), /GuideVideosAdmin/);
     assert.match(read('prisma/migrations/20270308090000_guide_videos/migration.sql'), new RegExp(`"status" = 'APPROVED' AND g\\."id" <> NEW\\."id"\\) >= ${PER_GAME}`));
 });
 

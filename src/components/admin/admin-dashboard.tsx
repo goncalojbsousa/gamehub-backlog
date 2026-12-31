@@ -14,18 +14,19 @@ import { OwnGamesReviewPanel } from './own-games-review-panel';
 import { useOwnGamesReviewCopy } from './own-games-review-copy';
 import { StudioPanel } from './studio-panel';
 import { FeedbackPanel } from './feedback-panel';
+import { GuideVideosAdmin, guideVideosTitle } from './guide-videos-admin';
 import { MomentReportsPanel } from './moment-reports-panel';
 import { LinkHealthPanel } from './link-health-panel';
 import { useLinkHealthCopy } from './link-health-copy';
 import { useFeedbackCopy } from '@/src/app/[lang]/feedback/copy';
-import { FiUsers, FiFileText, FiFlag, FiBarChart2, FiLock, FiList, FiShare2, FiCheckSquare, FiPackage, FiAward, FiMessageSquare, FiHeart, FiLink, FiClipboard } from 'react-icons/fi';
+import { FiUsers, FiFileText, FiFlag, FiBarChart2, FiLock, FiList, FiShare2, FiCheckSquare, FiPackage, FiAward, FiMessageSquare, FiHeart, FiLink, FiClipboard, FiVideo } from 'react-icons/fi';
 import Link from '@/src/components/locale-link';
 
 /**
  * TabType - Available admin dashboard tabs
  * Defines the different sections available in the admin dashboard
  */
-type TabType = 'curation' | 'ownGames' | 'studio' | 'links' | 'feedback' | 'moments' | 'users' | 'reviews' | 'reports' | 'stats' | 'growth' | 'security' | 'audit';
+type TabType = 'curation' | 'ownGames' | 'studio' | 'links' | 'feedback' | 'guides' | 'moments' | 'users' | 'reviews' | 'reports' | 'stats' | 'growth' | 'security' | 'audit';
 
 /**
  * AdminDashboard component - Main administrative interface
@@ -36,7 +37,7 @@ type TabType = 'curation' | 'ownGames' | 'studio' | 'links' | 'feedback' | 'mome
  * @returns JSX element representing the complete admin dashboard interface
  */
 export const AdminDashboard: React.FC = () => {
-  const { t } = useLanguage();
+  const { t, locale } = useLanguage();
   const feedbackCopy = useFeedbackCopy();
   const linkCopy = useLinkHealthCopy();
   const ownCopy = useOwnGamesReviewCopy();
@@ -50,6 +51,18 @@ export const AdminDashboard: React.FC = () => {
     setIsLoading(false);
   }, []);
 
+  // Doc 159: how many player guide videos wait for a yes, shown as the guides tab's badge.
+  // Refetched on every tab change, so approving in the panel clears it on the way back.
+  const [guidePending, setGuidePending] = useState(0);
+  useEffect(() => {
+    let live = true;
+    fetch('/api/admin/guide-videos?status=PENDING', { cache: 'no-store' })
+      .then((r) => (r.ok ? (r.json() as Promise<{ pending?: number }>) : null))
+      .then((d) => { if (live && d) setGuidePending(typeof d.pending === 'number' ? d.pending : 0); })
+      .catch(() => undefined);
+    return () => { live = false; };
+  }, [activeTab]);
+
   // Configuration for dashboard tabs
   const tabs = [
     // E5: game review first - the daily job of an admin in phase 1.
@@ -61,6 +74,8 @@ export const AdminDashboard: React.FC = () => {
     // Doc 33: games the nightly link check took off the shelves.
     { id: 'links', name: linkCopy.tab, icon: <LinkIcon /> },
     { id: 'feedback', name: feedbackCopy.adm_tab, icon: <FiMessageSquare /> },
+    // Doc 159: guide videos players sent, on their own screen with the waiting count on the tab.
+    { id: 'guides', name: guideVideosTitle(locale), icon: <FiVideo /> },
     { id: 'moments', name: t('moment.adm.tab'), icon: <FiFlag /> },
     { id: 'users', name: t('adm.tabUsers'), icon: <FiUsers /> },
     { id: 'reviews', name: t('adm.tabReviews'), icon: <FiFileText /> },
@@ -105,6 +120,9 @@ export const AdminDashboard: React.FC = () => {
               <div className="flex items-center justify-center gap-2">
                 <span className="text-lg">{tab.icon}</span>
                 <span>{tab.name}</span>
+                {tab.id === 'guides' && guidePending > 0 ? (
+                  <span className="inline-flex min-h-5 min-w-5 items-center justify-center rounded-full bg-red-600 px-1 text-xs font-semibold text-white">{guidePending}</span>
+                ) : null}
               </div>
             </button>
           ))}
@@ -127,6 +145,11 @@ export const AdminDashboard: React.FC = () => {
         {/* Conditional rendering of tab content based on active tab */}
         {activeTab === 'links' && <LinkHealthPanel />}
         {activeTab === 'feedback' && <FeedbackPanel />}
+        {activeTab === 'guides' && (
+          <div className="p-4 sm:p-6">
+            <GuideVideosAdmin />
+          </div>
+        )}
         {activeTab === 'moments' && <MomentReportsPanel />}
         {activeTab === 'users' && <UserManagement />}
         {activeTab === 'reviews' && <ReviewManagement />}

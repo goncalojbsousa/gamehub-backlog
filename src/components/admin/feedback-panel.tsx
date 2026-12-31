@@ -6,7 +6,6 @@ import { useLanguage } from '@/src/context/languageContext';
 import { useFeedbackCopy, type FeedbackCopy } from '@/src/app/[lang]/feedback/copy';
 import { GameVoiceAdmin, type PickedGame } from './game-voice-admin';
 import { NewsCommentsAdmin } from './news-comments-admin';
-import { GuideVideosAdmin } from './guide-videos-admin';
 import { ReplyBox } from './reply-box';
 import {
     FEEDBACK_STATUSES, SITE_UPDATE_KINDS, UPDATE_BODY_MAX, UPDATE_TITLE_MAX, parseSiteUpdate,
@@ -93,9 +92,6 @@ export function FeedbackPanel() {
 
             {/* Doc 140: comments under the articles, waiting for a yes or a no. */}
             <NewsCommentsAdmin />
-
-            {/* Doc 159: YouTube guides players sent, waiting for a yes or a no. */}
-            <GuideVideosAdmin />
 
             {/* Doc 95: choose a game to see its tags and ideas; the list below then keeps only its Góp ý. */}
             <GameVoiceAdmin game={game} onPick={setGame} updates={updates} />

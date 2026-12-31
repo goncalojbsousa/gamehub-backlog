@@ -1,12 +1,12 @@
 'use client';
 
 /**
- * Admin › Góp ý › Video hướng dẫn (doc 159): no YouTube link a player sends is shown before a yes here. The queue is
+ * Admin › Video hướng dẫn (doc 159): no YouTube link a player sends is shown before a yes here. The queue is
  * oldest first; a reported video, or one YouTube no longer clears, comes back to it. Never the account or email.
  */
 import { useCallback, useEffect, useState } from 'react';
 import Link from '@/src/components/locale-link';
-import { localeCodes } from '@/src/constants/locales';
+import { localeCodes, type LocaleCode } from '@/src/constants/locales';
 import { useLanguage } from '@/src/context/languageContext';
 import { guideCopy } from '@/src/lib/guide-videos/copy';
 import { watchUrl, type AdminGuide, type GuideStatus } from '@/src/lib/guide-videos/rules';
@@ -28,6 +28,9 @@ const TEXT = {
     full: ['Game này đã đủ 3 video. Gỡ một video cũ trước.', 'This game already shows 3 videos. Take one down first.', '该游戏已显示 3 个视频，请先下架一个。', 'Este juego ya muestra 3 vídeos. Retira uno antes.', 'इस गेम पर पहले से 3 वीडियो हैं। पहले एक हटाएँ।', 'تعرض هذه اللعبة 3 فيديوهات بالفعل. أزل واحدًا أولًا.', 'Ce jeu affiche déjà 3 vidéos. Retirez-en une d’abord.', 'Este jogo já mostra 3 vídeos. Tire um antes.', 'У этой игры уже 3 видео. Сначала снимите одно.', 'このゲームにはすでに 3 本あります。先に 1 本取り下げてください。', '이 게임에는 이미 영상 3개가 있어요. 먼저 하나를 내리세요.', 'Questo gioco mostra già 3 video. Rimuovine uno prima.'],
     failed: ['Chưa làm được. Hãy thử lại.', 'That did not work. Please try again.', '没有成功，请重试。', 'No ha funcionado. Inténtalo de nuevo.', 'यह नहीं हो पाया। फिर कोशिश करें।', 'لم ينجح ذلك. حاول مرة أخرى.', 'Cela n’a pas marché. Réessayez.', 'Não deu certo. Tente de novo.', 'Не получилось. Попробуйте ещё раз.', 'うまくいきませんでした。もう一度お試しください。', '잘 되지 않았어요. 다시 시도해 주세요.', 'Non ha funzionato. Riprova.'],
 } satisfies Record<string, readonly string[]>;
+
+/** The dashboard tab's name (doc 159), in the same 12 languages as the panel's title. */
+export const guideVideosTitle = (locale: LocaleCode): string => TEXT.title[Math.max(0, localeCodes.indexOf(locale))];
 
 const STATUSES = ['PENDING', 'APPROVED', 'REJECTED'] as const;
 const button = 'inline-flex min-h-11 items-center rounded-lg border border-border_detail px-4 text-sm font-medium text-color_text hover:bg-color_hover disabled:opacity-60';
