@@ -85,3 +85,12 @@ export function computeDataBadges(stats: BadgeStats): DataBadge[] {
         };
     });
 }
+
+/**
+ * The order of the badge wall: under way (the closest to its next star first), then the ones with every star, then
+ * the ones not started, each in the order of DEFS. A player reads first what one more round can finish.
+ */
+export function nearestFirst(badges: readonly DataBadge[]): DataBadge[] {
+    const rank = (b: DataBadge) => (b.next === null ? 1 : b.value > 0 ? 2 + b.value / b.next : 0);
+    return [...badges].sort((a, b) => rank(b) - rank(a));
+}

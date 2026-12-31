@@ -2,13 +2,14 @@
 
 /**
  * B4 · Badges, the former /passport merged in. Data badges are recomputed from
- * the server's numbers; practice-plan badges from the plans on this device.
+ * the server's numbers; practice-plan badges from the plans on this device. The ones closest to done come first
+ * (`nearestFirst`); a phone shows four and one button for the rest.
  */
 
 import { useEffect, useMemo, useState } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
 import { useOptionalPlayer } from '@/src/context/playerContext';
-import { computeDataBadges, type DataBadgeId } from '@/src/lib/player/badges';
+import { computeDataBadges, nearestFirst, type DataBadgeId } from '@/src/lib/player/badges';
 import { computePassport, type PassportData } from '@/src/lib/passport';
 import { PLAN_EVENT } from '@/src/lib/gamePlanProgress';
 
@@ -17,11 +18,15 @@ const ICONS: Partial<Record<DataBadgeId, string>> = {
     orbitKeeper: '🛰️', loveSeason: '💝', chipFriend: '🐣', jamMarketXmas: '🛍️', jamMarket: '🛍️',
 };
 
+/** Badges a phone shows before "Xem tất cả". */
+const PHONE_FIRST = 4;
+
 export function BadgesPanel() {
     const { t } = useLanguage();
     const player = useOptionalPlayer();
     const progress = player?.progress ?? null;
     const [plans, setPlans] = useState<PassportData | null>(null);
+    const [all, setAll] = useState(false);
 
     useEffect(() => {
         const update = () => setPlans(computePassport());
@@ -33,7 +38,7 @@ export function BadgesPanel() {
 
     const badges = useMemo(
         () =>
-            computeDataBadges({
+            nearestFirst(computeDataBadges({
                 gamesPlayed: progress?.stats?.gamesPlayed ?? 0,
                 longestStreak: progress?.longestStreak ?? 0,
                 personalBests: progress?.stats?.personalBests ?? 0,
@@ -41,26 +46,27 @@ export function BadgesPanel() {
                 christmas2026Days: progress?.stats?.christmas2026Days,
                 tet2027Days: progress?.stats?.tet2027Days,
                 astroMoments: progress?.stats?.astroMoments,
+                loveSeasonChapters: progress?.stats?.loveSeasonChapters,
                 threeBodySteps: progress?.stats?.threeBodySteps,
                 chipCareDays: progress?.stats?.chipCareDays,
                 jamTet2027Games: progress?.stats?.jamTet2027Games,
                 jamChristmas2026Games: progress?.stats?.jamChristmas2026Games,
-            }),
+            })),
         [progress]
     );
 
     return (
-        <section id="badges" aria-labelledby="badges-title" className="scroll-mt-28 rounded-lg border border-border_detail bg-color_sec p-6">
+        <section id="badges" aria-labelledby="badges-title" className="scroll-mt-28 rounded-lg border border-border_detail bg-color_sec p-4 sm:p-6">
             <h2 id="badges-title" className="text-xl font-bold text-color_text">
                 {t('badges.title')}
             </h2>
             <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-                {badges.map((badge) => {
+                {badges.map((badge, i) => {
                     const target = badge.next ?? badge.tiers[badge.tiers.length - 1];
                     const pct = Math.min(1, badge.value / target);
                     const earned = badge.tier > 0;
                     return (
-                        <li key={badge.id} className={`flex flex-col items-center rounded-2xl border-2 p-3 text-center ${earned ? 'border-amber-500/70 bg-amber-500/10' : 'border-border_detail bg-color_main'}`}>
+                        <li key={badge.id} className={`${!all && i >= PHONE_FIRST ? 'hidden sm:flex' : 'flex'} flex-col items-center rounded-2xl border-2 p-3 text-center ${earned ? 'border-amber-500/70 bg-amber-500/10' : 'border-border_detail bg-color_main'}`}>
                             <span className={`text-5xl ${earned ? '' : 'opacity-40 grayscale'}`} aria-hidden="true">
                                 {ICONS[badge.id] ?? '🏅'}
                             </span>
@@ -82,6 +88,12 @@ export function BadgesPanel() {
                     );
                 })}
             </ul>
+
+            {badges.length > PHONE_FIRST ? (
+                <button type="button" aria-expanded={all} onClick={() => setAll(!all)} className="mt-3 flex min-h-11 w-full items-center justify-center rounded-lg border border-border_detail text-sm font-semibold text-color_text hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-color_accent sm:hidden">
+                    {all ? t('gamif.showLess') : t('gamif.showAll', { n: badges.length })}
+                </button>
+            ) : null}
 
             {plans && plans.plans > 0 ? (
                 <div className="mt-6">

@@ -1332,7 +1332,11 @@ const ja: Catalogue = {
     "gamif.subtitle":
         "ラウンド、新しいゲーム、自己ベスト、デイリーチャレンジでXP。比べるのは自分だけ。",
     "gamif.signInTitle":
-        "ファミリーコーナーを使うにはログイン",
+        "ログインしてこの旅を残そう",
+    "gamif.showAll":
+        "すべて表示（{n}）",
+    "gamif.showLess":
+        "折りたたむ",
     "gamif.signInText":
         "上のXP・連続日数・バッジはこの端末に保存されています。ログインすると端末をまたいで保持し、XP履歴も見られます。",
     "gamif.hud.level":

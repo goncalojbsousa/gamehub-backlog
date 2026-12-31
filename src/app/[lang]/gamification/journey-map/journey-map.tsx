@@ -54,7 +54,7 @@ export function JourneyMap() {
 
             <Depth>
             <div className="lg:hidden">
-                <JourneyMobile c={c} current={current} xp={xp} rewards={rewards} />
+                <JourneyMobile c={c} current={current} rewards={rewards} />
             </div>
 
             <div className="hidden lg:block">

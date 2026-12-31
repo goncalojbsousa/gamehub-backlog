@@ -1334,7 +1334,11 @@ const vi = {
     "gamif.subtitle":
         "XP cho mỗi lượt chơi, game mới, kỷ lục và thử thách ngày. Chỉ so với chính bạn.",
     "gamif.signInTitle":
-        "Đăng nhập để dùng Góc gia đình",
+        "Đăng nhập để giữ hành trình này",
+    "gamif.showAll":
+        "Xem tất cả ({n})",
+    "gamif.showLess":
+        "Thu gọn",
     "gamif.signInText":
         "XP, chuỗi ngày và huy hiệu ở trên đã lưu trên máy này. Đăng nhập để giữ khi đổi máy và để xem lịch sử XP.",
     "gamif.hud.level":
