@@ -1135,6 +1135,8 @@ const hi: Catalogue = {
         "संदेशवाहक",
     "passport.badge6Desc":
         "दोस्तों के साथ 10 प्लान साझा करें",
+    "nav.plus":
+        "Items",
     "nav.playground":
         "गेम बनाएँ",
     "playground.title":

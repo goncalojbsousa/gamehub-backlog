@@ -1135,6 +1135,8 @@ const fr: Catalogue = {
         "Messager",
     "passport.badge6Desc":
         "Partagez 10 parcours avec des amis",
+    "nav.plus":
+        "Items",
     "nav.playground":
         "Créer un jeu",
     "playground.title":

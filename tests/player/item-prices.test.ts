@@ -20,7 +20,8 @@ test('the list is the one of doc 161, apart from the free Garage', () => {
 });
 
 test('the shelf lists every item, but no price until the master switch is on', () => {
-    for (const s of [{}, { all: false, 'cap-sport': true }]) {
+    const cases: Record<string, boolean>[] = [{}, { all: false, 'cap-sport': true }];
+    for (const s of cases) {
         const items = shownItems(s, true);
         assert.equal(items.length, 14);
         assert.ok(items.every((i) => i.vnd === null && !i.canInterest));
