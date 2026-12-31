@@ -15,7 +15,7 @@ Nhánh `claude/guide-videos`. Migration `20270308090000_guide_videos` **chưa á
 
 Chưa có cả hai thì trang chơi **không đổi gì**. Người chưa rõ tuổi không thấy phần YouTube và trang không nói vì sao, để không gợi ý khai sai tuổi.
 
-Khối nằm dưới khung game, trong ô `guide`, không bao giờ che game và không tự phát. Cùng khối đó còn đặt dưới bài viết Wiki của game (`/wiki/games/…`, gắn với game đầu của trang) và trong bài hướng dẫn của Chip cho game đó (`/news/…-guide`, gắn với `news.game` của bài).
+Khối nằm dưới khung game, trong ô `guide`, không bao giờ che game và không tự phát. Cùng khối đó còn đặt dưới bài viết Wiki của game (chỉ `/wiki/games/…`, gắn với game của trang; các khoa khác như Sự sống, Vũ trụ, Từ điển không có khối này) và trong bài hướng dẫn của Chip cho game đó (`/news/…-guide`, gắn với `news.game` của bài).
 
 ## 2. Thêm một video tự quay
 
@@ -73,3 +73,9 @@ Bảng `GuideVideo`, `GuideVideoReport`: RLS bật, không policy, không cấp 
 - `tsc`, `lint`, `build`, `perf:budget`, `test:schema` và Prisma thật: máy này thiếu gói. Phải chạy trước khi gộp.
 - YouTube thật với khoá thật, video thật trên `video.game9k.com`, iPhone, Android thật, Safari.
 - Người bản ngữ chưa đọc lại câu chữ của 10 ngôn ngữ ngoài Việt và Anh.
+
+## 9. Soát sau khi lên game9k.com (31/12/2026)
+
+- Đang chạy: có khoá YouTube; khách đã chọn "18+" thấy khối ở trang chơi, trang Wiki và bài viết; khách chưa khai tuổi không thấy.
+- Đã sửa trước đó ở PR 555: bản đầu gửi `maxResults` cùng `id` nên YouTube từ chối mọi lời hỏi.
+- Sửa lần này: (1) khối hiện nhầm ở các trang Wiki không nói về một game, ví dụ "Tế bào", không ghi là video của game nào; (2) admin duyệt lúc chưa hỏi được YouTube chỉ thấy "Chưa làm được", nay thấy đúng lý do; (3) Cờ caro (PR 553) lưu áo len mà không báo tiến độ và "không có ván dở", nên nằm mãi trong "Đang chơi dở".

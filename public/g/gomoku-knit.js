@@ -22,10 +22,14 @@
     }
 
     function save() { if (window.G9K && G9K.save) G9K.save({ on: state.on, knit: state.knit, day: state.day }, { progress: state.knit }); }
-    var ready = window.G9K && G9K.load ? G9K.load().then(function (s) {
+    /** Số quả trám đã đan: hai máy chơi riêng thì giữ bản đan xa hơn. */
+    function reached(s) { return Math.max(0, Math.min(MAX, Math.floor(s && s.knit) || 0)); }
+    /** Cờ caro không giữ ván dở (chỉ giữ áo và câu đố), nên không bao giờ nằm trong "Đang chơi dở". */
+    function label(s) { return { level: reached(s), done: true }; }
+    var ready = window.G9K && G9K.load ? G9K.load({ progress: reached, show: label }).then(function (s) {
         if (!s) return;
         state.on = !!s.on;
-        state.knit = Math.max(0, Math.min(MAX, Math.floor(s.knit) || 0));
+        state.knit = reached(s);
         state.day = typeof s.day === 'string' ? s.day : '';
     }) : Promise.resolve();
 
