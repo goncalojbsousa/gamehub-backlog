@@ -127,6 +127,8 @@ test('the routes: signed in before anything is read, admins only for the queue, 
     assert.doesNotMatch(db, /(email|username|name): true/);
     assert.match(read('src/app/api/cron/nightly/route.ts'), /await recheckGuides\(askYouTube\)/);
     assert.doesNotMatch(read('src/lib/guide-videos/youtube.ts'), /[?&]key=/);
+    // videos.list refuses maxResults next to id ("invalid filter parameter"): the id list itself is the bound.
+    assert.doesNotMatch(read('src/lib/guide-videos/youtube.ts'), /maxResults/);
     // When YouTube cannot be asked, the answer is the plain `youtube` refusal (503), never a silent generic 500.
     for (const f of ['src/app/api/guide-videos/route.ts', 'src/app/api/admin/guide-videos/route.ts']) {
         assert.match(read(f), /note\.startsWith\('youtube_'\)/, f);
