@@ -1335,6 +1335,8 @@ const vi = {
         "XP cho mỗi lượt chơi, game mới, kỷ lục và thử thách ngày. Chỉ so với chính bạn.",
     "gamif.signInTitle":
         "Đăng nhập để giữ hành trình này",
+    "gamif.loadError":
+        "Chưa tải được cấp độ của bạn. Tiến trình vẫn còn nguyên.",
     "gamif.showAll":
         "Xem tất cả ({n})",
     "gamif.showLess":

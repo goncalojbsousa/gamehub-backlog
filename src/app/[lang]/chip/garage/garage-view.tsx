@@ -63,6 +63,11 @@ export function GarageView() {
     const [saved, setSaved] = useState<unknown>(null);
     const [tab, setTab] = useState<Tab>('chip');
     const [trying, setTrying] = useState<string | null>(null);
+    // The journey map links straight to a shelf: /chip/garage#ship, #vehicles.
+    useEffect(() => {
+        const asked = TABS.find((id) => `#${id}` === window.location.hash);
+        if (asked) setTab(asked);
+    }, []);
     const [today] = useState(() => vnDay());
     const stageRef = useRef<HTMLElement>(null);
     const { paint: book, ready: canChange, change } = useChipPaint(player?.identity ?? null);

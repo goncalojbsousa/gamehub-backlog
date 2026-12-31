@@ -90,9 +90,12 @@ export function JourneyMobile({ c, current, rewards }: Props) {
                 <div className="mt-3 space-y-3" aria-live="polite">
                     <div className="relative overflow-hidden rounded-3xl">
                         <Crop at={SCENES[level - 1]} span={380} className="h-60 w-full brightness-75" />
-                        <span aria-hidden className="absolute inset-0 flex items-center justify-center text-8xl drop-shadow-[0_0_24px_#fde047]">🎁</span>
+                        {/* A chest only where there is one: most levels give their medal and nothing else. */}
+                        {rewards(level).length > 0
+                            ? <span aria-hidden className="absolute inset-0 flex items-center justify-center text-8xl drop-shadow-[0_0_24px_#fde047]">🎁</span>
+                            : <span aria-hidden className="absolute inset-0 flex items-center justify-center"><Crop at={BADGES[level - 1]} span={88} className="h-28 w-28 rounded-full shadow-lg" /></span>}
                         <p className="absolute inset-x-0 top-3 text-center text-xl font-bold text-white drop-shadow-[0_2px_4px_#000]">{t('level.pair', { level, title: t(levelTitleKey(level)) })}</p>
-                        <p className="absolute bottom-3 start-3 rounded-full bg-slate-900/90 px-3 py-1 text-sm font-semibold text-white">{level <= current ? c.got : `🔒 ${from(level)}`}</p>
+                        <p className="absolute bottom-3 start-3 rounded-full bg-slate-900/90 px-3 py-1 text-sm font-semibold text-white">{level > current ? `🔒 ${from(level)}` : rewards(level).length > 0 ? c.got : level === current ? c.here : c.passed}</p>
                     </div>
                     {rewards(level).length > 0 ? (
                         <ul className="space-y-2">
