@@ -10,6 +10,7 @@ export const NAV_ITEMS = [
     { href: '/friends', label: 'nav.friends' },
     { href: '/family', label: 'nav.family' },
     { href: '/gamification', label: 'nav.gamification' },
+    { href: '/plus', label: 'nav.plus' },
     { href: '/playground', label: 'nav.playground' },
     { href: '/search', label: 'nav.search' },
 ] as const;
