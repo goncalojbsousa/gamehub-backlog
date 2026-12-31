@@ -94,6 +94,7 @@ model User {
   guideVideos             GuideVideo[]            @relation("GuideVideo_sender") // Link YouTube hướng dẫn chơi (deleted with the account)
   guideVideosReviewed     GuideVideo[]            @relation("GuideVideo_reviewer")
   itemPriceDisplays       ItemPriceDisplay[]
+  itemInterests           ItemInterest[]
   guideVideoReports       GuideVideoReport[]
   sponsorsApproved        EventSponsor[]          @relation("EventSponsorApprover") // Nhà tài trợ sự kiện admin này đã duyệt
   momentReportsResolved   GroupMomentReport[] // Khoảnh khắc bị báo cáo admin này đã xử lý
@@ -2909,4 +2910,15 @@ model ItemPriceDisplay {
   updatedBy User? @relation(fields: [updatedById], references: [id], onDelete: SetNull, map: "ItemPriceDisplay_admin_fkey")
 
   @@index([updatedById], map: "idx_item_price_display_admin")
+}
+
+model ItemInterest {
+  userId    String   @db.Uuid
+  itemId    String   @db.VarChar(40)
+  createdAt DateTime @default(now()) @db.Timestamptz
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade, map: "ItemInterest_user_fkey")
+
+  @@id([userId, itemId], map: "ItemInterest_pkey")
+  @@index([itemId], map: "idx_item_interest_item")
 }

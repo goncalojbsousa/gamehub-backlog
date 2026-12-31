@@ -1137,6 +1137,8 @@ const vi = {
         "Truyền tin",
     "passport.badge6Desc":
         "Chia sẻ 10 lộ trình với bạn bè",
+    "nav.plus":
+        "Vật phẩm",
     "nav.playground":
         "Tự làm game",
     "playground.title":

@@ -1135,6 +1135,8 @@ const ar: Catalogue = {
         "الرسول",
     "passport.badge6Desc":
         "شارك 10 خطط مع الأصدقاء",
+    "nav.plus":
+        "Items",
     "nav.playground":
         "اصنع لعبة",
     "playground.title":

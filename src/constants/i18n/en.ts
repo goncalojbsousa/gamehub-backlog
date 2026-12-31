@@ -1135,6 +1135,8 @@ const en: Catalogue = {
         "Messenger",
     "passport.badge6Desc":
         "Share 10 plans with friends",
+    "nav.plus":
+        "Items",
     "nav.playground":
         "Make a game",
     "playground.title":
