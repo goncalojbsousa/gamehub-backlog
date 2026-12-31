@@ -11,6 +11,7 @@ import { useLanguage } from '@/src/context/languageContext';
 import { useOptionalPlayer } from '@/src/context/playerContext';
 import { computeDataBadges, nearestFirst, type DataBadgeId } from '@/src/lib/player/badges';
 import { computePassport, type PassportData } from '@/src/lib/passport';
+import { useProgressState } from './use-progress-state';
 import { PLAN_EVENT } from '@/src/lib/gamePlanProgress';
 
 const ICONS: Partial<Record<DataBadgeId, string>> = {
@@ -27,6 +28,7 @@ export function BadgesPanel() {
     const progress = player?.progress ?? null;
     const [plans, setPlans] = useState<PassportData | null>(null);
     const [all, setAll] = useState(false);
+    const { state } = useProgressState();
 
     useEffect(() => {
         const update = () => setPlans(computePassport());
@@ -54,6 +56,10 @@ export function BadgesPanel() {
             })),
         [progress]
     );
+
+    // Zeros for a player who has badges read as a loss. The level card says what went wrong and offers a retry.
+    if (state === 'failed') return null;
+    if (state === 'loading') return <div aria-hidden className="min-h-96 rounded-lg border border-border_detail bg-color_sec motion-safe:animate-pulse" />;
 
     return (
         <section id="badges" aria-labelledby="badges-title" className="scroll-mt-28 rounded-lg border border-border_detail bg-color_sec p-4 sm:p-6">

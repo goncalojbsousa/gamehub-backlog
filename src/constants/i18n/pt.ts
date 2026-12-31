@@ -1333,6 +1333,8 @@ const pt: Catalogue = {
         "XP por cada rodada, jogo novo, recorde e desafio diário. Você só compete consigo.",
     "gamif.signInTitle":
         "Entre para guardar esta jornada",
+    "gamif.loadError":
+        "Seu nível não carregou. Seu progresso está a salvo.",
     "gamif.showAll":
         "Ver tudo ({n})",
     "gamif.showLess":

@@ -11,6 +11,7 @@ import { useState } from 'react';
 import Link from '@/src/components/locale-link';
 import { useLanguage } from '@/src/context/languageContext';
 import { useOptionalPlayer } from '@/src/context/playerContext';
+import { useProgressState } from '@/src/components/progress/use-progress-state';
 import { LEVEL_FLOORS, levelProgress, levelTitleKey } from '@/src/lib/gamification/rules';
 import { PIECES, garageItemsAt } from '@/src/lib/chip/station';
 import { useGarageCopy } from '../../chip/garage/copy';
@@ -24,8 +25,8 @@ const SPOTS = [[124, 554], [283, 498], [427, 451], [576, 391], [762, 395], [939,
 
 const MENUS = [
     ['chip', 'chipSub', '/chip/garage'],
-    ['ship', 'shipSub', '/chip/garage'],
-    ['car', 'carSub', '/chip/garage'],
+    ['ship', 'shipSub', '/chip/garage#ship'],
+    ['car', 'carSub', '/chip/garage#vehicles'],
     ['station', 'stationSub', '/chip/station'],
 ] as const;
 
@@ -35,6 +36,7 @@ export function JourneyMap() {
     const garage = useGarageCopy();
     const station = useStationCopy();
     const player = useOptionalPlayer();
+    const { state } = useProgressState();
     const xp = player?.progress?.totalXp ?? 0;
     const current = levelProgress(xp).level;
     const [picked, setPicked] = useState<number | null>(null);
@@ -46,6 +48,10 @@ export function JourneyMap() {
     ];
     const shown = rewards(level);
     const [chipX, chipY] = SPOTS[current - 1];
+
+    // Chip must not be drawn on level 1 before the real level is known.
+    if (state === 'failed') return null;
+    if (state === 'loading') return <div aria-hidden className="min-h-[40rem] rounded-lg border border-border_detail bg-color_sec motion-safe:animate-pulse" />;
 
     return (
         <section aria-labelledby="journey-map-title" className="rounded-lg border border-border_detail bg-color_sec p-3 sm:p-4">
@@ -59,7 +65,6 @@ export function JourneyMap() {
 
             <div className="hidden lg:block">
 
-            {/* The painting stays readable on a phone: it scrolls sideways inside its own box. */}
             <div className="mt-3 overflow-x-auto rounded-lg" dir="ltr">
                 <div role="group" aria-label={c.mapLabel} className="relative aspect-[1520/900] w-full">
                     <img src="/brand/journey/map-2d.webp" alt="" width={1520} height={900} loading="lazy" className="h-full w-full" />

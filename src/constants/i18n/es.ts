@@ -1333,6 +1333,8 @@ const es: Catalogue = {
         "XP por cada ronda, juego nuevo, récord y reto diario. Solo compites contigo.",
     "gamif.signInTitle":
         "Inicia sesión para conservar este viaje",
+    "gamif.loadError":
+        "No se ha podido cargar tu nivel. Tu progreso sigue a salvo.",
     "gamif.showAll":
         "Ver todo ({n})",
     "gamif.showLess":
