@@ -1333,6 +1333,8 @@ const ja: Catalogue = {
         "ラウンド、新しいゲーム、自己ベスト、デイリーチャレンジでXP。比べるのは自分だけ。",
     "gamif.signInTitle":
         "ログインしてこの旅を残そう",
+    "gamif.loadError":
+        "レベルを読み込めませんでした。進み具合はそのまま残っています。",
     "gamif.showAll":
         "すべて表示（{n}）",
     "gamif.showLess":

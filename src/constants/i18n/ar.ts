@@ -1333,6 +1333,8 @@ const ar: Catalogue = {
         "XP لكل جولة ولعبة جديدة ورقم شخصي وتحدٍّ يومي. تنافس نفسك فقط.",
     "gamif.signInTitle":
         "سجّل الدخول للاحتفاظ بهذه الرحلة",
+    "gamif.loadError":
+        "تعذّر تحميل مستواك. تقدّمك محفوظ.",
     "gamif.showAll":
         "عرض الكل ({n})",
     "gamif.showLess":

@@ -43,3 +43,18 @@ test('the XP list: one group per day of the player’s clock, in the order given
 test('an error on "Nhiệm vụ hôm nay" is said in words, never with the server’s own text', () => {
     assert.doesNotMatch(read('src/components/progress/today-panel.tsx'), /\{error\}|statusText|body\?\.error/);
 });
+
+test('numbers not known yet are never drawn as level 1 and zeros', () => {
+    for (const f of ['src/components/progress/progress-panel.tsx', 'src/components/progress/today-panel.tsx', 'src/components/progress/badges-panel.tsx', 'src/app/[lang]/gamification/journey-map/journey-map.tsx'])
+        assert.match(read(f), /= useProgressState\(\)/, f);
+    // The month's badge is not named "Huy hiệu …" while its month is unknown.
+    assert.doesNotMatch(read('src/components/progress/today-panel.tsx'), /'…'/);
+});
+
+test('the map’s links open the shelf they name', () => {
+    const tabs = /TABS[^=]*= \[([^\]]+)\]/.exec(read('src/lib/chip-items/catalog.ts'))?.[1] ?? '';
+    const asked = [...read('src/app/[lang]/gamification/journey-map/journey-map.tsx').matchAll(/\/chip\/garage#(\w+)/g)].map((m) => m[1]);
+    assert.deepEqual(asked, ['ship', 'vehicles']);
+    for (const id of asked) assert.ok(tabs.includes(`'${id}'`), id);
+    assert.match(read('src/app/[lang]/chip/garage/garage-view.tsx'), /window\.location\.hash/);
+});

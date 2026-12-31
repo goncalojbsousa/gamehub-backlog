@@ -36,3 +36,17 @@ Giữ luật P6: không đếm ngược, không nhắc mất chuỗi, vẫn ghi 
 
 - `npm run build`, `perf:budget`: trang này vượt ngưỡng 170 kB sẵn từ trước (177 kB); bản đồ tải sau trang nên dự kiến nhẹ đi, cần đo.
 - iPhone, Android thật, Safari. Người bản ngữ chưa đọc ba câu mới ở 10 ngôn ngữ ngoài Việt và Anh.
+
+## 5. Thử lại sau khi lên game9k.com (31/12/2026)
+
+Chủ dự án: "Hãy test lại toàn bộ game9k.com/gamification và nâng cấp nếu cần."
+
+| Lỗi tìm thấy | Sửa |
+| --- | --- |
+| Mạng chậm hoặc lỗi: người đã cấp 3 thấy "Cấp 1 · 0 XP", huy hiệu toàn số 0 và câu dành cho người mới | Chưa biết số liệu thì hiện khung chờ (`use-progress-state.ts`); sau 10 giây có câu "Tiến trình vẫn còn nguyên" và nút thử lại |
+| Tên huy hiệu tháng là "Huy hiệu …" lúc chờ hoặc khi lỗi | Chỉ hiện khi đã biết tháng |
+| Rương trên điện thoại: 7/9 cấp không có quà vẫn hiện hộp quà to và "Đã mở" | Hiện huy chương của cấp đó; trạng thái ghi "Đã qua", "bạn ở đây" hoặc mốc XP |
+| Bản đồ 3D trên máy tính: bảng tên che số cấp | Hạ bảng tên xuống |
+| Ba nút Đồ, Tàu, Xe của Chip cùng mở một chỗ | Tàu mở ngăn 9KShip, Xe mở ngăn Xe (`/chip/garage#ship`, `#vehicles`) |
+
+Chưa thử được: trang thật khi đã đăng nhập, iPhone, Android thật. Ở máy tính, vài bảng tên trên bản đồ chạm nhau 2–6 px, vẫn đọc và bấm được.

@@ -1333,6 +1333,8 @@ const zh: Catalogue = {
         "每局、新游戏、个人最佳和每日挑战都能获得 XP。只和自己比。",
     "gamif.signInTitle":
         "登录以保留这段旅程",
+    "gamif.loadError":
+        "暂时无法加载你的等级，进度仍然完好。",
     "gamif.showAll":
         "显示全部（{n}）",
     "gamif.showLess":

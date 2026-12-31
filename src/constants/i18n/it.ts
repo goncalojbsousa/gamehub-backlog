@@ -1333,6 +1333,8 @@ const it: Catalogue = {
         "XP per ogni turno, gioco nuovo, record e sfida del giorno. Ti confronti solo con te stesso.",
     "gamif.signInTitle":
         "Accedi per conservare questo viaggio",
+    "gamif.loadError":
+        "Il livello non si è caricato. I tuoi progressi sono al sicuro.",
     "gamif.showAll":
         "Mostra tutto ({n})",
     "gamif.showLess":

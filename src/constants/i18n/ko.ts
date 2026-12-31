@@ -1333,6 +1333,8 @@ const ko: Catalogue = {
         "라운드, 새 게임, 개인 기록, 오늘의 도전마다 XP. 경쟁 상대는 나 자신뿐.",
     "gamif.signInTitle":
         "로그인하고 이 여정을 간직하세요",
+    "gamif.loadError":
+        "레벨을 불러오지 못했어요. 진행 상황은 그대로예요.",
     "gamif.showAll":
         "모두 보기 ({n})",
     "gamif.showLess":

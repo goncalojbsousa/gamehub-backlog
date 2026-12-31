@@ -10,12 +10,14 @@ import { useEffect } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
 import { useOptionalPlayer } from '@/src/context/playerContext';
 import { LEVEL_FLOORS, MAX_LEVEL, RULE_BOOK, levelProgress, levelTitleKey } from '@/src/lib/gamification/rules';
+import { useProgressState } from './use-progress-state';
 
 export function ProgressPanel() {
     const { t, locale } = useLanguage();
     const player = useOptionalPlayer();
     const progress = player?.progress ?? null;
     const refresh = player?.refresh;
+    const { state, retry } = useProgressState();
 
     useEffect(() => {
         void refresh?.();
@@ -23,6 +25,24 @@ export function ProgressPanel() {
 
     const totalXp = progress?.totalXp ?? 0;
     const lp = levelProgress(totalXp);
+
+    if (state !== 'ready') {
+        return (
+            <section aria-label={t('gamif.hud.level')} aria-busy={state === 'loading'} className="flex min-h-[8.75rem] items-center sm:min-h-32 gap-4 rounded-2xl border border-border_detail bg-color_sec p-4 sm:p-6">
+                {state === 'failed' ? (
+                    <div role="alert" className="text-sm text-color_text">
+                        <p>{t('gamif.loadError')}</p>
+                        <button type="button" onClick={retry} className="mt-2 min-h-11 rounded-lg border border-border_detail px-4 font-semibold hover:bg-color_hover">{t('played.retry')}</button>
+                    </div>
+                ) : (
+                    <>
+                        <span aria-hidden className="h-16 w-16 shrink-0 rounded-full bg-zinc-200 motion-safe:animate-pulse dark:bg-zinc-700" />
+                        <span aria-hidden className="h-10 flex-1 rounded-lg bg-zinc-200 motion-safe:animate-pulse dark:bg-zinc-700" />
+                    </>
+                )}
+            </section>
+        );
+    }
 
     return (
         <section aria-labelledby="progress-title" className="rounded-2xl border border-border_detail bg-color_sec p-4 sm:p-6">

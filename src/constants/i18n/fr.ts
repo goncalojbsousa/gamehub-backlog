@@ -1333,6 +1333,8 @@ const fr: Catalogue = {
         "Des XP pour chaque manche, nouveau jeu, record et défi du jour. Vous ne vous comparez qu'à vous-même.",
     "gamif.signInTitle":
         "Connectez-vous pour garder ce parcours",
+    "gamif.loadError":
+        "Votre niveau ne s’est pas chargé. Votre progression est intacte.",
     "gamif.showAll":
         "Tout afficher ({n})",
     "gamif.showLess":

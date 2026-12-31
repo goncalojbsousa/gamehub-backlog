@@ -12,6 +12,7 @@ import { useOptionalPlayer } from '@/src/context/playerContext';
 import { authHeaders } from '@/src/lib/player/sync';
 import { RULE_BOOK } from '@/src/lib/gamification/rules';
 import { MONTH_TARGET, type TodayQuests } from '@/src/lib/player/today-shape';
+import { useProgressState } from './use-progress-state';
 
 const xpOf = (type: string) => RULE_BOOK.find((r) => r.type === type)?.xp ?? 0;
 
@@ -20,6 +21,7 @@ export function TodayPanel() {
     const player = useOptionalPlayer();
     const identity = player?.identity ?? null;
     const progress = player?.progress ?? null;
+    const { state } = useProgressState();
     const [data, setData] = useState<TodayQuests | null>(null);
     const [error, setError] = useState(false);
     const [attempt, setAttempt] = useState(0);
@@ -48,10 +50,12 @@ export function TodayPanel() {
         { id: 'daily', label: t('today.daily'), xp: xpOf('DAILY_CHALLENGE_DONE'), href: '/daily', done: data?.quests.daily },
     ];
     const done = quests.filter((q) => q.done).length;
+    // Room is kept for what is on its way, so nothing under it jumps.
+    const waiting = !data && !error && !identity?.ephemeral;
     const card = 'rounded-2xl border border-border_detail bg-color_sec p-4 sm:p-6';
 
     return (
-        <section aria-labelledby="today-title" className="grid gap-4 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+        <section aria-labelledby="today-title" className={`grid gap-4 ${data || waiting ? 'md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]' : ''}`}>
             <div className={card}>
                 <div className="flex items-center gap-3">
                     <span aria-hidden className="text-4xl">🔥</span>
@@ -64,8 +68,10 @@ export function TodayPanel() {
                             </p>
                             <p className="text-xs text-color_text_sec">{t('gamif.longestStreak', { count: progress.longestStreak })}</p>
                         </div>
-                    ) : (
+                    ) : state === 'ready' ? (
                         <p className="min-w-0 text-base font-semibold text-color_text">{t('gamif.firstStep')}</p>
+                    ) : (
+                        <span aria-hidden className={`h-12 flex-1 rounded-lg ${state === 'loading' ? 'bg-zinc-200 motion-safe:animate-pulse dark:bg-zinc-700' : ''}`} />
                     )}
                 </div>
                 {data ? (
@@ -79,12 +85,14 @@ export function TodayPanel() {
                             </li>
                         ))}
                     </ol>
+                ) : waiting ? (
+                    <div aria-hidden className="mt-4 h-14 rounded-lg bg-zinc-200 motion-safe:animate-pulse dark:bg-zinc-700" />
                 ) : null}
                 <p className="mt-2 text-xs text-color_text_sec">{t('gamif.restDayNote')}</p>
 
                 <h2 id="today-title" className="mt-6 flex items-baseline justify-between gap-3 text-lg font-bold text-color_text">
                     {t('today.title')}
-                    <span className="text-sm font-semibold tabular-nums text-color_text_sec">{done}/{quests.length}</span>
+                    {data ? <span className="text-sm font-semibold tabular-nums text-color_text_sec">{done}/{quests.length}</span> : null}
                 </h2>
                 {error ? (
                     <div role="alert" className="mt-2 text-sm text-color_text">
@@ -109,16 +117,19 @@ export function TodayPanel() {
                 </Link>
             </div>
 
+            {waiting ? <div aria-hidden className={`${card} min-h-44 motion-safe:animate-pulse`} /> : null}
+            {data ? (
             <div className={`${card} flex flex-col items-center justify-center text-center`}>
-                <span aria-hidden className={`text-6xl ${(data?.monthDone ?? 0) >= MONTH_TARGET ? '' : 'grayscale'}`}>🏵️</span>
+                <span aria-hidden className={`text-6xl ${data.monthDone >= MONTH_TARGET ? '' : 'grayscale'}`}>🏵️</span>
                 <h2 className="mt-3 text-lg font-bold text-color_text">
-                    {t('today.month').replace('{month}', data ? format(data.day, { month: 'long' }) : '…')}
+                    {t('today.month').replace('{month}', format(data.day, { month: 'long' }))}
                 </h2>
                 <div className="mt-3 h-3 w-full overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-700">
-                    <div className="h-full rounded-full bg-amber-500" style={{ width: `${Math.min(100, Math.round(((data?.monthDone ?? 0) / MONTH_TARGET) * 100))}%` }} />
+                    <div className="h-full rounded-full bg-amber-500" style={{ width: `${Math.min(100, Math.round((data.monthDone / MONTH_TARGET) * 100))}%` }} />
                 </div>
-                <p className="mt-2 text-sm text-color_text_sec">{t('today.monthCount').replace('{n}', String(Math.min(data?.monthDone ?? 0, MONTH_TARGET))).replace('{target}', String(MONTH_TARGET))}</p>
+                <p className="mt-2 text-sm text-color_text_sec">{t('today.monthCount').replace('{n}', String(Math.min(data.monthDone, MONTH_TARGET))).replace('{target}', String(MONTH_TARGET))}</p>
             </div>
+            ) : null}
         </section>
     );
 }

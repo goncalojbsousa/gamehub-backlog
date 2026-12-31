@@ -1333,6 +1333,8 @@ const en: Catalogue = {
         "XP for every round, new game, personal best and daily challenge. You only compete with yourself.",
     "gamif.signInTitle":
         "Sign in to keep this journey",
+    "gamif.loadError":
+        "Your level did not load. Your progress is safe.",
     "gamif.showAll":
         "Show all ({n})",
     "gamif.showLess":
