@@ -30,7 +30,10 @@ export async function POST(request: Request) {
         if (!result.ok) return NextResponse.json({ error: result.error }, { status: REFUSED[result.error] });
         return NextResponse.json({ ok: true }, { status: 201 });
     } catch (error) {
-        console.error('guide video failed', error instanceof Error ? error.message.slice(0, 80) : 'unknown');
+        const note = error instanceof Error ? error.message.slice(0, 80) : 'unknown';
+        console.error('guide video failed', note);
+        // YouTube itself could not be asked (the key, its quota or the network): say so plainly, not as a generic failure.
+        if (note.startsWith('youtube_')) return NextResponse.json({ error: 'youtube' }, { status: 503 });
         return jsonError(500, 'Internal Server Error', ERROR_KEYS.GENERIC);
     }
 }

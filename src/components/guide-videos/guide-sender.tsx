@@ -8,8 +8,8 @@ const FOCUS = 'focus-visible:outline focus-visible:outline-2 focus-visible:outli
 const CHIP = 'inline-flex min-h-11 cursor-pointer items-center rounded-full border px-4 py-1.5 text-sm font-medium has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-color_accent';
 const chip = (on: boolean) => `${CHIP} ${on ? 'border-color_accent bg-color_accent text-white dark:text-background' : 'border-border_detail bg-color_sec text-color_text hover:bg-color_hover'}`;
 
-type Notice = 'thanks' | 'link' | 'rate' | 'duplicate' | 'unfit' | 'failed';
-const NOTICES: Record<string, Notice> = { link: 'link', rate: 'rate', duplicate: 'duplicate', gone: 'unfit', blocked: 'unfit', kids: 'unfit', adult: 'unfit', long: 'unfit' };
+type Notice = 'thanks' | 'link' | 'rate' | 'duplicate' | 'unfit' | 'youtube' | 'failed';
+const NOTICES: Record<string, Notice> = { link: 'link', rate: 'rate', duplicate: 'duplicate', gone: 'unfit', blocked: 'unfit', kids: 'unfit', adult: 'unfit', long: 'unfit', off: 'youtube', youtube: 'youtube' };
 
 /** Send a link, and see one's own with their state. Loaded when the player asks for it. The server decides who may send. */
 export function GuideSender({ view, onGone }: { view: GuideView; onGone: (id: string) => void }) {
@@ -70,7 +70,7 @@ export function GuideSender({ view, onGone }: { view: GuideView; onGone: (id: st
             {mine?.canSend ? (
                 <form onSubmit={submit} data-testid="guide-form">
                     <label htmlFor={`${id}-url`} className="block font-semibold text-color_text">{c.link}</label>
-                    <p id={`${id}-hint`} className="mt-0.5 text-sm text-color_text_sec">{c.hint}</p>
+                    <p id={`${id}-hint`} className="mt-0.5 text-sm text-color_text_sec">{c.hint} {c.shorts}</p>
                     <input
                         id={`${id}-url`}
                         type="url"

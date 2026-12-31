@@ -91,6 +91,10 @@ test('nothing is asked of YouTube before a press, and no other language goes to 
         assert.doesNotMatch(s, /import (?!type)[^;]*guide-videos\/copy'/);
     }
     assert.match(client[1], /\{playing \? \(\s*<iframe/);
+    // Shorts links are welcome, and a failed YouTube check says so instead of the generic failure.
+    assert.match(client[2], /\{c\.hint\} \{c\.shorts\}/);
+    assert.match(client[2], /off: 'youtube', youtube: 'youtube'/);
+    assert.ok(guideCopy('vi').n_youtube.includes('YouTube'));
     assert.match(client[0], /preload="none"/);
     assert.doesNotMatch(client[0], /autoPlay/);
     // The guest's age band decides what is drawn; it goes into no request.
@@ -123,6 +127,11 @@ test('the routes: signed in before anything is read, admins only for the queue, 
     assert.doesNotMatch(db, /(email|username|name): true/);
     assert.match(read('src/app/api/cron/nightly/route.ts'), /await recheckGuides\(askYouTube\)/);
     assert.doesNotMatch(read('src/lib/guide-videos/youtube.ts'), /[?&]key=/);
+    // When YouTube cannot be asked, the answer is the plain `youtube` refusal (503), never a silent generic 500.
+    for (const f of ['src/app/api/guide-videos/route.ts', 'src/app/api/admin/guide-videos/route.ts']) {
+        assert.match(read(f), /note\.startsWith\('youtube_'\)/, f);
+        assert.match(read(f), /\{ error: 'youtube' \}, \{ status: 503 \}/, f);
+    }
     assert.match(read('prisma/migrations/20270308090000_guide_videos/migration.sql'), new RegExp(`"status" = 'APPROVED' AND g\\."id" <> NEW\\."id"\\) >= ${PER_GAME}`));
 });
 

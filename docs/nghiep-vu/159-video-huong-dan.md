@@ -26,8 +26,8 @@ Khối nằm dưới khung game, trong ô `guide`, không bao giờ che game và
 
 ## 3. Link YouTube đi qua những bước nào
 
-1. Người gửi dán link và chọn một trong bốn loại: Cách chơi cơ bản, Vượt màn khó, Mẹo chơi hay, Chơi trọn một ván. **Không có ô chữ tự do.** Chỉ lưu 11 ký tự mã video.
-2. Máy chủ hỏi YouTube Data API. Không nhận video: riêng tư hoặc không công khai, cấm nhúng, bị chặn ở Việt Nam, giới hạn tuổi, "dành cho trẻ em", dài quá 30 phút, phát trực tiếp. Không hỏi được YouTube thì cũng không nhận.
+1. Người gửi dán link và chọn một trong bốn loại: Cách chơi cơ bản, Vượt màn khó, Mẹo chơi hay, Chơi trọn một ván. **Không có ô chữ tự do.** Chỉ lưu 11 ký tự mã video. Link Shorts (`youtube.com/shorts/…`) cũng được nhận như link thường.
+2. Máy chủ hỏi YouTube Data API. Không nhận video: riêng tư hoặc không công khai, cấm nhúng, bị chặn ở Việt Nam, giới hạn tuổi, "dành cho trẻ em", dài quá 30 phút, phát trực tiếp. Không hỏi được YouTube thì cũng không nhận — người gửi thấy thông báo riêng "chưa hỏi được YouTube", còn máy chủ ghi lý do Google trả về (khoá, hạn mức hay mạng) vào nhật ký để sửa khoá.
 3. Vào hàng chờ ở Bảng quản trị › Góp ý › Video hướng dẫn. Admin xem hết video rồi mới duyệt. Lúc duyệt máy chủ hỏi YouTube lần nữa.
 4. Mỗi game hiện tối đa 3 video. Mỗi tài khoản gửi tối đa 3 link một ngày. Một video chỉ gửi được một lần cho một game.
 5. **Một** báo cáo là video tạm ẩn, quay lại hàng chờ (góp ý bài viết cần ba; ở đây ít người chơi nên không chờ đủ ba). Tối đa 10 báo cáo mỗi người mỗi ngày.
