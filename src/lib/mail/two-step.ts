@@ -1,7 +1,8 @@
 /**
  * Mail to the Game9K team in two steps: the site's own address first, ADMIN_EMAIL when that one
- * refuses the mail or returns it later. Used by the security reports (src/lib/security-report/) and
- * the forms of 9kholdings.com (src/lib/holdings-contact/). Server only; nothing is stored or logged.
+ * refuses the mail or returns it later. Used by the security reports (src/lib/security-report/),
+ * the forms of 9kholdings.com (src/lib/holdings-contact/) and the guide-video queue
+ * (src/lib/guide-videos/). Server only; nothing is stored or logged.
  *
  * ADMIN_EMAIL  SECRET second address. Unset: no second step. Never written in code, tests or docs.
  */
@@ -10,7 +11,7 @@ import { resendGet, resendSend } from './resend';
 export const SITE_MAILBOX = 'admin@game9k.com';
 
 /** What a mail is, as Resend's webhook events tell it back. A copy to the second address carries COPY, so it is never copied again. */
-const KINDS = ['security-report', 'holdings-contact'] as const;
+const KINDS = ['security-report', 'holdings-contact', 'guide-video'] as const;
 export type MailKind = (typeof KINDS)[number];
 const COPY = 'team-mail-copy';
 

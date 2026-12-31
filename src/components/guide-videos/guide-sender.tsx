@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useId, useState, type FormEvent } from 'react';
-import { TOPICS, type MyGuides, type Topic } from '@/src/lib/guide-videos/rules';
+import { TOPICS, watchUrl, type MyGuides, type Topic } from '@/src/lib/guide-videos/rules';
 import type { GuideView } from './guide-videos-view';
 
 const FOCUS = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent';
@@ -113,6 +113,7 @@ export function GuideSender({ view, onGone }: { view: GuideView; onGone: (id: st
                             <li key={x.id} className="flex min-h-11 flex-wrap items-center gap-x-3 text-sm text-color_text">
                                 <span>{c[`t_${x.topic}`]}</span>
                                 <span className="text-color_text_sec">{c[`s_${x.status}`]}</span>
+                                <a href={watchUrl(x.videoId)} target="_blank" rel="noopener noreferrer" className={`break-all text-color_text_sec underline underline-offset-4 hover:text-color_text ${FOCUS}`}>{watchUrl(x.videoId)}</a>
                                 <button type="button" disabled={busy} onClick={() => void withdraw(x.id)} className={`ms-auto inline-flex min-h-11 items-center px-1 text-color_text_sec underline underline-offset-4 hover:text-color_text ${FOCUS}`}>{c.remove}</button>
                             </li>
                         ))}
