@@ -4,6 +4,7 @@ import { existsSync, readFileSync, statSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { gzipSync } from 'node:zlib';
 import vm from 'node:vm';
+import { join } from 'node:path';
 import { isOwnGame, OWN_GAME_SKILLS, OWN_GAMES_LOWER_IS_BETTER, ownGames } from '../../src/data/own-games';
 import { getPlayComboGame } from '../../src/data/playcombo-games';
 import { EDUCATION_GAMES } from '../../src/data/education';
@@ -93,4 +94,12 @@ test('nothing from outside is loaded, nothing is lucky, and the first load is un
     const js = CODE.map((f) => read(DIR + f)).join('\n'); assert.doesNotMatch(js, /\bfetch\(|XMLHttpRequest|WebSocket|sendBeacon|importScripts|@import|getUserMedia/); assert.deepEqual([...js.matchAll(/https?:\/\/[^'"\s)]+/g)].map((m) => m[0]).filter((u) => !u.startsWith('http://www.w3.org/') && !Object.values(C.SOURCE).some((s) => s[1].startsWith(u))), []);
     assert.doesNotMatch(js, /localStorage|taxon3d|\.glb|\.gltf|\.obj\b/i); assert.equal(js.match(/G9K\.roundStart\(/g)!.length, 1); assert.match(js, /if \(inRound\) \{ inRound = false; G9K\.roundEnd\(\); \}/); assert.match(js, /G9K\.load\(\{ progress: C\.reached, show: C\.label, round: \['now'\] \}\)\.then/); assert.match(js, /G9K\.ready\(\)/);
     const first = [...CODE.map((f) => DIR + f), DIR + 'locales/hi.js', ...['g9k.js', 'shell.js', 'shell.css', 'fx.js', 'chip-coach.js', 'chip-kit.js', 'vendor/three-r128.min.js'].map((f) => 'public/g/' + f)].reduce((a, f) => a + gzipSync(readFileSync(f)).length, 0); assert.ok(first < 300_000, `${first} bytes`);
+});
+
+test('3D view: the renderer line declares the scene and camera (a // comment there once silently left the game in 2D)', () => {
+    const code = readFileSync(join(process.cwd(), 'public/g/chip-spot-the-mistake/view.js'), 'utf8');
+    assert.doesNotThrow(() => new Function(code));
+    const line = code.split('\n').find((l) => l.includes('new T.WebGLRenderer('))!;
+    const live = line.split('//')[0];
+    for (const name of ['scene = new T.Scene()', 'eye = new T.PerspectiveCamera', 'group = new T.Group()', 'meshes = {}']) assert.ok(live.includes(name), name);
 });
