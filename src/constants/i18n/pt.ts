@@ -1135,6 +1135,8 @@ const pt: Catalogue = {
         "Mensageiro",
     "passport.badge6Desc":
         "Compartilhe 10 planos com amigos",
+    "nav.plus":
+        "Items",
     "nav.playground":
         "Criar jogo",
     "playground.title":

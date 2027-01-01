@@ -32,6 +32,7 @@ const ICONS: Record<NavHref, ReactNode> = {
     "/friends": "👥",
     "/family": "🏠",
     "/gamification": <span className="text-xs font-bold">XP</span>,
+    "/plus": "🪴",
     "/playground": "🕹",
     "/search": <SearchIcon className="h-5 w-5 fill-current" />,
 };

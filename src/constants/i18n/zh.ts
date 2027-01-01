@@ -1135,6 +1135,8 @@ const zh: Catalogue = {
         "传信人",
     "passport.badge6Desc":
         "与朋友分享 10 条路线",
+    "nav.plus":
+        "Items",
     "nav.playground":
         "自制游戏",
     "playground.title":

@@ -290,12 +290,16 @@ Theo A7: không đưa dữ liệu của người dưới 18 hay khách chưa rõ
 
 | Công tắc ở `/admin/prices` | Tắt | Bật |
 | --- | --- | --- |
-| Chung | Trang `/plus` trả về 404 với mọi người | Trang `/plus` mở, liệt kê 14 món dự kiến bán |
-| Từng món | Món đó có tên, không có giá | Món đó có giá, khi công tắc chung cũng bật |
+| Chung | Trang `/plus` vẫn mở, liệt kê 14 món, **không có giá và không có nút Quan tâm** | Trang `/plus` mở, mỗi món có giá và nút **Quan tâm** |
+| Từng món | Món đó có tên, không có giá | Món đó có giá và nút Quan tâm, khi công tắc chung cũng bật |
+
+Kệ luôn mở (sửa 1/1/2027, theo chủ dự án): mỗi món hiện trạng thái **Đã có** hoặc **Chưa có**. Hiện chưa có nguồn ghi sở hữu nên mọi món là "Chưa có" với mọi người; khi cơ chế nhận bằng công sức được duyệt thì thay nguồn đó.
+
+**Nút Quan tâm** (sửa 1/1/2027, theo chủ dự án): chỉ ghi nhận nhu cầu, không thu tiền, không có hạn chót, không đếm số người theo món trên trang. Chỉ người lớn đã khai năm sinh mới bấm được; máy chủ kiểm tra lại mỗi lần (`PUT /api/plus/interest`). Mỗi người có tối đa một dòng cho một món (bảng `ItemInterest`, migration `20270310090000_item_interest`); xoá tài khoản thì dòng cũng mất; bấm lần nữa để bỏ quan tâm.
 
 - **Ai thấy giá:** chỉ người lớn đã đăng nhập và đã khai năm sinh (K10, A7). Người khác thấy tên món; máy chủ không gửi con số cho họ.
 - **Không đọc được công tắc** (chưa áp migration, lỗi database) thì coi như tắt.
-- Trang `/plus` không có nút mua, không vào sitemap, `noindex`, chưa có liên kết từ trang nào ngoài trang admin. Chữ có tiếng Việt và tiếng Anh; 10 ngôn ngữ còn lại tạm dùng tiếng Anh cho tới khi danh mục được duyệt.
+- Trang `/plus` không có nút mua, không vào sitemap, `noindex`. Mục menu "Vật phẩm" (`/plus`) luôn hiện (sửa 1/1/2027). Đây là thay đổi so với đề xuất ban đầu của mục 3 và K9, chủ dự án đã quyết. Chữ có tiếng Việt và tiếng Anh; 10 ngôn ngữ còn lại tạm dùng tiếng Anh cho tới khi danh mục được duyệt.
 - Mỗi lần đổi công tắc được ghi vào nhật ký admin.
-- Mã: `src/lib/plus-items/`, `src/app/[lang]/plus/`, `src/app/[lang]/admin/prices/`, `src/app/api/admin/prices/`. Migration `20270309090000_item_price_display`. Test: `tests/player/item-prices.test.ts`, `tools/db-test/item-price-display.test.sql`.
-- Câu 3 mục 8 (hiện món có giá có bị coi là quảng cáo tới trẻ em không) vẫn chờ luật sư. Khuyên chưa bật với người chơi thật trước khi có trả lời.
+- Mã: `src/lib/plus-items/`, `src/app/[lang]/plus/`, `src/app/[lang]/admin/prices/`, `src/app/api/admin/prices/`, `src/app/api/plus/interest/`. Migration `20270309090000_item_price_display` và `20270310090000_item_interest`. Test: `tests/player/item-prices.test.ts`, `tools/db-test/item-price-display.test.sql`, `tools/db-test/item-interest.test.sql`.
+- Câu 3 mục 8 (hiện món có giá có bị coi là quảng cáo tới trẻ em không) vẫn chờ luật sư. Khuyên hỏi luật sư **trước** khi bật giá lần đầu, không đợi có nhiều người muốn mua; nút Quan tâm cũng thuộc câu hỏi này.

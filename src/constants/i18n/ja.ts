@@ -1135,6 +1135,8 @@ const ja: Catalogue = {
         "伝令",
     "passport.badge6Desc":
         "10個のプランを友だちとシェア",
+    "nav.plus":
+        "Items",
     "nav.playground":
         "ゲームを作る",
     "playground.title":

@@ -1135,6 +1135,8 @@ const ko: Catalogue = {
         "전령",
     "passport.badge6Desc":
         "친구와 플랜 10개 공유하기",
+    "nav.plus":
+        "Items",
     "nav.playground":
         "게임 만들기",
     "playground.title":

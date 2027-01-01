@@ -25,7 +25,7 @@ export function PriceAdmin() {
     useEffect(() => void send(), [send]);
 
     const toggleAll = (visible: boolean) => {
-        if (visible && !window.confirm('Hiện báo giá? Trang /plus sẽ mở; người lớn đã đăng nhập và khai năm sinh thấy giá.')) return;
+        if (visible && !window.confirm('Trang /plus mở với mọi người. Hiện báo giá? Người lớn đã đăng nhập và khai năm sinh sẽ thấy giá và nút Quan tâm (không thu tiền).')) return;
         void send({ id: 'all', visible });
     };
 
@@ -37,7 +37,7 @@ export function PriceAdmin() {
                     <section className={CARD}>
                         <h2 className="text-lg font-bold text-color_text">{report.master ? 'Báo giá đang hiện' : 'Báo giá đang tắt'}</h2>
                         <p className="mt-2 text-sm text-color_text_sec">
-                            {report.master ? 'Trang /plus đang mở. Người dưới 18 tuổi, khách và người chưa khai năm sinh thấy tên món, không thấy giá.' : 'Trang /plus không mở được với bất kỳ ai.'}
+                            {report.master ? 'Trang /plus đang mở. Người dưới 18 tuổi, khách và người chưa khai năm sinh thấy tên món, không thấy giá.' : 'Trang /plus vẫn mở với mọi người, nhưng không hiện giá hay nút Quan tâm.'}
                         </p>
                         <div className="mt-4 flex flex-wrap gap-3">
                             <button type="button" disabled={busy} onClick={() => toggleAll(!report.master)} className={report.master ? SECONDARY : PRIMARY}>

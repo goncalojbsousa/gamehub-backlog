@@ -1135,6 +1135,8 @@ const ru: Catalogue = {
         "Вестник",
     "passport.badge6Desc":
         "Поделитесь 10 планами с друзьями",
+    "nav.plus":
+        "Items",
     "nav.playground":
         "Создать игру",
     "playground.title":
