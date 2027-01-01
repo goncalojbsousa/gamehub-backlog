@@ -12,6 +12,9 @@ const fr: PaintCopy = {
     reset: 'Couleurs d’origine',
     done: 'Terminé',
     zones: {
+        medal: 'Médaille',
+        flag: 'Drapeau',
+        chest: 'Poitrine',
         body: 'Corps',
         accent: 'Nez, ailerons et bande',
         stripe: 'Bande 9K',

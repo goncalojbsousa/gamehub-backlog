@@ -12,6 +12,9 @@ const pt: PaintCopy = {
     reset: 'Cores originais',
     done: 'Pronto',
     zones: {
+        medal: 'Medalha',
+        flag: 'Bandeira',
+        chest: 'Peito',
         body: 'Corpo',
         accent: 'Nariz, aletas e faixa',
         stripe: 'Faixa 9K',

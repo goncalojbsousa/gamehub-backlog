@@ -18,6 +18,9 @@ const vi = {
     reset: 'Về màu gốc',
     done: 'Xong',
     zones: {
+        medal: 'Huy chương',
+        flag: 'Cờ',
+        chest: 'Ngực',
         body: 'Thân',
         accent: 'Mũi, vây và sọc',
         stripe: 'Dải 9K',
@@ -98,6 +101,9 @@ const en: typeof vi = {
     reset: 'Original colours',
     done: 'Done',
     zones: {
+        medal: 'Medal',
+        flag: 'Flag',
+        chest: 'Chest',
         body: 'Body',
         accent: 'Nose, fins and stripe',
         stripe: '9K stripe',

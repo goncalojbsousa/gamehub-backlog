@@ -12,6 +12,9 @@ const it: PaintCopy = {
     reset: 'Colori originali',
     done: 'Fatto',
     zones: {
+        medal: 'Medaglia',
+        flag: 'Bandiera',
+        chest: 'Petto',
         body: 'Corpo',
         accent: 'Muso, alette e striscia',
         stripe: 'Fascia 9K',
