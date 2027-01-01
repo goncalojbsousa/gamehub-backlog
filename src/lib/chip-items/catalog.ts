@@ -50,6 +50,11 @@ export type Unlock =
      */
     | { kind: 'points'; points: number }
     /**
+     * A later stage of a pal (docs/nghiep-vu/161 item 9 and 10): needs the first stage (`from`, bought with
+     * points) and this many different games (`games`) or personal bests (`bests`).
+     */
+    | { kind: 'grows'; from: string; measure: 'games' | 'bests'; count: number }
+    /**
      * A season: done by taking part in it (days or chapters, the event's own numbers).
      * `later` is a second, always-open way for anyone who missed it: no item is ever
      * lost for not coming on a given day.
@@ -159,9 +164,13 @@ export const ITEMS: readonly ItemDef[] = [
         unlock: { kind: 'season', season: 'tet2027Days', need: 10, until: '2027-02-20', later: { kind: 'streak', days: 14 } },
     },
 
-    // ── Bạn đồng hành: a pal with three stages; stage 1 is the picture here, stages 2 and 3 are not yet in the page ──
+    // ── Bạn đồng hành: a pal with three stages. Stage 1 is bought with points; stages 2 and 3 grow with play ──
     { id: 'pal-squirrel', kind: 'pal', stage: 1, unlock: { kind: 'points', points: POINT_ITEMS['pal-squirrel'] } },
     { id: 'pal-sparrow', kind: 'pal', stage: 1, unlock: { kind: 'points', points: POINT_ITEMS['pal-sparrow'] } },
+    { id: 'pal-squirrel-s2', kind: 'pal', stage: 2, unlock: { kind: 'grows', from: 'pal-squirrel', measure: 'games', count: 40 } },
+    { id: 'pal-squirrel-s3', kind: 'pal', stage: 3, unlock: { kind: 'grows', from: 'pal-squirrel', measure: 'games', count: 60 } },
+    { id: 'pal-sparrow-s2', kind: 'pal', stage: 2, unlock: { kind: 'grows', from: 'pal-sparrow', measure: 'bests', count: 25 } },
+    { id: 'pal-sparrow-s3', kind: 'pal', stage: 3, unlock: { kind: 'grows', from: 'pal-sparrow', measure: 'bests', count: 50 } },
 
     // ── Display shelf (Garage wall) ───────────────────────────────────────────────────
     { id: 'shelf-globe', kind: 'display', unlock: { kind: 'level', level: 2 } },

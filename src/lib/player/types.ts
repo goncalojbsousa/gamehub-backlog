@@ -98,4 +98,6 @@ export interface ProgressSnapshot {
     stats?: { gamesPlayed: number; personalBests: number; qualifiedReferrals: number; christmas2026Days?: number; tet2027Days?: number; astroMoments?: number; threeBodySteps?: number; loveSeasonChapters?: number; chipCareDays?: number; challengeDays?: number; jamTet2027Games?: number; jamChristmas2026Games?: number };
     /** D3: birth year, minor flag and today's time on every device; sent by GET /api/player/me. */
     age?: AgeInfo;
+    /** Point items swapped for effort points (docs/nghiep-vu/163); sent by GET /api/player/me. */
+    redeemed?: string[];
 }

@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { badgeStats, progressSnapshot, resolveWriter } from '@/src/lib/player/server';
+import { redeemedOfPlayer } from '@/src/lib/plus-points/server';
 import { ageInfo } from '@/src/lib/player/time';
 
 /**
@@ -15,12 +16,13 @@ import { ageInfo } from '@/src/lib/player/time';
 export async function GET(request: Request) {
     const writer = await resolveWriter(request, request.headers.get('x-player-id'));
     if (writer instanceof NextResponse) return writer;
-    const [snapshot, stats, age] = await Promise.all([
+    const [snapshot, stats, age, redeemed] = await Promise.all([
         progressSnapshot(writer.playerId),
         badgeStats(writer.playerId),
         ageInfo(writer),
+        redeemedOfPlayer(writer.playerId),
     ]);
-    return NextResponse.json({ ...snapshot, stats, age }, {
+    return NextResponse.json({ ...snapshot, stats, age, redeemed }, {
         headers: { 'Cache-Control': 'private, no-store' },
     });
 }
