@@ -371,6 +371,11 @@ export function PassportBook({ passport: p, name }: { passport: YearPassport; na
                             {draw(n)}
                         </div>
                     ))}
+                    {/* The last page has no partner: a blank sheet holds the right half, so it stays half a book wide.
+                        Page sizes are cqw, so a page alone in the open book would draw everything twice as large. */}
+                    {wide && first > 0 && shown.length === 1 ? (
+                        <div aria-hidden data-testid="year-passport-blank" className="year-passport-paper min-w-0 flex-1 rounded-l-md rounded-r-2xl" />
+                    ) : null}
                 </div>
             </div>
 
