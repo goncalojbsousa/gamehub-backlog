@@ -34,6 +34,8 @@ export interface ItemFacts {
     seasons: Readonly<Partial<Record<string, number>>>;
     /** Today, YYYY-MM-DD in Vietnam: decides whether a season's "later" way is shown. */
     today: string;
+    /** Item ids swapped for effort points. Empty until the redemption table exists (docs/nghiep-vu/163). */
+    redeemed?: ReadonlySet<string>;
 }
 
 export const EMPTY_FACTS: ItemFacts = {
@@ -79,6 +81,8 @@ export function unlockProgress(u: Exclude<Unlock, { kind: 'season' }>, f: ItemFa
             return p(f.asksDone, u.count);
         case 'gameRounds':
             return p(f.gameRounds[u.game] ?? 0, u.rounds);
+        case 'points':
+            return p(0, u.points);
     }
 }
 
@@ -88,6 +92,10 @@ export function unlockProgress(u: Exclude<Unlock, { kind: 'season' }>, f: ItemFa
  */
 export function progressOf(item: ItemDef, f: ItemFacts): UnlockProgress {
     const u = item.unlock;
+    if (u.kind === 'points') {
+        const done = f.redeemed?.has(item.id) ?? false;
+        return { have: done ? u.points : 0, need: u.points, done };
+    }
     if (u.kind !== 'season') return unlockProgress(u, f);
     const later = unlockProgress(u.later, f);
     const inSeason = f.seasons[u.season] ?? 0;

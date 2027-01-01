@@ -12,6 +12,9 @@ const ru: PaintCopy = {
     reset: 'Исходные цвета',
     done: 'Готово',
     zones: {
+        medal: 'Медаль',
+        flag: 'Флаг',
+        chest: 'Грудка',
         body: 'Корпус',
         accent: 'Нос, крылья и полоса',
         stripe: 'Полоса 9K',

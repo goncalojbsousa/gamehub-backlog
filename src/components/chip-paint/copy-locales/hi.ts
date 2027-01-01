@@ -12,6 +12,9 @@ const hi: PaintCopy = {
     reset: 'असली रंगों पर लौटो',
     done: 'हो गया',
     zones: {
+        medal: 'पदक',
+        flag: 'झंडा',
+        chest: 'छाती',
         body: 'ढाँचा',
         accent: 'नोक, पंख और धारी',
         stripe: '9K पट्टी',

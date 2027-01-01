@@ -12,6 +12,9 @@ const ko: PaintCopy = {
     reset: '원래 색으로',
     done: '완료',
     zones: {
+        medal: '메달',
+        flag: '깃발',
+        chest: '가슴',
         body: '몸체',
         accent: '앞코, 날개와 줄무늬',
         stripe: '9K 띠',

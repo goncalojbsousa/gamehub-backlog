@@ -47,7 +47,7 @@ const filesOf = (id: string) => ['', '-back', '-strap', '-icon'].map((s) => `${i
 test('every item can be painted in 2 to 4 zones; the paints are paint, the hull steps are the ship', () => {
     for (const i of ITEMS) {
         if (i.kind === 'paint' || i.id === 'scarf-blue') assert.ok(!canPaint(i.id), i.id);
-        else if (i.stage === 1) assert.equal(paintKey(i.id), '9kship');
+        else if (i.kind === 'shipPart' && i.stage === 1) assert.equal(paintKey(i.id), '9kship');
         else assert.ok(zonesOf(i.id).length >= 2 && zonesOf(i.id).length <= 4, `${i.id}: ${zonesOf(i.id)}`);
     }
     const ids = new Set(ITEMS.map((i) => i.id));
