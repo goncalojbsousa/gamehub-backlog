@@ -12,6 +12,9 @@ const es: PaintCopy = {
     reset: 'Colores originales',
     done: 'Listo',
     zones: {
+        medal: 'Medalla',
+        flag: 'Bandera',
+        chest: 'Pecho',
         body: 'Cuerpo',
         accent: 'Morro, aletas y franja',
         stripe: 'Franja 9K',

@@ -104,6 +104,14 @@ export const PAINT_ZONES: Readonly<Record<string, Zones>> = {
     'shelf-logbook': { cover: '#4338CA', pages: CREAM, lines: GOLD, ribbon: ORANGE },
     'shelf-trophy': { cup: GOLD, base: BROWN, star: '#fff' },
     'shelf-moon-rock': { rock: '#A8A29E', base: BROWN, lines: GOLD },
+
+    'bandana-helper': { scarf: '#0D9488', stripes: CREAM },
+    'bag-ledger': { body: '#0D9488', pocket: '#0F766E', buckle: GOLD, pages: CREAM },
+    'home-piggy-bank': { body: ORANGE, medal: GOLD },
+    'home-exercise-mat': { band: '#0D9488', stripes: CREAM, accent: '#EA580C' },
+    'group-flag': { arm: BROWN, tip: GOLD, flag: '#0D9488' },
+    'pal-squirrel': { body: ORANGE, chest: CREAM },
+    'pal-sparrow': { body: ORANGE, accent: '#EA580C', chest: CREAM, scarf: '#0D9488' },
 };
 
 /** The vehicles in the four paints of the catalogue: body, second colour, stripe and window ring (ROLES in tools/brand/9kship/ships.cjs). */

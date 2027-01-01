@@ -12,6 +12,9 @@ const ar: PaintCopy = {
     reset: 'الألوان الأصلية',
     done: 'تم',
     zones: {
+        medal: 'ميدالية',
+        flag: 'العلم',
+        chest: 'الصدر',
         body: 'الهيكل',
         accent: 'المقدمة والزعانف والشريط',
         stripe: 'شريط 9K',

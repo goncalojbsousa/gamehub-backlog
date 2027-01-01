@@ -12,6 +12,9 @@ const ja: PaintCopy = {
     reset: 'もとの色に戻す',
     done: 'できた',
     zones: {
+        medal: 'メダル',
+        flag: '旗',
+        chest: '胸',
         body: 'ボディ',
         accent: '先端・羽根・ライン',
         stripe: '9K の帯',
