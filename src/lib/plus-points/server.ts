@@ -75,7 +75,12 @@ async function lockUser(tx: Prisma.TransactionClient, userId: string): Promise<v
     await tx.$queryRaw`SELECT pg_advisory_xact_lock(hashtext(${userId}))::text`;
 }
 
-/** The person's numbers, read the way the rest of the app reads them (the linked account's primary player). */
+/**
+ * The person's numbers, read the way the rest of the app reads them (the linked account's primary player).
+ * Read before the user lock, on purpose: syncPlayerJourney takes its own lock and may write, and holding a
+ * transaction while waiting on a second pooled connection could exhaust the pool. Awards are still decided
+ * under the user lock from the ledger as it stands then, so nothing is paid twice.
+ */
 async function factsOf(userId: string): Promise<ItemFacts | null> {
     const playerId = await primaryPlayerOf(userId);
     if (!playerId) return null;
@@ -148,10 +153,12 @@ export async function redeemItem(userId: string, itemId: string, now = new Date(
  */
 export async function redeemedOfPlayer(playerId: string): Promise<string[]> {
     try {
-        const player = await prisma.player.findUnique({ where: { id: playerId }, select: { userId: true } });
-        if (!player?.userId) return [];
-        const rows = await prisma.itemRedemption.findMany({ where: { userId: player.userId }, select: { itemId: true } });
-        return rows.map((r) => r.itemId);
+        // One query: player → user → redemptions. Guests and unlinked players have no user, so none.
+        const player = await prisma.player.findUnique({
+            where: { id: playerId },
+            select: { user: { select: { itemRedemptions: { select: { itemId: true } } } } },
+        });
+        return player?.user?.itemRedemptions.map((r) => r.itemId) ?? [];
     } catch (error) {
         console.error('[plus-points] redemptions not readable:', error);
         return [];
