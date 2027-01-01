@@ -4,8 +4,11 @@ import { Navbar } from '@/src/components/navbar/navbar';
 import { auth } from '@/src/lib/auth/authConfig';
 import { isKnownAdult, shownItems } from '@/src/lib/plus-items/rules';
 import { readInterests, readSwitches } from '@/src/lib/plus-items/server';
+import { POINT_ITEMS } from '@/src/lib/plus-points/points';
 import { prisma } from '@/src/lib/prisma';
+import { GARAGE_COPY_EN, GARAGE_COPY_VI } from '../chip/garage/copy';
 import InterestButton from './interest-button';
+import PointsPanel from './points-panel';
 import { PLUS_COPY } from './copy';
 
 export const dynamic = 'force-dynamic';
@@ -31,6 +34,8 @@ export default async function PlusPage({ params }: { params: Promise<{ lang?: st
     const code = !lang || lang === 'vi' ? 'vi' : 'en';
     const c = PLUS_COPY[code];
     const items = shownItems(switches ?? {}, adult);
+    const garage = code === 'vi' ? GARAGE_COPY_VI : GARAGE_COPY_EN;
+    const pointNames = Object.fromEntries(Object.keys(POINT_ITEMS).map((id) => [id, garage.items[id as keyof typeof garage.items]?.name ?? id]));
 
     return (
         <main className="relative min-h-screen bg-background pt-20 sm:pt-32 lg:pt-24">
@@ -60,6 +65,7 @@ export default async function PlusPage({ params }: { params: Promise<{ lang?: st
                         );
                     })}
                 </ul>
+                <PointsPanel code={code} names={pointNames} signedIn={Boolean(userId)} />
             </div>
             <Footer />
         </main>

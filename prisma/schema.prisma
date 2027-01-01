@@ -95,6 +95,8 @@ model User {
   guideVideosReviewed     GuideVideo[]            @relation("GuideVideo_reviewer")
   itemPriceDisplays       ItemPriceDisplay[]
   itemInterests           ItemInterest[]
+  effortPointAwards       EffortPointAward[]
+  itemRedemptions         ItemRedemption[]
   guideVideoReports       GuideVideoReport[]
   sponsorsApproved        EventSponsor[]          @relation("EventSponsorApprover") // Nhà tài trợ sự kiện admin này đã duyệt
   momentReportsResolved   GroupMomentReport[] // Khoảnh khắc bị báo cáo admin này đã xử lý
@@ -2910,6 +2912,29 @@ model ItemPriceDisplay {
   updatedBy User? @relation(fields: [updatedById], references: [id], onDelete: SetNull, map: "ItemPriceDisplay_admin_fkey")
 
   @@index([updatedById], map: "idx_item_price_display_admin")
+}
+
+model EffortPointAward {
+  userId       String   @db.Uuid
+  milestoneKey String   @db.VarChar(40)
+  points       Int
+  awardedAt    DateTime @default(now()) @db.Timestamptz
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade, map: "EffortPointAward_user_fkey")
+
+  @@id([userId, milestoneKey], map: "EffortPointAward_pkey")
+  @@index([userId, awardedAt], map: "idx_effort_point_award_day")
+}
+
+model ItemRedemption {
+  userId     String   @db.Uuid
+  itemId     String   @db.VarChar(40)
+  points     Int
+  redeemedAt DateTime @default(now()) @db.Timestamptz
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade, map: "ItemRedemption_user_fkey")
+
+  @@id([userId, itemId], map: "ItemRedemption_pkey")
 }
 
 model ItemInterest {

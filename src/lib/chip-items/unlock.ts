@@ -34,7 +34,7 @@ export interface ItemFacts {
     seasons: Readonly<Partial<Record<string, number>>>;
     /** Today, YYYY-MM-DD in Vietnam: decides whether a season's "later" way is shown. */
     today: string;
-    /** Item ids swapped for effort points. Empty until the redemption table exists (docs/nghiep-vu/163). */
+    /** Point items swapped for effort points (docs/nghiep-vu/163), from the server's ItemRedemption rows. */
     redeemed?: ReadonlySet<string>;
 }
 
@@ -83,6 +83,11 @@ export function unlockProgress(u: Exclude<Unlock, { kind: 'season' }>, f: ItemFa
             return p(f.gameRounds[u.game] ?? 0, u.rounds);
         case 'points':
             return p(0, u.points);
+        case 'grows': {
+            // A later stage of a pal: needs the first stage, bought with points, and this many games or bests.
+            const have = u.measure === 'games' ? f.gamesPlayed : f.personalBests;
+            return f.redeemed?.has(u.from) ? p(have, u.count) : p(0, u.count);
+        }
     }
 }
 

@@ -112,6 +112,10 @@ export const PAINT_ZONES: Readonly<Record<string, Zones>> = {
     'group-flag': { arm: BROWN, tip: GOLD, flag: '#0D9488' },
     'pal-squirrel': { body: ORANGE, chest: CREAM },
     'pal-sparrow': { body: ORANGE, accent: '#EA580C', chest: CREAM, scarf: '#0D9488' },
+    'pal-squirrel-s2': { body: ORANGE, chest: CREAM },
+    'pal-squirrel-s3': { body: ORANGE, chest: CREAM, scarf: '#0D9488' },
+    'pal-sparrow-s2': { body: ORANGE, accent: '#EA580C', chest: CREAM, scarf: '#0D9488' },
+    'pal-sparrow-s3': { body: ORANGE, accent: '#EA580C', chest: CREAM, scarf: '#0D9488' },
 };
 
 /** The vehicles in the four paints of the catalogue: body, second colour, stripe and window ring (ROLES in tools/brand/9kship/ships.cjs). */

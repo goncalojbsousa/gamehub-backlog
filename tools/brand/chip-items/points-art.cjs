@@ -83,7 +83,7 @@ function artItems() {
     p.push(`<path d="M74 53L74 57L77 57L77 53Z" fill="${CR}" ${thin(1.4)}/>`);
     p.push(eye(64, 36));
     p.push(`<circle cx="60" cy="50" r="3.5" fill="${BL}" opacity="0.8"/>`);
-    if (st >= 3) p.push(`<path d="M46 56Q58 62 70 56L70 60Q58 66 46 60Z" fill="${TE}" ${thin(1.8)}/>`);
+    if (st >= 3) p.push(`<path class="z-scarf" d="M46 56Q58 62 70 56L70 60Q58 66 46 60Z" fill="${TE}" ${thin(1.8)}/>`);
     return svg(p.join(""), "-4 -4 108 108");
   };
   
@@ -122,7 +122,7 @@ function artSparrow() {
     p.push(`<circle cx="74" cy="68" r="2" fill="${CR}"/><circle cx="84" cy="73" r="2" fill="${CR}"/><circle cx="90" cy="80" r="1.6" fill="${CR}"/>`);
     p.push(`<path class="z-accent" d="M44 74Q62 60 76 70Q66 86 44 82Z" fill="${SH}" ${ol}/>`);
     p.push(`<circle class="z-body" cx="86" cy="50" r="16" fill="${OR}" ${ol}/>`);
-    if (st >= 2) p.push(`<path d="M76 38Q74 26 86 28Q84 34 82 38Z" fill="${OR}" ${ol}/>`);
+    if (st >= 2) p.push(`<path class="z-body" d="M76 38Q74 26 86 28Q84 34 82 38Z" fill="${OR}" ${ol}/>`);
     p.push(`<path d="M100 46L116 52L100 58Z" fill="${GO}" ${ol}/>`);
     p.push(`<ellipse cx="92" cy="46" rx="4.5" ry="6" fill="${N}"/><circle cx="90.5" cy="43.5" r="1.8" fill="#fff"/>`);
     p.push(spark(94, 50, 2.2));
