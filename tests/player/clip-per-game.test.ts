@@ -50,7 +50,7 @@ const EXPECT: Record<string, string> = {
     'animal-cell/index.html': 'view',
     'leaf-cell/index.html': 'cell',
     'molecule-lab/index.html': 'stage',
-    'nerve-path/index.html': 'scene',
+    'nerve-path/index.html': 'board',
     'heart-beat/index.html': 'scene',
     'rice-field/index.html': 'field',
     'pea-garden/index.html': 'scene',
