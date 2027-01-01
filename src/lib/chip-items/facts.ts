@@ -15,7 +15,7 @@ export interface JourneyFacts {
 }
 
 export function factsFrom(
-    progress: Pick<ProgressSnapshot, 'totalXp' | 'longestStreak' | 'stats'> | null,
+    progress: Pick<ProgressSnapshot, 'totalXp' | 'longestStreak' | 'stats' | 'redeemed'> | null,
     journey: JourneyFacts | null,
     gameRounds: Record<string, number>,
     today: string
@@ -38,5 +38,6 @@ export function factsFrom(
         gameRounds,
         seasons,
         today,
+        redeemed: new Set(progress?.redeemed ?? []),
     };
 }

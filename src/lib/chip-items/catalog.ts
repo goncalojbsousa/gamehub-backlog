@@ -12,8 +12,10 @@
  * public/brand/chip-items/<id>.svg (the layer) and <id>-icon.svg (the grid tile).
  */
 
+import { POINT_ITEMS } from '../plus-points/points';
+
 /** What the item is for. */
-export type ItemKind = 'vehicle' | 'shipPart' | 'accessory' | 'paint' | 'decal' | 'display';
+export type ItemKind = 'vehicle' | 'shipPart' | 'accessory' | 'paint' | 'decal' | 'display' | 'pal';
 
 /**
  * Where an equipped item goes. One item per slot. `shipPart` items are never equipped by
@@ -42,6 +44,16 @@ export type Unlock =
     /** Things done for Chip ("Chip nhờ", src/lib/chip/asks.ts): challenge days and Journey marks. */
     | { kind: 'asks'; count: number }
     | { kind: 'gameRounds'; game: string; rounds: number }
+    /**
+     * Bought with effort points (docs/nghiep-vu/163): the points come from milestones, and the
+     * swap is stored only when the redemption table exists. Until then nothing counts as redeemed.
+     */
+    | { kind: 'points'; points: number }
+    /**
+     * A later stage of a pal (docs/nghiep-vu/161 item 9 and 10): needs the first stage (`from`, bought with
+     * points) and this many different games (`games`) or personal bests (`bests`).
+     */
+    | { kind: 'grows'; from: string; measure: 'games' | 'bests'; count: number }
     /**
      * A season: done by taking part in it (days or chapters, the event's own numbers).
      * `later` is a second, always-open way for anyone who missed it: no item is ever
@@ -127,6 +139,9 @@ export const ITEMS: readonly ItemDef[] = [
     { id: 'scarf-voyage', kind: 'accessory', slot: 'neck', layer: 'neck', unlock: { kind: 'asks', count: 3 } },
     { id: 'sunglasses', kind: 'accessory', slot: 'face', layer: 'face', unlock: { kind: 'stageDone', stage: 10 } },
     { id: 'parka', kind: 'accessory', slot: 'neck', layer: 'neck', unlock: { kind: 'stageDone', stage: 9 } },
+    // Effort items (points): the neckerchief and the satchel.
+    { id: 'bandana-helper', kind: 'accessory', slot: 'neck', layer: 'neck', unlock: { kind: 'points', points: POINT_ITEMS['bandana-helper'] } },
+    { id: 'bag-ledger', kind: 'accessory', slot: 'back', layer: 'back', unlock: { kind: 'points', points: POINT_ITEMS['bag-ledger'] } },
 
     // ── Paints (ship, car and plow) ───────────────────────────────────────────────────
     { id: 'paint-classic', kind: 'paint', slot: 'paint', fits: ['ship', 'car', 'plow'], colors: ['#FFF7ED', '#F97316'], unlock: { kind: 'start' }, signature: true },
@@ -149,23 +164,35 @@ export const ITEMS: readonly ItemDef[] = [
         unlock: { kind: 'season', season: 'tet2027Days', need: 10, until: '2027-02-20', later: { kind: 'streak', days: 14 } },
     },
 
+    // ── Bạn đồng hành: a pal with three stages. Stage 1 is bought with points; stages 2 and 3 grow with play ──
+    { id: 'pal-squirrel', kind: 'pal', stage: 1, unlock: { kind: 'points', points: POINT_ITEMS['pal-squirrel'] } },
+    { id: 'pal-sparrow', kind: 'pal', stage: 1, unlock: { kind: 'points', points: POINT_ITEMS['pal-sparrow'] } },
+    { id: 'pal-squirrel-s2', kind: 'pal', stage: 2, unlock: { kind: 'grows', from: 'pal-squirrel', measure: 'games', count: 40 } },
+    { id: 'pal-squirrel-s3', kind: 'pal', stage: 3, unlock: { kind: 'grows', from: 'pal-squirrel', measure: 'games', count: 60 } },
+    { id: 'pal-sparrow-s2', kind: 'pal', stage: 2, unlock: { kind: 'grows', from: 'pal-sparrow', measure: 'bests', count: 25 } },
+    { id: 'pal-sparrow-s3', kind: 'pal', stage: 3, unlock: { kind: 'grows', from: 'pal-sparrow', measure: 'bests', count: 50 } },
+
     // ── Display shelf (Garage wall) ───────────────────────────────────────────────────
     { id: 'shelf-globe', kind: 'display', unlock: { kind: 'level', level: 2 } },
     { id: 'shelf-logbook', kind: 'display', unlock: { kind: 'asks', count: 3 } },
     { id: 'shelf-trophy', kind: 'display', unlock: { kind: 'bests', count: 20 } },
     { id: 'shelf-moon-rock', kind: 'display', unlock: { kind: 'stageDone', stage: 2 } },
+    { id: 'home-piggy-bank', kind: 'display', unlock: { kind: 'points', points: POINT_ITEMS['home-piggy-bank'] } },
+    { id: 'home-exercise-mat', kind: 'display', unlock: { kind: 'points', points: POINT_ITEMS['home-exercise-mat'] } },
+    { id: 'group-flag', kind: 'display', unlock: { kind: 'points', points: POINT_ITEMS['group-flag'] } },
 ];
 
 export const ITEM_BY_ID: ReadonlyMap<string, ItemDef> = new Map(ITEMS.map((i) => [i.id, i]));
 
 /** Tabs of the Garage, in order. */
-export const TABS = ['chip', 'ship', 'vehicles', 'shelf'] as const;
+export const TABS = ['chip', 'ship', 'vehicles', 'pals', 'shelf'] as const;
 export type Tab = (typeof TABS)[number];
 
 export function tabOf(item: ItemDef): Tab {
     if (item.kind === 'accessory') return 'chip';
     if (item.kind === 'shipPart' || item.kind === 'paint' || item.kind === 'decal') return 'ship';
     if (item.kind === 'vehicle') return 'vehicles';
+    if (item.kind === 'pal') return 'pals';
     return 'shelf';
 }
 

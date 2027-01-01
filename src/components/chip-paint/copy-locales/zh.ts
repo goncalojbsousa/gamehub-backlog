@@ -12,6 +12,9 @@ const zh: PaintCopy = {
     reset: '恢复原色',
     done: '完成',
     zones: {
+        medal: '奖牌',
+        flag: '旗帜',
+        chest: '胸部',
         body: '主体',
         accent: '机头、尾翼和条纹',
         stripe: '9K 色带',

@@ -26,5 +26,12 @@ export function conditionText(c: GarageCopy, item: ItemDef, f: ItemFacts): strin
             return fill(c.unlock.gameRounds, { n: u.rounds });
         case 'season':
             return fill(c.unlock[u.season], { n: u.need });
+        case 'points':
+            return fill(c.unlock.points, { n: u.points });
+        case 'grows':
+            return fill(u.measure === 'games' ? c.unlock.growGames : c.unlock.growBests, {
+                n: u.count,
+                base: (c.items as Record<string, { name: string } | undefined>)[u.from]?.name ?? u.from,
+            });
     }
 }

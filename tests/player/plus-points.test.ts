@@ -2,7 +2,8 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { EMPTY_FACTS, type ItemFacts } from '../../src/lib/chip-items/unlock';
+import { EMPTY_FACTS, progressOf, type ItemFacts, type ItemFacts as Facts } from '../../src/lib/chip-items/unlock';
+import { ITEMS, type ItemDef } from '../../src/lib/chip-items/catalog';
 import { PLUS_ITEMS } from '../../src/lib/plus-items/catalog';
 import { MILESTONES, POINT_ITEMS, allocateDay, balance, canRedeem, reachedMilestones } from '../../src/lib/plus-points/points';
 
@@ -68,4 +69,36 @@ test('no point item is sold in Plus', () => {
 test('the points module names no currency like Sao or Xu and no gamble words', () => {
     const src = readFileSync('src/lib/plus-points/points.ts', 'utf8').toLowerCase();
     for (const w of [' sao', ' xu', 'may mắn', 'trúng', 'chỉ còn', 'hết hạn']) assert.ok(!src.includes(w), w);
+});
+
+// ── Bạn đồng hành: bậc 2 và 3 lớn lên từ bậc 1 đã đổi điểm (docs/nghiep-vu/161 mục 4, item 9 và 10) ──
+
+const item = (id: string): ItemDef => {
+    const found = ITEMS.find((i) => i.id === id);
+    if (!found) throw new Error(`no item ${id}`);
+    return found;
+};
+
+test('a later pal stage needs its first stage, bought with points, and the games or bests', () => {
+    const base = (f: Partial<Facts>) => ({ ...EMPTY_FACTS, ...f });
+    // Squirrel: 40 games for stage 2, 60 for stage 3, and never without stage 1.
+    assert.equal(progressOf(item('pal-squirrel-s2'), base({ gamesPlayed: 90 })).done, false);
+    assert.equal(progressOf(item('pal-squirrel-s2'), base({ gamesPlayed: 39, redeemed: new Set(['pal-squirrel']) })).done, false);
+    assert.equal(progressOf(item('pal-squirrel-s2'), base({ gamesPlayed: 40, redeemed: new Set(['pal-squirrel']) })).done, true);
+    assert.equal(progressOf(item('pal-squirrel-s3'), base({ gamesPlayed: 59, redeemed: new Set(['pal-squirrel']) })).done, false);
+    assert.equal(progressOf(item('pal-squirrel-s3'), base({ gamesPlayed: 60, redeemed: new Set(['pal-squirrel']) })).done, true);
+    // Sparrow: counts personal bests, not games.
+    assert.equal(progressOf(item('pal-sparrow-s2'), base({ personalBests: 25, gamesPlayed: 500, redeemed: new Set(['pal-sparrow']) })).done, true);
+    assert.equal(progressOf(item('pal-sparrow-s2'), base({ personalBests: 24, redeemed: new Set(['pal-sparrow']) })).done, false);
+    assert.equal(progressOf(item('pal-sparrow-s3'), base({ personalBests: 50, redeemed: new Set(['pal-squirrel']) })).done, false);
+    assert.equal(progressOf(item('pal-sparrow-s3'), base({ personalBests: 50, redeemed: new Set(['pal-sparrow']) })).done, true);
+});
+
+test('every later pal stage points at a first stage that is bought with points', () => {
+    for (const i of ITEMS) {
+        if (i.unlock.kind !== 'grows') continue;
+        assert.equal(i.kind, 'pal', i.id);
+        assert.ok(POINT_ITEMS[i.unlock.from] !== undefined, `${i.id} needs a point item`);
+        assert.ok(i.unlock.count > 0, i.id);
+    }
 });
