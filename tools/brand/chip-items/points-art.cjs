@@ -5,7 +5,7 @@
  *
  *   node tools/brand/chip-items/points-art.cjs   → public/brand/chip-items/<id>-icon.svg (và <id>.svg giống hệt)
  *
- * Đây là bản đầu để chủ dự án duyệt phong cách. Chưa nối vào catalog Garage (docs/nghiep-vu/44).
+ * Các món này đã nối vào catalog (src/lib/chip-items/catalog.ts). Bạn đồng hành mới có giai đoạn 1; giai đoạn 2 và 3 đã vẽ sẵn nhưng chưa nối vào trang.
  */
 const fs = require('fs');
 const path = require('path');
@@ -19,14 +19,17 @@ function artItems() {
   const svg = (inner, box = '0 0 100 100') => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box}">${inner}</svg>`;
   
   // 1. bag-ledger: teal satchel, cream ledger peeking out, gold clasp
-  const bag = svg(
+  const bagInner = (
     `<rect x="22" y="48" width="56" height="40" rx="10" fill="${TE}" ${ol}/>` +
     `<rect x="30" y="30" width="36" height="26" rx="4" fill="${CR}" ${ol}/>` +
     `<path d="M36 40H60M36 48H54" ${thin(2.2)}/>` +
     `<path d="M22 58Q50 68 78 58L78 62Q50 72 22 62Z" fill="#0F766E" ${thin(2)}/>` +
     `<circle cx="50" cy="66" r="4" fill="${GO}" ${thin(2)}/>`
   );
-  
+  const bag = svg(bagInner);
+  // Layer for Chip: the same satchel, scaled and moved to sit on Chip's back (Chip box 6 0 196 206).
+  const bagLayer = svg(`<g transform="translate(30 120) scale(0.9) translate(-22 -30)">${bagInner}</g>`, '6 0 196 206');
+
   // 2. home-piggy-bank: side view, coral body, curly tail, snout, coin slot with a gold coin
   const pig = svg(
     `<path d="M18 58Q6 52 10 62Q14 70 20 64" fill="none" ${thin(3)}/>` +
@@ -86,10 +89,11 @@ function artItems() {
   
   const out = {
     'bag-ledger-icon.svg': bag,
+  'bag-ledger.svg': bagLayer,
     'home-piggy-bank-icon.svg': pig,
     'home-exercise-mat-icon.svg': mat,
     'group-flag-icon.svg': flag,
-    'pal-squirrel-s1-icon.svg': squirrel(1),
+    'pal-squirrel-icon.svg': squirrel(1),
     'pal-squirrel-s2-icon.svg': squirrel(2),
     'pal-squirrel-s3-icon.svg': squirrel(3),
   };
@@ -126,7 +130,7 @@ function artSparrow() {
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 16 130 96">${p.join('')}</svg>`;
   };
   
-  return { 'pal-sparrow-s1-icon.svg': bird(1), 'pal-sparrow-s2-icon.svg': bird(2), 'pal-sparrow-s3-icon.svg': bird(3) };
+  return { 'pal-sparrow-icon.svg': bird(1), 'pal-sparrow-s2-icon.svg': bird(2), 'pal-sparrow-s3-icon.svg': bird(3) };
 }
 
 function artBandana() {
@@ -145,14 +149,14 @@ function artBandana() {
   
   
   const layer = cloth.join('');
-  return { 'bandana-helper-icon.svg': `<svg xmlns="http://www.w3.org/2000/svg" viewBox="50 112 100 70">${layer}</svg>` };
+  return {
+    'bandana-helper.svg': `<svg xmlns="http://www.w3.org/2000/svg" viewBox="6 0 196 206">${layer}</svg>`,
+    'bandana-helper-icon.svg': `<svg xmlns="http://www.w3.org/2000/svg" viewBox="50 112 100 70">${layer}</svg>`,
+  };
 }
 
 const OUT = path.resolve(__dirname, '..', '..', '..', 'public', 'brand', 'chip-items');
 const all = { ...artItems(), ...artSparrow(), ...artBandana() };
 fs.mkdirSync(OUT, { recursive: true });
-for (const [name, svg] of Object.entries(all)) {
-  fs.writeFileSync(path.join(OUT, name), svg);
-  fs.writeFileSync(path.join(OUT, name.replace(/-icon\.svg$/, '.svg')), svg);
-}
-console.log('wrote', Object.keys(all).length, 'icons');
+for (const [name, content] of Object.entries(all)) fs.writeFileSync(path.join(OUT, name), content);
+console.log('wrote', Object.keys(all).length, 'files');

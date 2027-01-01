@@ -35,7 +35,7 @@ test('ids are unique, kebab-case, and every kind sits in its tab and slot', () =
     for (const i of ITEMS) {
         assert.match(i.id, /^[a-z0-9]+(-[a-z0-9]+)*$/, i.id);
         assert.ok(TABS.includes(tabOf(i)), i.id);
-        if (i.kind === 'shipPart' || i.kind === 'display') assert.equal(i.slot, undefined, `${i.id}: always fitted/shown, no slot`);
+        if (i.kind === 'shipPart' || i.kind === 'display' || i.kind === 'pal') assert.equal(i.slot, undefined, `${i.id}: always fitted/shown, no slot`);
         else assert.ok(i.slot && SLOTS.includes(i.slot), `${i.id}: needs a slot`);
         if (i.kind === 'accessory') assert.ok(i.layer && ['head', 'face', 'neck', 'back'].includes(i.slot!), i.id);
         if (i.kind === 'vehicle') assert.equal(i.slot, 'vehicle');
