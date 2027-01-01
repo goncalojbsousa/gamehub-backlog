@@ -85,7 +85,8 @@ const APPROVED = new Set(
     wiki holiday
     marks claim drops code
     plus prices interest
-    tv television table arm color normal room gltf loader three lang safe types director lexicon sfx sketch things places verbs viet simple assets js lib min license set qr code clip`.split(/\s+/).filter(Boolean),
+    tv television table arm color normal room gltf loader three lang safe types director lexicon sfx sketch things places verbs viet simple assets js lib min license set qr code clip
+    bag ledger bandana helper flag exercise mat piggy bank pal sparrow squirrel s1 s2 s3`.split(/\s+/).filter(Boolean),
 );
 
 /** Words or whole segments that are not plain English, each with why it may stay. */
