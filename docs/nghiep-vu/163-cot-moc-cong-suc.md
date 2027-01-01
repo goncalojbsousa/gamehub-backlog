@@ -43,7 +43,7 @@ Các nguồn dưới đây được tổng hợp ý chính, không trích nguyê
 - **Không đếm ngược, không thông báo đẩy về điểm, không email** (P6).
 - **Trần mỗi ngày:** điểm mỗi ngày do máy chủ giới hạn, giống trần XP hiện có. Con số cụ thể là việc chủ dự án chốt (mục 7).
 
-Ví dụ minh hoạ (số liệu giả định, chủ dự án chốt khi triển khai): ong mật chăm hoa (món công sức, tài liệu 161 mục 4) có giá 40 điểm, đạt bằng mốc "đã chơi 20 game" (20 điểm) và mốc "đi hết chặng 2 của Hành trình" (20 điểm).
+Ví dụ minh hoạ (số liệu đề xuất ở mục 7): Heo đất (`home-piggy-bank`, tài liệu 161 mục 4.3) mở bằng 25 điểm. Người chơi có đủ 25 điểm khi đạt cấp 2 (5 điểm), chơi 10 game (10 điểm) và xong chặng 1 Hành trình (10 điểm).
 
 Danh sách món nhận bằng công sức và món bán lấy từ tài liệu 161, không đổi ở đây.
 
@@ -81,14 +81,62 @@ Trẻ em: mốc và món giống hệt người lớn. Không ghi dữ liệu n�
 - Không thông báo đẩy, không email, không đếm ngược về điểm hay mốc.
 - Không ảnh và video trong `docs/` (quyết định 30/12/2026).
 
-## 7. Cần chủ dự án chốt khi triển khai
+## 7. Đề xuất để chủ dự án duyệt
 
-1. Bảng mốc: mỗi mốc cho bao nhiêu điểm, và mỗi món giá bao nhiêu điểm.
-2. Trần điểm mỗi ngày.
-3. Tên hiển thị của đơn vị điểm (đề xuất: "điểm công sức").
-4. Trang nào hiện điểm: chỉ `/plus`, hay thêm vào hồ sơ.
-5. Có cho trẻ em xem điểm và tiến độ không. Đề xuất: có, vì không có giá tiền và không ai bán.
-6. Hỏi luật sư trước khi triển khai, theo mục 8 của tài liệu 161.
+Tên đơn vị: **điểm công sức** (chủ dự án đã đồng ý, 1/1/2027). Các con số dưới đây là đề xuất ban đầu, cần anh duyệt hoặc sửa.
+
+### 7.1 Món nào mở bằng điểm
+
+| Món (tài liệu 161) | Cách mở | Giá đề xuất |
+| --- | --- | --- |
+| Khăn tay giúp bạn (`bandana-helper`) | Đổi điểm | 15 điểm |
+| Túi chéo và sổ chi tiêu (`bag-ledger`) | Đổi điểm | 30 điểm |
+| Sóc để dành hạt (`pal-squirrel`), giai đoạn 1 | Đổi điểm; giai đoạn 2 và 3 mở theo số game đã có (40, 60 game) | 20 điểm |
+| Chim sẻ dậy sớm (`pal-sparrow`), giai đoạn 1 | Đổi điểm; giai đoạn 2 và 3 mở theo số kỷ lục đã có (25, 50) | 20 điểm |
+| Heo đất (`home-piggy-bank`) | Đổi điểm | 25 điểm |
+| Thảm tập thể dục (`home-exercise-mat`) | Đổi điểm | 25 điểm |
+| Cờ nhóm trên 9KShip (`group-flag`) | Đổi điểm | 25 điểm |
+| Ba huy hiệu mốc lớn (`badge-sun-navigator`, `badge-light-sower`, `badge-family-crew`) | **Mở thẳng khi đạt mốc, không tốn điểm, không bán** | 0 |
+
+Các món bán trong Plus (14 món) không bao giờ mở hay đổi bằng điểm. Đây là chỗ tách hai đường tiền và công sức.
+
+### 7.2 Mốc và điểm đề xuất
+
+Mỗi mốc chỉ cho điểm một lần.
+
+| Mốc | Điểm |
+| --- | --- |
+| Chơi 10 game khác nhau | 10 |
+| Chơi 30 game khác nhau | 15 |
+| Lên cấp 2, 4, 6, 8 (mỗi cấp) | 5 |
+| Xong mỗi chặng Hành trình | 10 |
+| Xong 10 việc Chip nhờ | 15 |
+| Phá 10 kỷ lục của chính mình | 15 |
+
+Tổng điểm đạt được khi chơi 10 game, xong chặng 1 đến 3 và lên cấp 4 là khoảng 50 điểm. Số này đủ mở khoảng hai món, không quá nhanh.
+
+### 7.3 Giới hạn và quy tắc
+
+- **Trần điểm mỗi ngày: 30 điểm**, do máy chủ cấp, để không ai cày điểm trong một buổi.
+- **Đổi điểm cần bấm xác nhận một lần**, không tự đổi. Món đã mở giữ mãi.
+- **Không hết hạn, không trừ khi nghỉ chơi.**
+
+### 7.4 Hiển thị
+
+- Điểm hiện ở trang `/plus` cho người đã đăng nhập. Không hiện trên trang chủ, không hiện khi đang chơi (P2).
+- Không bảng xếp hạng điểm, không thông báo đẩy về điểm, không email (P6).
+
+### 7.5 Trẻ em và luật sư
+
+- **Trẻ em:** đề xuất **có** được cộng điểm và mở món, theo đúng mốc của người lớn. Không gắn tuổi vào điểm, không đo hành vi ngoài số liệu chơi (A7, K10). Điểm không có giá tiền nên không phải quảng cáo.
+- **Luật sư:** chương trình điểm không thu tiền và không có bên thứ ba, nên không cần hỏi trước khi làm. Câu hỏi về giá món bán trong Plus (tài liệu 161 mục 8, câu 3) vẫn chờ luật sư. Đổi quà thương hiệu nếu có sau này vẫn phải hỏi trước.
+
+### 7.6 Việc chủ dự án cần chốt
+
+1. Duyệt bảng món (7.1) và bảng mốc (7.2), hoặc sửa số.
+2. Trần 30 điểm mỗi ngày có phù hợp không.
+3. Ba huy hiệu mốc lớn có mở thẳng, không tốn điểm, như đề xuất không.
+4. Trẻ em có được cộng điểm không (đề xuất: có).
 
 ## 8. Quyết định đã ghi
 
